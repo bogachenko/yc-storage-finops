@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T17:37:28.575Z",
+  "updated_at": "2026-12-29T17:41:40.326Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -68,6 +68,13 @@
       "question": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API?",
       "text": "это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?",
       "answered_at": "2026-12-29T17:37:28.575Z"
+    },
+    {
+      "id": "ANS-010",
+      "question_id": "Q10",
+      "question": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета?",
+      "text": "да",
+      "answered_at": "2026-12-29T17:41:40.326Z"
     }
   ],
   "design_tree": [
@@ -213,10 +220,16 @@
       "id": "D-011",
       "parent_id": "D-010",
       "title": "Непосредственное чтение доступной облачной истории",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "rationale": "Q9 отклонён с мотивировкой необходимости БД. Официальные Billing Usage API и MetricsData.read предоставляют выборку по периоду на стороне облака без БД пакета; необходимость такой операции как самостоятельной функции пока не согласована.",
       "evidence_answer_ids": [
+        "ANS-010",
         "ANS-009"
+      ],
+      "question_id": "Q10",
+      "decision": "Получать данные за заданный период непосредственно из облачных API; собственное накопление истории исключено.",
+      "project_requirement_ids": [
+        "REQ-013"
       ]
     }
   ],
@@ -288,11 +301,22 @@
         "ANS-009"
       ],
       "completed_at": "2026-12-29T17:37:28.575Z"
+    },
+    {
+      "id": "ROUND-002-HISTORY",
+      "title": "Уточнение чтения облачной истории",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q10"
+      ],
+      "answer_ids": [
+        "ANS-010"
+      ],
+      "completed_at": "2026-12-29T17:41:40.326Z"
     }
   ],
   "frontier": [
-    "D-003",
-    "D-011"
+    "D-003"
   ],
   "project_requirements": [
     {
@@ -423,6 +447,18 @@
       "created_at": "2026-12-29T17:37:28.575Z",
       "created_by": "Grilling",
       "evidence_answer_ids": [
+        "ANS-009"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-013",
+      "title": "Чтение облачной истории",
+      "text": "Библиотека должна получать расходы и метрики потребления за указанный вызывающим кодом период в пределах истории, доступной через официальные API Yandex Cloud, без накопления собственной истории.",
+      "created_at": "2026-12-29T17:41:40.326Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-010",
         "ANS-009"
       ],
       "status": "ACTIVE"
@@ -585,6 +621,20 @@
       "evidence_answer_ids": [
         "ANS-009"
       ]
+    },
+    {
+      "id": "TL-013",
+      "from_id": "REQ-013",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное размещение функции чтения данных за период в TA-04.2.",
+      "at": "2026-12-29T17:41:40.326Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-010",
+        "ANS-009"
+      ]
     }
   ],
   "grace_model": {
@@ -618,7 +668,8 @@
           "REQ-008",
           "REQ-009",
           "REQ-010",
-          "REQ-011"
+          "REQ-011",
+          "REQ-013"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -628,7 +679,8 @@
           "ANS-006",
           "ANS-007",
           "ANS-008",
-          "ANS-009"
+          "ANS-009",
+          "ANS-010"
         ]
       }
     ],
@@ -1172,6 +1224,79 @@
             ],
             "evidence_answer_ids": [
               "ANS-008"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-009",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Получать расходы и метрики потребления за указанный период непосредственно из официальных облачных API.",
+        "goal": "Понимать расходы и потребление за выбранный период без накопления истории внутри пакета.",
+        "project_requirement_ids": [
+          "REQ-013",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
+        ],
+        "evidence_answer_ids": [
+          "ANS-010",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-013"
+            ],
+            "evidence_answer_ids": [
+              "ANS-010"
             ]
           },
           {
