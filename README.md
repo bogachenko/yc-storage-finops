@@ -1,6 +1,6 @@
 # YC Storage FinOps
 
-Go library for monitoring, analyzing, and optimizing [Yandex Cloud Object Storage](https://yandex.cloud/en/services/storage) costs, with additional financial monitoring for Cloud Postbox and Data Streams, using official cloud APIs.
+Go library for monitoring, analyzing, and optimizing [Yandex Cloud Object Storage](https://yandex.cloud/en/services/storage) costs, with additional financial monitoring for Cloud Postbox, Data Streams, and Managed Service for YDB, using official cloud APIs.
 
 ## Planned features
 
@@ -21,6 +21,13 @@ Go library for monitoring, analyzing, and optimizing [Yandex Cloud Object Storag
 - Per-stream configuration, usage metrics, and billing details where available.
 - Free-tier consumption and cost estimation for provisioned and on-demand modes.
 - Actual expenses and monthly cost forecasts.
+
+### Managed Service for YDB
+
+- Per-database configuration and usage metrics for Serverless and Dedicated modes.
+- Request Unit (RU) consumption, storage usage, and network traffic monitoring.
+- Free-tier consumption, actual billing expenses, and monthly cost forecasts.
+- Cost comparison of Serverless and Dedicated modes based on resource consumption.
 
 ### Shared financial monitoring
 
