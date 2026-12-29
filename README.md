@@ -1,38 +1,48 @@
 # YC Storage FinOps
 
-Go library for monitoring, analyzing, and optimizing [Yandex Cloud Object Storage](https://yandex.cloud/en/services/storage) costs, with additional financial monitoring for Cloud Postbox, Data Streams, and Managed Service for YDB, using official cloud APIs.
+Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storage](https://yandex.cloud/en/services/storage), Cloud Postbox, Data Streams, and Managed Service for YDB using official cloud APIs.
 
 ## Planned features
 
 ### Object Storage
 
 - Per-bucket storage statistics, object counts, and storage class distribution.
-- Historical storage usage, API requests, and network traffic metrics.
-- Cost estimation and comparison of STANDARD, COLD, and ICE storage classes.
-- Storage lifecycle and rotation cost analysis, including minimum retention charges and break-even thresholds.
+- Historical billable storage usage, API operations, and network traffic, where available.
 
 ### Cloud Postbox
 
-- Monthly email consumption and remaining free-tier allowance.
+- Email consumption and remaining free-tier allowance.
 - Actual email delivery service expenses and monthly cost forecasts.
 
 ### Data Streams
 
-- Per-stream configuration, usage metrics, and billing details where available.
-- Free-tier consumption and cost estimation for provisioned and on-demand modes.
-- Actual expenses and monthly cost forecasts.
+- Per-stream configuration, billable usage, and expenses, where available.
+- Free-tier consumption and monthly cost forecasts.
 
 ### Managed Service for YDB
 
-- Per-database configuration and usage metrics for Serverless and Dedicated modes.
-- Request Unit (RU) consumption, storage usage, and network traffic monitoring.
+- Per-database configuration and billable usage for Serverless and Dedicated modes.
+- Request Unit (RU) consumption, storage usage, and billable network traffic, where available.
 - Free-tier consumption, actual billing expenses, and monthly cost forecasts.
-- Cost comparison of Serverless and Dedicated modes based on resource consumption.
 
 ### Shared financial monitoring
 
-- Current pricing and actual billing expenses across supported services.
-- Historical consumption and expenditure reports.
-- Unified cost monitoring through official Yandex Cloud APIs.
+- Current pricing from official APIs, without hardcoded prices.
+- Actual billing costs, discounts, and net charges, with breakdowns by billing account, cloud, folder, service, resource, and SKU, where available.
+- Historical consumption and expenditure for caller-specified periods within the history available through official APIs.
+- API request counts where supported by the approved data sources.
+- Used and remaining free-tier allowances according to the applicable billing periods and limits.
+- Estimated end-of-month expenses based on actual month-to-date consumption.
+- Cost estimation for caller-defined consumption scenarios, independent of existing resources.
+
+## Scope and constraints
+
+- Go package for integration into calling applications.
+- Read-only access through Billing API and the official resource management APIs of the four supported services.
+- No Monium (Yandex Monitoring) or additional monitoring services.
+- No object content downloads, stream message reads, or YQL queries against user databases.
+- No internal database, accumulated usage history, or background collection; persistence is the caller's responsibility.
+- Actual billing data is distinguished from estimates. Missing values are not treated as zero, and failed API requests return standard Go errors.
+- No specialized storage class comparisons, lifecycle or rotation cost modeling, Data Streams mode comparisons, YDB mode comparisons, or separate calculator for the library's own API costs.
 
 **Status:** Early development.
