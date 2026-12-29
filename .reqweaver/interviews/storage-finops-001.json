@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T18:02:29.651Z",
+  "updated_at": "2026-12-29T18:18:52.075Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -117,6 +117,13 @@
       "question": "Предлагаю пока исключить Monium и сначала установить, какие необходимые показатели невозможно получить через Billing API и API четырёх сервисов.",
       "text": "Конечно, исключить. Давай установи какие невозможно получить показатели.",
       "answered_at": "2026-12-29T18:02:29.651Z"
+    },
+    {
+      "id": "ANS-017",
+      "question_id": "Q17",
+      "question": "Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?",
+      "text": "Хорошо, утверждаю.",
+      "answered_at": "2026-12-29T18:18:52.075Z"
     }
   ],
   "design_tree": [
@@ -321,11 +328,18 @@
       "parent_id": "D-003",
       "question_id": "Q14",
       "title": "Состояния и доступность показателей",
-      "status": "OPEN",
-      "rationale": "Проверены опубликованные API: https://yandex.cloud/ru/docs/billing/usage/api-ref/grpc/ConsumptionCore/getSKUUsageReport — тарифицируемое потребление pricing_quantity, фильтр resource_ids, минимальная детализация день; https://yandex.cloud/ru/docs/storage/api-ref/grpc/Bucket/getStats — текущая статистика бакета; https://yandex.cloud/ru/docs/storage/s3/api-ref/lifecycles/get — lifecycle; https://yandex.cloud/en/docs/postbox/aws-compatible-api/api-ref/index — нет отдельного метода статистики доставки; https://yandex.cloud/ru/docs/data-streams/kinesisapi/api-ref — операции и конфигурация потоков, нет отдельного счётчика исторического трафика; https://yandex.cloud/ru/docs/ydb/api-ref/grpc/Database/get и https://yandex.cloud/ru/docs/ydb/api-ref/grpc/ResourcePreset/get — конфигурация YDB. Не подтверждены полное потребление бесплатных единиц, наличие SKU по конкретным ресурсам, полная статистика API-запросов, полный сетевой трафик и исторические моментальные состояния. Авторизованная проверка не выполнена. Требование о различении состояний данных не подтверждено.",
+      "status": "RESOLVED",
+      "rationale": "Проверены опубликованные API: https://yandex.cloud/ru/docs/billing/usage/api-ref/grpc/ConsumptionCore/getSKUUsageReport — тарифицируемое потребление pricing_quantity, фильтр resource_ids, минимальная детализация день; https://yandex.cloud/ru/docs/storage/api-ref/grpc/Bucket/getStats — текущая статистика бакета; https://yandex.cloud/ru/docs/storage/s3/api-ref/lifecycles/get — lifecycle; https://yandex.cloud/en/docs/postbox/aws-compatible-api/api-ref/index — нет отдельного метода статистики доставки; https://yandex.cloud/ru/docs/data-streams/kinesisapi/api-ref — операции и конфигурация потоков, нет отдельного счётчика исторического трафика; https://yandex.cloud/ru/docs/ydb/api-ref/grpc/Database/get и https://yandex.cloud/ru/docs/ydb/api-ref/grpc/ResourcePreset/get — конфигурация YDB. Не подтверждены полное потребление бесплатных единиц, наличие SKU по конкретным ресурсам, полная статистика API-запросов, полный сетевой трафик и исторические моментальные состояния. Авторизованная проверка не выполнена. Поведение при отсутствии значения и ошибках подтверждено пользователем в уточнении Q17. Авторизованная проверка полноты отдельных показателей остаётся технической задачей.",
       "evidence_answer_ids": [
         "ANS-014",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
+      ],
+      "decision": "Заведомо недоступные показатели не реализуются. При успешном ответе отсутствующее значение отличать от фактического нуля согласно семантике API. Неуспешный запрос возвращает error стандартными средствами Go. Универсальная система статусов не вводится.",
+      "project_requirement_ids": [
+        "REQ-018",
+        "REQ-019",
+        "REQ-020"
       ]
     },
     {
@@ -352,6 +366,22 @@
       ],
       "project_requirement_ids": [
         "REQ-017"
+      ]
+    },
+    {
+      "id": "D-018",
+      "parent_id": "D-015",
+      "question_id": "Q17",
+      "title": "Уточнение обработки отсутствующих данных и ошибок",
+      "status": "RESOLVED",
+      "decision": "Заведомо недоступные показатели не реализуются. При успешном ответе отсутствующее значение отличать от фактического нуля согласно семантике API. Неуспешный запрос возвращает error стандартными средствами Go. Универсальная система статусов не вводится.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ],
+      "project_requirement_ids": [
+        "REQ-018",
+        "REQ-019",
+        "REQ-020"
       ]
     }
   ],
@@ -446,7 +476,8 @@
         "Q13",
         "Q14",
         "Q15",
-        "Q16"
+        "Q16",
+        "Q17"
       ],
       "answer_ids": [
         "ANS-011",
@@ -454,13 +485,13 @@
         "ANS-013",
         "ANS-014",
         "ANS-015",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     }
   ],
   "frontier": [
     "D-003",
-    "D-015",
     "D-016"
   ],
   "project_requirements": [
@@ -649,6 +680,39 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-016"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-018",
+      "title": "Границы доступных показателей",
+      "text": "Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.",
+      "created_at": "2026-12-29T18:18:52.075Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-019",
+      "title": "Различение отсутствия и нулевого значения",
+      "text": "При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.",
+      "created_at": "2026-12-29T18:18:52.075Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-020",
+      "title": "Возврат ошибок API",
+      "text": "При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.",
+      "created_at": "2026-12-29T18:18:52.075Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-017"
       ],
       "status": "ACTIVE"
     }
@@ -876,6 +940,45 @@
       "evidence_answer_ids": [
         "ANS-016"
       ]
+    },
+    {
+      "id": "TL-018",
+      "from_id": "REQ-018",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T18:18:52.075Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-019",
+      "from_id": "REQ-019",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T18:18:52.075Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-020",
+      "from_id": "REQ-020",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T18:18:52.075Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
     }
   ],
   "grace_model": {
@@ -943,14 +1046,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-001",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1012,6 +1119,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1028,14 +1165,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1097,6 +1238,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1113,14 +1284,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1182,6 +1357,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1198,14 +1403,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-004",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1267,6 +1476,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1284,14 +1523,18 @@
           "REQ-011",
           "REQ-012",
           "REQ-015",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-002",
           "ANS-005",
           "ANS-009",
           "ANS-012",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1363,6 +1606,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1379,14 +1652,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-006",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1448,6 +1725,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1464,14 +1771,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-007",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1533,6 +1844,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1549,14 +1890,18 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-008",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1618,6 +1963,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1635,7 +2010,10 @@
           "REQ-011",
           "REQ-012",
           "REQ-015",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-010",
@@ -1643,7 +2021,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-012",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1715,6 +2094,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1732,7 +2141,10 @@
           "REQ-011",
           "REQ-012",
           "REQ-015",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-011",
@@ -1740,7 +2152,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-012",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1812,6 +2225,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       },
@@ -1829,7 +2272,10 @@
           "REQ-011",
           "REQ-012",
           "REQ-015",
-          "REQ-017"
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
         ],
         "evidence_answer_ids": [
           "ANS-013",
@@ -1837,7 +2283,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-012",
-          "ANS-016"
+          "ANS-016",
+          "ANS-017"
         ],
         "links": [
           {
@@ -1909,6 +2356,36 @@
             "evidence_answer_ids": [
               "ANS-016"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
           }
         ]
       }
@@ -1972,6 +2449,36 @@
         ],
         "evidence_answer_ids": [
           "ANS-016"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-007",
+        "text": "Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.",
+        "project_requirement_ids": [
+          "REQ-018"
+        ],
+        "evidence_answer_ids": [
+          "ANS-017"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-008",
+        "text": "При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.",
+        "project_requirement_ids": [
+          "REQ-019"
+        ],
+        "evidence_answer_ids": [
+          "ANS-017"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-009",
+        "text": "При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.",
+        "project_requirement_ids": [
+          "REQ-020"
+        ],
+        "evidence_answer_ids": [
+          "ANS-017"
         ]
       }
     ]
