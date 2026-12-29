@@ -46,6 +46,12 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 - No administrative privileges are required; the package does not assign or modify access roles.
 - Configuration is passed explicitly through the Go API, without automatically reading environment variables, configuration files, or YC CLI profiles.
 - Independent client instances support different credentials and billing accounts without package-level global state or shared configuration.
+- Network methods accept context.Context for caller-controlled cancellation and deadlines.
+- API request rate limits are respected; callers can supply a shared rate limiter to multiple client instances.
+- Automatic retries for temporary failures are bounded, configurable, and can be disabled.
+- A single client supports safe concurrent calls from multiple goroutines.
+- No internal caching of tariffs, statistics, or API responses; cache management remains with the caller.
+- No autonomous logging to stdout, stderr, or files; the caller handles logging.
 - Read-only access through Billing API and the official resource management APIs of the four supported services.
 - No Monium (Yandex Monitoring) or additional monitoring services.
 - No object content downloads, stream message reads, or YQL queries against user databases.
