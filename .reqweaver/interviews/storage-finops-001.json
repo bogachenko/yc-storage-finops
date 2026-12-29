@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T18:18:52.075Z",
+  "updated_at": "2026-12-29T19:14:13.869Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -124,6 +124,13 @@
       "question": "Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?",
       "text": "Хорошо, утверждаю.",
       "answered_at": "2026-12-29T18:18:52.075Z"
+    },
+    {
+      "id": "ANS-018",
+      "question_id": "Q18",
+      "question": "Уточнение Q15: исключаем заведомо тарифицируемые операции с пользовательскими данными из процесса сбора финансовой статистики и не реализуем отдельный калькулятор стоимости работы самой библиотеки? Получаем информацию через Billing API и API управления ресурсами, не скачиваем объекты, не читаем сообщения из потоков и не выполняем YQL-запросы к пользовательским базам данных.",
+      "text": "ДА",
+      "answered_at": "2026-12-29T19:14:13.869Z"
     }
   ],
   "design_tree": [
@@ -347,11 +354,17 @@
       "parent_id": "D-003",
       "question_id": "Q15",
       "title": "Стоимость собственного сбора метрик",
-      "status": "OPEN",
-      "rationale": "Monium исключён по Q16; стоимость чтения Monium не относится к области пакета. Billing не тарифицируется отдельно (https://yandex.cloud/ru/docs/billing/pricing). Возможные расходы от чтения S3 API или запросов к YDB остаются отдельным вопросом; пользователь не подтвердил обязательный расчёт стоимости самого сбора.",
+      "status": "RESOLVED",
+      "rationale": "Уточнение Q18 принято пользователем. Отсутствие отдельного тарифа в документации не является гарантией бесплатности любого запроса; фактическая тарификация выбранных методов подлежит проверке при интеграционном тестировании. Monium исключён по Q16.",
       "evidence_answer_ids": [
         "ANS-015",
-        "ANS-016"
+        "ANS-016",
+        "ANS-018"
+      ],
+      "decision": "Использовать Billing API и API управления ресурсами без чтения содержимого объектов и сообщений и без YQL-запросов к пользовательским БД. Не реализовывать отдельный калькулятор собственных расходов.",
+      "project_requirement_ids": [
+        "REQ-021",
+        "REQ-022"
       ]
     },
     {
@@ -382,6 +395,21 @@
         "REQ-018",
         "REQ-019",
         "REQ-020"
+      ]
+    },
+    {
+      "id": "D-019",
+      "parent_id": "D-016",
+      "question_id": "Q18",
+      "title": "Границы операций сбора данных и собственные расходы",
+      "status": "RESOLVED",
+      "decision": "Использовать Billing API и API управления ресурсами без чтения содержимого объектов и сообщений и без YQL-запросов к пользовательским БД. Не реализовывать отдельный калькулятор собственных расходов.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ],
+      "project_requirement_ids": [
+        "REQ-021",
+        "REQ-022"
       ]
     }
   ],
@@ -469,7 +497,7 @@
     {
       "id": "ROUND-003",
       "title": "Метрики потребления и тарификация",
-      "status": "OPEN",
+      "status": "COMPLETED",
       "question_ids": [
         "Q11",
         "Q12",
@@ -477,7 +505,8 @@
         "Q14",
         "Q15",
         "Q16",
-        "Q17"
+        "Q17",
+        "Q18"
       ],
       "answer_ids": [
         "ANS-011",
@@ -486,13 +515,14 @@
         "ANS-014",
         "ANS-015",
         "ANS-016",
-        "ANS-017"
-      ]
+        "ANS-017",
+        "ANS-018"
+      ],
+      "completed_at": "2026-12-29T19:14:13.869Z"
     }
   ],
   "frontier": [
-    "D-003",
-    "D-016"
+    "D-003"
   ],
   "project_requirements": [
     {
@@ -713,6 +743,28 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-017"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-021",
+      "title": "Исключение операций с пользовательскими данными",
+      "text": "При сборе финансовой статистики библиотека должна использовать Billing API и API управления поддерживаемыми ресурсами, не скачивая содержимое объектов, не читая сообщения из потоков и не выполняя YQL-запросы к пользовательским базам данных.",
+      "created_at": "2026-12-29T19:14:13.869Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-022",
+      "title": "Отсутствие калькулятора расходов на работу библиотеки",
+      "text": "Библиотека не должна реализовывать отдельный калькулятор оценочной стоимости собственных запросов к облачным API.",
+      "created_at": "2026-12-29T19:14:13.869Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-018"
       ],
       "status": "ACTIVE"
     }
@@ -979,6 +1031,32 @@
       "evidence_answer_ids": [
         "ANS-017"
       ]
+    },
+    {
+      "id": "TL-021",
+      "from_id": "REQ-021",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:14:13.869Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-022",
+      "from_id": "REQ-022",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:14:13.869Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
     }
   ],
   "grace_model": {
@@ -1049,7 +1127,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -1057,7 +1137,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1149,6 +1230,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1168,7 +1269,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -1176,7 +1279,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1268,6 +1372,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1287,7 +1411,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -1295,7 +1421,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1387,6 +1514,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1406,7 +1553,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-004",
@@ -1414,7 +1563,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1506,6 +1656,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1526,7 +1696,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-002",
@@ -1534,7 +1706,8 @@
           "ANS-009",
           "ANS-012",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1636,6 +1809,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1655,7 +1848,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-006",
@@ -1663,7 +1858,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1755,6 +1951,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1774,7 +1990,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-007",
@@ -1782,7 +2000,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1874,6 +2093,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -1893,7 +2132,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-008",
@@ -1901,7 +2142,8 @@
           "ANS-005",
           "ANS-009",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -1993,6 +2235,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -2013,7 +2275,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-010",
@@ -2022,7 +2286,8 @@
           "ANS-009",
           "ANS-012",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -2124,6 +2389,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -2144,7 +2429,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-011",
@@ -2153,7 +2440,8 @@
           "ANS-009",
           "ANS-012",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -2255,6 +2543,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       },
@@ -2275,7 +2583,9 @@
           "REQ-017",
           "REQ-018",
           "REQ-019",
-          "REQ-020"
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
         ],
         "evidence_answer_ids": [
           "ANS-013",
@@ -2284,7 +2594,8 @@
           "ANS-009",
           "ANS-012",
           "ANS-016",
-          "ANS-017"
+          "ANS-017",
+          "ANS-018"
         ],
         "links": [
           {
@@ -2386,6 +2697,26 @@
             "evidence_answer_ids": [
               "ANS-017"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
           }
         ]
       }
@@ -2479,6 +2810,26 @@
         ],
         "evidence_answer_ids": [
           "ANS-017"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-010",
+        "text": "При сборе финансовой статистики библиотека должна использовать Billing API и API управления поддерживаемыми ресурсами, не скачивая содержимое объектов, не читая сообщения из потоков и не выполняя YQL-запросы к пользовательским базам данных.",
+        "project_requirement_ids": [
+          "REQ-021"
+        ],
+        "evidence_answer_ids": [
+          "ANS-018"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-011",
+        "text": "Библиотека не должна реализовывать отдельный калькулятор оценочной стоимости собственных запросов к облачным API.",
+        "project_requirement_ids": [
+          "REQ-022"
+        ],
+        "evidence_answer_ids": [
+          "ANS-018"
         ]
       }
     ]
