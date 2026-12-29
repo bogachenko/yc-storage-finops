@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T13:32:01.237Z",
+  "updated_at": "2026-12-29T15:45:36.546Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -19,6 +19,13 @@
       "question": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов?",
       "text": "Да.",
       "answered_at": "2026-12-29T13:32:01.237Z"
+    },
+    {
+      "id": "ANS-003",
+      "question_id": "Q3",
+      "question": "Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса.",
+      "text": "Хорошо, давай Продолжение.",
+      "answered_at": "2026-12-29T15:45:36.546Z"
     }
   ],
   "design_tree": [
@@ -53,7 +60,22 @@
       "parent_id": "D-001",
       "title": "Состав и детализация анализируемых расходов",
       "status": "OPEN",
-      "rationale": "README предусматривает фактические расходы, тарифы и статистику по бакетам; точный состав результатов требует согласования."
+      "rationale": "README в main (коммит 62c59a193a08b373a838c4cab52b6d6f9d9e812b) предусматривает фактические расходы, тарифы и историческое потребление для трёх сервисов, специализированные показатели и прогнозы; точный состав результатов требует согласования."
+    },
+    {
+      "id": "D-004",
+      "parent_id": "D-001",
+      "question_id": "Q3",
+      "title": "Расширение перечня сервисов",
+      "status": "RESOLVED",
+      "decision": "Дополнительно анализировать расходы Cloud Postbox и Data Streams. Общее ограничение read-only сохраняется.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ],
+      "project_requirement_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
     }
   ],
   "rounds": [
@@ -70,6 +92,18 @@
         "ANS-002"
       ],
       "completed_at": "2026-12-29T13:32:01.237Z"
+    },
+    {
+      "id": "ROUND-001-SCOPE",
+      "title": "Уточнение области применения по обновлённому README",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q3"
+      ],
+      "answer_ids": [
+        "ANS-003"
+      ],
+      "completed_at": "2026-12-29T15:45:36.546Z"
     }
   ],
   "frontier": [
@@ -95,6 +129,28 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-002"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-003",
+      "title": "Анализ расходов Cloud Postbox",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Cloud Postbox для понимания затрат на его использование.",
+      "created_at": "2026-12-29T15:45:36.546Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-004",
+      "title": "Анализ расходов Data Streams",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Data Streams для понимания затрат на его использование.",
+      "created_at": "2026-12-29T15:45:36.546Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-003"
       ],
       "status": "ACTIVE"
     }
@@ -126,18 +182,47 @@
       "evidence_answer_ids": [
         "ANS-002"
       ]
+    },
+    {
+      "id": "TL-003",
+      "from_id": "REQ-003",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Основное редакционное размещение расширения области применения в разделе TA-02.2.",
+      "at": "2026-12-29T15:45:36.546Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-004",
+      "from_id": "REQ-004",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Основное редакционное размещение расширения области применения в разделе TA-02.2.",
+      "at": "2026-12-29T15:45:36.546Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
     }
   ],
   "grace_model": {
     "project_goals": [
       {
         "id": "GOAL-001",
-        "text": "Понимать расходы на использование Yandex Cloud Object Storage.",
+        "text": "Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox и Data Streams.",
         "project_requirement_ids": [
-          "REQ-001"
+          "REQ-001",
+          "REQ-003",
+          "REQ-004"
         ],
         "evidence_answer_ids": [
-          "ANS-001"
+          "ANS-001",
+          "ANS-003"
         ]
       }
     ],
@@ -146,10 +231,13 @@
         "id": "ACTOR-001",
         "name": "Пользователь библиотеки",
         "project_requirement_ids": [
-          "REQ-001"
+          "REQ-001",
+          "REQ-003",
+          "REQ-004"
         ],
         "evidence_answer_ids": [
-          "ANS-001"
+          "ANS-001",
+          "ANS-003"
         ]
       }
     ],
@@ -178,6 +266,82 @@
             ],
             "evidence_answer_ids": [
               "ANS-001"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-002",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Анализировать расходы на Yandex Cloud Cloud Postbox.",
+        "goal": "Понимать затраты на использование Cloud Postbox.",
+        "project_requirement_ids": [
+          "REQ-003",
+          "REQ-002"
+        ],
+        "evidence_answer_ids": [
+          "ANS-003",
+          "ANS-002"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-003"
+            ],
+            "evidence_answer_ids": [
+              "ANS-003"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-003",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Анализировать расходы на Yandex Cloud Data Streams.",
+        "goal": "Понимать затраты на использование Data Streams.",
+        "project_requirement_ids": [
+          "REQ-004",
+          "REQ-002"
+        ],
+        "evidence_answer_ids": [
+          "ANS-003",
+          "ANS-002"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-004"
+            ],
+            "evidence_answer_ids": [
+              "ANS-003"
             ]
           },
           {
