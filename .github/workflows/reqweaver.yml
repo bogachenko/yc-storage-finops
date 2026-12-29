@@ -1,0 +1,83 @@
+name: ReqWeaver
+
+on:
+  push:
+    branches:
+      - reqweaver/interview
+    paths:
+      - ".reqweaver/project.json"
+      - ".reqweaver/interviews/**"
+      - ".github/workflows/reqweaver.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: reqweaver-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Check runner configuration
+        shell: bash
+        env:
+          REQWEAVER_HOME: ${{ vars.REQWEAVER_HOME }}
+          TZ_GUARDRAILS_HOME: ${{ vars.TZ_GUARDRAILS_HOME }}
+        run: |
+          test -n "$REQWEAVER_HOME"
+          test -n "$TZ_GUARDRAILS_HOME"
+          test -f "$REQWEAVER_HOME/go.mod"
+          test -f "$TZ_GUARDRAILS_HOME/docs/knowledge-model/source-register.json"
+          test -f "$TZ_GUARDRAILS_HOME/docs/knowledge-model/normative-extraction.json"
+          test -f "$TZ_GUARDRAILS_HOME/docs/knowledge-model/model.json"
+          go version
+
+      - name: Build ReqWeaver CLI
+        shell: bash
+        env:
+          REQWEAVER_HOME: ${{ vars.REQWEAVER_HOME }}
+        run: |
+          go -C "$REQWEAVER_HOME" build -o "$RUNNER_TEMP/reqweaver" ./cmd/reqweaver
+
+      - name: Rebuild project assessments
+        shell: bash
+        env:
+          REQWEAVER_HOME: ${{ vars.REQWEAVER_HOME }}
+          TZ_GUARDRAILS_HOME: ${{ vars.TZ_GUARDRAILS_HOME }}
+          GRACE_HOME: ${{ vars.GRACE_HOME }}
+        run: |
+          "$RUNNER_TEMP/reqweaver" grilling sync \
+            --project .reqweaver/project.json \
+            --sessions .reqweaver/interviews \
+            --source-register "$TZ_GUARDRAILS_HOME/docs/knowledge-model/source-register.json" \
+            --extraction "$TZ_GUARDRAILS_HOME/docs/knowledge-model/normative-extraction.json" \
+            --model "$TZ_GUARDRAILS_HOME/docs/knowledge-model/model.json" \
+            --profile "$REQWEAVER_HOME/docs/integration/coverage-profile.json" \
+            --technical-assignment-outline "$REQWEAVER_HOME/docs/integration/technical-assignment-outline.json" \
+            --grace-home "$GRACE_HOME"
+
+      - name: Commit ReqWeaver results
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .reqweaver/applicability.json .reqweaver/coverage.json .reqweaver/coverage-report.json .reqweaver/generation-report.json .reqweaver/generation-state.json .reqweaver/generation-history.json .reqweaver/document-gaps.json .reqweaver/traceability.json
+          for artifact in RequirementsAnalysis.xml docs/technical-assignment/technical-assignment.md docs/technical-assignment/provenance.md; do
+            if [ -f "$artifact" ]; then git add -- "$artifact"; fi
+          done
+          git fetch origin "$GITHUB_REF_NAME"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::error::Interview changed during generation; rerun against the latest branch."
+            exit 1
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(reqweaver): refresh applicability and coverage"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
