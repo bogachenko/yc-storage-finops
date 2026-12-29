@@ -38,6 +38,10 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 ## Scope and constraints
 
 - Go package for integration into calling applications.
+- Credentials or credential providers are supplied by the caller, which is responsible for obtaining and refreshing tokens.
+- No administrative privileges are required; the package does not assign or modify access roles.
+- Configuration is passed explicitly through the Go API, without automatically reading environment variables, configuration files, or YC CLI profiles.
+- Independent client instances support different credentials and billing accounts without package-level global state or shared configuration.
 - Read-only access through Billing API and the official resource management APIs of the four supported services.
 - No Monium (Yandex Monitoring) or additional monitoring services.
 - No object content downloads, stream message reads, or YQL queries against user databases.
