@@ -481,3 +481,61 @@
   - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
   - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 
+## REQ-021 — Исключение операций с пользовательскими данными
+
+При сборе финансовой статистики библиотека должна использовать Billing API и API управления поддерживаемыми ресурсами, не скачивая содержимое объектов, не читая сообщения из потоков и не выполняя YQL-запросы к пользовательским базам данных.
+
+- Пункты ТЗ: 4.2.13.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q18: Уточнение Q15: исключаем заведомо тарифицируемые операции с пользовательскими данными из процесса сбора финансовой статистики и не реализуем отдельный калькулятор стоимости работы самой библиотеки? Получаем информацию через Billing API и API управления ресурсами, не скачиваем объекты, не читаем сообщения из потоков и не выполняем YQL-запросы к пользовательским базам данных.
+- Ответ ANS-018: ДА ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-022 — Отсутствие калькулятора расходов на работу библиотеки
+
+Библиотека не должна реализовывать отдельный калькулятор оценочной стоимости собственных запросов к облачным API.
+
+- Пункты ТЗ: 4.2.14.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q18: Уточнение Q15: исключаем заведомо тарифицируемые операции с пользовательскими данными из процесса сбора финансовой статистики и не реализуем отдельный калькулятор стоимости работы самой библиотеки? Получаем информацию через Billing API и API управления ресурсами, не скачиваем объекты, не читаем сообщения из потоков и не выполняем YQL-запросы к пользовательским базам данных.
+- Ответ ANS-018: ДА ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
