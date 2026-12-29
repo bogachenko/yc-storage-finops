@@ -34,6 +34,10 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 - Used and remaining free-tier allowances according to the applicable billing periods and limits.
 - Estimated end-of-month expenses based on actual month-to-date consumption.
 - Cost estimation for caller-defined consumption scenarios, independent of existing resources.
+- Decimal monetary precision without premature display rounding; original currency codes and consumption units are preserved, without automatic currency conversion.
+- Cost estimates use the tariff applicable to the consumption period and official billing unit conversions.
+- Actual billing charges are returned as reported by Billing API, without independent adjustments.
+- Deterministic financial calculations can run without network requests when all required inputs are supplied by the caller.
 
 ## Scope and constraints
 
