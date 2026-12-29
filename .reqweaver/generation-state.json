@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "updated_at": "2026-12-29T19:24:35.634174797Z",
-  "last_input_digest": "b1545338716fb98d8cb1f92bde4ac5ca83840b25ce777213fda6175d6a334a6e",
-  "provenance_hash": "0696572ac324158facfca5baabbf2206033001c0d81b1caefa031f62df7094ad",
+  "updated_at": "2026-12-29T19:35:25.350415961Z",
+  "last_input_digest": "66878a2581bfa58e50aed6d2bbdb42680137ddfa7d7b2ffe828f412f56467ae0",
+  "provenance_hash": "6b93088f80110f8b054bb7d5a8046e9f20c888a04e4a39f4355084f7bb004fbc",
   "markdown_sections": {
     "TA-01": "b3e767b01a91f4a4e61a9058f3debb9a8f7dc1ed230e3d8e836875f2fb0844c5",
     "TA-02": "96594f4fb47917c21cd9cd19172f76f06fe72f02702d5fefad20f080bf0c7fdf",
@@ -12,7 +12,7 @@
     "TA-03": "6673e6074c1e2c062d364502d6e9fb060e7c254eb86ba4df93bdd04d8ded81f2",
     "TA-04": "aef44e8f9158d5ed0fa32ff1198537f0b0147eae68641fede0283a5e3119c846",
     "TA-04.1": "79d8a542832446ee355fe112c467466180f59895a8c0c131db1b7200f479d3db",
-    "TA-04.2": "dde7325df19451f48bec84d93dc6a82581a47274d7da55064bf2b57d3ba39d18",
+    "TA-04.2": "77489c2b9fff56191c1e6887e6c658d72fd62bb5e7b68d95d81cb767bd3b4375",
     "TA-04.3": "4a4272697db404cfdc1b207250676bc08448dcfc0ca16f03135d4712d8ec59e9",
     "TA-04.3.1": "f8850c6a36ce1a4cdfd96e0d6b712839be99169a5c78b4908e31fc4dbbe0771a",
     "TA-04.3.2": "ef2ebf7839fc02ceb8f00480f99ae6de2b29e52ef878d7aa4f4f8fd76deb5397",
@@ -52,7 +52,7 @@
     "TA-12": "0315505040f915effea298a9311d2fed067ed249662429aaa02590d51e6bb84e"
   },
   "xml_nodes": {
-    "AAG_SCENARIOS": "e98fb199f96ea79c416bef2a1a1daf20c04c36a046001839505f36f46ed893aa",
+    "AAG_SCENARIOS": "d2ee5479fe8282d667eaa9b9ba87e264d062b24e646149340d9aacf9ce23e562",
     "ACTORS": "b061f624b47cd3bff66c39ede23669a3558278c832143df6b6694df19cd9d360",
     "CONSTRAINT#CONSTRAINT-001": "f1abf40ba69d378f9a5145aa62e050a27b66c7baa2e7872cae30438adc0e95c3",
     "CONSTRAINT#CONSTRAINT-002": "9f91640741e609b46fddcd776fcca1d5731b5a6a37ee15a049d0045fd0ba0e79",
@@ -69,6 +69,11 @@
     "CONSTRAINT#CONSTRAINT-013": "84e33fa3585e8d9101c8470294db43b71133ee36cb980eb515816c00342bb7a4",
     "CONSTRAINT#CONSTRAINT-014": "15fe9ab1c9edd25b6cc69e27296f36949dcd4c30dcae567fb679010dd9d5ae5d",
     "CONSTRAINT#CONSTRAINT-015": "26f94104d32ef453e6ae5fb59cfdab9c5707fc4cb0713de3168cd4d924badff6",
+    "CONSTRAINT#CONSTRAINT-016": "b558358f6313be6aea66f8dec5b868b6f8fc0f0a303ad21e1d4e7d59a4d38f80",
+    "CONSTRAINT#CONSTRAINT-017": "7778ee545b70f7fcf7a681eda66ff031d242fe776b95e4cec9ea725dfccc82dd",
+    "CONSTRAINT#CONSTRAINT-018": "ed1b2643c3f8f2401732296414ea75b8ee00ccd529e8b2e0895315f5a272e553",
+    "CONSTRAINT#CONSTRAINT-019": "d8f15c8aabc682f201c3a23d7fa44816e9668e4ddf81a302c5082fa29a82aa56",
+    "CONSTRAINT#CONSTRAINT-020": "ebe8e25a9dbe5aa9ecd540f403ce3428a8f114e705b1a0f68817582c82f50d56",
     "PROJECT_GOALS": "95d1981afae4dc5ce9a18404e0ca968e7a8aaa2340e45c47281227c5663559b5"
   },
   "xml_root_attributes": {
@@ -196,6 +201,22 @@
         "provenance.md": "0696572ac324158facfca5baabbf2206033001c0d81b1caefa031f62df7094ad",
         "technical-assignment.md": "cf000a7e6db7cb6f823e22f5421c710bd83413f2dda60215dd41987768bec1de",
         "traceability.json": "801b3116012f6535faac32e81d6e3f4d3bf8988b44c96adaedd689b0291b1de7"
+      },
+      "statuses": {
+        "provenance": "GENERATED",
+        "requirements_analysis": "GENERATED",
+        "technical_assignment": "GENERATED",
+        "traceability": "GENERATED"
+      }
+    },
+    {
+      "generated_at": "2026-12-29T19:35:25.350415961Z",
+      "input_digest": "66878a2581bfa58e50aed6d2bbdb42680137ddfa7d7b2ffe828f412f56467ae0",
+      "artifact_hashes": {
+        "RequirementsAnalysis.xml": "3ec50c52b617448d13e1b82b14fda5db7b9e6afb99b852dec0d671ad423ace07",
+        "provenance.md": "6b93088f80110f8b054bb7d5a8046e9f20c888a04e4a39f4355084f7bb004fbc",
+        "technical-assignment.md": "5bc6e9a9c138a05afa3962397d9ce4f8acda08db23715841e7dcfa47f5c6b388",
+        "traceability.json": "e18a1bb99954fe039ad565794067960af7e4c7099595f9b6a7d53c5f40635193"
       },
       "statuses": {
         "provenance": "GENERATED",

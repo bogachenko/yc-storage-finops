@@ -677,3 +677,165 @@
   - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
   - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 
+## REQ-029 — Учётные данные от вызывающего кода
+
+Библиотека должна получать готовые учётные данные либо поставщика учётных данных от вызывающего кода, оставляя ответственность за получение и обновление токенов вызывающему коду и не реализуя собственной системы управления учётными данными.
+
+- Пункты ТЗ: 4.2.21.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q25: Передаёт ли вызывающий код библиотеке готовые учётные данные или поставщика учётных данных, самостоятельно отвечая за получение и обновление токенов, без собственной системы управления учётными данными?
+- Ответ ANS-025: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-016; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-030 — Доступ без административных прав
+
+Для выполнения согласованных функций библиотека не должна требовать административных прав; достаточно прав чтения, необходимых для соответствующих официальных API.
+
+- Пункты ТЗ: 4.2.22.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q26: Должна ли библиотека работать без административных прав и самостоятельно не назначать и не изменять роли?
+- Ответ ANS-026: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-017; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-031 — Запрет изменения ролей
+
+Библиотека не должна самостоятельно назначать или изменять роли доступа.
+
+- Пункты ТЗ: 4.2.23.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q26: Должна ли библиотека работать без административных прав и самостоятельно не назначать и не изменять роли?
+- Ответ ANS-026: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-018; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-032 — Конфигурация через программный интерфейс
+
+Библиотека должна получать конфигурацию через программный интерфейс от вызывающего кода, не читая самостоятельно конфигурационные файлы, переменные окружения и профили YC CLI.
+
+- Пункты ТЗ: 4.2.24.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q27: Должна ли вся конфигурация передаваться вызывающим кодом через программный интерфейс Go-пакета, без самостоятельного чтения конфигурационных файлов, переменных окружения и профилей YC CLI?
+- Ответ ANS-027: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-019; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-033 — Изоляция экземпляров клиента
+
+Библиотека должна позволять одновременно использовать независимые экземпляры клиента с различными учётными данными и платёжными аккаунтами без глобального состояния и общей конфигурации на уровне пакета.
+
+- Пункты ТЗ: 4.2.25.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q28: Должна ли библиотека позволять вызывающему коду одновременно использовать несколько независимых экземпляров клиента с различными учётными данными и платёжными аккаунтами, без глобального состояния и общей конфигурации на уровне пакета?
+- Ответ ANS-028: Да
+
+Вообще пакет должен быть максимально чистым ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-020; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+

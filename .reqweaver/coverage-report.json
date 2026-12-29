@@ -7009,7 +7009,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "b8517c20a3a87c4ca8fd1f4cdec5cc9d2e4cebe36833358593e178f65d2312c9"
+          "sha256": "2c0a5bebb627d88bfa904ce55b04b3270be0c84c2cb688b7a2086d4746bf6591"
         },
         {
           "kind": "HEADING",
@@ -7393,7 +7393,7 @@
         }
       ]
     },
-    "sha256": "cf000a7e6db7cb6f823e22f5421c710bd83413f2dda60215dd41987768bec1de",
+    "sha256": "5bc6e9a9c138a05afa3962397d9ce4f8acda08db23715841e7dcfa47f5c6b388",
     "entries": null
   }
 }
