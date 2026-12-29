@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T16:01:15.166Z",
+  "updated_at": "2026-12-29T16:06:01.119Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -33,6 +33,13 @@
       "question": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README.",
       "text": "Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com).",
       "answered_at": "2026-12-29T16:01:15.166Z"
+    },
+    {
+      "id": "ANS-005",
+      "question_id": "Q4",
+      "question": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики?",
+      "text": "Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить",
+      "answered_at": "2026-12-29T16:06:01.119Z"
     }
   ],
   "design_tree": [
@@ -103,8 +110,16 @@
       "parent_id": "D-003",
       "question_id": "Q4",
       "title": "Область мониторинга API-запросов",
-      "status": "OPEN",
-      "rationale": "README явно предусматривает API requests для Object Storage; пользователь обратил внимание на необходимость мониторинга количества запросов. Охват других сервисов не определён. RU не приравниваются к количеству запросов."
+      "status": "RESOLVED",
+      "rationale": "README явно предусматривает API requests для Object Storage; пользователь обратил внимание на необходимость мониторинга количества запросов. Охват других сервисов не определён. RU не приравниваются к количеству запросов.",
+      "decision": "Мониторинг количества API-запросов ограничен четырьмя поддерживаемыми сервисами при наличии официальных метрик; остальные сервисы вне текущей области мониторинга.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ],
+      "project_requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ]
     }
   ],
   "rounds": [
@@ -145,11 +160,22 @@
         "ANS-004"
       ],
       "completed_at": "2026-12-29T16:01:15.166Z"
+    },
+    {
+      "id": "ROUND-001-SCOPE-API",
+      "title": "Ограничение области мониторинга API-запросов",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q4"
+      ],
+      "answer_ids": [
+        "ANS-005"
+      ],
+      "completed_at": "2026-12-29T16:06:01.119Z"
     }
   ],
   "frontier": [
-    "D-003",
-    "D-006"
+    "D-003"
   ],
   "project_requirements": [
     {
@@ -204,6 +230,28 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-004"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-006",
+      "title": "Границы мониторинга сервисов",
+      "text": "В текущей области применения библиотека должна ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
+      "created_at": "2026-12-29T16:06:01.119Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-007",
+      "title": "Мониторинг количества API-запросов",
+      "text": "Библиотека должна обеспечивать мониторинг количества API-запросов к поддерживаемым сервисам при наличии соответствующих метрик в официальных API Yandex Cloud.",
+      "created_at": "2026-12-29T16:06:01.119Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-005"
       ],
       "status": "ACTIVE"
     }
@@ -274,6 +322,32 @@
       "evidence_answer_ids": [
         "ANS-004"
       ]
+    },
+    {
+      "id": "TL-006",
+      "from_id": "REQ-006",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Основное размещение ограничения области применения в TA-02.2.",
+      "at": "2026-12-29T16:06:01.119Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-007",
+      "from_id": "REQ-007",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное размещение функции мониторинга в TA-04.2.",
+      "at": "2026-12-29T16:06:01.119Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
     }
   ],
   "grace_model": {
@@ -302,12 +376,14 @@
           "REQ-001",
           "REQ-003",
           "REQ-004",
-          "REQ-005"
+          "REQ-005",
+          "REQ-007"
         ],
         "evidence_answer_ids": [
           "ANS-001",
           "ANS-003",
-          "ANS-004"
+          "ANS-004",
+          "ANS-005"
         ]
       }
     ],
@@ -321,11 +397,13 @@
         "goal": "Понимать затраты на использование хранилища.",
         "project_requirement_ids": [
           "REQ-001",
-          "REQ-002"
+          "REQ-002",
+          "REQ-006"
         ],
         "evidence_answer_ids": [
           "ANS-001",
-          "ANS-002"
+          "ANS-002",
+          "ANS-005"
         ],
         "links": [
           {
@@ -347,6 +425,16 @@
             "evidence_answer_ids": [
               "ANS-002"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
           }
         ]
       },
@@ -359,11 +447,13 @@
         "goal": "Понимать затраты на использование Cloud Postbox.",
         "project_requirement_ids": [
           "REQ-003",
-          "REQ-002"
+          "REQ-002",
+          "REQ-006"
         ],
         "evidence_answer_ids": [
           "ANS-003",
-          "ANS-002"
+          "ANS-002",
+          "ANS-005"
         ],
         "links": [
           {
@@ -385,6 +475,16 @@
             "evidence_answer_ids": [
               "ANS-002"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
           }
         ]
       },
@@ -397,11 +497,13 @@
         "goal": "Понимать затраты на использование Data Streams.",
         "project_requirement_ids": [
           "REQ-004",
-          "REQ-002"
+          "REQ-002",
+          "REQ-006"
         ],
         "evidence_answer_ids": [
           "ANS-003",
-          "ANS-002"
+          "ANS-002",
+          "ANS-005"
         ],
         "links": [
           {
@@ -423,6 +525,16 @@
             "evidence_answer_ids": [
               "ANS-002"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
           }
         ]
       },
@@ -435,11 +547,13 @@
         "goal": "Понимать затраты на использование управляемых баз YDB.",
         "project_requirement_ids": [
           "REQ-005",
-          "REQ-002"
+          "REQ-002",
+          "REQ-006"
         ],
         "evidence_answer_ids": [
           "ANS-004",
-          "ANS-002"
+          "ANS-002",
+          "ANS-005"
         ],
         "links": [
           {
@@ -461,6 +575,65 @@
             "evidence_answer_ids": [
               "ANS-002"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-005",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Отслеживать количество API-запросов к поддерживаемым сервисам при наличии соответствующих официальных метрик.",
+        "goal": "Понимать объём использования API поддерживаемых сервисов.",
+        "project_requirement_ids": [
+          "REQ-002",
+          "REQ-006",
+          "REQ-007"
+        ],
+        "evidence_answer_ids": [
+          "ANS-002",
+          "ANS-005"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-007"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
           }
         ]
       }
@@ -474,6 +647,16 @@
         ],
         "evidence_answer_ids": [
           "ANS-002"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-002",
+        "text": "Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
+        "project_requirement_ids": [
+          "REQ-006"
+        ],
+        "evidence_answer_ids": [
+          "ANS-005"
         ]
       }
     ]
