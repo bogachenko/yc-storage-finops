@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T16:06:01.119Z",
+  "updated_at": "2026-12-29T17:37:28.575Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -40,6 +40,34 @@
       "question": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики?",
       "text": "Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить",
       "answered_at": "2026-12-29T16:06:01.119Z"
+    },
+    {
+      "id": "ANS-006",
+      "question_id": "Q6",
+      "question": "Должна ли библиотека получать фактические расходы непосредственно из биллинга Yandex Cloud, а не вычислять их самостоятельно на основании метрик потребления?",
+      "text": "Если такое API (или gRPC) Yandex Cloud есть и можно получить такие данные, то да. Поэтому **твоя задача** сейчас – это проверить.",
+      "answered_at": "2026-12-29T17:37:28.575Z"
+    },
+    {
+      "id": "ANS-007",
+      "question_id": "Q7",
+      "question": "Должна ли библиотека предоставлять расходы на уровнях платёжного аккаунта (в пределах поддерживаемых сервисов), облака, каталога, сервиса, отдельного ресурса и SKU при наличии соответствующих данных?",
+      "text": "Да",
+      "answered_at": "2026-12-29T17:37:28.575Z"
+    },
+    {
+      "id": "ANS-008",
+      "question_id": "Q8",
+      "question": "Необходимо ли отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления, если биллинг предоставляет такую детализацию?",
+      "text": "**твоя задача** сейчас – это проверить если биллинг предоставляет такую детализацию, то да",
+      "answered_at": "2026-12-29T17:37:28.575Z"
+    },
+    {
+      "id": "ANS-009",
+      "question_id": "Q9",
+      "question": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API?",
+      "text": "это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?",
+      "answered_at": "2026-12-29T17:37:28.575Z"
     }
   ],
   "design_tree": [
@@ -120,6 +148,76 @@
         "REQ-006",
         "REQ-007"
       ]
+    },
+    {
+      "id": "D-007",
+      "parent_id": "D-003",
+      "question_id": "Q6",
+      "title": "Источник фактических расходов",
+      "status": "RESOLVED",
+      "decision": "Использовать фактические начисления Billing Usage gRPC API.",
+      "rationale": "Условие пользователя выполнено: официальный API ConsumptionCoreService документирован в https://yandex.cloud/ru/docs/billing/operations/get-charges-via-api; Go-клиент: https://pkg.go.dev/github.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1. Авторизованный запрос к реальному аккаунту не выполнялся.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ],
+      "project_requirement_ids": [
+        "REQ-008"
+      ]
+    },
+    {
+      "id": "D-008",
+      "parent_id": "D-003",
+      "question_id": "Q7",
+      "title": "Детализация расходов",
+      "status": "RESOLVED",
+      "decision": "Шесть согласованных уровней, в пределах доступности данных и поддерживаемых сервисов.",
+      "rationale": "Все шесть методов ConsumptionCoreService документированы; полнота идентификаторов отдельных ресурсов зависит от биллинга. https://yandex.cloud/ru/docs/billing/operations/get-charges-via-api",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ],
+      "project_requirement_ids": [
+        "REQ-009"
+      ]
+    },
+    {
+      "id": "D-009",
+      "parent_id": "D-003",
+      "question_id": "Q8",
+      "title": "Структура начислений",
+      "status": "RESOLVED",
+      "decision": "Возвращать cost, credit_details и expense раздельно.",
+      "rationale": "Поля присутствуют в официальной схеме https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getBillingAccountUsageReport. В документации противоречивы формулы знака credits; фактические значения возвращаются API.",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ],
+      "project_requirement_ids": [
+        "REQ-010"
+      ]
+    },
+    {
+      "id": "D-010",
+      "parent_id": "D-003",
+      "question_id": "Q9",
+      "title": "Форма пакета и хранение истории",
+      "status": "RESOLVED",
+      "decision": "Go package, без баз данных и самостоятельного накопления истории. Хранение при необходимости выполняется вызывающим кодом.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ],
+      "project_requirement_ids": [
+        "REQ-011",
+        "REQ-012"
+      ]
+    },
+    {
+      "id": "D-011",
+      "parent_id": "D-010",
+      "title": "Непосредственное чтение доступной облачной истории",
+      "status": "OPEN",
+      "rationale": "Q9 отклонён с мотивировкой необходимости БД. Официальные Billing Usage API и MetricsData.read предоставляют выборку по периоду на стороне облака без БД пакета; необходимость такой операции как самостоятельной функции пока не согласована.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
     }
   ],
   "rounds": [
@@ -172,10 +270,29 @@
         "ANS-005"
       ],
       "completed_at": "2026-12-29T16:06:01.119Z"
+    },
+    {
+      "id": "ROUND-002",
+      "title": "Финансовые данные",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "answer_ids": [
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
+      ],
+      "completed_at": "2026-12-29T17:37:28.575Z"
     }
   ],
   "frontier": [
-    "D-003"
+    "D-003",
+    "D-011"
   ],
   "project_requirements": [
     {
@@ -252,6 +369,61 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-005"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-008",
+      "title": "Фактические расходы из биллинга",
+      "text": "Библиотека должна получать фактические начисления за поддерживаемые сервисы непосредственно через официальный Yandex Cloud Billing Usage API, отличая их от собственных оценочных расчётов.",
+      "created_at": "2026-12-29T17:37:28.575Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-009",
+      "title": "Детализация расходов",
+      "text": "Библиотека должна предоставлять детализацию расходов поддерживаемых сервисов по платёжному аккаунту, облаку, каталогу, сервису, отдельному ресурсу и SKU в пределах данных, доступных из официального API.",
+      "created_at": "2026-12-29T17:37:28.575Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-010",
+      "title": "Структура начислений",
+      "text": "Библиотека должна отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления по данным биллинга.",
+      "created_at": "2026-12-29T17:37:28.575Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-011",
+      "title": "Форма программного изделия",
+      "text": "Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.",
+      "created_at": "2026-12-29T17:37:28.575Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-012",
+      "title": "Отсутствие собственной БД и накопления истории",
+      "text": "Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.",
+      "created_at": "2026-12-29T17:37:28.575Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-009"
       ],
       "status": "ACTIVE"
     }
@@ -348,6 +520,71 @@
       "evidence_answer_ids": [
         "ANS-005"
       ]
+    },
+    {
+      "id": "TL-008",
+      "from_id": "REQ-008",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "at": "2026-12-29T17:37:28.575Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-009",
+      "from_id": "REQ-009",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "at": "2026-12-29T17:37:28.575Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-010",
+      "from_id": "REQ-010",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "at": "2026-12-29T17:37:28.575Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-011",
+      "from_id": "REQ-011",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Основное редакционное размещение в разделе TA-04.3.4.",
+      "at": "2026-12-29T17:37:28.575Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-012",
+      "from_id": "REQ-012",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Основное редакционное размещение в разделе TA-04.3.2.",
+      "at": "2026-12-29T17:37:28.575Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
     }
   ],
   "grace_model": {
@@ -371,19 +608,27 @@
     "actors": [
       {
         "id": "ACTOR-001",
-        "name": "Пользователь библиотеки",
+        "name": "Вызывающий код / пользователь Go-пакета",
         "project_requirement_ids": [
           "REQ-001",
           "REQ-003",
           "REQ-004",
           "REQ-005",
-          "REQ-007"
+          "REQ-007",
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011"
         ],
         "evidence_answer_ids": [
           "ANS-001",
           "ANS-003",
           "ANS-004",
-          "ANS-005"
+          "ANS-005",
+          "ANS-006",
+          "ANS-007",
+          "ANS-008",
+          "ANS-009"
         ]
       }
     ],
@@ -398,12 +643,15 @@
         "project_requirement_ids": [
           "REQ-001",
           "REQ-002",
-          "REQ-006"
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
         ],
         "evidence_answer_ids": [
           "ANS-001",
           "ANS-002",
-          "ANS-005"
+          "ANS-005",
+          "ANS-009"
         ],
         "links": [
           {
@@ -435,6 +683,26 @@
             "evidence_answer_ids": [
               "ANS-005"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
           }
         ]
       },
@@ -448,12 +716,15 @@
         "project_requirement_ids": [
           "REQ-003",
           "REQ-002",
-          "REQ-006"
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
-          "ANS-005"
+          "ANS-005",
+          "ANS-009"
         ],
         "links": [
           {
@@ -485,6 +756,26 @@
             "evidence_answer_ids": [
               "ANS-005"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
           }
         ]
       },
@@ -498,12 +789,15 @@
         "project_requirement_ids": [
           "REQ-004",
           "REQ-002",
-          "REQ-006"
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
-          "ANS-005"
+          "ANS-005",
+          "ANS-009"
         ],
         "links": [
           {
@@ -535,6 +829,26 @@
             "evidence_answer_ids": [
               "ANS-005"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
           }
         ]
       },
@@ -548,12 +862,15 @@
         "project_requirement_ids": [
           "REQ-005",
           "REQ-002",
-          "REQ-006"
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
         ],
         "evidence_answer_ids": [
           "ANS-004",
           "ANS-002",
-          "ANS-005"
+          "ANS-005",
+          "ANS-009"
         ],
         "links": [
           {
@@ -585,6 +902,26 @@
             "evidence_answer_ids": [
               "ANS-005"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
           }
         ]
       },
@@ -598,11 +935,14 @@
         "project_requirement_ids": [
           "REQ-002",
           "REQ-006",
-          "REQ-007"
+          "REQ-007",
+          "REQ-011",
+          "REQ-012"
         ],
         "evidence_answer_ids": [
           "ANS-002",
-          "ANS-005"
+          "ANS-005",
+          "ANS-009"
         ],
         "links": [
           {
@@ -634,6 +974,245 @@
             "evidence_answer_ids": [
               "ANS-005"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-006",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Получать фактические начисления за поддерживаемые сервисы из официального биллинга.",
+        "goal": "Понимать фактические затраты без подмены оценками.",
+        "project_requirement_ids": [
+          "REQ-008",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
+        ],
+        "evidence_answer_ids": [
+          "ANS-006",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-008"
+            ],
+            "evidence_answer_ids": [
+              "ANS-006"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-007",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Получать детализацию расходов на согласованных уровнях в пределах доступности данных.",
+        "goal": "Определять источники расходов.",
+        "project_requirement_ids": [
+          "REQ-009",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
+        ],
+        "evidence_answer_ids": [
+          "ANS-007",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-009"
+            ],
+            "evidence_answer_ids": [
+              "ANS-007"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-008",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Получать стоимость до скидок, скидки и итоговые начисления раздельно.",
+        "goal": "Понимать структуру расходов.",
+        "project_requirement_ids": [
+          "REQ-010",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012"
+        ],
+        "evidence_answer_ids": [
+          "ANS-008",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-010"
+            ],
+            "evidence_answer_ids": [
+              "ANS-008"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
           }
         ]
       }
@@ -657,6 +1236,26 @@
         ],
         "evidence_answer_ids": [
           "ANS-005"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-003",
+        "text": "Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.",
+        "project_requirement_ids": [
+          "REQ-011"
+        ],
+        "evidence_answer_ids": [
+          "ANS-009"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-004",
+        "text": "Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.",
+        "project_requirement_ids": [
+          "REQ-012"
+        ],
+        "evidence_answer_ids": [
+          "ANS-009"
         ]
       }
     ]
