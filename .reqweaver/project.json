@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "project_id": "yc-storage-finops",
+  "project_name": "YC Storage FinOps",
+  "normative_sources": [
+    "S01",
+    "S02"
+  ]
+}
