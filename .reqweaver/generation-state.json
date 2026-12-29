@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "updated_at": "2026-12-29T19:51:18.338702123Z",
-  "last_input_digest": "a783784b92403ed91495bf4a9ce6010e92ef3c15ddd59955ef7bc3d1c3adc92a",
-  "provenance_hash": "6305ba73f7183358f1205516e0fb7f4a4d7b8f9bc7f03fa0aadd86ffcf5f5ae3",
+  "updated_at": "2026-12-29T19:57:07.756900582Z",
+  "last_input_digest": "0ab6052dcbb02963afb6b43fb64c6e3c31af3cf9f153cfebdd791bd604c39ec9",
+  "provenance_hash": "2709dae395a8d6a4929db580a2bb056b330a334056a14788e98ebb161f629abb",
   "markdown_sections": {
     "TA-01": "b3e767b01a91f4a4e61a9058f3debb9a8f7dc1ed230e3d8e836875f2fb0844c5",
     "TA-02": "96594f4fb47917c21cd9cd19172f76f06fe72f02702d5fefad20f080bf0c7fdf",
@@ -12,7 +12,7 @@
     "TA-03": "6673e6074c1e2c062d364502d6e9fb060e7c254eb86ba4df93bdd04d8ded81f2",
     "TA-04": "aef44e8f9158d5ed0fa32ff1198537f0b0147eae68641fede0283a5e3119c846",
     "TA-04.1": "79d8a542832446ee355fe112c467466180f59895a8c0c131db1b7200f479d3db",
-    "TA-04.2": "60cf1ee8bfaf23a949205ebdd5d428cddcdf165f92a48c81f2eaf7fec74975e4",
+    "TA-04.2": "d2ab13f22a0b3b71f37af2eb7b180e03b2102bc78e3e224f5ef323e0a5b7ba47",
     "TA-04.3": "4a4272697db404cfdc1b207250676bc08448dcfc0ca16f03135d4712d8ec59e9",
     "TA-04.3.1": "f8850c6a36ce1a4cdfd96e0d6b712839be99169a5c78b4908e31fc4dbbe0771a",
     "TA-04.3.2": "ef2ebf7839fc02ceb8f00480f99ae6de2b29e52ef878d7aa4f4f8fd76deb5397",
@@ -52,7 +52,7 @@
     "TA-12": "0315505040f915effea298a9311d2fed067ed249662429aaa02590d51e6bb84e"
   },
   "xml_nodes": {
-    "AAG_SCENARIOS": "1d5293d85b293082a28608d2b115fa654d560616ff0d90ccac7dd13e5b4d4194",
+    "AAG_SCENARIOS": "a698a978cdeb6b2d8fd308b3a6bf70a7bacd3ce01b733a3b4f3697f6d812b73d",
     "ACTORS": "b061f624b47cd3bff66c39ede23669a3558278c832143df6b6694df19cd9d360",
     "CONSTRAINT#CONSTRAINT-001": "f1abf40ba69d378f9a5145aa62e050a27b66c7baa2e7872cae30438adc0e95c3",
     "CONSTRAINT#CONSTRAINT-002": "9f91640741e609b46fddcd776fcca1d5731b5a6a37ee15a049d0045fd0ba0e79",
@@ -81,6 +81,13 @@
     "CONSTRAINT#CONSTRAINT-025": "79d1f86252b13d7a1da45ad39c061bf8f6560a054def6f0b8e2c5f93e16c6d4e",
     "CONSTRAINT#CONSTRAINT-026": "e833a462257fa492ec437093277cc5ad3a0b9cac2d61fa63ace8ec47477bc685",
     "CONSTRAINT#CONSTRAINT-027": "cf6445329e0a42143e215ad1af0a8c4ec24bef3c37bc1c0edb66e51ca2ff6511",
+    "CONSTRAINT#CONSTRAINT-028": "cd3342e7b3726f7a536884aafde716cba3c315b84e8e4ad08b4de55e8180e602",
+    "CONSTRAINT#CONSTRAINT-029": "9057e623b7bfcae732a4dad3b45fe448ebca291ce3866293623ae829de129629",
+    "CONSTRAINT#CONSTRAINT-030": "af9d9d32759b7fba1e160d8c74cd4ec256ddfaccb25b06a1bc0da17b7730f6fd",
+    "CONSTRAINT#CONSTRAINT-031": "03b7780ec2b02def667acafa360d907671f5c3dc2cff46ab161232d68ca67fe0",
+    "CONSTRAINT#CONSTRAINT-032": "c0cde65c24469e40a772219f8c0856fd6b4fc1c840cb35aebd3bb02b16ed950d",
+    "CONSTRAINT#CONSTRAINT-033": "d7b73234efd0d6454bf89682a7fd3953de3ec83625c3be57c24f9a2b1cb8973f",
+    "CONSTRAINT#CONSTRAINT-034": "baf45134757fd33829452789f6db6e7fce72249f23e3eafb2fd3a75747794a10",
     "PROJECT_GOALS": "95d1981afae4dc5ce9a18404e0ca968e7a8aaa2340e45c47281227c5663559b5"
   },
   "xml_root_attributes": {
@@ -240,6 +247,22 @@
         "provenance.md": "6305ba73f7183358f1205516e0fb7f4a4d7b8f9bc7f03fa0aadd86ffcf5f5ae3",
         "technical-assignment.md": "cbeefc29ae51cbef0ddee28a4985ee44dc2b2fdd7c38423d13c2d402ef374508",
         "traceability.json": "eb365f799911748c4b11e9b4d16cf9710ff6aeed8da752ba1e456abc2ecabe00"
+      },
+      "statuses": {
+        "provenance": "GENERATED",
+        "requirements_analysis": "GENERATED",
+        "technical_assignment": "GENERATED",
+        "traceability": "GENERATED"
+      }
+    },
+    {
+      "generated_at": "2026-12-29T19:57:07.756900582Z",
+      "input_digest": "0ab6052dcbb02963afb6b43fb64c6e3c31af3cf9f153cfebdd791bd604c39ec9",
+      "artifact_hashes": {
+        "RequirementsAnalysis.xml": "7532156bf531cbbbd34f3a116bdc5f6783c24ff0e63e6a89a4c9a229974ca32b",
+        "provenance.md": "2709dae395a8d6a4929db580a2bb056b330a334056a14788e98ebb161f629abb",
+        "technical-assignment.md": "a7839456aec5c27f677b4e704a760a763c8db13ab7869bb4ce9545ae58f474e1",
+        "traceability.json": "e6c363b4d1defc5adc1b91dfade1f0f35077d561ba509bc71e540f2b0db480ec"
       },
       "statuses": {
         "provenance": "GENERATED",
