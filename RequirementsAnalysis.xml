@@ -18,6 +18,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-002">
@@ -31,6 +34,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-003">
@@ -44,6 +50,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-004">
@@ -57,6 +66,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-005">
@@ -71,6 +83,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-006">
@@ -84,6 +99,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-007">
@@ -97,6 +115,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-008">
@@ -110,6 +131,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-009">
@@ -124,6 +148,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-010">
@@ -138,6 +165,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-011">
@@ -152,6 +182,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
   </AAG_SCENARIOS>
@@ -161,4 +194,7 @@
   <CONSTRAINT id="CONSTRAINT-004">Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-005">Библиотека должна ограничивать сбор метрик показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-006">Библиотека не должна обращаться к API Monium (Yandex Monitoring); данные финансовой аналитики должны получаться через официальные API биллинга и четырёх поддерживаемых сервисов.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-007">Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-008">При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-009">При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>

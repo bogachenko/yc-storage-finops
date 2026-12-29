@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-29T18:02:42.447766083Z",
+  "generated_at": "2026-12-29T18:19:05.397617333Z",
   "nodes": [
     {
       "id": "ACTOR-001",
@@ -57,6 +57,30 @@
       "label": "CONSTRAINT-006",
       "text": "Библиотека не должна обращаться к API Monium (Yandex Monitoring); данные финансовой аналитики должны получаться через официальные API биллинга и четырёх поддерживаемых сервисов.",
       "uri": "RequirementsAnalysis.xml#CONSTRAINT-006",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-007",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-007",
+      "text": "Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-007",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-008",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-008",
+      "text": "При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-008",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-009",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-009",
+      "text": "При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-009",
       "grace_type": "CONSTRAINT"
     },
     {
@@ -284,6 +308,14 @@
       "question_id": "Q16"
     },
     {
+      "id": "ANS-017",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-017",
+      "text": "Хорошо, утверждаю.",
+      "session_id": "storage-finops-001",
+      "question_id": "Q17"
+    },
+    {
       "id": "QUESTION:storage-finops-001:Q1",
       "type": "INTERVIEW_QUESTION",
       "label": "Q1",
@@ -337,6 +369,13 @@
       "type": "INTERVIEW_QUESTION",
       "label": "Q16",
       "text": "Предлагаю пока исключить Monium и сначала установить, какие необходимые показатели невозможно получить через Billing API и API четырёх сервисов.",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q17",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q17",
+      "text": "Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?",
       "session_id": "storage-finops-001"
     },
     {
@@ -1001,6 +1040,33 @@
       "type": "PROJECT_REQUIREMENT",
       "label": "Исключение Monium",
       "text": "Библиотека не должна обращаться к API Monium (Yandex Monitoring); данные финансовой аналитики должны получаться через официальные API биллинга и четырёх поддерживаемых сервисов.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-018",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Границы доступных показателей",
+      "text": "Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-019",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Различение отсутствия и нулевого значения",
+      "text": "При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-020",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Возврат ошибок API",
+      "text": "При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.",
       "uri": ".reqweaver/interviews/storage-finops-001.json",
       "session_id": "storage-finops-001",
       "status": "ACTIVE"
@@ -1701,6 +1767,13 @@
       "origin": "INTERVIEW_SESSION"
     },
     {
+      "id": "EDGE:ANSWER-QUESTION:ANS-017",
+      "from_id": "ANS-017",
+      "to_id": "QUESTION:storage-finops-001:Q17",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
       "id": "EDGE:GRACE:UC-001:ACTOR:ACTOR-001",
       "from_id": "UC-001",
       "to_id": "ACTOR-001",
@@ -1712,7 +1785,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -1776,6 +1850,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-001:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-001",
       "to_id": "GOAL-001",
@@ -1799,7 +1909,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -1863,6 +1974,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-002:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-002",
       "to_id": "GOAL-001",
@@ -1886,7 +2033,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -1950,6 +2098,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-003:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-003",
       "to_id": "GOAL-001",
@@ -1973,7 +2157,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2037,6 +2222,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-004:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-004",
       "to_id": "GOAL-001",
@@ -2060,7 +2281,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2136,6 +2358,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-005:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-005",
       "to_id": "GOAL-001",
@@ -2159,7 +2417,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2223,6 +2482,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-006:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-006",
       "to_id": "GOAL-001",
@@ -2246,7 +2541,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2310,6 +2606,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-007:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-007",
       "to_id": "GOAL-001",
@@ -2333,7 +2665,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2397,6 +2730,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-008:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-008",
       "to_id": "GOAL-001",
@@ -2421,7 +2790,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2497,6 +2867,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-009:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-009",
       "to_id": "GOAL-001",
@@ -2521,7 +2927,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2597,6 +3004,42 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-010:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-010",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-010:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-010",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-010:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-010",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-010:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-010",
       "to_id": "GOAL-001",
@@ -2621,7 +3064,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -2694,6 +3138,42 @@
       "rationale": "Declared explicitly in the typed GRACE model.",
       "evidence_answer_ids": [
         "ANS-016"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-011:CONSTRAINED_BY:CONSTRAINT-007",
+      "from_id": "UC-011",
+      "to_id": "CONSTRAINT-007",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-011:CONSTRAINED_BY:CONSTRAINT-008",
+      "from_id": "UC-011",
+      "to_id": "CONSTRAINT-008",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-011:CONSTRAINED_BY:CONSTRAINT-009",
+      "from_id": "UC-011",
+      "to_id": "CONSTRAINT-009",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-017"
       ]
     },
     {
@@ -2889,6 +3369,36 @@
       ]
     },
     {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-018:ANS-017",
+      "from_id": "REQ-018",
+      "to_id": "ANS-017",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-019:ANS-017",
+      "from_id": "REQ-019",
+      "to_id": "ANS-017",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-020:ANS-017",
+      "from_id": "REQ-020",
+      "to_id": "ANS-017",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
       "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-4-1:S01-CL-4-4-1",
       "from_id": "TZSEC-S01-CL-4-4-1",
       "to_id": "CLAUSE:S01-CL-4-4-1",
@@ -3043,6 +3553,13 @@
       "origin": "INTERVIEW_SESSION"
     },
     {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-017",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-017",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
       "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-001",
       "from_id": "storage-finops-001",
       "to_id": "REQ-001",
@@ -3158,6 +3675,27 @@
       "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-017",
       "from_id": "storage-finops-001",
       "to_id": "REQ-017",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-018",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-018",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-019",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-019",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-020",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-020",
       "relation": "CONTAINS_REQUIREMENT",
       "origin": "INTERVIEW_SESSION"
     },
@@ -3483,7 +4021,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3511,7 +4050,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3527,7 +4067,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3543,7 +4084,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3559,7 +4101,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3575,7 +4118,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3591,7 +4135,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3607,7 +4152,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3623,7 +4169,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3640,7 +4187,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3657,7 +4205,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3674,7 +4223,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3726,7 +4276,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3778,7 +4329,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3830,7 +4382,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3858,7 +4411,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3874,7 +4428,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3890,7 +4445,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3906,7 +4462,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3922,7 +4479,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3938,7 +4496,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3954,7 +4513,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3970,7 +4530,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -3987,7 +4548,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4004,7 +4566,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4021,7 +4584,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4059,7 +4623,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4097,7 +4662,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4135,7 +4701,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4173,7 +4740,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4223,7 +4791,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4239,7 +4808,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4255,7 +4825,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4271,7 +4842,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4287,7 +4859,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4303,7 +4876,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4319,7 +4893,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4335,7 +4910,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4352,7 +4928,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4369,7 +4946,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4386,7 +4964,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4414,7 +4993,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4430,7 +5010,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4446,7 +5027,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4462,7 +5044,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4478,7 +5061,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4494,7 +5078,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4510,7 +5095,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4526,7 +5112,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4543,7 +5130,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4560,7 +5148,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4577,7 +5166,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4616,7 +5206,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4655,7 +5246,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4683,7 +5275,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4700,7 +5293,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4717,7 +5311,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4734,7 +5329,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4773,7 +5369,8 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4801,7 +5398,8 @@
         "ANS-002",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4817,7 +5415,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4833,7 +5432,8 @@
         "ANS-003",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4849,7 +5449,8 @@
         "ANS-004",
         "ANS-005",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4865,7 +5466,8 @@
         "ANS-005",
         "ANS-009",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4881,7 +5483,8 @@
         "ANS-005",
         "ANS-006",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4897,7 +5500,8 @@
         "ANS-005",
         "ANS-007",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4913,7 +5517,8 @@
         "ANS-005",
         "ANS-008",
         "ANS-009",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4930,7 +5535,8 @@
         "ANS-009",
         "ANS-010",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4947,7 +5553,8 @@
         "ANS-009",
         "ANS-011",
         "ANS-012",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -4964,7 +5571,614 @@
         "ANS-009",
         "ANS-012",
         "ANS-013",
-        "ANS-016"
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-CONSTRAINT-007",
+      "from_id": "REQ-018",
+      "to_id": "CONSTRAINT-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-001",
+      "from_id": "REQ-018",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-002",
+      "from_id": "REQ-018",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-003",
+      "from_id": "REQ-018",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-004",
+      "from_id": "REQ-018",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-005",
+      "from_id": "REQ-018",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-006",
+      "from_id": "REQ-018",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-007",
+      "from_id": "REQ-018",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-008",
+      "from_id": "REQ-018",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-009",
+      "from_id": "REQ-018",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-010",
+      "from_id": "REQ-018",
+      "to_id": "UC-010",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-011",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-018-UC-011",
+      "from_id": "REQ-018",
+      "to_id": "UC-011",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-013",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-CONSTRAINT-008",
+      "from_id": "REQ-019",
+      "to_id": "CONSTRAINT-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-001",
+      "from_id": "REQ-019",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-002",
+      "from_id": "REQ-019",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-003",
+      "from_id": "REQ-019",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-004",
+      "from_id": "REQ-019",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-005",
+      "from_id": "REQ-019",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-006",
+      "from_id": "REQ-019",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-007",
+      "from_id": "REQ-019",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-008",
+      "from_id": "REQ-019",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-009",
+      "from_id": "REQ-019",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-010",
+      "from_id": "REQ-019",
+      "to_id": "UC-010",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-011",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-019-UC-011",
+      "from_id": "REQ-019",
+      "to_id": "UC-011",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-013",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-CONSTRAINT-009",
+      "from_id": "REQ-020",
+      "to_id": "CONSTRAINT-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-001",
+      "from_id": "REQ-020",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-002",
+      "from_id": "REQ-020",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-003",
+      "from_id": "REQ-020",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-004",
+      "from_id": "REQ-020",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-005",
+      "from_id": "REQ-020",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-006",
+      "from_id": "REQ-020",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-007",
+      "from_id": "REQ-020",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-008",
+      "from_id": "REQ-020",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-009",
+      "from_id": "REQ-020",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-010",
+      "from_id": "REQ-020",
+      "to_id": "UC-010",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-011",
+        "ANS-012",
+        "ANS-016",
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-020-UC-011",
+      "from_id": "REQ-020",
+      "to_id": "UC-011",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-012",
+        "ANS-013",
+        "ANS-016",
+        "ANS-017"
       ]
     },
     {
@@ -5171,6 +6385,42 @@
       "evidence_answer_ids": [
         "ANS-016"
       ]
+    },
+    {
+      "id": "TL-018",
+      "from_id": "REQ-018",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-019",
+      "from_id": "REQ-019",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-020",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
     }
   ],
   "document_evidence": {
@@ -5250,7 +6500,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "06ce3bb0c3259cc6297bad10a1af60f0084eef1f1467416560adc1f955afe697"
+          "sha256": "26d75e231f181364b4b3401a178b10931a62c7b5f6c21e12f00b5fae8d03aeeb"
         },
         {
           "kind": "HEADING",
@@ -5634,7 +6884,7 @@
         }
       ]
     },
-    "sha256": "ca4c4e51e29ebd2f2eb8873112b16f4639731d0349baae1b9b89689798ec3d4f",
+    "sha256": "c793d88ce40f1feb342b80d99b107f9892fc936b0f0b850c8050485131c7a995",
     "entries": null
   }
 }

@@ -394,3 +394,90 @@
   - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
   - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 
+## REQ-018 — Границы доступных показателей
+
+Библиотека не должна предоставлять функции получения показателей, получение которых принципиально не поддерживается согласованными источниками данных.
+
+- Пункты ТЗ: 4.2.10.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q17: Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?
+- Ответ ANS-017: Хорошо, утверждаю. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-019 — Различение отсутствия и нулевого значения
+
+При успешном ответе API библиотека должна сохранять различие между отсутствующим значением и фактическим нулём согласно семантике конкретного API, без введения универсальной системы статусов.
+
+- Пункты ТЗ: 4.2.11.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q17: Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?
+- Ответ ANS-017: Хорошо, утверждаю. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-020 — Возврат ошибок API
+
+При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.
+
+- Пункты ТЗ: 4.2.12.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q17: Уточнение Q14 после обсуждения: если API принципиально не предоставляет показатель, не реализуем его получение; если API возвращает ноль, возвращаем 0; если успешный ответ не содержит необязательного значения, сохраняем отсутствие согласно семантике API; при ошибке запроса, тайм-ауте или разрыве соединения возвращаем error. Универсальная система статусов не нужна. Согласовано?
+- Ответ ANS-017: Хорошо, утверждаю. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
