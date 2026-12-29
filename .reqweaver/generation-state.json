@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "updated_at": "2026-12-29T19:14:26.09316521Z",
-  "last_input_digest": "8f0b4e9989519bb2623756817a49171a3f6c89c1c23f34fa538eea6155d2ec06",
-  "provenance_hash": "20614f08b536a7149799bb649fb2f19a224b1726a20cbe30983b746e9158d524",
+  "updated_at": "2026-12-29T19:24:35.634174797Z",
+  "last_input_digest": "b1545338716fb98d8cb1f92bde4ac5ca83840b25ce777213fda6175d6a334a6e",
+  "provenance_hash": "0696572ac324158facfca5baabbf2206033001c0d81b1caefa031f62df7094ad",
   "markdown_sections": {
     "TA-01": "b3e767b01a91f4a4e61a9058f3debb9a8f7dc1ed230e3d8e836875f2fb0844c5",
     "TA-02": "96594f4fb47917c21cd9cd19172f76f06fe72f02702d5fefad20f080bf0c7fdf",
@@ -12,7 +12,7 @@
     "TA-03": "6673e6074c1e2c062d364502d6e9fb060e7c254eb86ba4df93bdd04d8ded81f2",
     "TA-04": "aef44e8f9158d5ed0fa32ff1198537f0b0147eae68641fede0283a5e3119c846",
     "TA-04.1": "79d8a542832446ee355fe112c467466180f59895a8c0c131db1b7200f479d3db",
-    "TA-04.2": "0a96e06760f9b959644ea4e3017b7ad366dceba28891adab663bbb985f19eed2",
+    "TA-04.2": "dde7325df19451f48bec84d93dc6a82581a47274d7da55064bf2b57d3ba39d18",
     "TA-04.3": "4a4272697db404cfdc1b207250676bc08448dcfc0ca16f03135d4712d8ec59e9",
     "TA-04.3.1": "f8850c6a36ce1a4cdfd96e0d6b712839be99169a5c78b4908e31fc4dbbe0771a",
     "TA-04.3.2": "ef2ebf7839fc02ceb8f00480f99ae6de2b29e52ef878d7aa4f4f8fd76deb5397",
@@ -52,7 +52,7 @@
     "TA-12": "0315505040f915effea298a9311d2fed067ed249662429aaa02590d51e6bb84e"
   },
   "xml_nodes": {
-    "AAG_SCENARIOS": "eafbbc5a203f557020c79855be490e9e9706b6276ef48b698aeac6c7412a2200",
+    "AAG_SCENARIOS": "e98fb199f96ea79c416bef2a1a1daf20c04c36a046001839505f36f46ed893aa",
     "ACTORS": "b061f624b47cd3bff66c39ede23669a3558278c832143df6b6694df19cd9d360",
     "CONSTRAINT#CONSTRAINT-001": "f1abf40ba69d378f9a5145aa62e050a27b66c7baa2e7872cae30438adc0e95c3",
     "CONSTRAINT#CONSTRAINT-002": "9f91640741e609b46fddcd776fcca1d5731b5a6a37ee15a049d0045fd0ba0e79",
@@ -65,6 +65,10 @@
     "CONSTRAINT#CONSTRAINT-009": "1fca7f391978752a594c6c9453f485b5211dec37f157c5caedffb40bedc11e9f",
     "CONSTRAINT#CONSTRAINT-010": "490acc56446f949d2a44516996058bb8bafdedcd04cf64890772eba030b51179",
     "CONSTRAINT#CONSTRAINT-011": "67bc6ad88b176a28753fd36c410ceed89d2a559390a3bfb81a68e731a410589f",
+    "CONSTRAINT#CONSTRAINT-012": "25855721adc43e618d4a8c11184dab13ca962e033f9472cd7fbe3cb988318fd5",
+    "CONSTRAINT#CONSTRAINT-013": "84e33fa3585e8d9101c8470294db43b71133ee36cb980eb515816c00342bb7a4",
+    "CONSTRAINT#CONSTRAINT-014": "15fe9ab1c9edd25b6cc69e27296f36949dcd4c30dcae567fb679010dd9d5ae5d",
+    "CONSTRAINT#CONSTRAINT-015": "26f94104d32ef453e6ae5fb59cfdab9c5707fc4cb0713de3168cd4d924badff6",
     "PROJECT_GOALS": "95d1981afae4dc5ce9a18404e0ca968e7a8aaa2340e45c47281227c5663559b5"
   },
   "xml_root_attributes": {
@@ -176,6 +180,22 @@
         "provenance.md": "20614f08b536a7149799bb649fb2f19a224b1726a20cbe30983b746e9158d524",
         "technical-assignment.md": "38295327b961937962b0c909a1f8b7ca8b59aae1098247d9f0d4a98b62f72246",
         "traceability.json": "ef7aa3b03777134939460984a6b43037ccc08733b44d061d6b907b2bc7639a56"
+      },
+      "statuses": {
+        "provenance": "GENERATED",
+        "requirements_analysis": "GENERATED",
+        "technical_assignment": "GENERATED",
+        "traceability": "GENERATED"
+      }
+    },
+    {
+      "generated_at": "2026-12-29T19:24:35.634174797Z",
+      "input_digest": "b1545338716fb98d8cb1f92bde4ac5ca83840b25ce777213fda6175d6a334a6e",
+      "artifact_hashes": {
+        "RequirementsAnalysis.xml": "c427b3c64e34bb4c5047a6d504e6e15a0be2d0206258be5d112bd77f8822a075",
+        "provenance.md": "0696572ac324158facfca5baabbf2206033001c0d81b1caefa031f62df7094ad",
+        "technical-assignment.md": "cf000a7e6db7cb6f823e22f5421c710bd83413f2dda60215dd41987768bec1de",
+        "traceability.json": "801b3116012f6535faac32e81d6e3f4d3bf8988b44c96adaedd689b0291b1de7"
       },
       "statuses": {
         "provenance": "GENERATED",

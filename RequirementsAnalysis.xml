@@ -209,6 +209,46 @@
         <CONSTRAINED_BY ref="CONSTRAINT-011"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
+    <USE_CASE id="UC-012">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Рассчитывать прогноз расходов до конца текущего календарного месяца по фактическому потреблению с начала месяца.</ACTION>
+      <GOAL>Понимать ожидаемые итоговые расходы за месяц.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-008"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-009"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-010"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-011"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-013">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Рассчитывать стоимость заданного сценария потребления поддерживаемых сервисов независимо от наличия ресурсов.</ACTION>
+      <GOAL>Понимать оценочные расходы при заданном потреблении.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-006"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-007"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-010"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-011"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-012"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-013"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-014"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-015"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
   </AAG_SCENARIOS>
   <CONSTRAINT id="CONSTRAINT-001">Не изменять состояние облачных ресурсов.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-002">Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</CONSTRAINT>
@@ -221,4 +261,8 @@
   <CONSTRAINT id="CONSTRAINT-009">При неуспешном запросе к API, включая тайм-аут и разрыв соединения, библиотека должна возвращать ошибку стандартными механизмами Go, не выдавая отсутствие результата за фактическое значение.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-010">При сборе финансовой статистики библиотека должна использовать Billing API и API управления поддерживаемыми ресурсами, не скачивая содержимое объектов, не читая сообщения из потоков и не выполняя YQL-запросы к пользовательским базам данных.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-011">Библиотека не должна реализовывать отдельный калькулятор оценочной стоимости собственных запросов к облачным API.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-012">Специализированное сравнение классов Object Storage STANDARD, COLD и ICE, включая расчёт точки безубыточности перехода, не входит в согласованную область функциональности библиотеки.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-013">Моделирование стоимости политик ротации, переходов между классами и удаления объектов Object Storage не входит в согласованную область функциональности библиотеки.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-014">Специализированное сравнение стоимости режимов Provisioned и On-demand Data Streams не входит в согласованную область функциональности библиотеки.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-015">Специализированное сравнение стоимости режимов Serverless и Dedicated Managed Service for YDB не входит в согласованную область функциональности библиотеки.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>
