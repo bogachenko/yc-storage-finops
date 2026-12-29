@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T17:59:22.083Z",
+  "updated_at": "2026-12-29T18:02:29.651Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -110,6 +110,13 @@
       "question": "Должна ли библиотека отдельно рассчитывать оценочную стоимость собственного сбора метрик?",
       "text": "может тарифицироваться? Меня не устраивает такая формулировка. Может тарифицироваться или не может и от чего это зависит? **Проверить.**",
       "answered_at": "2026-12-29T17:59:22.083Z"
+    },
+    {
+      "id": "ANS-016",
+      "question_id": "Q16",
+      "question": "Предлагаю пока исключить Monium и сначала установить, какие необходимые показатели невозможно получить через Billing API и API четырёх сервисов.",
+      "text": "Конечно, исключить. Давай установи какие невозможно получить показатели.",
+      "answered_at": "2026-12-29T18:02:29.651Z"
     }
   ],
   "design_tree": [
@@ -315,9 +322,10 @@
       "question_id": "Q14",
       "title": "Состояния и доступность показателей",
       "status": "OPEN",
-      "rationale": "Пользователь поручил проверить доступность метрик, но не подтвердил требование о трёх состояниях. Нужна проверка источников, включая полноту данных Billing SKU и сервисных API; доступность отдельных технических метрик остаётся не подтверждённой.",
+      "rationale": "Проверены опубликованные API: https://yandex.cloud/ru/docs/billing/usage/api-ref/grpc/ConsumptionCore/getSKUUsageReport — тарифицируемое потребление pricing_quantity, фильтр resource_ids, минимальная детализация день; https://yandex.cloud/ru/docs/storage/api-ref/grpc/Bucket/getStats — текущая статистика бакета; https://yandex.cloud/ru/docs/storage/s3/api-ref/lifecycles/get — lifecycle; https://yandex.cloud/en/docs/postbox/aws-compatible-api/api-ref/index — нет отдельного метода статистики доставки; https://yandex.cloud/ru/docs/data-streams/kinesisapi/api-ref — операции и конфигурация потоков, нет отдельного счётчика исторического трафика; https://yandex.cloud/ru/docs/ydb/api-ref/grpc/Database/get и https://yandex.cloud/ru/docs/ydb/api-ref/grpc/ResourcePreset/get — конфигурация YDB. Не подтверждены полное потребление бесплатных единиц, наличие SKU по конкретным ресурсам, полная статистика API-запросов, полный сетевой трафик и исторические моментальные состояния. Авторизованная проверка не выполнена. Требование о различении состояний данных не подтверждено.",
       "evidence_answer_ids": [
-        "ANS-014"
+        "ANS-014",
+        "ANS-016"
       ]
     },
     {
@@ -326,9 +334,24 @@
       "question_id": "Q15",
       "title": "Стоимость собственного сбора метрик",
       "status": "OPEN",
-      "rationale": "Monium тарифицирует чтение через MetricsData.read и prometheusMetrics; Prometheus Remote API не тарифицируется согласно https://yandex.cloud/ru/docs/monium/pricing. Пользователь не подтвердил необходимость оценки стоимости и отдельно спросил, зачем нужен Monium. Выбор дополнительного источника не согласован; сначала выяснить достаточность Billing и сервисных API.",
+      "rationale": "Monium исключён по Q16; стоимость чтения Monium не относится к области пакета. Billing не тарифицируется отдельно (https://yandex.cloud/ru/docs/billing/pricing). Возможные расходы от чтения S3 API или запросов к YDB остаются отдельным вопросом; пользователь не подтвердил обязательный расчёт стоимости самого сбора.",
       "evidence_answer_ids": [
-        "ANS-015"
+        "ANS-015",
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "D-017",
+      "parent_id": "D-003",
+      "question_id": "Q16",
+      "title": "Исключение Monium из источников",
+      "status": "RESOLVED",
+      "decision": "Не использовать Monium/Yandex Monitoring. Получать данные из Billing API и API четырёх сервисов.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ],
+      "project_requirement_ids": [
+        "REQ-017"
       ]
     }
   ],
@@ -422,14 +445,16 @@
         "Q12",
         "Q13",
         "Q14",
-        "Q15"
+        "Q15",
+        "Q16"
       ],
       "answer_ids": [
         "ANS-011",
         "ANS-012",
         "ANS-013",
         "ANS-014",
-        "ANS-015"
+        "ANS-015",
+        "ANS-016"
       ]
     }
   ],
@@ -613,6 +638,17 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-013"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-017",
+      "title": "Исключение Monium",
+      "text": "Библиотека не должна обращаться к API Monium (Yandex Monitoring); данные финансовой аналитики должны получаться через официальные API биллинга и четырёх поддерживаемых сервисов.",
+      "created_at": "2026-12-29T18:02:29.651Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-016"
       ],
       "status": "ACTIVE"
     }
@@ -827,6 +863,19 @@
       "evidence_answer_ids": [
         "ANS-013"
       ]
+    },
+    {
+      "id": "TL-017",
+      "from_id": "REQ-017",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Ограничение источников функциональных данных, основное размещение в TA-04.2.",
+      "at": "2026-12-29T18:02:29.651Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
     }
   ],
   "grace_model": {
@@ -893,13 +942,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-001",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -951,6 +1002,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -966,13 +1027,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1024,6 +1087,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1039,13 +1112,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-003",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1097,6 +1172,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1112,13 +1197,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-004",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1170,6 +1257,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1186,13 +1283,15 @@
           "REQ-007",
           "REQ-011",
           "REQ-012",
-          "REQ-015"
+          "REQ-015",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-012"
+          "ANS-012",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1254,6 +1353,16 @@
             "evidence_answer_ids": [
               "ANS-012"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1269,13 +1378,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-006",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1327,6 +1438,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1342,13 +1463,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-007",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1400,6 +1523,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1415,13 +1548,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-008",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1473,6 +1608,16 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1489,14 +1634,16 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-015"
+          "REQ-015",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-010",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-012"
+          "ANS-012",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1558,6 +1705,16 @@
             "evidence_answer_ids": [
               "ANS-012"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1574,14 +1731,16 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-015"
+          "REQ-015",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-011",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-012"
+          "ANS-012",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1643,6 +1802,16 @@
             "evidence_answer_ids": [
               "ANS-012"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       },
@@ -1659,14 +1828,16 @@
           "REQ-006",
           "REQ-011",
           "REQ-012",
-          "REQ-015"
+          "REQ-015",
+          "REQ-017"
         ],
         "evidence_answer_ids": [
           "ANS-013",
           "ANS-002",
           "ANS-005",
           "ANS-009",
-          "ANS-012"
+          "ANS-012",
+          "ANS-016"
         ],
         "links": [
           {
@@ -1728,6 +1899,16 @@
             "evidence_answer_ids": [
               "ANS-012"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
           }
         ]
       }
@@ -1781,6 +1962,16 @@
         ],
         "evidence_answer_ids": [
           "ANS-012"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-006",
+        "text": "Библиотека не должна обращаться к API Monium (Yandex Monitoring); данные финансовой аналитики должны получаться через официальные API биллинга и четырёх поддерживаемых сервисов.",
+        "project_requirement_ids": [
+          "REQ-017"
+        ],
+        "evidence_answer_ids": [
+          "ANS-016"
         ]
       }
     ]
