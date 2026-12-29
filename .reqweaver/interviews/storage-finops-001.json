@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T19:35:08.049Z",
+  "updated_at": "2026-12-29T19:51:00.850Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -201,6 +201,48 @@
       "question": "Должна ли библиотека позволять вызывающему коду одновременно использовать несколько независимых экземпляров клиента с различными учётными данными и платёжными аккаунтами, без глобального состояния и общей конфигурации на уровне пакета?",
       "text": "Да\n\nВообще пакет должен быть максимально чистым",
       "answered_at": "2026-12-29T19:35:08.049Z"
+    },
+    {
+      "id": "ANS-029",
+      "question_id": "Q29",
+      "question": "Сохраняем полную доступную десятичную точность денежных величин и промежуточных вычислений, оставляя округление для отображения вызывающему коду?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-030",
+      "question_id": "Q30",
+      "question": "Возвращаем денежные значения в исходной валюте вместе с её кодом, без автоматической конвертации валют?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-031",
+      "question_id": "Q31",
+      "question": "Сохраняем исходные единицы потребления, выполняя необходимые преобразования при расчёте стоимости согласно официальным правилам тарификации?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-032",
+      "question_id": "Q32",
+      "question": "При оценочных расчётах используем тарифы, действующие в соответствующем периоде потребления, а не всегда последние актуальные цены?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-033",
+      "question_id": "Q33",
+      "question": "Возвращаем начисления в том виде, в котором они получены из Billing API на момент запроса, без самостоятельной корректировки фактических расходов?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-034",
+      "question_id": "Q34",
+      "question": "Должны ли функции финансовых расчётов иметь возможность работать без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки уже переданы вызывающим кодом? Расчётные функции должны быть детерминированными: одинаковые входные данные дают одинаковый результат.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:51:00.850Z"
     }
   ],
   "design_tree": [
@@ -672,6 +714,91 @@
       "project_requirement_ids": [
         "REQ-033"
       ]
+    },
+    {
+      "id": "D-030",
+      "parent_id": "D-003",
+      "question_id": "Q29",
+      "title": "Точность денежных величин",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна сохранять доступную десятичную точность денежных величин и промежуточных вычислений без преждевременного округления для отображения; округление для отображения выполняет вызывающий код.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ],
+      "project_requirement_ids": [
+        "REQ-034"
+      ]
+    },
+    {
+      "id": "D-031",
+      "parent_id": "D-003",
+      "question_id": "Q30",
+      "title": "Исходная валюта",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна возвращать денежные значения в исходной валюте вместе с её кодом, не выполняя автоматическую конвертацию валют.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ],
+      "project_requirement_ids": [
+        "REQ-035"
+      ]
+    },
+    {
+      "id": "D-032",
+      "parent_id": "D-003",
+      "question_id": "Q31",
+      "title": "Единицы потребления",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна сохранять исходные единицы потребления и при расчёте стоимости выполнять необходимые преобразования согласно официальным правилам тарификации, не смешивая несопоставимые единицы измерения.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ],
+      "project_requirement_ids": [
+        "REQ-036"
+      ]
+    },
+    {
+      "id": "D-033",
+      "parent_id": "D-003",
+      "question_id": "Q32",
+      "title": "Периоды действия тарифов",
+      "status": "RESOLVED",
+      "decision": "При оценочных расчётах библиотека должна применять тарифы, действующие в соответствующем периоде потребления.",
+      "evidence_answer_ids": [
+        "ANS-032"
+      ],
+      "project_requirement_ids": [
+        "REQ-037"
+      ]
+    },
+    {
+      "id": "D-034",
+      "parent_id": "D-003",
+      "question_id": "Q33",
+      "title": "Актуальность фактических начислений",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна возвращать фактические начисления согласно данным Billing API на момент запроса без самостоятельной корректировки полученных начислений.",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ],
+      "project_requirement_ids": [
+        "REQ-038"
+      ]
+    },
+    {
+      "id": "D-035",
+      "parent_id": "D-003",
+      "question_id": "Q34",
+      "title": "Независимые детерминированные вычисления",
+      "status": "RESOLVED",
+      "decision": "Функции финансовых расчётов библиотеки должны выполняться без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки предоставлены вызывающим кодом. Функции финансовых расчётов библиотеки должны возвращать одинаковый результат при одинаковых входных данных.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ],
+      "project_requirement_ids": [
+        "REQ-039",
+        "REQ-040"
+      ]
     }
   ],
   "rounds": [
@@ -820,6 +947,28 @@
         "ANS-028"
       ],
       "completed_at": "2026-12-29T19:35:08.049Z"
+    },
+    {
+      "id": "ROUND-006",
+      "title": "Точность финансовых расчётов",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34"
+      ],
+      "answer_ids": [
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-033",
+        "ANS-034"
+      ],
+      "completed_at": "2026-12-29T19:51:00.850Z"
     }
   ],
   "frontier": [],
@@ -1185,6 +1334,83 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-028"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-034",
+      "title": "Десятичная точность финансовых вычислений",
+      "text": "Библиотека должна сохранять доступную десятичную точность денежных величин и промежуточных вычислений без преждевременного округления для отображения; округление для отображения выполняет вызывающий код.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-035",
+      "title": "Сохранение исходной валюты",
+      "text": "Библиотека должна возвращать денежные значения в исходной валюте вместе с её кодом, не выполняя автоматическую конвертацию валют.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-036",
+      "title": "Семантика единиц потребления",
+      "text": "Библиотека должна сохранять исходные единицы потребления и при расчёте стоимости выполнять необходимые преобразования согласно официальным правилам тарификации, не смешивая несопоставимые единицы измерения.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-037",
+      "title": "Применимость тарифа по периоду",
+      "text": "При оценочных расчётах библиотека должна применять тарифы, действующие в соответствующем периоде потребления.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-032"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-038",
+      "title": "Сохранение фактических начислений",
+      "text": "Библиотека должна возвращать фактические начисления согласно данным Billing API на момент запроса без самостоятельной корректировки полученных начислений.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-039",
+      "title": "Финансовые вычисления без сетевых запросов",
+      "text": "Функции финансовых расчётов библиотеки должны выполняться без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки предоставлены вызывающим кодом.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-040",
+      "title": "Детерминированность финансовых расчётов",
+      "text": "Функции финансовых расчётов библиотеки должны возвращать одинаковый результат при одинаковых входных данных.",
+      "created_at": "2026-12-29T19:51:00.850Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-034"
       ],
       "status": "ACTIVE"
     }
@@ -1620,6 +1846,97 @@
       "evidence_answer_ids": [
         "ANS-028"
       ]
+    },
+    {
+      "id": "TL-034",
+      "from_id": "REQ-034",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-035",
+      "from_id": "REQ-035",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-036",
+      "from_id": "REQ-036",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-037",
+      "from_id": "REQ-037",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-038",
+      "from_id": "REQ-038",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-039",
+      "from_id": "REQ-039",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-040",
+      "from_id": "REQ-040",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (функции и условия финансовых расчётов).",
+      "at": "2026-12-29T19:51:00.850Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
     }
   ],
   "grace_model": {
@@ -1710,7 +2027,11 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -1723,7 +2044,11 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-033"
         ],
         "links": [
           {
@@ -1885,6 +2210,46 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -1911,7 +2276,11 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -1924,7 +2293,11 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-033"
         ],
         "links": [
           {
@@ -2086,6 +2459,46 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -2112,7 +2525,11 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -2125,7 +2542,11 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-033"
         ],
         "links": [
           {
@@ -2287,6 +2708,46 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -2313,7 +2774,11 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-004",
@@ -2326,7 +2791,11 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-033"
         ],
         "links": [
           {
@@ -2488,6 +2957,46 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -2515,7 +3024,8 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-036"
         ],
         "evidence_answer_ids": [
           "ANS-002",
@@ -2528,7 +3038,8 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-031"
         ],
         "links": [
           {
@@ -2700,6 +3211,16 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
           }
         ]
       },
@@ -2726,7 +3247,10 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-006",
@@ -2739,7 +3263,10 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-033"
         ],
         "links": [
           {
@@ -2901,6 +3428,36 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -2927,7 +3484,10 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-007",
@@ -2940,7 +3500,10 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-033"
         ],
         "links": [
           {
@@ -3102,6 +3665,36 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -3128,7 +3721,10 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-008",
@@ -3141,7 +3737,10 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-033"
         ],
         "links": [
           {
@@ -3303,6 +3902,36 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -3330,7 +3959,11 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-038"
         ],
         "evidence_answer_ids": [
           "ANS-010",
@@ -3344,7 +3977,11 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-033"
         ],
         "links": [
           {
@@ -3516,6 +4153,46 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-025",
+            "project_requirement_ids": [
+              "REQ-038"
+            ],
+            "evidence_answer_ids": [
+              "ANS-033"
+            ]
           }
         ]
       },
@@ -3543,7 +4220,10 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036"
         ],
         "evidence_answer_ids": [
           "ANS-011",
@@ -3557,7 +4237,10 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031"
         ],
         "links": [
           {
@@ -3729,6 +4412,36 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
           }
         ]
       },
@@ -3756,7 +4469,10 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-036",
+          "REQ-039",
+          "REQ-040"
         ],
         "evidence_answer_ids": [
           "ANS-013",
@@ -3770,7 +4486,9 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-031",
+          "ANS-034"
         ],
         "links": [
           {
@@ -3942,6 +4660,36 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-026",
+            "project_requirement_ids": [
+              "REQ-039"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-027",
+            "project_requirement_ids": [
+              "REQ-040"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
+            ]
           }
         ]
       },
@@ -3971,7 +4719,13 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-037",
+          "REQ-039",
+          "REQ-040"
         ],
         "evidence_answer_ids": [
           "ANS-019",
@@ -3987,7 +4741,12 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-032",
+          "ANS-034"
         ],
         "links": [
           {
@@ -4159,6 +4918,66 @@
             "evidence_answer_ids": [
               "ANS-028"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-024",
+            "project_requirement_ids": [
+              "REQ-037"
+            ],
+            "evidence_answer_ids": [
+              "ANS-032"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-026",
+            "project_requirement_ids": [
+              "REQ-039"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-027",
+            "project_requirement_ids": [
+              "REQ-040"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
+            ]
           }
         ]
       },
@@ -4190,7 +5009,13 @@
           "REQ-030",
           "REQ-031",
           "REQ-032",
-          "REQ-033"
+          "REQ-033",
+          "REQ-034",
+          "REQ-035",
+          "REQ-036",
+          "REQ-037",
+          "REQ-039",
+          "REQ-040"
         ],
         "evidence_answer_ids": [
           "ANS-020",
@@ -4210,7 +5035,12 @@
           "ANS-025",
           "ANS-026",
           "ANS-027",
-          "ANS-028"
+          "ANS-028",
+          "ANS-029",
+          "ANS-030",
+          "ANS-031",
+          "ANS-032",
+          "ANS-034"
         ],
         "links": [
           {
@@ -4401,6 +5231,66 @@
             ],
             "evidence_answer_ids": [
               "ANS-028"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-021",
+            "project_requirement_ids": [
+              "REQ-034"
+            ],
+            "evidence_answer_ids": [
+              "ANS-029"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-022",
+            "project_requirement_ids": [
+              "REQ-035"
+            ],
+            "evidence_answer_ids": [
+              "ANS-030"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-023",
+            "project_requirement_ids": [
+              "REQ-036"
+            ],
+            "evidence_answer_ids": [
+              "ANS-031"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-024",
+            "project_requirement_ids": [
+              "REQ-037"
+            ],
+            "evidence_answer_ids": [
+              "ANS-032"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-026",
+            "project_requirement_ids": [
+              "REQ-039"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-027",
+            "project_requirement_ids": [
+              "REQ-040"
+            ],
+            "evidence_answer_ids": [
+              "ANS-034"
             ]
           }
         ]
@@ -4605,6 +5495,76 @@
         ],
         "evidence_answer_ids": [
           "ANS-028"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-021",
+        "text": "Библиотека должна сохранять доступную десятичную точность денежных величин и промежуточных вычислений без преждевременного округления для отображения; округление для отображения выполняет вызывающий код.",
+        "project_requirement_ids": [
+          "REQ-034"
+        ],
+        "evidence_answer_ids": [
+          "ANS-029"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-022",
+        "text": "Библиотека должна возвращать денежные значения в исходной валюте вместе с её кодом, не выполняя автоматическую конвертацию валют.",
+        "project_requirement_ids": [
+          "REQ-035"
+        ],
+        "evidence_answer_ids": [
+          "ANS-030"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-023",
+        "text": "Библиотека должна сохранять исходные единицы потребления и при расчёте стоимости выполнять необходимые преобразования согласно официальным правилам тарификации, не смешивая несопоставимые единицы измерения.",
+        "project_requirement_ids": [
+          "REQ-036"
+        ],
+        "evidence_answer_ids": [
+          "ANS-031"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-024",
+        "text": "При оценочных расчётах библиотека должна применять тарифы, действующие в соответствующем периоде потребления.",
+        "project_requirement_ids": [
+          "REQ-037"
+        ],
+        "evidence_answer_ids": [
+          "ANS-032"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-025",
+        "text": "Библиотека должна возвращать фактические начисления согласно данным Billing API на момент запроса без самостоятельной корректировки полученных начислений.",
+        "project_requirement_ids": [
+          "REQ-038"
+        ],
+        "evidence_answer_ids": [
+          "ANS-033"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-026",
+        "text": "Функции финансовых расчётов библиотеки должны выполняться без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки предоставлены вызывающим кодом.",
+        "project_requirement_ids": [
+          "REQ-039"
+        ],
+        "evidence_answer_ids": [
+          "ANS-034"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-027",
+        "text": "Функции финансовых расчётов библиотеки должны возвращать одинаковый результат при одинаковых входных данных.",
+        "project_requirement_ids": [
+          "REQ-040"
+        ],
+        "evidence_answer_ids": [
+          "ANS-034"
         ]
       }
     ]
