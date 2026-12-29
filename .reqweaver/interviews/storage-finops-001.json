@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.2",
+  "project_id": "yc-storage-finops",
+  "session_id": "storage-finops-001",
+  "created_at": "2026-12-29T13:32:01.237Z",
+  "updated_at": "2026-12-29T13:32:01.237Z",
+  "actor": "bogachenko",
+  "answers": [
+    {
+      "id": "ANS-001",
+      "question_id": "Q1",
+      "question": "Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения?",
+      "text": "Да в общем даже скорее просто хотя бы анализировать не обязательно с целью снижения расходов. Просто понимать какие расходы есть.",
+      "answered_at": "2026-12-29T13:32:01.237Z"
+    },
+    {
+      "id": "ANS-002",
+      "question_id": "Q2",
+      "question": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов?",
+      "text": "Да.",
+      "answered_at": "2026-12-29T13:32:01.237Z"
+    }
+  ],
+  "design_tree": [
+    {
+      "id": "D-001",
+      "question_id": "Q1",
+      "title": "Цель продукта",
+      "status": "RESOLVED",
+      "decision": "Анализ расходов для понимания затрат; их снижение не является обязательной целью.",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ],
+      "project_requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-002",
+      "question_id": "Q2",
+      "title": "Полномочия библиотеки",
+      "status": "RESOLVED",
+      "decision": "Только сбор данных, анализ и вычисления без изменения состояния облачных ресурсов.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ],
+      "project_requirement_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "id": "D-003",
+      "parent_id": "D-001",
+      "title": "Состав и детализация анализируемых расходов",
+      "status": "OPEN",
+      "rationale": "README предусматривает фактические расходы, тарифы и статистику по бакетам; точный состав результатов требует согласования."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "ROUND-001",
+      "title": "Назначение и границы продукта",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "answer_ids": [
+        "ANS-001",
+        "ANS-002"
+      ],
+      "completed_at": "2026-12-29T13:32:01.237Z"
+    }
+  ],
+  "frontier": [
+    "D-003"
+  ],
+  "project_requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Анализ расходов",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Object Storage для понимания затрат на его использование.",
+      "created_at": "2026-12-29T13:32:01.237Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Отсутствие изменения облачных ресурсов",
+      "text": "Библиотека должна работать без изменения состояния облачных ресурсов.",
+      "created_at": "2026-12-29T13:32:01.237Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "applicability_decisions": [],
+  "trace_links": [
+    {
+      "id": "TL-001",
+      "from_id": "REQ-001",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Основное редакционное размещение цели в разделе TA-02.1.",
+      "at": "2026-12-29T13:32:01.237Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "TL-002",
+      "from_id": "REQ-002",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Основное редакционное размещение ограничения функционирования в разделе TA-04.1.",
+      "at": "2026-12-29T13:32:01.237Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    }
+  ],
+  "grace_model": {
+    "project_goals": [
+      {
+        "id": "GOAL-001",
+        "text": "Понимать расходы на использование Yandex Cloud Object Storage.",
+        "project_requirement_ids": [
+          "REQ-001"
+        ],
+        "evidence_answer_ids": [
+          "ANS-001"
+        ]
+      }
+    ],
+    "actors": [
+      {
+        "id": "ACTOR-001",
+        "name": "Пользователь библиотеки",
+        "project_requirement_ids": [
+          "REQ-001"
+        ],
+        "evidence_answer_ids": [
+          "ANS-001"
+        ]
+      }
+    ],
+    "use_cases": [
+      {
+        "id": "UC-001",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Анализировать расходы на Yandex Cloud Object Storage.",
+        "goal": "Понимать затраты на использование хранилища.",
+        "project_requirement_ids": [
+          "REQ-001",
+          "REQ-002"
+        ],
+        "evidence_answer_ids": [
+          "ANS-001",
+          "ANS-002"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-001"
+            ],
+            "evidence_answer_ids": [
+              "ANS-001"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "CONSTRAINT-001",
+        "text": "Не изменять состояние облачных ресурсов.",
+        "project_requirement_ids": [
+          "REQ-002"
+        ],
+        "evidence_answer_ids": [
+          "ANS-002"
+        ]
+      }
+    ]
+  }
+}
