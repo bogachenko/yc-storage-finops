@@ -28,6 +28,10 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-002">
@@ -51,6 +55,10 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-003">
@@ -74,6 +82,10 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-004">
@@ -97,6 +109,10 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-005">
@@ -121,6 +137,7 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-006">
@@ -144,6 +161,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-007">
@@ -167,6 +187,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-008">
@@ -190,6 +213,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-009">
@@ -214,6 +240,10 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-025"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-010">
@@ -238,6 +268,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-011">
@@ -262,6 +295,9 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-026"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-027"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-012">
@@ -286,6 +322,12 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-024"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-026"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-027"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-013">
@@ -312,6 +354,12 @@
         <CONSTRAINED_BY ref="CONSTRAINT-018"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-019"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-020"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-021"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-022"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-023"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-024"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-026"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-027"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
   </AAG_SCENARIOS>
@@ -335,4 +383,11 @@
   <CONSTRAINT id="CONSTRAINT-018">Библиотека не должна самостоятельно назначать или изменять роли доступа.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-019">Библиотека должна получать конфигурацию через программный интерфейс от вызывающего кода, не читая самостоятельно конфигурационные файлы, переменные окружения и профили YC CLI.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-020">Библиотека должна позволять одновременно использовать независимые экземпляры клиента с различными учётными данными и платёжными аккаунтами без глобального состояния и общей конфигурации на уровне пакета.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-021">Библиотека должна сохранять доступную десятичную точность денежных величин и промежуточных вычислений без преждевременного округления для отображения; округление для отображения выполняет вызывающий код.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-022">Библиотека должна возвращать денежные значения в исходной валюте вместе с её кодом, не выполняя автоматическую конвертацию валют.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-023">Библиотека должна сохранять исходные единицы потребления и при расчёте стоимости выполнять необходимые преобразования согласно официальным правилам тарификации, не смешивая несопоставимые единицы измерения.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-024">При оценочных расчётах библиотека должна применять тарифы, действующие в соответствующем периоде потребления.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-025">Библиотека должна возвращать фактические начисления согласно данным Billing API на момент запроса без самостоятельной корректировки полученных начислений.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-026">Функции финансовых расчётов библиотеки должны выполняться без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки предоставлены вызывающим кодом.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-027">Функции финансовых расчётов библиотеки должны возвращать одинаковый результат при одинаковых входных данных.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>
