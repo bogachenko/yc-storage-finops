@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T15:45:36.546Z",
+  "updated_at": "2026-12-29T16:01:15.166Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -26,6 +26,13 @@
       "question": "Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса.",
       "text": "Хорошо, давай Продолжение.",
       "answered_at": "2026-12-29T15:45:36.546Z"
+    },
+    {
+      "id": "ANS-004",
+      "question_id": "Q5",
+      "question": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README.",
+      "text": "Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com).",
+      "answered_at": "2026-12-29T16:01:15.166Z"
     }
   ],
   "design_tree": [
@@ -60,7 +67,7 @@
       "parent_id": "D-001",
       "title": "Состав и детализация анализируемых расходов",
       "status": "OPEN",
-      "rationale": "README в main (коммит 62c59a193a08b373a838c4cab52b6d6f9d9e812b) предусматривает фактические расходы, тарифы и историческое потребление для трёх сервисов, специализированные показатели и прогнозы; точный состав результатов требует согласования."
+      "rationale": "README main (blob 2f6ec348e5639dfd76b1ba7c3e9ba580b1ab418b) предусматривает фактические расходы, тарифы и историческое потребление для четырёх сервисов, специализированные показатели и прогнозы. Для YDB указаны Serverless и Dedicated, RU, объём хранения, трафик, бесплатные лимиты и сравнение режимов; точный состав и семантика показателей требуют согласования."
     },
     {
       "id": "D-004",
@@ -76,6 +83,28 @@
         "REQ-003",
         "REQ-004"
       ]
+    },
+    {
+      "id": "D-005",
+      "parent_id": "D-001",
+      "question_id": "Q5",
+      "title": "Поддержка Managed Service for YDB",
+      "status": "RESOLVED",
+      "decision": "Добавить финансовый анализ Managed Service for YDB; общее ограничение read-only сохраняется.",
+      "evidence_answer_ids": [
+        "ANS-004"
+      ],
+      "project_requirement_ids": [
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "D-006",
+      "parent_id": "D-003",
+      "question_id": "Q4",
+      "title": "Область мониторинга API-запросов",
+      "status": "OPEN",
+      "rationale": "README явно предусматривает API requests для Object Storage; пользователь обратил внимание на необходимость мониторинга количества запросов. Охват других сервисов не определён. RU не приравниваются к количеству запросов."
     }
   ],
   "rounds": [
@@ -104,10 +133,23 @@
         "ANS-003"
       ],
       "completed_at": "2026-12-29T15:45:36.546Z"
+    },
+    {
+      "id": "ROUND-001-SCOPE-YDB",
+      "title": "Дополнение области применения пользователем",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q5"
+      ],
+      "answer_ids": [
+        "ANS-004"
+      ],
+      "completed_at": "2026-12-29T16:01:15.166Z"
     }
   ],
   "frontier": [
-    "D-003"
+    "D-003",
+    "D-006"
   ],
   "project_requirements": [
     {
@@ -151,6 +193,17 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-003"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-005",
+      "title": "Анализ расходов Managed Service for YDB",
+      "text": "Библиотека должна обеспечивать анализ расходов на Managed Service for YDB в Yandex Cloud для понимания затрат на его использование.",
+      "created_at": "2026-12-29T16:01:15.166Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-004"
       ],
       "status": "ACTIVE"
     }
@@ -208,21 +261,36 @@
       "evidence_answer_ids": [
         "ANS-003"
       ]
+    },
+    {
+      "id": "TL-005",
+      "from_id": "REQ-005",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Редакционное размещение расширения области применения в TA-02.2.",
+      "at": "2026-12-29T16:01:15.166Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
     }
   ],
   "grace_model": {
     "project_goals": [
       {
         "id": "GOAL-001",
-        "text": "Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox и Data Streams.",
+        "text": "Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
         "project_requirement_ids": [
           "REQ-001",
           "REQ-003",
-          "REQ-004"
+          "REQ-004",
+          "REQ-005"
         ],
         "evidence_answer_ids": [
           "ANS-001",
-          "ANS-003"
+          "ANS-003",
+          "ANS-004"
         ]
       }
     ],
@@ -233,11 +301,13 @@
         "project_requirement_ids": [
           "REQ-001",
           "REQ-003",
-          "REQ-004"
+          "REQ-004",
+          "REQ-005"
         ],
         "evidence_answer_ids": [
           "ANS-001",
-          "ANS-003"
+          "ANS-003",
+          "ANS-004"
         ]
       }
     ],
@@ -342,6 +412,44 @@
             ],
             "evidence_answer_ids": [
               "ANS-003"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-004",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Анализировать расходы на Managed Service for YDB.",
+        "goal": "Понимать затраты на использование управляемых баз YDB.",
+        "project_requirement_ids": [
+          "REQ-005",
+          "REQ-002"
+        ],
+        "evidence_answer_ids": [
+          "ANS-004",
+          "ANS-002"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-005"
+            ],
+            "evidence_answer_ids": [
+              "ANS-004"
             ]
           },
           {
