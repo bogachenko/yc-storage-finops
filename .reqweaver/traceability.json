@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-29T17:30:36.974200495Z",
+  "generated_at": "2026-12-29T17:37:41.110574479Z",
   "nodes": [
     {
       "id": "ACTOR-001",
       "type": "GRACE_ELEMENT",
-      "label": "Пользователь библиотеки",
-      "text": "Пользователь библиотеки",
+      "label": "Вызывающий код / пользователь Go-пакета",
+      "text": "Вызывающий код / пользователь Go-пакета",
       "uri": "RequirementsAnalysis.xml#ACTOR-001",
       "grace_type": "ACTOR"
     },
@@ -25,6 +25,22 @@
       "label": "CONSTRAINT-002",
       "text": "Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
       "uri": "RequirementsAnalysis.xml#CONSTRAINT-002",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-003",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-003",
+      "text": "Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-003",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-004",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-004",
+      "text": "Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-004",
       "grace_type": "CONSTRAINT"
     },
     {
@@ -76,6 +92,30 @@
       "grace_type": "USE_CASE"
     },
     {
+      "id": "UC-006",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-006",
+      "text": "Получать фактические начисления за поддерживаемые сервисы из официального биллинга. — Понимать фактические затраты без подмены оценками.",
+      "uri": "RequirementsAnalysis.xml#UC-006",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-007",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-007",
+      "text": "Получать детализацию расходов на согласованных уровнях в пределах доступности данных. — Определять источники расходов.",
+      "uri": "RequirementsAnalysis.xml#UC-007",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-008",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-008",
+      "text": "Получать стоимость до скидок, скидки и итоговые начисления раздельно. — Понимать структуру расходов.",
+      "uri": "RequirementsAnalysis.xml#UC-008",
+      "grace_type": "USE_CASE"
+    },
+    {
       "id": "ANS-001",
       "type": "INTERVIEW_ANSWER",
       "label": "ANS-001",
@@ -116,6 +156,38 @@
       "question_id": "Q4"
     },
     {
+      "id": "ANS-006",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-006",
+      "text": "Если такое API (или gRPC) Yandex Cloud есть и можно получить такие данные, то да. Поэтому **твоя задача** сейчас – это проверить.",
+      "session_id": "storage-finops-001",
+      "question_id": "Q6"
+    },
+    {
+      "id": "ANS-007",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-007",
+      "text": "Да",
+      "session_id": "storage-finops-001",
+      "question_id": "Q7"
+    },
+    {
+      "id": "ANS-008",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-008",
+      "text": "**твоя задача** сейчас – это проверить если биллинг предоставляет такую детализацию, то да",
+      "session_id": "storage-finops-001",
+      "question_id": "Q8"
+    },
+    {
+      "id": "ANS-009",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-009",
+      "text": "это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?",
+      "session_id": "storage-finops-001",
+      "question_id": "Q9"
+    },
+    {
       "id": "QUESTION:storage-finops-001:Q1",
       "type": "INTERVIEW_QUESTION",
       "label": "Q1",
@@ -148,6 +220,34 @@
       "type": "INTERVIEW_QUESTION",
       "label": "Q5",
       "text": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README.",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q6",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q6",
+      "text": "Должна ли библиотека получать фактические расходы непосредственно из биллинга Yandex Cloud, а не вычислять их самостоятельно на основании метрик потребления?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q7",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q7",
+      "text": "Должна ли библиотека предоставлять расходы на уровнях платёжного аккаунта (в пределах поддерживаемых сервисов), облака, каталога, сервиса, отдельного ресурса и SKU при наличии соответствующих данных?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q8",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q8",
+      "text": "Необходимо ли отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления, если биллинг предоставляет такую детализацию?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q9",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q9",
+      "text": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API?",
       "session_id": "storage-finops-001"
     },
     {
@@ -196,6 +296,26 @@
       "clause_number": "4.6.2",
       "document_section_id": "TZSEC-S01-CL-4-6-2",
       "canonical_section_id": "TA-04.2"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-6-3-2",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.6.3.2 — Информационное обеспечение АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+      "canonical_section_id": "TA-04.3.2"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-6-3-4",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.6.3.4 — Программное обеспечение АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+      "canonical_section_id": "TA-04.3.4"
     },
     {
       "id": "S01-NS-4-4-1-A-A01",
@@ -408,6 +528,186 @@
       "status": "UNRESOLVED/UNCONFIRMED"
     },
     {
+      "id": "S01-NS-4-6-3-2-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A01",
+      "text": "составу",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A01-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A01-02",
+      "text": "структуре",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A01-03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A01-03",
+      "text": "способам организации данных",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A02",
+      "text": "информационному обмену между компонентами АС и со смежными АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A03",
+      "text": "информационной совместимости со смежными АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A04",
+      "text": "использованию действующих",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A04-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A04-02",
+      "text": "разработке новых классификаторов, справочников, форм документов",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A05",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A05",
+      "text": "применению систем управления базами данных",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A06",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A06",
+      "text": "представлению данных в АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A07",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A07",
+      "text": "контролю",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A07-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A07-02",
+      "text": "хранению",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A07-03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A07-03",
+      "text": "обновлению",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-2-A-A07-04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-2-A-A07-04",
+      "text": "восстановлению данных",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-2",
+      "clause_number": "4.6.3.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-4-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-4-A-A01",
+      "text": "составу",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-4-A-A01-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-4-A-A01-02",
+      "text": "видам программного обеспечения",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-4-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-4-A-A02",
+      "text": "выбору используемого программного обеспечения",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-4-A-A03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-4-A-A03",
+      "text": "разрабатываемому программному обеспечению",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-3-4-A-A04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-3-4-A-A04",
+      "text": "перечень допустимых покупных программных средств (при наличии)",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-3-4",
+      "clause_number": "4.6.3.4",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
       "id": "REQ-001",
       "type": "PROJECT_REQUIREMENT",
       "label": "Анализ расходов",
@@ -466,6 +766,51 @@
       "type": "PROJECT_REQUIREMENT",
       "label": "Мониторинг количества API-запросов",
       "text": "Библиотека должна обеспечивать мониторинг количества API-запросов к поддерживаемым сервисам при наличии соответствующих метрик в официальных API Yandex Cloud.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-008",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Фактические расходы из биллинга",
+      "text": "Библиотека должна получать фактические начисления за поддерживаемые сервисы непосредственно через официальный Yandex Cloud Billing Usage API, отличая их от собственных оценочных расчётов.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-009",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Детализация расходов",
+      "text": "Библиотека должна предоставлять детализацию расходов поддерживаемых сервисов по платёжному аккаунту, облаку, каталогу, сервису, отдельному ресурсу и SKU в пределах данных, доступных из официального API.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-010",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Структура начислений",
+      "text": "Библиотека должна отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления по данным биллинга.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-011",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Форма программного изделия",
+      "text": "Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-012",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Отсутствие собственной БД и накопления истории",
+      "text": "Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.",
       "uri": ".reqweaver/interviews/storage-finops-001.json",
       "session_id": "storage-finops-001",
       "status": "ACTIVE"
@@ -1089,6 +1434,34 @@
       "origin": "INTERVIEW_SESSION"
     },
     {
+      "id": "EDGE:ANSWER-QUESTION:ANS-006",
+      "from_id": "ANS-006",
+      "to_id": "QUESTION:storage-finops-001:Q6",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-007",
+      "from_id": "ANS-007",
+      "to_id": "QUESTION:storage-finops-001:Q7",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-008",
+      "from_id": "ANS-008",
+      "to_id": "QUESTION:storage-finops-001:Q8",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-009",
+      "from_id": "ANS-009",
+      "to_id": "QUESTION:storage-finops-001:Q9",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
       "id": "EDGE:GRACE:UC-001:ACTOR:ACTOR-001",
       "from_id": "UC-001",
       "to_id": "ACTOR-001",
@@ -1098,7 +1471,8 @@
       "evidence_answer_ids": [
         "ANS-001",
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1126,6 +1500,30 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-001:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-001",
       "to_id": "GOAL-001",
@@ -1147,7 +1545,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1175,6 +1574,30 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-002:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-002",
       "to_id": "GOAL-001",
@@ -1196,7 +1619,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1224,6 +1648,30 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-003:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-003",
       "to_id": "GOAL-001",
@@ -1245,7 +1693,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1273,6 +1722,30 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-004:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-004",
       "to_id": "GOAL-001",
@@ -1293,7 +1766,8 @@
       "origin": "GRACE_MODEL",
       "evidence_answer_ids": [
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1321,6 +1795,30 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:GRACE:UC-005:CONTRIBUTES_TO:GOAL-001",
       "from_id": "UC-005",
       "to_id": "GOAL-001",
@@ -1330,6 +1828,228 @@
       "rationale": "Declared explicitly in the typed GRACE model.",
       "evidence_answer_ids": [
         "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:ACTOR:ACTOR-001",
+      "from_id": "UC-006",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-006",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-006:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-006",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:ACTOR:ACTOR-001",
+      "from_id": "UC-007",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-007",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-007:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-007",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:ACTOR:ACTOR-001",
+      "from_id": "UC-008",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-008",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-008:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-008",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-008"
       ]
     },
     {
@@ -1403,6 +2123,56 @@
       ]
     },
     {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-008:ANS-006",
+      "from_id": "REQ-008",
+      "to_id": "ANS-006",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-009:ANS-007",
+      "from_id": "REQ-009",
+      "to_id": "ANS-007",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-010:ANS-008",
+      "from_id": "REQ-010",
+      "to_id": "ANS-008",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-011:ANS-009",
+      "from_id": "REQ-011",
+      "to_id": "ANS-009",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-012:ANS-009",
+      "from_id": "REQ-012",
+      "to_id": "ANS-009",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
       "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-4-1:S01-CL-4-4-1",
       "from_id": "TZSEC-S01-CL-4-4-1",
       "to_id": "CLAUSE:S01-CL-4-4-1",
@@ -1427,6 +2197,20 @@
       "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-6-2:S01-CL-4-6-2",
       "from_id": "TZSEC-S01-CL-4-6-2",
       "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-6-3-2:S01-CL-4-6-3-2",
+      "from_id": "TZSEC-S01-CL-4-6-3-2",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-6-3-4:S01-CL-4-6-3-4",
+      "from_id": "TZSEC-S01-CL-4-6-3-4",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
       "relation": "MAPS_TO",
       "origin": "COVERAGE_PROFILE"
     },
@@ -1462,6 +2246,34 @@
       "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-005",
       "from_id": "storage-finops-001",
       "to_id": "ANS-005",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-006",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-006",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-007",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-007",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-008",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-008",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-009",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-009",
       "relation": "CONTAINS_ANSWER",
       "origin": "INTERVIEW_SESSION"
     },
@@ -1511,6 +2323,41 @@
       "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-007",
       "from_id": "storage-finops-001",
       "to_id": "REQ-007",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-008",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-008",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-009",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-009",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-010",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-010",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-011",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-011",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-012",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-012",
       "relation": "CONTAINS_REQUIREMENT",
       "origin": "INTERVIEW_SESSION"
     },
@@ -1662,6 +2509,132 @@
       "origin": "TZ-GUARDRAILS"
     },
     {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A01",
+      "from_id": "S01-NS-4-6-3-2-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A01-02",
+      "from_id": "S01-NS-4-6-3-2-A-A01-02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A01-03",
+      "from_id": "S01-NS-4-6-3-2-A-A01-03",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A02",
+      "from_id": "S01-NS-4-6-3-2-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A03",
+      "from_id": "S01-NS-4-6-3-2-A-A03",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A04",
+      "from_id": "S01-NS-4-6-3-2-A-A04",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A04-02",
+      "from_id": "S01-NS-4-6-3-2-A-A04-02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A05",
+      "from_id": "S01-NS-4-6-3-2-A-A05",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A06",
+      "from_id": "S01-NS-4-6-3-2-A-A06",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A07",
+      "from_id": "S01-NS-4-6-3-2-A-A07",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A07-02",
+      "from_id": "S01-NS-4-6-3-2-A-A07-02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A07-03",
+      "from_id": "S01-NS-4-6-3-2-A-A07-03",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-2-A-A07-04",
+      "from_id": "S01-NS-4-6-3-2-A-A07-04",
+      "to_id": "CLAUSE:S01-CL-4-6-3-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-4-A-A01",
+      "from_id": "S01-NS-4-6-3-4-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-4-A-A01-02",
+      "from_id": "S01-NS-4-6-3-4-A-A01-02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-4-A-A02",
+      "from_id": "S01-NS-4-6-3-4-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-4-A-A03",
+      "from_id": "S01-NS-4-6-3-4-A-A03",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-3-4-A-A04",
+      "from_id": "S01-NS-4-6-3-4-A-A04",
+      "to_id": "CLAUSE:S01-CL-4-6-3-4",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
       "id": "GEN-REP-REQ-001-ACTOR-001",
       "from_id": "REQ-001",
       "to_id": "ACTOR-001",
@@ -1673,7 +2646,11 @@
         "ANS-001",
         "ANS-003",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -1701,7 +2678,8 @@
       "evidence_answer_ids": [
         "ANS-001",
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1727,7 +2705,8 @@
       "evidence_answer_ids": [
         "ANS-001",
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1741,7 +2720,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1755,7 +2735,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1769,7 +2750,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1782,7 +2764,53 @@
       "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
       "evidence_answer_ids": [
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-006",
+      "from_id": "REQ-002",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-007",
+      "from_id": "REQ-002",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-008",
+      "from_id": "REQ-002",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -1797,7 +2825,11 @@
         "ANS-001",
         "ANS-003",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -1825,7 +2857,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1840,7 +2873,11 @@
         "ANS-001",
         "ANS-003",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -1868,7 +2905,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1883,7 +2921,11 @@
         "ANS-001",
         "ANS-003",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -1911,7 +2953,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1937,7 +2980,8 @@
       "evidence_answer_ids": [
         "ANS-001",
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1951,7 +2995,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1965,7 +3010,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-003",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1979,7 +3025,8 @@
       "evidence_answer_ids": [
         "ANS-002",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
       ]
     },
     {
@@ -1992,7 +3039,53 @@
       "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
       "evidence_answer_ids": [
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-006",
+      "from_id": "REQ-006",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-007",
+      "from_id": "REQ-006",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-008",
+      "from_id": "REQ-006",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -2007,7 +3100,11 @@
         "ANS-001",
         "ANS-003",
         "ANS-004",
-        "ANS-005"
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -2020,7 +3117,391 @@
       "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
       "evidence_answer_ids": [
         "ANS-002",
-        "ANS-005"
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-008-ACTOR-001",
+      "from_id": "REQ-008",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-008-UC-006",
+      "from_id": "REQ-008",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-009-ACTOR-001",
+      "from_id": "REQ-009",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-009-UC-007",
+      "from_id": "REQ-009",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-010-ACTOR-001",
+      "from_id": "REQ-010",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-010-UC-008",
+      "from_id": "REQ-010",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-ACTOR-001",
+      "from_id": "REQ-011",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-CONSTRAINT-003",
+      "from_id": "REQ-011",
+      "to_id": "CONSTRAINT-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-001",
+      "from_id": "REQ-011",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-002",
+      "from_id": "REQ-011",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-003",
+      "from_id": "REQ-011",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-004",
+      "from_id": "REQ-011",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-005",
+      "from_id": "REQ-011",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-006",
+      "from_id": "REQ-011",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-007",
+      "from_id": "REQ-011",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-008",
+      "from_id": "REQ-011",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-CONSTRAINT-004",
+      "from_id": "REQ-012",
+      "to_id": "CONSTRAINT-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-001",
+      "from_id": "REQ-012",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-002",
+      "from_id": "REQ-012",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-003",
+      "from_id": "REQ-012",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-004",
+      "from_id": "REQ-012",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-005",
+      "from_id": "REQ-012",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-006",
+      "from_id": "REQ-012",
+      "to_id": "UC-006",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-006",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-007",
+      "from_id": "REQ-012",
+      "to_id": "UC-007",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-007",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-008",
+      "from_id": "REQ-012",
+      "to_id": "UC-008",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-008",
+        "ANS-009"
       ]
     },
     {
@@ -2106,6 +3587,66 @@
       "evidence_answer_ids": [
         "ANS-005"
       ]
+    },
+    {
+      "id": "TL-008",
+      "from_id": "REQ-008",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-009",
+      "from_id": "REQ-009",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-010",
+      "from_id": "REQ-010",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в разделе TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-011",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в разделе TA-04.3.4.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-012",
+      "from_id": "REQ-012",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение в разделе TA-04.3.2.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
     }
   ],
   "document_evidence": {
@@ -2185,7 +3726,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "407f5d9bf51369d0d5293dd6a06a2ed67950e11b319b6b6367c6785c9372016b"
+          "sha256": "29ec5626ea0ffe4b2ad68bf69b32b17f5917ae09076dd4abf76fdf73a811b530"
         },
         {
           "kind": "HEADING",
@@ -2215,7 +3756,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.2",
-          "sha256": "4955ccf69d172f16097c312599e2d99d87853cda7fcd5a5808b739e700d18a32"
+          "sha256": "98c126c87a2aec9805986f289897a648caec2b4b9c206bc9aad19666ab7df7da"
         },
         {
           "kind": "HEADING",
@@ -2235,7 +3776,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.4",
-          "sha256": "c290c2965f85ffded58af571d4114099464f37988684e69af4b36c3153e73231"
+          "sha256": "7815cfc1f4fc8878b52220245a8d30eb139c9d5144c0bd1628514115b96eee07"
         },
         {
           "kind": "HEADING",
@@ -2569,7 +4110,7 @@
         }
       ]
     },
-    "sha256": "07cddf197581daf6eac6d90ef63eb5ab39706d2dbb6b581409b949822aa263eb",
+    "sha256": "6869fb67c62cb363c693bdeffbf2aa85a7d9b8d5ec4b6e5729cef33d7b783b1b",
     "entries": null
   }
 }

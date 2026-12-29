@@ -7009,7 +7009,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "407f5d9bf51369d0d5293dd6a06a2ed67950e11b319b6b6367c6785c9372016b"
+          "sha256": "29ec5626ea0ffe4b2ad68bf69b32b17f5917ae09076dd4abf76fdf73a811b530"
         },
         {
           "kind": "HEADING",
@@ -7039,7 +7039,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.2",
-          "sha256": "4955ccf69d172f16097c312599e2d99d87853cda7fcd5a5808b739e700d18a32"
+          "sha256": "98c126c87a2aec9805986f289897a648caec2b4b9c206bc9aad19666ab7df7da"
         },
         {
           "kind": "HEADING",
@@ -7059,7 +7059,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.4",
-          "sha256": "c290c2965f85ffded58af571d4114099464f37988684e69af4b36c3153e73231"
+          "sha256": "7815cfc1f4fc8878b52220245a8d30eb139c9d5144c0bd1628514115b96eee07"
         },
         {
           "kind": "HEADING",
@@ -7393,7 +7393,7 @@
         }
       ]
     },
-    "sha256": "07cddf197581daf6eac6d90ef63eb5ab39706d2dbb6b581409b949822aa263eb",
+    "sha256": "6869fb67c62cb363c693bdeffbf2aa85a7d9b8d5ec4b6e5729cef33d7b783b1b",
     "entries": null
   }
 }

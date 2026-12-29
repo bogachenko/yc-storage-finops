@@ -1,28 +1,28 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-29T17:30:36.974200495Z",
-  "input_digest": "f00939afbb33ad1cf46e17fa8ae1d91a70085b4ff5e7de95fa1e8f21e8a033ae",
+  "generated_at": "2026-12-29T17:37:41.110574479Z",
+  "input_digest": "dadb83eb40c4c192d3f8e6f8984c2a2947ba622b5ab7614974c9adb01f23e99e",
   "requirements_analysis": {
     "status": "GENERATED",
     "path": "RequirementsAnalysis.xml",
-    "sha256": "3bb0f8d0b71425463517db05cee9e74c39fbaabcdc305a1d894a17d2efe6bb26",
-    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-3460441568/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-3460441568/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
+    "sha256": "e90ee70d1de065e9db12b2d884a7d9267e1e8495b3725951bf1fa45a53b404d9",
+    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-629083768/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-629083768/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
   },
   "technical_assignment": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/technical-assignment.md",
-    "sha256": "07cddf197581daf6eac6d90ef63eb5ab39706d2dbb6b581409b949822aa263eb"
+    "sha256": "6869fb67c62cb363c693bdeffbf2aa85a7d9b8d5ec4b6e5729cef33d7b783b1b"
   },
   "provenance": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/provenance.md",
-    "sha256": "70dd8db2c48fd2c623a5b693405c104545411d0c1265a45fd782935cacde2cf3"
+    "sha256": "47d4f2dc279877b611cb219ba431e752eea7a64426763c93c4e27eab0bec7ca1"
   },
   "traceability": {
     "status": "GENERATED",
     "path": ".reqweaver/traceability.json",
-    "sha256": "936067af5643e51787bfc3aee6f5876fc4ed3bf3324e7a4f6f70efdf88c8d6de"
+    "sha256": "a8e2da00c9a16b52292166a15818fe83f59eda6bff7d7f101f11dadb3a843c95"
   },
   "document_gaps": {
     "schema_version": "1.0",
@@ -37,14 +37,6 @@
         "render": true
       },
       {
-        "id": "TA-04.3",
-        "number": "4.3",
-        "title": "Виды обеспечения",
-        "parent_id": "TA-04",
-        "order": 90,
-        "render": true
-      },
-      {
         "id": "TA-04.3.1",
         "number": "4.3.1",
         "title": "Математическое обеспечение",
@@ -53,27 +45,11 @@
         "render": true
       },
       {
-        "id": "TA-04.3.2",
-        "number": "4.3.2",
-        "title": "Информационное обеспечение",
-        "parent_id": "TA-04.3",
-        "order": 110,
-        "render": true
-      },
-      {
         "id": "TA-04.3.3",
         "number": "4.3.3",
         "title": "Лингвистическое обеспечение",
         "parent_id": "TA-04.3",
         "order": 120,
-        "render": true
-      },
-      {
-        "id": "TA-04.3.4",
-        "number": "4.3.4",
-        "title": "Программное обеспечение",
-        "parent_id": "TA-04.3",
-        "order": 130,
         "render": true
       },
       {

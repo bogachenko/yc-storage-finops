@@ -4,7 +4,7 @@
     <PROJECT_GOAL id="GOAL-001">Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</PROJECT_GOAL>
   </PROJECT_GOALS>
   <ACTORS>
-    <ACTOR id="ACTOR-001">Пользователь библиотеки</ACTOR>
+    <ACTOR id="ACTOR-001">Вызывающий код / пользователь Go-пакета</ACTOR>
   </ACTORS>
   <AAG_SCENARIOS>
     <USE_CASE id="UC-001">
@@ -15,6 +15,8 @@
         <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
         <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-002">
@@ -25,6 +27,8 @@
         <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
         <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-003">
@@ -35,6 +39,8 @@
         <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
         <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-004">
@@ -45,6 +51,8 @@
         <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
         <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-005">
@@ -55,9 +63,49 @@
         <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
         <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-006">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Получать фактические начисления за поддерживаемые сервисы из официального биллинга.</ACTION>
+      <GOAL>Понимать фактические затраты без подмены оценками.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-007">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Получать детализацию расходов на согласованных уровнях в пределах доступности данных.</ACTION>
+      <GOAL>Определять источники расходов.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-008">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Получать стоимость до скидок, скидки и итоговые начисления раздельно.</ACTION>
+      <GOAL>Понимать структуру расходов.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
   </AAG_SCENARIOS>
   <CONSTRAINT id="CONSTRAINT-001">Не изменять состояние облачных ресурсов.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-002">Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-003">Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-004">Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>
