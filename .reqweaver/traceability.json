@@ -1,0 +1,2575 @@
+{
+  "schema_version": "1.0",
+  "project_id": "yc-storage-finops",
+  "generated_at": "2026-12-29T17:30:36.974200495Z",
+  "nodes": [
+    {
+      "id": "ACTOR-001",
+      "type": "GRACE_ELEMENT",
+      "label": "Пользователь библиотеки",
+      "text": "Пользователь библиотеки",
+      "uri": "RequirementsAnalysis.xml#ACTOR-001",
+      "grace_type": "ACTOR"
+    },
+    {
+      "id": "CONSTRAINT-001",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-001",
+      "text": "Не изменять состояние облачных ресурсов.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-001",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "CONSTRAINT-002",
+      "type": "GRACE_ELEMENT",
+      "label": "CONSTRAINT-002",
+      "text": "Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
+      "uri": "RequirementsAnalysis.xml#CONSTRAINT-002",
+      "grace_type": "CONSTRAINT"
+    },
+    {
+      "id": "GOAL-001",
+      "type": "GRACE_ELEMENT",
+      "label": "GOAL-001",
+      "text": "Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
+      "uri": "RequirementsAnalysis.xml#GOAL-001",
+      "grace_type": "PROJECT_GOAL"
+    },
+    {
+      "id": "UC-001",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-001",
+      "text": "Анализировать расходы на Yandex Cloud Object Storage. — Понимать затраты на использование хранилища.",
+      "uri": "RequirementsAnalysis.xml#UC-001",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-002",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-002",
+      "text": "Анализировать расходы на Yandex Cloud Cloud Postbox. — Понимать затраты на использование Cloud Postbox.",
+      "uri": "RequirementsAnalysis.xml#UC-002",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-003",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-003",
+      "text": "Анализировать расходы на Yandex Cloud Data Streams. — Понимать затраты на использование Data Streams.",
+      "uri": "RequirementsAnalysis.xml#UC-003",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-004",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-004",
+      "text": "Анализировать расходы на Managed Service for YDB. — Понимать затраты на использование управляемых баз YDB.",
+      "uri": "RequirementsAnalysis.xml#UC-004",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "UC-005",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-005",
+      "text": "Отслеживать количество API-запросов к поддерживаемым сервисам при наличии соответствующих официальных метрик. — Понимать объём использования API поддерживаемых сервисов.",
+      "uri": "RequirementsAnalysis.xml#UC-005",
+      "grace_type": "USE_CASE"
+    },
+    {
+      "id": "ANS-001",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-001",
+      "text": "Да в общем даже скорее просто хотя бы анализировать не обязательно с целью снижения расходов. Просто понимать какие расходы есть.",
+      "session_id": "storage-finops-001",
+      "question_id": "Q1"
+    },
+    {
+      "id": "ANS-002",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-002",
+      "text": "Да.",
+      "session_id": "storage-finops-001",
+      "question_id": "Q2"
+    },
+    {
+      "id": "ANS-003",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-003",
+      "text": "Хорошо, давай Продолжение.",
+      "session_id": "storage-finops-001",
+      "question_id": "Q3"
+    },
+    {
+      "id": "ANS-004",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-004",
+      "text": "Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com).",
+      "session_id": "storage-finops-001",
+      "question_id": "Q5"
+    },
+    {
+      "id": "ANS-005",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-005",
+      "text": "Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить",
+      "session_id": "storage-finops-001",
+      "question_id": "Q4"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q1",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q1",
+      "text": "Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q2",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q2",
+      "text": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q3",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q3",
+      "text": "Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса.",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q4",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q4",
+      "text": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q5",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q5",
+      "text": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README.",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "storage-finops-001",
+      "type": "INTERVIEW_SESSION",
+      "label": "storage-finops-001",
+      "text": "bogachenko",
+      "uri": ".reqweaver/interviews/storage-finops-001.json"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-4-1",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.4.1 — Цели создания АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-1",
+      "clause_number": "4.4.1",
+      "document_section_id": "TZSEC-S01-CL-4-4-1",
+      "canonical_section_id": "TA-02.1"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-4-2",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.4.2 — Назначение АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-2",
+      "clause_number": "4.4.2",
+      "document_section_id": "TZSEC-S01-CL-4-4-2",
+      "canonical_section_id": "TA-02.2"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-6-1",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.6.1 — Требования к структуре АС в целом",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "document_section_id": "TZSEC-S01-CL-4-6-1",
+      "canonical_section_id": "TA-04.1"
+    },
+    {
+      "id": "CLAUSE:S01-CL-4-6-2",
+      "type": "NORMATIVE_CLAUSE",
+      "label": "S01 `4.6.2 — Требования к функциям (задачам), выполняемым АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-2",
+      "clause_number": "4.6.2",
+      "document_section_id": "TZSEC-S01-CL-4-6-2",
+      "canonical_section_id": "TA-04.2"
+    },
+    {
+      "id": "S01-NS-4-4-1-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-4-1-A-A01",
+      "text": "наименования",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-1",
+      "clause_number": "4.4.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-4-1-A-A01-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-4-1-A-A01-02",
+      "text": "требуемые значения технических, технологических, производственно-экономических или других показателей объекта автоматизации",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-1",
+      "clause_number": "4.4.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-4-1-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-4-1-A-A02",
+      "text": "критерии оценки достижения целей создания АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-1",
+      "clause_number": "4.4.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-4-2-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-4-2-A-A01",
+      "text": "вид автоматизируемой деятельности (управление, проектирование и т. п.) применительно к объекту автоматизации в целом",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-2",
+      "clause_number": "4.4.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-4-2-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-4-2-A-A02",
+      "text": "общий перечень объектов, на которых планируется использовать АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-4-2",
+      "clause_number": "4.4.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A01",
+      "text": "перечень подсистем (при их наличии)",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A01-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A01-02",
+      "text": "их назначение",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A01-03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A01-03",
+      "text": "основные характеристики",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A02",
+      "text": "способам и средствам обеспечения информационного взаимодействия компонентов АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A03",
+      "text": "взаимосвязям создаваемой АС со смежными АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A03-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A03-02",
+      "text": "интероперабельности",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A03-03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A03-03",
+      "text": "совместимости",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A03-04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A03-04",
+      "text": "способы обмена информацией",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A04",
+      "text": "режимам функционирования АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A05",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A05",
+      "text": "диагностированию АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A06",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A06",
+      "text": "перспективы развития",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-1-A-A06-02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-1-A-A06-02",
+      "text": "модернизации АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-1",
+      "clause_number": "4.6.1",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-2-A-A01",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-2-A-A01",
+      "text": "перечень функций (задач), подлежащих автоматизации для АС в целом или для каждой подсистемы (при их наличии)",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-2",
+      "clause_number": "4.6.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-2-A-A02",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-2-A-A02",
+      "text": "функции (задачи), обеспечивающие взаимодействие частей АС",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-2",
+      "clause_number": "4.6.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-2-A-A03",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-2-A-A03",
+      "text": "Для каждой функции (задачи) должен быть указан результат ее выполнения",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-2",
+      "clause_number": "4.6.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "S01-NS-4-6-2-A-A04",
+      "type": "NORMATIVE_STATEMENT",
+      "label": "S01-NS-4-6-2-A-A04",
+      "text": "при необходимости, приведены основные характеристики результата",
+      "source_id": "S01",
+      "clause_id": "S01-CL-4-6-2",
+      "clause_number": "4.6.2",
+      "status": "UNRESOLVED/UNCONFIRMED"
+    },
+    {
+      "id": "REQ-001",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Анализ расходов",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Object Storage для понимания затрат на его использование.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-002",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Отсутствие изменения облачных ресурсов",
+      "text": "Библиотека должна работать без изменения состояния облачных ресурсов.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-003",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Анализ расходов Cloud Postbox",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Cloud Postbox для понимания затрат на его использование.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-004",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Анализ расходов Data Streams",
+      "text": "Библиотека должна обеспечивать анализ расходов на Yandex Cloud Data Streams для понимания затрат на его использование.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-005",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Анализ расходов Managed Service for YDB",
+      "text": "Библиотека должна обеспечивать анализ расходов на Managed Service for YDB в Yandex Cloud для понимания затрат на его использование.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-006",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Границы мониторинга сервисов",
+      "text": "В текущей области применения библиотека должна ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-007",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Мониторинг количества API-запросов",
+      "text": "Библиотека должна обеспечивать мониторинг количества API-запросов к поддерживаемым сервисам при наличии соответствующих метрик в официальных API Yandex Cloud.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "TZSEC-S01-CL-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Профиль применимости и введение ТЗ",
+      "document_section_id": "TZSEC-S01-CL-1",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Нормативная база ТЗ; совместная ссылка на S02",
+      "document_section_id": "TZSEC-S01-CL-2",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-3-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие сведения / вид работ",
+      "document_section_id": "TZSEC-S01-CL-3-1",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-3-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие сведения / границы системы",
+      "document_section_id": "TZSEC-S01-CL-3-2",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-3-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие сведения / структура ТЗ на систему и составные части",
+      "document_section_id": "TZSEC-S01-CL-3-3",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-3-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие правила качества требований; применяются ко всем разделам",
+      "document_section_id": "TZSEC-S01-CL-3-4",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-3-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Управление изменениями ТЗ",
+      "document_section_id": "TZSEC-S01-CL-3-5",
+      "canonical_section_id": "TA-06"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Структура ТЗ: обязательные разделы S01 §4.1",
+      "document_section_id": "TZSEC-S01-CL-4-1",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-10",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Подготовка объекта автоматизации к вводу",
+      "document_section_id": "TZSEC-S01-CL-4-10",
+      "canonical_section_id": "TA-08"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-11",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Требования к документированию; сопоставить с S02 §2.5а",
+      "document_section_id": "TZSEC-S01-CL-4-11",
+      "canonical_section_id": "TA-09"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-12",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Источники разработки",
+      "document_section_id": "TZSEC-S01-CL-4-12",
+      "canonical_section_id": "TA-11.2"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Структура ТЗ / приложения / дополнительные разделы",
+      "document_section_id": "TZSEC-S01-CL-4-2",
+      "canonical_section_id": "TA-12"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие сведения; сопоставить с S02 §2.1 и §2.2",
+      "document_section_id": "TZSEC-S01-CL-4-3",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Цели и назначение; сопоставить с S02 §2.3",
+      "document_section_id": "TZSEC-S01-CL-4-4",
+      "canonical_section_id": "TA-02"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-4-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Цели создания АС; показатели и критерии",
+      "document_section_id": "TZSEC-S01-CL-4-4-1",
+      "canonical_section_id": "TA-02.1"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-4-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Назначение АС; область применения",
+      "document_section_id": "TZSEC-S01-CL-4-4-2",
+      "canonical_section_id": "TA-02.2"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Характеристика объекта автоматизации; сопоставить с S02 §2.1 и §2.4.3",
+      "document_section_id": "TZSEC-S01-CL-4-5",
+      "canonical_section_id": "TA-03"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Требования к АС; структура раздела",
+      "document_section_id": "TZSEC-S01-CL-4-6",
+      "canonical_section_id": "TA-04"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Структура АС в целом",
+      "document_section_id": "TZSEC-S01-CL-4-6-1",
+      "canonical_section_id": "TA-04.1"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Функции и задачи АС; сопоставить с S02 §2.4.1",
+      "document_section_id": "TZSEC-S01-CL-4-6-2",
+      "canonical_section_id": "TA-04.2"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Виды обеспечения АС",
+      "document_section_id": "TZSEC-S01-CL-4-6-3",
+      "canonical_section_id": "TA-04.3"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.1 — Математическое обеспечение; taxonomy support-mathematical",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+      "canonical_section_id": "TA-04.3.1"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.2 — Информационное обеспечение; taxonomy support-information",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+      "canonical_section_id": "TA-04.3.2"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.3 — Лингвистическое обеспечение; taxonomy support-linguistic",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-3",
+      "canonical_section_id": "TA-04.3.3"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.4 — Программное обеспечение; taxonomy support-software",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+      "canonical_section_id": "TA-04.3.4"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.5 — Техническое обеспечение; taxonomy support-technical",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-5",
+      "canonical_section_id": "TA-04.3.5"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.6 — Метрологическое обеспечение; taxonomy support-metrological",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-6",
+      "canonical_section_id": "TA-04.3.6"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.7 — Организационное обеспечение; taxonomy support-organizational",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+      "canonical_section_id": "TA-04.3.7"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-3-8",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.3.8 — Методическое обеспечение; taxonomy support-methodological",
+      "document_section_id": "TZSEC-S01-CL-4-6-3-8",
+      "canonical_section_id": "TA-04.3.8"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Общие технические требования к АС",
+      "document_section_id": "TZSEC-S01-CL-4-6-4",
+      "canonical_section_id": "TA-04.4"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.1 — Персонал и пользователи",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-1",
+      "canonical_section_id": "TA-04.4.1"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-10",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.10 — Защита от внешних воздействий",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-10",
+      "canonical_section_id": "TA-04.4.10"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-11",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.11 — Патентная чистота и патентоспособность",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-11",
+      "canonical_section_id": "TA-04.4.11"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-12",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.12 — Стандартизация и унификация",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+      "canonical_section_id": "TA-04.4.12"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-13",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.13 — Дополнительные требования",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-13",
+      "canonical_section_id": "TA-04.4.13"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.2 — Показатели назначения",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+      "canonical_section_id": "TA-04.4.2"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.3 — Надёжность АС",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+      "canonical_section_id": "TA-04.4.3"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.4 — Безопасность АС",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-4",
+      "canonical_section_id": "TA-04.4.4"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.5 — Эргономика и техническая эстетика",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-5",
+      "canonical_section_id": "TA-04.4.5"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.6 — Транспортабельность",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-6",
+      "canonical_section_id": "TA-04.4.6"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.7 — Эксплуатация, обслуживание, ремонт и хранение",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-7",
+      "canonical_section_id": "TA-04.4.7"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-8",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.8 — Защита информации",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+      "canonical_section_id": "TA-04.4.8"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-6-4-9",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "S01 §4.6.4.9 — Сохранность информации",
+      "document_section_id": "TZSEC-S01-CL-4-6-4-9",
+      "canonical_section_id": "TA-04.4.9"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Состав и содержание работ по созданию; сопоставить с S02 §2.6",
+      "document_section_id": "TZSEC-S01-CL-4-7",
+      "canonical_section_id": "TA-05"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-8",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Порядок разработки АС",
+      "document_section_id": "TZSEC-S01-CL-4-8",
+      "canonical_section_id": "TA-06"
+    },
+    {
+      "id": "TZSEC-S01-CL-4-9",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Контроль и приёмка; сопоставить с S02 §2.7",
+      "document_section_id": "TZSEC-S01-CL-4-9",
+      "canonical_section_id": "TA-07"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Форматирование: порядок разделов ТЗ",
+      "document_section_id": "TZSEC-S01-CL-5-1",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Форматирование: текстовый документ и нумерация страниц",
+      "document_section_id": "TZSEC-S01-CL-5-2",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Форматирование значений и ссылок на НТД",
+      "document_section_id": "TZSEC-S01-CL-5-3",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Титульный лист и подписи",
+      "document_section_id": "TZSEC-S01-CL-5-4",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Дополнительные отметки титульного листа",
+      "document_section_id": "TZSEC-S01-CL-5-5",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Оформление дополнения к ТЗ",
+      "document_section_id": "TZSEC-S01-CL-5-6",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Содержание листов дополнения к ТЗ",
+      "document_section_id": "TZSEC-S01-CL-5-7",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-5-8",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Формулировки изменений в дополнении к ТЗ",
+      "document_section_id": "TZSEC-S01-CL-5-8",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-CORR-2022-03",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-CORR-2022-03",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-CORR-2023-07",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-CORR-2023-07",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-KEYWORDS",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-KEYWORDS",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-PREFACE",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-PREFACE",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-PUBLICATION-DATA",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-PUBLICATION-DATA",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S01-CL-TITLE-PAGE",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S01-CL-TITLE-PAGE",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-1-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Формат и оформление ТЗ по ЕСПД",
+      "document_section_id": "TZSEC-S02-CL-1-1",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-1-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Лист утверждения, титульный лист и регистрация изменений",
+      "document_section_id": "TZSEC-S02-CL-1-2",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-1-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Управление изменениями ТЗ на программу",
+      "document_section_id": "TZSEC-S02-CL-1-3",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-1-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Обязательная структура ТЗ на программу",
+      "document_section_id": "TZSEC-S02-CL-1-4",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Введение: наименование, область применения, объект использования; сопоставить с S01 §4.3/§4.5",
+      "document_section_id": "TZSEC-S02-CL-2-1",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Основания для разработки; сопоставить с S01 §4.3/§4.12",
+      "document_section_id": "TZSEC-S02-CL-2-2",
+      "canonical_section_id": "TA-11.1"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Назначение разработки; сопоставить с S01 §4.4",
+      "document_section_id": "TZSEC-S02-CL-2-3",
+      "canonical_section_id": "TA-02"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Структура требований к программе или программному изделию",
+      "document_section_id": "TZSEC-S02-CL-2-4",
+      "canonical_section_id": "TA-04"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-1",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Функциональные характеристики; сопоставить с S01 §4.6.2",
+      "document_section_id": "TZSEC-S02-CL-2-4-1",
+      "canonical_section_id": "TA-04.2"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-2",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Надёжность; сопоставить с S01 §4.6.4.3",
+      "document_section_id": "TZSEC-S02-CL-2-4-2",
+      "canonical_section_id": "TA-04.4.3"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-3",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Условия эксплуатации; сопоставить с S01 §4.5 и §4.6.4.7",
+      "document_section_id": "TZSEC-S02-CL-2-4-3",
+      "canonical_section_id": "TA-03"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-4",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Состав и параметры технических средств; сопоставить с S01 §4.6.3.5",
+      "document_section_id": "TZSEC-S02-CL-2-4-4",
+      "canonical_section_id": "TA-04.5"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Информационная и программная совместимость; сопоставить с S01 §4.6.3.2–§4.6.3.4",
+      "document_section_id": "TZSEC-S02-CL-2-4-5",
+      "canonical_section_id": "TA-04.6"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Маркировка и упаковка программного изделия",
+      "document_section_id": "TZSEC-S02-CL-2-4-6",
+      "canonical_section_id": "TA-04.7"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-4-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Транспортирование и хранение программного изделия",
+      "document_section_id": "TZSEC-S02-CL-2-4-7",
+      "canonical_section_id": "TA-04.8"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-5",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Технико-экономические показатели",
+      "document_section_id": "TZSEC-S02-CL-2-5",
+      "canonical_section_id": "TA-10"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-5A",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Требования к программной документации; сопоставить с S01 §4.11",
+      "document_section_id": "TZSEC-S02-CL-2-5A",
+      "canonical_section_id": "TA-09"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-6",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Стадии и этапы разработки; сопоставить с S01 §4.7/§4.8",
+      "document_section_id": "TZSEC-S02-CL-2-6",
+      "canonical_section_id": "TA-05"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-7",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Порядок контроля и приёмки; сопоставить с S01 §4.9",
+      "document_section_id": "TZSEC-S02-CL-2-7",
+      "canonical_section_id": "TA-07"
+    },
+    {
+      "id": "TZSEC-S02-CL-2-8",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Приложения к ТЗ",
+      "document_section_id": "TZSEC-S02-CL-2-8",
+      "canonical_section_id": "TA-12"
+    },
+    {
+      "id": "TZSEC-S02-CL-EDITION-NOTES",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Редакционные сведения источника",
+      "document_section_id": "TZSEC-S02-CL-EDITION-NOTES",
+      "canonical_section_id": "TA-META"
+    },
+    {
+      "id": "TZSEC-S02-CL-INTRO",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Профиль применимости и введение ТЗ",
+      "document_section_id": "TZSEC-S02-CL-INTRO",
+      "canonical_section_id": "TA-01"
+    },
+    {
+      "id": "TZSEC-S02-CL-TITLE-PAGE",
+      "type": "TECHNICAL_ASSIGNMENT_SECTION",
+      "label": "Только provenance источника",
+      "document_section_id": "TZSEC-S02-CL-TITLE-PAGE",
+      "canonical_section_id": "TA-META"
+    }
+  ],
+  "edges": [
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-001",
+      "from_id": "ANS-001",
+      "to_id": "QUESTION:storage-finops-001:Q1",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-002",
+      "from_id": "ANS-002",
+      "to_id": "QUESTION:storage-finops-001:Q2",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-003",
+      "from_id": "ANS-003",
+      "to_id": "QUESTION:storage-finops-001:Q3",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-004",
+      "from_id": "ANS-004",
+      "to_id": "QUESTION:storage-finops-001:Q5",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-005",
+      "from_id": "ANS-005",
+      "to_id": "QUESTION:storage-finops-001:Q4",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:ACTOR:ACTOR-001",
+      "from_id": "UC-001",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-001",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-001:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-001",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:ACTOR:ACTOR-001",
+      "from_id": "UC-002",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-002",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-002:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-002",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:ACTOR:ACTOR-001",
+      "from_id": "UC-003",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-003",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-003:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-003",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:ACTOR:ACTOR-001",
+      "from_id": "UC-004",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-004",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-004:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-004",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:ACTOR:ACTOR-001",
+      "from_id": "UC-005",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-005",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-005:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-005",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-001:ANS-001",
+      "from_id": "REQ-001",
+      "to_id": "ANS-001",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-002:ANS-002",
+      "from_id": "REQ-002",
+      "to_id": "ANS-002",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-003:ANS-003",
+      "from_id": "REQ-003",
+      "to_id": "ANS-003",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-004:ANS-003",
+      "from_id": "REQ-004",
+      "to_id": "ANS-003",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-005:ANS-004",
+      "from_id": "REQ-005",
+      "to_id": "ANS-004",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-006:ANS-005",
+      "from_id": "REQ-006",
+      "to_id": "ANS-005",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-007:ANS-005",
+      "from_id": "REQ-007",
+      "to_id": "ANS-005",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-4-1:S01-CL-4-4-1",
+      "from_id": "TZSEC-S01-CL-4-4-1",
+      "to_id": "CLAUSE:S01-CL-4-4-1",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-4-2:S01-CL-4-4-2",
+      "from_id": "TZSEC-S01-CL-4-4-2",
+      "to_id": "CLAUSE:S01-CL-4-4-2",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-6-1:S01-CL-4-6-1",
+      "from_id": "TZSEC-S01-CL-4-6-1",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-6-2:S01-CL-4-6-2",
+      "from_id": "TZSEC-S01-CL-4-6-2",
+      "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "MAPS_TO",
+      "origin": "COVERAGE_PROFILE"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-001",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-001",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-002",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-002",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-003",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-003",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-004",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-004",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-005",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-005",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-001",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-001",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-002",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-002",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-003",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-003",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-004",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-004",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-005",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-005",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-006",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-006",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-007",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-007",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-4-1-A-A01",
+      "from_id": "S01-NS-4-4-1-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-4-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-4-1-A-A01-02",
+      "from_id": "S01-NS-4-4-1-A-A01-02",
+      "to_id": "CLAUSE:S01-CL-4-4-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-4-1-A-A02",
+      "from_id": "S01-NS-4-4-1-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-4-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-4-2-A-A01",
+      "from_id": "S01-NS-4-4-2-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-4-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-4-2-A-A02",
+      "from_id": "S01-NS-4-4-2-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-4-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A01",
+      "from_id": "S01-NS-4-6-1-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A01-02",
+      "from_id": "S01-NS-4-6-1-A-A01-02",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A01-03",
+      "from_id": "S01-NS-4-6-1-A-A01-03",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A02",
+      "from_id": "S01-NS-4-6-1-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A03",
+      "from_id": "S01-NS-4-6-1-A-A03",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A03-02",
+      "from_id": "S01-NS-4-6-1-A-A03-02",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A03-03",
+      "from_id": "S01-NS-4-6-1-A-A03-03",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A03-04",
+      "from_id": "S01-NS-4-6-1-A-A03-04",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A04",
+      "from_id": "S01-NS-4-6-1-A-A04",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A05",
+      "from_id": "S01-NS-4-6-1-A-A05",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A06",
+      "from_id": "S01-NS-4-6-1-A-A06",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-1-A-A06-02",
+      "from_id": "S01-NS-4-6-1-A-A06-02",
+      "to_id": "CLAUSE:S01-CL-4-6-1",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-2-A-A01",
+      "from_id": "S01-NS-4-6-2-A-A01",
+      "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-2-A-A02",
+      "from_id": "S01-NS-4-6-2-A-A02",
+      "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-2-A-A03",
+      "from_id": "S01-NS-4-6-2-A-A03",
+      "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "EDGE:STATEMENT-CLAUSE:S01-NS-4-6-2-A-A04",
+      "from_id": "S01-NS-4-6-2-A-A04",
+      "to_id": "CLAUSE:S01-CL-4-6-2",
+      "relation": "PART_OF",
+      "origin": "TZ-GUARDRAILS"
+    },
+    {
+      "id": "GEN-REP-REQ-001-ACTOR-001",
+      "from_id": "REQ-001",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-001-GOAL-001",
+      "from_id": "REQ-001",
+      "to_id": "GOAL-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-001-UC-001",
+      "from_id": "REQ-001",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-CONSTRAINT-001",
+      "from_id": "REQ-002",
+      "to_id": "CONSTRAINT-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-001",
+      "from_id": "REQ-002",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-002",
+      "from_id": "REQ-002",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-003",
+      "from_id": "REQ-002",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-004",
+      "from_id": "REQ-002",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-005",
+      "from_id": "REQ-002",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-003-ACTOR-001",
+      "from_id": "REQ-003",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-003-GOAL-001",
+      "from_id": "REQ-003",
+      "to_id": "GOAL-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-003-UC-002",
+      "from_id": "REQ-003",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-004-ACTOR-001",
+      "from_id": "REQ-004",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-004-GOAL-001",
+      "from_id": "REQ-004",
+      "to_id": "GOAL-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-004-UC-003",
+      "from_id": "REQ-004",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-005-ACTOR-001",
+      "from_id": "REQ-005",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-005-GOAL-001",
+      "from_id": "REQ-005",
+      "to_id": "GOAL-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-005-UC-004",
+      "from_id": "REQ-005",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-CONSTRAINT-002",
+      "from_id": "REQ-006",
+      "to_id": "CONSTRAINT-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-001",
+      "from_id": "REQ-006",
+      "to_id": "UC-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-002",
+      "from_id": "REQ-006",
+      "to_id": "UC-002",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-003",
+      "from_id": "REQ-006",
+      "to_id": "UC-003",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-003",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-004",
+      "from_id": "REQ-006",
+      "to_id": "UC-004",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-005",
+      "from_id": "REQ-006",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-007-ACTOR-001",
+      "from_id": "REQ-007",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-007-UC-005",
+      "from_id": "REQ-007",
+      "to_id": "UC-005",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-001",
+      "from_id": "REQ-001",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение цели в разделе TA-02.1.",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "TL-002",
+      "from_id": "REQ-002",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение ограничения функционирования в разделе TA-04.1.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "TL-003",
+      "from_id": "REQ-003",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение расширения области применения в разделе TA-02.2.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-004",
+      "from_id": "REQ-004",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное редакционное размещение расширения области применения в разделе TA-02.2.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-005",
+      "from_id": "REQ-005",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Редакционное размещение расширения области применения в TA-02.2.",
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "TL-006",
+      "from_id": "REQ-006",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное размещение ограничения области применения в TA-02.2.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-007",
+      "from_id": "REQ-007",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное размещение функции мониторинга в TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    }
+  ],
+  "document_evidence": {
+    "review_scope_catalog": {
+      "statement_sha256": {},
+      "targets": [
+        {
+          "kind": "SECTION",
+          "locator": "TA-01",
+          "sha256": "6cc0579751378afc27b2267466bb38d85b237916a6a8c6a7965291ae993ab55b"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-01",
+          "sha256": "e127ec99b0311a5d607a7d74628c049b08106cebd2e52b4a35b15fad7aa8c6ef"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-02",
+          "sha256": "d3777e0e1dc8353df2d079b1d80353081d1bbbb012f787e5a6dfb79ad842ab9a"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-02",
+          "sha256": "96594f4fb47917c21cd9cd19172f76f06fe72f02702d5fefad20f080bf0c7fdf"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-02.1",
+          "sha256": "daea2d9cc611cfcacaaef8a6ced93385793049b5e3a42f46231468f97dfaac60"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-02.1",
+          "sha256": "17c65880c97f03b1096ea9b35c01d43641842b36c5f3ad7432fac1b8a1874b00"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-02.2",
+          "sha256": "c7f65e2204fe4a7ba0d572012856f01eb735ec66c33f25a80d691511bae29615"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-02.2",
+          "sha256": "98ee5c26317775a2fdaf2494efa74213077cb8f4ddf2b722a106a11dc062ee7b"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-03",
+          "sha256": "2a7b8d678f23c89a783bfa1d6fce689ecfad0cb4fc32967854b2046482022928"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-03",
+          "sha256": "6673e6074c1e2c062d364502d6e9fb060e7c254eb86ba4df93bdd04d8ded81f2"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04",
+          "sha256": "66370bf7d8e29120a004e0cdbce8933ac592deaf07ce9a0e4d201f7e5911d25a"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04",
+          "sha256": "aef44e8f9158d5ed0fa32ff1198537f0b0147eae68641fede0283a5e3119c846"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.1",
+          "sha256": "2eb5984e84d25b859fe6af10dcac87b4f266a1721b17b2f91d7ccfdfb5467e9b"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.1",
+          "sha256": "e26f820229bad1150d4788a60ec7289d369f14d5e951d8e348e584a9fc173ff5"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.2",
+          "sha256": "407f5d9bf51369d0d5293dd6a06a2ed67950e11b319b6b6367c6785c9372016b"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.2",
+          "sha256": "944445fbb286f0000700f977f503bbb7bc6eefa3b2da0d3f00a9372ea26c000d"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3",
+          "sha256": "e555f3535565c790848a53a8dd5ecbc05e485ecbc2b1c0bd14566bf22fc57cec"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3",
+          "sha256": "4a4272697db404cfdc1b207250676bc08448dcfc0ca16f03135d4712d8ec59e9"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.1",
+          "sha256": "e58e762133f1243b9a87408081e8922b1fcb75d24803d73914f0a3a76880ff84"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.1",
+          "sha256": "f8850c6a36ce1a4cdfd96e0d6b712839be99169a5c78b4908e31fc4dbbe0771a"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.2",
+          "sha256": "4955ccf69d172f16097c312599e2d99d87853cda7fcd5a5808b739e700d18a32"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.2",
+          "sha256": "320a4707aba935a869ae93533984ef035117bc257b8fd242adece49c1623d821"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.3",
+          "sha256": "c18425ff25eb9d2d53671c53735bc501440d2df3fe74a95a45fe1415370b8927"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.3",
+          "sha256": "3be0391df1dabc3a004fa1421cd8e11f24a253769d2fbeef5c4fb5d9589b2faa"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.4",
+          "sha256": "c290c2965f85ffded58af571d4114099464f37988684e69af4b36c3153e73231"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.4",
+          "sha256": "8795ed7ac974e00e476375042a5c41243089c1cb6fd3f7a6dbf2603e4c156634"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.5",
+          "sha256": "74540d1d714c73ca45af45a5e63f8602737cca370b002c40a4616a203b71be3e"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.5",
+          "sha256": "53edf617279898823213ef5530d507ac143cf61c7d2c6b7c31c98b8a4eae8348"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.6",
+          "sha256": "06978dc21165a972e602556cf4191147d2cf72008c08309aa2489d427cb1c1dc"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.6",
+          "sha256": "0e206ac3017a83af82f62c3479c11ffb4b9e6e62fa86a85924433720a7d0a5f6"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.7",
+          "sha256": "e36c352f550e032b885b69d6e3ae0df4041eb629a3f41320db6fa7386df457f5"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.7",
+          "sha256": "3c58f84e153bb06511c6166ac64231696e98955b83d64860f82520af0a78fc01"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.3.8",
+          "sha256": "4618adb04d3c15d6898979c5ee5e15427240efb2b8874b6315da49642632331c"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.3.8",
+          "sha256": "ea19c96e748cc683961912a8ed98e8e85fcd14b802dcc5f4dd48c37c05bbeeee"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4",
+          "sha256": "b8c393c135de43bd8d264105a29a10f2ca760c26dbb2ca217f92f068b2e4fb88"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4",
+          "sha256": "82fcce4fa99b6e3dc03cfe650a21b94f13876a6b67c66b8ef19286a46e651c5d"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.1",
+          "sha256": "8e698a7038ebb3b76fe3d6a2fa5c2701cec27b46c0acab36366781ed007a3773"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.1",
+          "sha256": "5815dee144a7c9f9ea2dad771651ffedeed57d967fb42acab2de1dd09e80c121"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.2",
+          "sha256": "163af908a3c03f8c213d4f733db2b79b5bad6423e2f39569f4c3c7599356947a"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.2",
+          "sha256": "1585546fb8b56392c850c004cab4a27a049f94f6c0d43c5b93483482bee6c41c"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.3",
+          "sha256": "971a31b9e1c95d7b4df2881a034f03deaccfb81cea2f28995984ac7865be1621"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.3",
+          "sha256": "04b00fa59c1a1556f69bbb7452ff8bb7a116762abef024e53e13511f0c28e2dc"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.4",
+          "sha256": "f8e80ab01c6cbc3414728a227407048393a6590b9e4c0f8010402515618d6ef3"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.4",
+          "sha256": "075431ba0bfa6b179f74c6e0ad059dd4d4031d998104f75789086587238ba183"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.5",
+          "sha256": "8475016c74a83608eade562812af4e540de5789c170e4ddaf3c25bab2f79b69f"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.5",
+          "sha256": "fa6bb0c6679093657a58b94730aa5e168feac3cd7ba8b0e53e25009574e99f3c"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.6",
+          "sha256": "39875e280f57165d084124769c0ec3f5f3f9f9c5698f257872356893037d4d29"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.6",
+          "sha256": "e9df3beb7b368077b87927774d458d79a2f3e0afdd4fe7fb6e94724670fb47e1"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.7",
+          "sha256": "49c331cc3f24189eb6c4c529640168d78fab224629cb4deaf80fc5386aaa5194"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.7",
+          "sha256": "db3fb8627bb6097659b2e22a805a97594cd0ba273693e5eec0ca7111324cc0b4"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.8",
+          "sha256": "c407ed6f0e88b46ef61a06bf5816a4c2d0d390a8b56f6940a103a0914d5ea3f0"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.8",
+          "sha256": "4ec6c1e3b93bfe22ba9f6c08664a9bf4701ef0c53610fdd3492581b6b77bb8d8"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.9",
+          "sha256": "2328b5cb0d1c519ac66efec070dd9a992cf5d8c8ef654f5ce9adf15284d9ec96"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.9",
+          "sha256": "0935238a62ad21aad7c8c960fb0521aa2fcb80e2992025e7b568a14fca00bf26"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.10",
+          "sha256": "5ea20e98027979c518cfb3dc6c19c1c0e9e5dd81976950e63ef71f3bfcc52cef"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.10",
+          "sha256": "867d400d64b251a0be854ed7c596747194a33d40abd7f5787e040485af24a823"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.11",
+          "sha256": "dfc54ec0f8a58f80fe99900cb3b2270898cfb02f0481269336b7ef6c42fe6f7c"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.11",
+          "sha256": "7d9777a2dc44cbb5f384ecca582463c597ca62ba772e86dee87ae0c95b23abf4"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.12",
+          "sha256": "503e4fe1c248788e0b9a7a0faafeaa1902ed331d2dd130c6ec2f7bf93e8f1618"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.12",
+          "sha256": "ffa030cdae22258f8e422521727016fa941b701723ffbc25d2d99181f382e663"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.4.13",
+          "sha256": "66a8ca7ba55b38bc8c6d4d9acd1ac7f8bdc851382419afc060b7b2c59adfd9cd"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.4.13",
+          "sha256": "bc514029852fbadb07ab3cd27f671aa6020c8adab6174e0931c4ae61d433c6c5"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.5",
+          "sha256": "6d9bd741e26bbf6eba866a9f3050739086a461cf88d674bf51c5b33283a32b64"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.5",
+          "sha256": "85a4af7f88eecbbd7cdcfac90b891733106bb0fb713c0a5e15ee173451b0063a"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.6",
+          "sha256": "5c8862a04e85836f64bd4fc6cd6b46cc4372fac0c0cd01cd3243f2b01df540a3"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.6",
+          "sha256": "604d76d22b63d4b697f3831177d606a3205d0828d3556615325e1c51b22caf01"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.7",
+          "sha256": "8854924769269c01c9fe66b84549bbbc866912ba52ce7456c3f35487408384aa"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.7",
+          "sha256": "e2dbd5239a5db42bbc2001af8c53c10856e21bbdbf15e8b4efad4f62772ad46f"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-04.8",
+          "sha256": "517d10c765f4342ef623e9833e538cdd9cd8c6756f7aff97224a77aee6af7f2b"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-04.8",
+          "sha256": "c952a6e866546635d512c13e8587ea0ee9df2edbc851726b09282dfe679beddb"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-05",
+          "sha256": "5b2e0c09721eb7f9479e162a85869e8ce5a60eb1a2dc8e40bfef209cfb090062"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-05",
+          "sha256": "03b1ef8eb56ecdaab878ce45151287ccda37bc8abfb504d2ac153fbd016cd963"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-06",
+          "sha256": "35577768953df0189865abf31ce8a543412632ab9438113c77a26ea1ae38c53e"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-06",
+          "sha256": "1457f4133e5ca2ceaeec89b92cccd9ebfb85888442877cbbdd8bedf6912d067c"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-07",
+          "sha256": "88009a4660cdd4a67b10d4e98e61b5cd634f4c0abca2b5e5419d746195a517ba"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-07",
+          "sha256": "b80df85f444c25b0f27fab1a0a8dc8aae9b8bbf3994f09cd56fea1d697d682e1"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-08",
+          "sha256": "2e19987d9d062f6764db5c81889b36ec79742a98b27203da14ffb794ff86e33b"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-08",
+          "sha256": "41998ccb5f690834a52886499de249d12fe48cb8dd110a25941870c164288a3b"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-09",
+          "sha256": "c6b20284e2ee5399e289dcd913481f7ce01b1e24ccbd12ed9a5e1f724cd3d4a9"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-09",
+          "sha256": "1e2ce0e33173f719df53b7f6dfc79372062f799a28747bdf6452861f907c54cf"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-10",
+          "sha256": "0fd8b8a2eb2392f1aec8210ca6d28025a5620dd7d729851253d108b0e7198838"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-10",
+          "sha256": "b7616cf4d2889e037afdd962efa58ef3f9404ea6231e5470ac64fe6dbbb9f3d8"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-11",
+          "sha256": "eb015c5e3e5860c9857304067ed3d8a898f9ed7fe16b1b3fc7707ea88fdb7095"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-11",
+          "sha256": "8a0ae626437ce366047f2d19a692acb39fb846753f4b1e9875917ad2dd4654cf"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-11.1",
+          "sha256": "c84876ffbe901bda97c94aa22d37bf7341abf1d84629d82713e47bf48949df24"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-11.1",
+          "sha256": "51419fc1d9d1b1e72b7d298fa4f1497fd1c1f6902168a308b87e382eca51fd3e"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-11.2",
+          "sha256": "d454c7990a6fa596fc5bb1e3e2ab4654b35fff3bf4b1afff9a0a436eb96ff2b5"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-11.2",
+          "sha256": "3b8226ba66a3980a2cbd2b639a7394d6b35bdf242b14cff77c77bf194f4afea4"
+        },
+        {
+          "kind": "SECTION",
+          "locator": "TA-12",
+          "sha256": "bbb2931091704fff55d285bdeb885db0293ffc95db531c2fbc0852a1029df78a"
+        },
+        {
+          "kind": "HEADING",
+          "locator": "TA-12",
+          "sha256": "0315505040f915effea298a9311d2fed067ed249662429aaa02590d51e6bb84e"
+        },
+        {
+          "kind": "HEADINGS",
+          "locator": "DOCUMENT",
+          "sha256": "d12853a5f2c752a6bd2257eac4254c7fb8ed6d1dcf2d08172c8b2e992daa416e"
+        }
+      ]
+    },
+    "sha256": "07cddf197581daf6eac6d90ef63eb5ab39706d2dbb6b581409b949822aa263eb",
+    "entries": null
+  }
+}

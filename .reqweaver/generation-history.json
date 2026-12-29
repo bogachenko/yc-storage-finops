@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "runs": [
+    {
+      "generated_at": "2026-12-29T17:30:36.974200495Z",
+      "input_digest": "f00939afbb33ad1cf46e17fa8ae1d91a70085b4ff5e7de95fa1e8f21e8a033ae",
+      "artifact_hashes": {
+        "RequirementsAnalysis.xml": "3bb0f8d0b71425463517db05cee9e74c39fbaabcdc305a1d894a17d2efe6bb26",
+        "provenance.md": "70dd8db2c48fd2c623a5b693405c104545411d0c1265a45fd782935cacde2cf3",
+        "technical-assignment.md": "07cddf197581daf6eac6d90ef63eb5ab39706d2dbb6b581409b949822aa263eb",
+        "traceability.json": "936067af5643e51787bfc3aee6f5876fc4ed3bf3324e7a4f6f70efdf88c8d6de"
+      },
+      "statuses": {
+        "provenance": "GENERATED",
+        "requirements_analysis": "GENERATED",
+        "technical_assignment": "GENERATED",
+        "traceability": "GENERATED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<REQUIREMENTS_ANALYSIS id="RA-YCSTORAGEFINOPS" status="DRAFT">
+  <PROJECT_GOALS>
+    <PROJECT_GOAL id="GOAL-001">Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</PROJECT_GOAL>
+  </PROJECT_GOALS>
+  <ACTORS>
+    <ACTOR id="ACTOR-001">Пользователь библиотеки</ACTOR>
+  </ACTORS>
+  <AAG_SCENARIOS>
+    <USE_CASE id="UC-001">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Анализировать расходы на Yandex Cloud Object Storage.</ACTION>
+      <GOAL>Понимать затраты на использование хранилища.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-002">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Анализировать расходы на Yandex Cloud Cloud Postbox.</ACTION>
+      <GOAL>Понимать затраты на использование Cloud Postbox.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-003">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Анализировать расходы на Yandex Cloud Data Streams.</ACTION>
+      <GOAL>Понимать затраты на использование Data Streams.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-004">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Анализировать расходы на Managed Service for YDB.</ACTION>
+      <GOAL>Понимать затраты на использование управляемых баз YDB.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-005">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Отслеживать количество API-запросов к поддерживаемым сервисам при наличии соответствующих официальных метрик.</ACTION>
+      <GOAL>Понимать объём использования API поддерживаемых сервисов.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+  </AAG_SCENARIOS>
+  <CONSTRAINT id="CONSTRAINT-001">Не изменять состояние облачных ресурсов.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-002">Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</CONSTRAINT>
+</REQUIREMENTS_ANALYSIS>
