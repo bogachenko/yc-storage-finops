@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T19:51:00.850Z",
+  "updated_at": "2026-12-29T19:56:51.264Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -243,6 +243,48 @@
       "question": "Должны ли функции финансовых расчётов иметь возможность работать без сетевых запросов, если все необходимые тарифы, параметры потребления и скидки уже переданы вызывающим кодом? Расчётные функции должны быть детерминированными: одинаковые входные данные дают одинаковый результат.",
       "text": "Да",
       "answered_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ANS-035",
+      "question_id": "Q35",
+      "question": "Должны ли все публичные методы, выполняющие сетевые запросы, принимать context.Context, чтобы вызывающий код мог управлять отменой операций и сроками их выполнения?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-036",
+      "question_id": "Q36",
+      "question": "Должна ли библиотека соблюдать ограничения API посредством управляемого ограничения частоты запросов, без глобального состояния пакета? Предусмотреть возможность передачи общего ограничителя запросов вызывающим кодом для нескольких экземпляров клиента.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-037",
+      "question_id": "Q37",
+      "question": "Должна ли библиотека выполнять ограниченное количество автоматических повторных запросов при временных ошибках с возможностью настройки и отключения повторов вызывающим кодом? Без бесконечных повторов.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-038",
+      "question_id": "Q38",
+      "question": "Должен ли один экземпляр клиента поддерживать безопасные одновременные вызовы из нескольких goroutine? С соблюдением ограничений API и без гонок данных.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-039",
+      "question_id": "Q39",
+      "question": "Оставляем кеширование тарифов, статистики и ответов API полностью вызывающему коду? Не вводить скрытое кеширование и самостоятельное управление актуальностью финансовых данных.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-040",
+      "question_id": "Q40",
+      "question": "Исключаем самостоятельное логирование библиотеки в stdout, stderr и файлы? Возвращаем результаты и ошибки, а вызывающий код самостоятельно решает, что и куда записывать.",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:56:51.264Z"
     }
   ],
   "design_tree": [
@@ -799,6 +841,91 @@
         "REQ-039",
         "REQ-040"
       ]
+    },
+    {
+      "id": "D-036",
+      "parent_id": "D-002",
+      "question_id": "Q35",
+      "title": "Отмена сетевых операций",
+      "status": "RESOLVED",
+      "decision": "Все публичные методы библиотеки, выполняющие сетевые запросы, должны принимать context.Context и учитывать отмену операций и сроки их выполнения, заданные вызывающим кодом.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ],
+      "project_requirement_ids": [
+        "REQ-041"
+      ]
+    },
+    {
+      "id": "D-037",
+      "parent_id": "D-002",
+      "question_id": "Q36",
+      "title": "Ограничение частоты запросов",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна обеспечивать соблюдение ограничений частоты запросов официальных API посредством управляемого ограничителя без глобального состояния пакета. Библиотека должна позволять вызывающему коду передавать общий ограничитель частоты запросов нескольким экземплярам клиента.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ],
+      "project_requirement_ids": [
+        "REQ-042",
+        "REQ-043"
+      ]
+    },
+    {
+      "id": "D-038",
+      "parent_id": "D-002",
+      "question_id": "Q37",
+      "title": "Повторные запросы",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна выполнять ограниченное количество автоматических повторных сетевых запросов при временных ошибках с возможностью настройки и отключения повторов вызывающим кодом.",
+      "evidence_answer_ids": [
+        "ANS-037"
+      ],
+      "project_requirement_ids": [
+        "REQ-044"
+      ]
+    },
+    {
+      "id": "D-039",
+      "parent_id": "D-002",
+      "question_id": "Q38",
+      "title": "Конкурентное использование клиента",
+      "status": "RESOLVED",
+      "decision": "Один экземпляр клиента библиотеки должен поддерживать безопасные одновременные вызовы из нескольких goroutine без гонок данных с соблюдением ограничений API.",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ],
+      "project_requirement_ids": [
+        "REQ-045"
+      ]
+    },
+    {
+      "id": "D-040",
+      "parent_id": "D-002",
+      "question_id": "Q39",
+      "title": "Кеширование у вызывающего кода",
+      "status": "RESOLVED",
+      "decision": "Библиотека не должна самостоятельно кешировать тарифы, статистику и ответы API; кеширование и управление актуальностью сохранённых данных остаются ответственностью вызывающего кода.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ],
+      "project_requirement_ids": [
+        "REQ-046"
+      ]
+    },
+    {
+      "id": "D-041",
+      "parent_id": "D-002",
+      "question_id": "Q40",
+      "title": "Отсутствие самостоятельного логирования",
+      "status": "RESOLVED",
+      "decision": "Библиотека не должна самостоятельно записывать журналы в stdout, stderr или файлы; результаты и ошибки возвращаются вызывающему коду, который отвечает за логирование.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ],
+      "project_requirement_ids": [
+        "REQ-047"
+      ]
     }
   ],
   "rounds": [
@@ -969,6 +1096,28 @@
         "ANS-034"
       ],
       "completed_at": "2026-12-29T19:51:00.850Z"
+    },
+    {
+      "id": "ROUND-007",
+      "title": "Управление сетевыми операциями",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q35",
+        "Q36",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q40"
+      ],
+      "answer_ids": [
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040"
+      ],
+      "completed_at": "2026-12-29T19:56:51.264Z"
     }
   ],
   "frontier": [],
@@ -1411,6 +1560,83 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-034"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-041",
+      "title": "Контекст сетевых операций",
+      "text": "Все публичные методы библиотеки, выполняющие сетевые запросы, должны принимать context.Context и учитывать отмену операций и сроки их выполнения, заданные вызывающим кодом.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-042",
+      "title": "Соблюдение ограничений частоты API",
+      "text": "Библиотека должна обеспечивать соблюдение ограничений частоты запросов официальных API посредством управляемого ограничителя без глобального состояния пакета.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-043",
+      "title": "Общий ограничитель запросов",
+      "text": "Библиотека должна позволять вызывающему коду передавать общий ограничитель частоты запросов нескольким экземплярам клиента.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-044",
+      "title": "Ограниченные повторы запросов",
+      "text": "Библиотека должна выполнять ограниченное количество автоматических повторных сетевых запросов при временных ошибках с возможностью настройки и отключения повторов вызывающим кодом.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-037"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-045",
+      "title": "Безопасные конкурентные вызовы",
+      "text": "Один экземпляр клиента библиотеки должен поддерживать безопасные одновременные вызовы из нескольких goroutine без гонок данных с соблюдением ограничений API.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-046",
+      "title": "Отсутствие внутреннего кеширования финансовых данных",
+      "text": "Библиотека не должна самостоятельно кешировать тарифы, статистику и ответы API; кеширование и управление актуальностью сохранённых данных остаются ответственностью вызывающего кода.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-047",
+      "title": "Логирование у вызывающего кода",
+      "text": "Библиотека не должна самостоятельно записывать журналы в stdout, stderr или файлы; результаты и ошибки возвращаются вызывающему коду, который отвечает за логирование.",
+      "created_at": "2026-12-29T19:56:51.264Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-040"
       ],
       "status": "ACTIVE"
     }
@@ -1937,6 +2163,97 @@
       "evidence_answer_ids": [
         "ANS-034"
       ]
+    },
+    {
+      "id": "TL-041",
+      "from_id": "REQ-041",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-042",
+      "from_id": "REQ-042",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-043",
+      "from_id": "REQ-043",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-044",
+      "from_id": "REQ-044",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-045",
+      "from_id": "REQ-045",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-046",
+      "from_id": "REQ-046",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-047",
+      "from_id": "REQ-047",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2 (ограничения выполнения функций библиотеки).",
+      "at": "2026-12-29T19:56:51.264Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
     }
   ],
   "grace_model": {
@@ -2031,7 +2348,14 @@
           "REQ-034",
           "REQ-035",
           "REQ-036",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -2048,7 +2372,13 @@
           "ANS-029",
           "ANS-030",
           "ANS-031",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -2250,6 +2580,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -2280,7 +2680,14 @@
           "REQ-034",
           "REQ-035",
           "REQ-036",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -2297,7 +2704,13 @@
           "ANS-029",
           "ANS-030",
           "ANS-031",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -2499,6 +2912,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -2529,7 +3012,14 @@
           "REQ-034",
           "REQ-035",
           "REQ-036",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -2546,7 +3036,13 @@
           "ANS-029",
           "ANS-030",
           "ANS-031",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -2748,6 +3244,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -2778,7 +3344,14 @@
           "REQ-034",
           "REQ-035",
           "REQ-036",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-004",
@@ -2795,7 +3368,13 @@
           "ANS-029",
           "ANS-030",
           "ANS-031",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -2997,6 +3576,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -3025,7 +3674,14 @@
           "REQ-031",
           "REQ-032",
           "REQ-033",
-          "REQ-036"
+          "REQ-036",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-002",
@@ -3039,7 +3695,13 @@
           "ANS-026",
           "ANS-027",
           "ANS-028",
-          "ANS-031"
+          "ANS-031",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -3221,6 +3883,76 @@
             "evidence_answer_ids": [
               "ANS-031"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -3250,7 +3982,14 @@
           "REQ-033",
           "REQ-034",
           "REQ-035",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-006",
@@ -3266,7 +4005,13 @@
           "ANS-028",
           "ANS-029",
           "ANS-030",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -3458,6 +4203,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -3487,7 +4302,14 @@
           "REQ-033",
           "REQ-034",
           "REQ-035",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-007",
@@ -3503,7 +4325,13 @@
           "ANS-028",
           "ANS-029",
           "ANS-030",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -3695,6 +4523,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -3724,7 +4622,14 @@
           "REQ-033",
           "REQ-034",
           "REQ-035",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-008",
@@ -3740,7 +4645,13 @@
           "ANS-028",
           "ANS-029",
           "ANS-030",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -3932,6 +4843,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -3963,7 +4944,14 @@
           "REQ-034",
           "REQ-035",
           "REQ-036",
-          "REQ-038"
+          "REQ-038",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-010",
@@ -3981,7 +4969,13 @@
           "ANS-029",
           "ANS-030",
           "ANS-031",
-          "ANS-033"
+          "ANS-033",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -4193,6 +5187,76 @@
             "evidence_answer_ids": [
               "ANS-033"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -4223,7 +5287,14 @@
           "REQ-033",
           "REQ-034",
           "REQ-035",
-          "REQ-036"
+          "REQ-036",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-011",
@@ -4240,7 +5311,13 @@
           "ANS-028",
           "ANS-029",
           "ANS-030",
-          "ANS-031"
+          "ANS-031",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -4442,6 +5519,76 @@
             "evidence_answer_ids": [
               "ANS-031"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -4472,7 +5619,14 @@
           "REQ-033",
           "REQ-036",
           "REQ-039",
-          "REQ-040"
+          "REQ-040",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-013",
@@ -4488,7 +5642,13 @@
           "ANS-027",
           "ANS-028",
           "ANS-031",
-          "ANS-034"
+          "ANS-034",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -4690,6 +5850,76 @@
             "evidence_answer_ids": [
               "ANS-034"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -4725,7 +5955,14 @@
           "REQ-036",
           "REQ-037",
           "REQ-039",
-          "REQ-040"
+          "REQ-040",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-019",
@@ -4746,7 +5983,13 @@
           "ANS-030",
           "ANS-031",
           "ANS-032",
-          "ANS-034"
+          "ANS-034",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -4978,6 +6221,76 @@
             "evidence_answer_ids": [
               "ANS-034"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
+            ]
           }
         ]
       },
@@ -5015,7 +6328,14 @@
           "REQ-036",
           "REQ-037",
           "REQ-039",
-          "REQ-040"
+          "REQ-040",
+          "REQ-041",
+          "REQ-042",
+          "REQ-043",
+          "REQ-044",
+          "REQ-045",
+          "REQ-046",
+          "REQ-047"
         ],
         "evidence_answer_ids": [
           "ANS-020",
@@ -5040,7 +6360,13 @@
           "ANS-030",
           "ANS-031",
           "ANS-032",
-          "ANS-034"
+          "ANS-034",
+          "ANS-035",
+          "ANS-036",
+          "ANS-037",
+          "ANS-038",
+          "ANS-039",
+          "ANS-040"
         ],
         "links": [
           {
@@ -5291,6 +6617,76 @@
             ],
             "evidence_answer_ids": [
               "ANS-034"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-028",
+            "project_requirement_ids": [
+              "REQ-041"
+            ],
+            "evidence_answer_ids": [
+              "ANS-035"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-029",
+            "project_requirement_ids": [
+              "REQ-042"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-030",
+            "project_requirement_ids": [
+              "REQ-043"
+            ],
+            "evidence_answer_ids": [
+              "ANS-036"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-031",
+            "project_requirement_ids": [
+              "REQ-044"
+            ],
+            "evidence_answer_ids": [
+              "ANS-037"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-032",
+            "project_requirement_ids": [
+              "REQ-045"
+            ],
+            "evidence_answer_ids": [
+              "ANS-038"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-033",
+            "project_requirement_ids": [
+              "REQ-046"
+            ],
+            "evidence_answer_ids": [
+              "ANS-039"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-034",
+            "project_requirement_ids": [
+              "REQ-047"
+            ],
+            "evidence_answer_ids": [
+              "ANS-040"
             ]
           }
         ]
@@ -5565,6 +6961,76 @@
         ],
         "evidence_answer_ids": [
           "ANS-034"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-028",
+        "text": "Все публичные методы библиотеки, выполняющие сетевые запросы, должны принимать context.Context и учитывать отмену операций и сроки их выполнения, заданные вызывающим кодом.",
+        "project_requirement_ids": [
+          "REQ-041"
+        ],
+        "evidence_answer_ids": [
+          "ANS-035"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-029",
+        "text": "Библиотека должна обеспечивать соблюдение ограничений частоты запросов официальных API посредством управляемого ограничителя без глобального состояния пакета.",
+        "project_requirement_ids": [
+          "REQ-042"
+        ],
+        "evidence_answer_ids": [
+          "ANS-036"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-030",
+        "text": "Библиотека должна позволять вызывающему коду передавать общий ограничитель частоты запросов нескольким экземплярам клиента.",
+        "project_requirement_ids": [
+          "REQ-043"
+        ],
+        "evidence_answer_ids": [
+          "ANS-036"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-031",
+        "text": "Библиотека должна выполнять ограниченное количество автоматических повторных сетевых запросов при временных ошибках с возможностью настройки и отключения повторов вызывающим кодом.",
+        "project_requirement_ids": [
+          "REQ-044"
+        ],
+        "evidence_answer_ids": [
+          "ANS-037"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-032",
+        "text": "Один экземпляр клиента библиотеки должен поддерживать безопасные одновременные вызовы из нескольких goroutine без гонок данных с соблюдением ограничений API.",
+        "project_requirement_ids": [
+          "REQ-045"
+        ],
+        "evidence_answer_ids": [
+          "ANS-038"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-033",
+        "text": "Библиотека не должна самостоятельно кешировать тарифы, статистику и ответы API; кеширование и управление актуальностью сохранённых данных остаются ответственностью вызывающего кода.",
+        "project_requirement_ids": [
+          "REQ-046"
+        ],
+        "evidence_answer_ids": [
+          "ANS-039"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-034",
+        "text": "Библиотека не должна самостоятельно записывать журналы в stdout, stderr или файлы; результаты и ошибки возвращаются вызывающему коду, который отвечает за логирование.",
+        "project_requirement_ids": [
+          "REQ-047"
+        ],
+        "evidence_answer_ids": [
+          "ANS-040"
         ]
       }
     ]
