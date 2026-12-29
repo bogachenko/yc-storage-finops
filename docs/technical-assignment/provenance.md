@@ -38,6 +38,7 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
 - Раздел ТЗ: Структура АС в целом; связь PROPOSED.
 - Нормативное положение: S01 §4.6.1 — Требования к структуре АС в целом; применимость положения оценивается отдельно.
 - Статус сопоставления: GRACE_XML_PENDING.
@@ -126,6 +127,7 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
 - Раздел ТЗ: Назначение АС; область применения; связь PROPOSED.
 - Нормативное положение: S01 §4.4.2 — Назначение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: PARTIAL.
@@ -227,6 +229,7 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
 - Раздел ТЗ: S01 §4.6.3.4 — Программное обеспечение; taxonomy support-software; связь PROPOSED.
 - Нормативное положение: S01 §4.6.3.4 — Программное обеспечение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: SEPARATE_GRACE_ARTIFACT.
@@ -254,6 +257,7 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
 - Раздел ТЗ: S01 §4.6.3.2 — Информационное обеспечение; taxonomy support-information; связь PROPOSED.
 - Нормативное положение: S01 §4.6.3.2 — Информационное обеспечение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: PARTIAL.
@@ -271,4 +275,25 @@
   - Нормативное требование S01-NS-4-6-3-2-A-A07-02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
   - Нормативное требование S01-NS-4-6-3-2-A-A07-03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
   - Нормативное требование S01-NS-4-6-3-2-A-A07-04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-013 — Чтение облачной истории
+
+Библиотека должна получать расходы и метрики потребления за указанный вызывающим кодом период в пределах истории, доступной через официальные API Yandex Cloud, без накопления собственной истории.
+
+- Пункты ТЗ: 4.2.5.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q10: Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета?
+- Ответ ANS-010: да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q9: Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API?
+- Ответ ANS-009: это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял? ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 

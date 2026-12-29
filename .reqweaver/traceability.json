@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-29T17:37:41.110574479Z",
+  "generated_at": "2026-12-29T17:41:58.132058929Z",
   "nodes": [
     {
       "id": "ACTOR-001",
@@ -116,6 +116,14 @@
       "grace_type": "USE_CASE"
     },
     {
+      "id": "UC-009",
+      "type": "GRACE_ELEMENT",
+      "label": "UC-009",
+      "text": "Получать расходы и метрики потребления за указанный период непосредственно из официальных облачных API. — Понимать расходы и потребление за выбранный период без накопления истории внутри пакета.",
+      "uri": "RequirementsAnalysis.xml#UC-009",
+      "grace_type": "USE_CASE"
+    },
+    {
       "id": "ANS-001",
       "type": "INTERVIEW_ANSWER",
       "label": "ANS-001",
@@ -188,10 +196,25 @@
       "question_id": "Q9"
     },
     {
+      "id": "ANS-010",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-010",
+      "text": "да",
+      "session_id": "storage-finops-001",
+      "question_id": "Q10"
+    },
+    {
       "id": "QUESTION:storage-finops-001:Q1",
       "type": "INTERVIEW_QUESTION",
       "label": "Q1",
       "text": "Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q10",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q10",
+      "text": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета?",
       "session_id": "storage-finops-001"
     },
     {
@@ -811,6 +834,15 @@
       "type": "PROJECT_REQUIREMENT",
       "label": "Отсутствие собственной БД и накопления истории",
       "text": "Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "session_id": "storage-finops-001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-013",
+      "type": "PROJECT_REQUIREMENT",
+      "label": "Чтение облачной истории",
+      "text": "Библиотека должна получать расходы и метрики потребления за указанный вызывающим кодом период в пределах истории, доступной через официальные API Yandex Cloud, без накопления собственной истории.",
       "uri": ".reqweaver/interviews/storage-finops-001.json",
       "session_id": "storage-finops-001",
       "status": "ACTIVE"
@@ -1462,6 +1494,13 @@
       "origin": "INTERVIEW_SESSION"
     },
     {
+      "id": "EDGE:ANSWER-QUESTION:ANS-010",
+      "from_id": "ANS-010",
+      "to_id": "QUESTION:storage-finops-001:Q10",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
       "id": "EDGE:GRACE:UC-001:ACTOR:ACTOR-001",
       "from_id": "UC-001",
       "to_id": "ACTOR-001",
@@ -2053,6 +2092,80 @@
       ]
     },
     {
+      "id": "EDGE:GRACE:UC-009:ACTOR:ACTOR-001",
+      "from_id": "UC-009",
+      "to_id": "ACTOR-001",
+      "relation": "ACTOR",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-001",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-001",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-002",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-002",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-003",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-003",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONSTRAINED_BY:CONSTRAINT-004",
+      "from_id": "UC-009",
+      "to_id": "CONSTRAINT-004",
+      "relation": "CONSTRAINED_BY",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:GRACE:UC-009:CONTRIBUTES_TO:GOAL-001",
+      "from_id": "UC-009",
+      "to_id": "GOAL-001",
+      "relation": "CONTRIBUTES_TO",
+      "status": "CONFIRMED",
+      "origin": "GRACE_MODEL",
+      "rationale": "Declared explicitly in the typed GRACE model.",
+      "evidence_answer_ids": [
+        "ANS-010"
+      ]
+    },
+    {
       "id": "EDGE:REQUIREMENT-ANSWER:REQ-001:ANS-001",
       "from_id": "REQ-001",
       "to_id": "ANS-001",
@@ -2173,6 +2286,26 @@
       ]
     },
     {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-013:ANS-009",
+      "from_id": "REQ-013",
+      "to_id": "ANS-009",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "EDGE:REQUIREMENT-ANSWER:REQ-013:ANS-010",
+      "from_id": "REQ-013",
+      "to_id": "ANS-010",
+      "relation": "SUPPORTED_BY",
+      "origin": "INTERVIEW_SESSION",
+      "evidence_answer_ids": [
+        "ANS-010"
+      ]
+    },
+    {
       "id": "EDGE:SECTION-CLAUSE:TZSEC-S01-CL-4-4-1:S01-CL-4-4-1",
       "from_id": "TZSEC-S01-CL-4-4-1",
       "to_id": "CLAUSE:S01-CL-4-4-1",
@@ -2278,6 +2411,13 @@
       "origin": "INTERVIEW_SESSION"
     },
     {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-010",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-010",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
       "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-001",
       "from_id": "storage-finops-001",
       "to_id": "REQ-001",
@@ -2358,6 +2498,13 @@
       "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-012",
       "from_id": "storage-finops-001",
       "to_id": "REQ-012",
+      "relation": "CONTAINS_REQUIREMENT",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-REQUIREMENT:storage-finops-001:REQ-013",
+      "from_id": "storage-finops-001",
+      "to_id": "REQ-013",
       "relation": "CONTAINS_REQUIREMENT",
       "origin": "INTERVIEW_SESSION"
     },
@@ -2650,7 +2797,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -2814,6 +2962,21 @@
       ]
     },
     {
+      "id": "GEN-REP-REQ-002-UC-009",
+      "from_id": "REQ-002",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
       "id": "GEN-REP-REQ-003-ACTOR-001",
       "from_id": "REQ-003",
       "to_id": "ACTOR-001",
@@ -2829,7 +2992,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -2877,7 +3041,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -2925,7 +3090,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3089,6 +3255,21 @@
       ]
     },
     {
+      "id": "GEN-REP-REQ-006-UC-009",
+      "from_id": "REQ-006",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
       "id": "GEN-REP-REQ-007-ACTOR-001",
       "from_id": "REQ-007",
       "to_id": "ACTOR-001",
@@ -3104,7 +3285,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3137,7 +3319,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3171,7 +3354,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3205,7 +3389,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3239,7 +3424,8 @@
         "ANS-006",
         "ANS-007",
         "ANS-008",
-        "ANS-009"
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3374,6 +3560,21 @@
       ]
     },
     {
+      "id": "GEN-REP-REQ-011-UC-009",
+      "from_id": "REQ-011",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
       "id": "GEN-REP-REQ-012-CONSTRAINT-004",
       "from_id": "REQ-012",
       "to_id": "CONSTRAINT-004",
@@ -3502,6 +3703,56 @@
         "ANS-005",
         "ANS-008",
         "ANS-009"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-009",
+      "from_id": "REQ-012",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-013-ACTOR-001",
+      "from_id": "REQ-013",
+      "to_id": "ACTOR-001",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-013-UC-009",
+      "from_id": "REQ-013",
+      "to_id": "UC-009",
+      "relation": "REPRESENTED_BY",
+      "status": "CONFIRMED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-005",
+        "ANS-009",
+        "ANS-010"
       ]
     },
     {
@@ -3647,6 +3898,19 @@
       "evidence_answer_ids": [
         "ANS-009"
       ]
+    },
+    {
+      "id": "TL-013",
+      "from_id": "REQ-013",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "relation": "DOCUMENTED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Основное размещение функции чтения данных за период в TA-04.2.",
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-010"
+      ]
     }
   ],
   "document_evidence": {
@@ -3726,7 +3990,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "29ec5626ea0ffe4b2ad68bf69b32b17f5917ae09076dd4abf76fdf73a811b530"
+          "sha256": "e6ecba3590f321b83c41b1c0c48df03bcd82fd989589bc7785a9edb12bc0e2c4"
         },
         {
           "kind": "HEADING",
@@ -4110,7 +4374,7 @@
         }
       ]
     },
-    "sha256": "6869fb67c62cb363c693bdeffbf2aa85a7d9b8d5ec4b6e5729cef33d7b783b1b",
+    "sha256": "9b452816ccd60c00266aadd45eb3af65f1184c853b23322317d797a7310f5827",
     "entries": null
   }
 }

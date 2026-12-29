@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T17:37:28.575000114Z",
+  "updated_at": "2026-12-29T17:41:40.326000126Z",
   "applicability_snapshot": {
     "schema_version": "1.0",
     "project_id": "yc-storage-finops",
@@ -5485,6 +5485,18 @@
       "created_at": "2026-12-29T13:32:01.237Z"
     },
     {
+      "requirement_status": "ACTIVE",
+      "id": "REQ-013",
+      "kind": "PROJECT_REQUIREMENT",
+      "label": "Чтение облачной истории",
+      "text": "Библиотека должна получать расходы и метрики потребления за указанный вызывающим кодом период в пределах истории, доступной через официальные API Yandex Cloud, без накопления собственной истории.",
+      "uri": ".reqweaver/interviews/storage-finops-001.json",
+      "observed_at": "0001-01-01T00:00:00Z",
+      "details": "Grilling session storage-finops-001; source answer IDs: ANS-010, ANS-009; original created_at: 2026-12-29T17:41:40Z",
+      "created_by": "Grilling",
+      "created_at": "2026-12-29T13:32:01.237Z"
+    },
+    {
       "id": "TZSEC-S01-CL-1",
       "kind": "DOCUMENT_SECTION",
       "label": "Профиль применимости и введение ТЗ",
@@ -6326,6 +6338,18 @@
       "observed_at": "0001-01-01T00:00:00Z",
       "created_by": "ReqWeaver/grilling-sync",
       "created_at": "2026-12-29T13:32:01.237Z"
+    },
+    {
+      "id": "UC-009",
+      "kind": "GRACE_ARTIFACT",
+      "label": "UC-009",
+      "text": "Получать расходы и метрики потребления за указанный период непосредственно из официальных облачных API. — Понимать расходы и потребление за выбранный период без накопления истории внутри пакета.",
+      "grace_family": "REQUIREMENTS_ANALYSIS",
+      "grace_type": "USE_CASE",
+      "uri": "RequirementsAnalysis.xml#UC-009",
+      "observed_at": "0001-01-01T00:00:00Z",
+      "created_by": "ReqWeaver/grilling-sync",
+      "created_at": "2026-12-29T13:32:01.237Z"
     }
   ],
   "links": [
@@ -6376,19 +6400,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000009Z",
+      "proposed_at": "2026-12-29T17:41:40.326000009Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500001Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600001Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000009Z",
+          "at": "2026-12-29T17:41:40.326000009Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6430,6 +6459,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -6438,7 +6472,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500001Z",
+          "at": "2026-12-29T17:41:40.32600001Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6469,16 +6503,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000001Z",
+      "proposed_at": "2026-12-29T17:41:40.326000001Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000002Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000002Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000001Z",
+          "at": "2026-12-29T17:41:40.326000001Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6503,7 +6537,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000002Z",
+          "at": "2026-12-29T17:41:40.326000002Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6539,16 +6573,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000027Z",
+      "proposed_at": "2026-12-29T17:41:40.326000029Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000028Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600003Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000027Z",
+          "at": "2026-12-29T17:41:40.326000029Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6578,7 +6612,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000028Z",
+          "at": "2026-12-29T17:41:40.32600003Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6599,16 +6633,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000107Z",
+      "proposed_at": "2026-12-29T17:41:40.326000119Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000108Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600012Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000107Z",
+          "at": "2026-12-29T17:41:40.326000119Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6623,7 +6657,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000108Z",
+          "at": "2026-12-29T17:41:40.32600012Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6659,16 +6693,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000029Z",
+      "proposed_at": "2026-12-29T17:41:40.326000031Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500003Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000032Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000029Z",
+          "at": "2026-12-29T17:41:40.326000031Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6698,7 +6732,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500003Z",
+          "at": "2026-12-29T17:41:40.326000032Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6734,16 +6768,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000039Z",
+      "proposed_at": "2026-12-29T17:41:40.326000041Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500004Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000042Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000039Z",
+          "at": "2026-12-29T17:41:40.326000041Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6773,7 +6807,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500004Z",
+          "at": "2026-12-29T17:41:40.326000042Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6809,16 +6843,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000049Z",
+      "proposed_at": "2026-12-29T17:41:40.326000051Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500005Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000052Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000049Z",
+          "at": "2026-12-29T17:41:40.326000051Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6848,7 +6882,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500005Z",
+          "at": "2026-12-29T17:41:40.326000052Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6884,16 +6918,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000059Z",
+      "proposed_at": "2026-12-29T17:41:40.326000061Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500006Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000062Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000059Z",
+          "at": "2026-12-29T17:41:40.326000061Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6923,7 +6957,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500006Z",
+          "at": "2026-12-29T17:41:40.326000062Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -6954,16 +6988,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000067Z",
+      "proposed_at": "2026-12-29T17:41:40.326000069Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000068Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600007Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000067Z",
+          "at": "2026-12-29T17:41:40.326000069Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -6988,7 +7022,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000068Z",
+          "at": "2026-12-29T17:41:40.32600007Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7024,16 +7058,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000079Z",
+      "proposed_at": "2026-12-29T17:41:40.326000081Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500008Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000082Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000079Z",
+          "at": "2026-12-29T17:41:40.326000081Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7063,7 +7097,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500008Z",
+          "at": "2026-12-29T17:41:40.326000082Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7099,16 +7133,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000089Z",
+      "proposed_at": "2026-12-29T17:41:40.326000091Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500009Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000092Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000089Z",
+          "at": "2026-12-29T17:41:40.326000091Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7138,7 +7172,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500009Z",
+          "at": "2026-12-29T17:41:40.326000092Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7174,16 +7208,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000099Z",
+      "proposed_at": "2026-12-29T17:41:40.326000101Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.5750001Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000102Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000099Z",
+          "at": "2026-12-29T17:41:40.326000101Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7213,7 +7247,82 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.5750001Z",
+          "at": "2026-12-29T17:41:40.326000102Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-002-UC-009",
+      "from_id": "REQ-002",
+      "relation": "REPRESENTED_BY",
+      "to_id": "UC-009",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-002",
+          "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000111Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.326000112Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000111Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-002",
+              "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000112Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7266,19 +7375,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000011Z",
+      "proposed_at": "2026-12-29T17:41:40.326000011Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000012Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000012Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000011Z",
+          "at": "2026-12-29T17:41:40.326000011Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7320,6 +7434,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -7328,7 +7447,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000012Z",
+          "at": "2026-12-29T17:41:40.326000012Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7359,16 +7478,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000003Z",
+      "proposed_at": "2026-12-29T17:41:40.326000003Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000004Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000004Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000003Z",
+          "at": "2026-12-29T17:41:40.326000003Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7393,7 +7512,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000004Z",
+          "at": "2026-12-29T17:41:40.326000004Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7429,16 +7548,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000037Z",
+      "proposed_at": "2026-12-29T17:41:40.326000039Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000038Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600004Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000037Z",
+          "at": "2026-12-29T17:41:40.326000039Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7468,7 +7587,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000038Z",
+          "at": "2026-12-29T17:41:40.32600004Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7521,19 +7640,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000013Z",
+      "proposed_at": "2026-12-29T17:41:40.326000013Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000014Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000014Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000013Z",
+          "at": "2026-12-29T17:41:40.326000013Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7575,6 +7699,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -7583,7 +7712,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000014Z",
+          "at": "2026-12-29T17:41:40.326000014Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7614,16 +7743,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000005Z",
+      "proposed_at": "2026-12-29T17:41:40.326000005Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000006Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000006Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000005Z",
+          "at": "2026-12-29T17:41:40.326000005Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7648,7 +7777,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000006Z",
+          "at": "2026-12-29T17:41:40.326000006Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7684,16 +7813,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000047Z",
+      "proposed_at": "2026-12-29T17:41:40.326000049Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000048Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600005Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000047Z",
+          "at": "2026-12-29T17:41:40.326000049Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7723,7 +7852,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000048Z",
+          "at": "2026-12-29T17:41:40.32600005Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7776,19 +7905,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000015Z",
+      "proposed_at": "2026-12-29T17:41:40.326000015Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000016Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000016Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000015Z",
+          "at": "2026-12-29T17:41:40.326000015Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7830,6 +7964,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -7838,7 +7977,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000016Z",
+          "at": "2026-12-29T17:41:40.326000016Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7869,16 +8008,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000007Z",
+      "proposed_at": "2026-12-29T17:41:40.326000007Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000008Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000008Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000007Z",
+          "at": "2026-12-29T17:41:40.326000007Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7903,7 +8042,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000008Z",
+          "at": "2026-12-29T17:41:40.326000008Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7939,16 +8078,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000057Z",
+      "proposed_at": "2026-12-29T17:41:40.326000059Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000058Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600006Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000057Z",
+          "at": "2026-12-29T17:41:40.326000059Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -7978,7 +8117,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000058Z",
+          "at": "2026-12-29T17:41:40.32600006Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -7999,16 +8138,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000109Z",
+      "proposed_at": "2026-12-29T17:41:40.326000121Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500011Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000122Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000109Z",
+          "at": "2026-12-29T17:41:40.326000121Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8023,7 +8162,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500011Z",
+          "at": "2026-12-29T17:41:40.326000122Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8059,16 +8198,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000031Z",
+      "proposed_at": "2026-12-29T17:41:40.326000033Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000032Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000034Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000031Z",
+          "at": "2026-12-29T17:41:40.326000033Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8098,7 +8237,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000032Z",
+          "at": "2026-12-29T17:41:40.326000034Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8134,16 +8273,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000041Z",
+      "proposed_at": "2026-12-29T17:41:40.326000043Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000042Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000044Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000041Z",
+          "at": "2026-12-29T17:41:40.326000043Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8173,7 +8312,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000042Z",
+          "at": "2026-12-29T17:41:40.326000044Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8209,16 +8348,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000051Z",
+      "proposed_at": "2026-12-29T17:41:40.326000053Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000052Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000054Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000051Z",
+          "at": "2026-12-29T17:41:40.326000053Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8248,7 +8387,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000052Z",
+          "at": "2026-12-29T17:41:40.326000054Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8284,16 +8423,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000061Z",
+      "proposed_at": "2026-12-29T17:41:40.326000063Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000062Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000064Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000061Z",
+          "at": "2026-12-29T17:41:40.326000063Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8323,7 +8462,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000062Z",
+          "at": "2026-12-29T17:41:40.326000064Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8354,16 +8493,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000069Z",
+      "proposed_at": "2026-12-29T17:41:40.326000071Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500007Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000072Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000069Z",
+          "at": "2026-12-29T17:41:40.326000071Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8388,7 +8527,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500007Z",
+          "at": "2026-12-29T17:41:40.326000072Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8424,16 +8563,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000081Z",
+      "proposed_at": "2026-12-29T17:41:40.326000083Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000082Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000084Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000081Z",
+          "at": "2026-12-29T17:41:40.326000083Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8463,7 +8602,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000082Z",
+          "at": "2026-12-29T17:41:40.326000084Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8499,16 +8638,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000091Z",
+      "proposed_at": "2026-12-29T17:41:40.326000093Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000092Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000094Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000091Z",
+          "at": "2026-12-29T17:41:40.326000093Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8538,7 +8677,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000092Z",
+          "at": "2026-12-29T17:41:40.326000094Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8574,16 +8713,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000101Z",
+      "proposed_at": "2026-12-29T17:41:40.326000103Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000102Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000104Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000101Z",
+          "at": "2026-12-29T17:41:40.326000103Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8613,7 +8752,82 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000102Z",
+          "at": "2026-12-29T17:41:40.326000104Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-006-UC-009",
+      "from_id": "REQ-006",
+      "relation": "REPRESENTED_BY",
+      "to_id": "UC-009",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-002",
+          "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000113Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.326000114Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000113Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-002",
+              "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000114Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8666,19 +8880,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000017Z",
+      "proposed_at": "2026-12-29T17:41:40.326000017Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000018Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000018Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000017Z",
+          "at": "2026-12-29T17:41:40.326000017Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8720,6 +8939,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -8728,7 +8952,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000018Z",
+          "at": "2026-12-29T17:41:40.326000018Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8759,16 +8983,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000071Z",
+      "proposed_at": "2026-12-29T17:41:40.326000073Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000072Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000074Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000071Z",
+          "at": "2026-12-29T17:41:40.326000073Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8793,7 +9017,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000072Z",
+          "at": "2026-12-29T17:41:40.326000074Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8846,19 +9070,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000019Z",
+      "proposed_at": "2026-12-29T17:41:40.326000019Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.57500002Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600002Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000019Z",
+          "at": "2026-12-29T17:41:40.326000019Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8900,6 +9129,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -8908,7 +9142,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.57500002Z",
+          "at": "2026-12-29T17:41:40.32600002Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -8944,16 +9178,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000077Z",
+      "proposed_at": "2026-12-29T17:41:40.326000079Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000078Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600008Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000077Z",
+          "at": "2026-12-29T17:41:40.326000079Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -8983,7 +9217,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000078Z",
+          "at": "2026-12-29T17:41:40.32600008Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9036,19 +9270,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000021Z",
+      "proposed_at": "2026-12-29T17:41:40.326000021Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000022Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000022Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000021Z",
+          "at": "2026-12-29T17:41:40.326000021Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9090,6 +9329,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -9098,7 +9342,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000022Z",
+          "at": "2026-12-29T17:41:40.326000022Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9134,16 +9378,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000087Z",
+      "proposed_at": "2026-12-29T17:41:40.326000089Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000088Z",
+      "confirmed_at": "2026-12-29T17:41:40.32600009Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000087Z",
+          "at": "2026-12-29T17:41:40.326000089Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9173,7 +9417,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000088Z",
+          "at": "2026-12-29T17:41:40.32600009Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9226,19 +9470,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000023Z",
+      "proposed_at": "2026-12-29T17:41:40.326000023Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000024Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000024Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000023Z",
+          "at": "2026-12-29T17:41:40.326000023Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9280,6 +9529,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -9288,7 +9542,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000024Z",
+          "at": "2026-12-29T17:41:40.326000024Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9324,16 +9578,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000097Z",
+      "proposed_at": "2026-12-29T17:41:40.326000099Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000098Z",
+      "confirmed_at": "2026-12-29T17:41:40.3260001Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000097Z",
+          "at": "2026-12-29T17:41:40.326000099Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9363,7 +9617,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000098Z",
+          "at": "2026-12-29T17:41:40.3260001Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9416,19 +9670,24 @@
           "type": "INTERVIEW_ANSWER",
           "id": "ANS-009",
           "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000025Z",
+      "proposed_at": "2026-12-29T17:41:40.326000025Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000026Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000026Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000025Z",
+          "at": "2026-12-29T17:41:40.326000025Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9470,6 +9729,11 @@
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",
               "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
             }
           ]
         },
@@ -9478,7 +9742,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000026Z",
+          "at": "2026-12-29T17:41:40.326000026Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9499,16 +9763,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000111Z",
+      "proposed_at": "2026-12-29T17:41:40.326000123Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000112Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000124Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000111Z",
+          "at": "2026-12-29T17:41:40.326000123Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9523,7 +9787,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000112Z",
+          "at": "2026-12-29T17:41:40.326000124Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9559,16 +9823,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000033Z",
+      "proposed_at": "2026-12-29T17:41:40.326000035Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000034Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000036Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000033Z",
+          "at": "2026-12-29T17:41:40.326000035Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9598,7 +9862,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000034Z",
+          "at": "2026-12-29T17:41:40.326000036Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9634,16 +9898,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000043Z",
+      "proposed_at": "2026-12-29T17:41:40.326000045Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000044Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000046Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000043Z",
+          "at": "2026-12-29T17:41:40.326000045Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9673,7 +9937,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000044Z",
+          "at": "2026-12-29T17:41:40.326000046Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9709,16 +9973,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000053Z",
+      "proposed_at": "2026-12-29T17:41:40.326000055Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000054Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000056Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000053Z",
+          "at": "2026-12-29T17:41:40.326000055Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9748,7 +10012,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000054Z",
+          "at": "2026-12-29T17:41:40.326000056Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9784,16 +10048,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000063Z",
+      "proposed_at": "2026-12-29T17:41:40.326000065Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000064Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000066Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000063Z",
+          "at": "2026-12-29T17:41:40.326000065Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9823,7 +10087,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000064Z",
+          "at": "2026-12-29T17:41:40.326000066Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9854,16 +10118,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000073Z",
+      "proposed_at": "2026-12-29T17:41:40.326000075Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000074Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000076Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000073Z",
+          "at": "2026-12-29T17:41:40.326000075Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9888,7 +10152,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000074Z",
+          "at": "2026-12-29T17:41:40.326000076Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9924,16 +10188,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000083Z",
+      "proposed_at": "2026-12-29T17:41:40.326000085Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000084Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000086Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000083Z",
+          "at": "2026-12-29T17:41:40.326000085Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -9963,7 +10227,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000084Z",
+          "at": "2026-12-29T17:41:40.326000086Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -9999,16 +10263,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000093Z",
+      "proposed_at": "2026-12-29T17:41:40.326000095Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000094Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000096Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000093Z",
+          "at": "2026-12-29T17:41:40.326000095Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10038,7 +10302,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000094Z",
+          "at": "2026-12-29T17:41:40.326000096Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10074,16 +10338,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000103Z",
+      "proposed_at": "2026-12-29T17:41:40.326000105Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000104Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000106Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000103Z",
+          "at": "2026-12-29T17:41:40.326000105Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10113,7 +10377,82 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000104Z",
+          "at": "2026-12-29T17:41:40.326000106Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-011-UC-009",
+      "from_id": "REQ-011",
+      "relation": "REPRESENTED_BY",
+      "to_id": "UC-009",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-002",
+          "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000115Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.326000116Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000115Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-002",
+              "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000116Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10134,16 +10473,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000113Z",
+      "proposed_at": "2026-12-29T17:41:40.326000125Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000114Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000126Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000113Z",
+          "at": "2026-12-29T17:41:40.326000125Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10158,7 +10497,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000114Z",
+          "at": "2026-12-29T17:41:40.326000126Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10194,16 +10533,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000035Z",
+      "proposed_at": "2026-12-29T17:41:40.326000037Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000036Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000038Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000035Z",
+          "at": "2026-12-29T17:41:40.326000037Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10233,7 +10572,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000036Z",
+          "at": "2026-12-29T17:41:40.326000038Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10269,16 +10608,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000045Z",
+      "proposed_at": "2026-12-29T17:41:40.326000047Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000046Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000048Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000045Z",
+          "at": "2026-12-29T17:41:40.326000047Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10308,7 +10647,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000046Z",
+          "at": "2026-12-29T17:41:40.326000048Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10344,16 +10683,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000055Z",
+      "proposed_at": "2026-12-29T17:41:40.326000057Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000056Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000058Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000055Z",
+          "at": "2026-12-29T17:41:40.326000057Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10383,7 +10722,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000056Z",
+          "at": "2026-12-29T17:41:40.326000058Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10419,16 +10758,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000065Z",
+      "proposed_at": "2026-12-29T17:41:40.326000067Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000066Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000068Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000065Z",
+          "at": "2026-12-29T17:41:40.326000067Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10458,7 +10797,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000066Z",
+          "at": "2026-12-29T17:41:40.326000068Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10489,16 +10828,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000075Z",
+      "proposed_at": "2026-12-29T17:41:40.326000077Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000076Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000078Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000075Z",
+          "at": "2026-12-29T17:41:40.326000077Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10523,7 +10862,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000076Z",
+          "at": "2026-12-29T17:41:40.326000078Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10559,16 +10898,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000085Z",
+      "proposed_at": "2026-12-29T17:41:40.326000087Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000086Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000088Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000085Z",
+          "at": "2026-12-29T17:41:40.326000087Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10598,7 +10937,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000086Z",
+          "at": "2026-12-29T17:41:40.326000088Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10634,16 +10973,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000095Z",
+      "proposed_at": "2026-12-29T17:41:40.326000097Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000096Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000098Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000095Z",
+          "at": "2026-12-29T17:41:40.326000097Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10673,7 +11012,7 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000096Z",
+          "at": "2026-12-29T17:41:40.326000098Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -10709,16 +11048,16 @@
         }
       ],
       "proposed_by": "ReqWeaver/grilling-sync",
-      "proposed_at": "2026-12-29T17:37:28.575000105Z",
+      "proposed_at": "2026-12-29T17:41:40.326000107Z",
       "confirmed_by": "ReqWeaver/grilling-sync",
-      "confirmed_at": "2026-12-29T17:37:28.575000106Z",
+      "confirmed_at": "2026-12-29T17:41:40.326000108Z",
       "rejected_at": "0001-01-01T00:00:00Z",
       "history": [
         {
           "action": "PROPOSE",
           "to_status": "PROPOSED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000105Z",
+          "at": "2026-12-29T17:41:40.326000107Z",
           "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
           "evidence": [
             {
@@ -10748,7 +11087,282 @@
           "from_status": "PROPOSED",
           "to_status": "CONFIRMED",
           "actor": "ReqWeaver/grilling-sync",
-          "at": "2026-12-29T17:37:28.575000106Z",
+          "at": "2026-12-29T17:41:40.326000108Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-012-UC-009",
+      "from_id": "REQ-012",
+      "relation": "REPRESENTED_BY",
+      "to_id": "UC-009",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-002",
+          "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000117Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.326000118Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000117Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-002",
+              "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000118Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-013-ACTOR-001",
+      "from_id": "REQ-013",
+      "relation": "REPRESENTED_BY",
+      "to_id": "ACTOR-001",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-001",
+          "description": "Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения? — Да в общем даже скорее просто хотя бы анализировать не обязательно с целью снижения расходов. Просто понимать какие расходы есть."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-003",
+          "description": "Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса. — Хорошо, давай Продолжение."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-004",
+          "description": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README. — Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com)."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-006",
+          "description": "Должна ли библиотека получать фактические расходы непосредственно из биллинга Yandex Cloud, а не вычислять их самостоятельно на основании метрик потребления? — Если такое API (или gRPC) Yandex Cloud есть и можно получить такие данные, то да. Поэтому **твоя задача** сейчас – это проверить."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-007",
+          "description": "Должна ли библиотека предоставлять расходы на уровнях платёжного аккаунта (в пределах поддерживаемых сервисов), облака, каталога, сервиса, отдельного ресурса и SKU при наличии соответствующих данных? — Да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-008",
+          "description": "Необходимо ли отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления, если биллинг предоставляет такую детализацию? — **твоя задача** сейчас – это проверить если биллинг предоставляет такую детализацию, то да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000027Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.326000028Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000027Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-001",
+              "description": "Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения? — Да в общем даже скорее просто хотя бы анализировать не обязательно с целью снижения расходов. Просто понимать какие расходы есть."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-003",
+              "description": "Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса. — Хорошо, давай Продолжение."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-004",
+              "description": "Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README. — Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com)."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-006",
+              "description": "Должна ли библиотека получать фактические расходы непосредственно из биллинга Yandex Cloud, а не вычислять их самостоятельно на основании метрик потребления? — Если такое API (или gRPC) Yandex Cloud есть и можно получить такие данные, то да. Поэтому **твоя задача** сейчас – это проверить."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-007",
+              "description": "Должна ли библиотека предоставлять расходы на уровнях платёжного аккаунта (в пределах поддерживаемых сервисов), облака, каталога, сервиса, отдельного ресурса и SKU при наличии соответствующих данных? — Да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-008",
+              "description": "Необходимо ли отдельно предоставлять стоимость до скидок, применённые скидки и итоговые начисления, если биллинг предоставляет такую детализацию? — **твоя задача** сейчас – это проверить если биллинг предоставляет такую детализацию, то да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000028Z",
+          "rationale": "Link confirmed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GEN-REP-REQ-013-UC-009",
+      "from_id": "REQ-013",
+      "relation": "REPRESENTED_BY",
+      "to_id": "UC-009",
+      "status": "CONFIRMED",
+      "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-002",
+          "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-005",
+          "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "ReqWeaver/grilling-sync",
+      "proposed_at": "2026-12-29T17:41:40.326000109Z",
+      "confirmed_by": "ReqWeaver/grilling-sync",
+      "confirmed_at": "2026-12-29T17:41:40.32600011Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.326000109Z",
+          "rationale": "Generated from explicit project_requirement_ids in the interview grace_model; no semantic relationship was inferred.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-002",
+              "description": "Должна ли библиотека исключительно собирать данные, анализировать расходы и рассчитывать варианты оптимизации, не изменяя самостоятельно состояние облачных ресурсов? — Да."
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-005",
+              "description": "Мониторинг количества API-запросов только для четырёх поддерживаемых сервисов или для всех сервисов Yandex Cloud, предоставляющих соответствующие метрики? — Их там сотни, а то и тысячи.Мы будем пока только эти перечисленные мониторить"
+            },
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        },
+        {
+          "action": "CONFIRM",
+          "from_status": "PROPOSED",
+          "to_status": "CONFIRMED",
+          "actor": "ReqWeaver/grilling-sync",
+          "at": "2026-12-29T17:41:40.32600011Z",
           "rationale": "Link confirmed.",
           "evidence": []
         }
@@ -11165,6 +11779,51 @@
           "at": "2026-12-29T17:37:28.575Z",
           "rationale": "Основное редакционное размещение в разделе TA-04.3.2.",
           "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-009",
+              "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TL-013",
+      "from_id": "REQ-013",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "status": "PROPOSED",
+      "rationale": "Основное размещение функции чтения данных за период в TA-04.2.",
+      "evidence": [
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-010",
+          "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+        },
+        {
+          "type": "INTERVIEW_ANSWER",
+          "id": "ANS-009",
+          "description": "Должна ли библиотека поддерживать получение расходов и метрик потребления за произвольный заданный пользователем период в пределах истории, доступной через официальные API? — это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял?"
+        }
+      ],
+      "proposed_by": "Grilling",
+      "proposed_at": "2026-12-29T17:41:40.326Z",
+      "confirmed_at": "0001-01-01T00:00:00Z",
+      "rejected_at": "0001-01-01T00:00:00Z",
+      "history": [
+        {
+          "action": "PROPOSE",
+          "to_status": "PROPOSED",
+          "actor": "Grilling",
+          "at": "2026-12-29T17:41:40.326Z",
+          "rationale": "Основное размещение функции чтения данных за период в TA-04.2.",
+          "evidence": [
+            {
+              "type": "INTERVIEW_ANSWER",
+              "id": "ANS-010",
+              "description": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета? — да"
+            },
             {
               "type": "INTERVIEW_ANSWER",
               "id": "ANS-009",

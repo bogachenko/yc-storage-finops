@@ -1,28 +1,28 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-29T17:37:41.110574479Z",
-  "input_digest": "dadb83eb40c4c192d3f8e6f8984c2a2947ba622b5ab7614974c9adb01f23e99e",
+  "generated_at": "2026-12-29T17:41:58.132058929Z",
+  "input_digest": "9787b510d9fd34b508ab0f5c0624ca062c1f446a45521b83e2a32098ac3e68bf",
   "requirements_analysis": {
     "status": "GENERATED",
     "path": "RequirementsAnalysis.xml",
-    "sha256": "e90ee70d1de065e9db12b2d884a7d9267e1e8495b3725951bf1fa45a53b404d9",
-    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-629083768/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-629083768/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
+    "sha256": "3ba892707b9f97d155d90b92de6f86b4ca8d776e6a60488d2c3687f855b2699a",
+    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-1929240595/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-1929240595/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
   },
   "technical_assignment": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/technical-assignment.md",
-    "sha256": "6869fb67c62cb363c693bdeffbf2aa85a7d9b8d5ec4b6e5729cef33d7b783b1b"
+    "sha256": "9b452816ccd60c00266aadd45eb3af65f1184c853b23322317d797a7310f5827"
   },
   "provenance": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/provenance.md",
-    "sha256": "47d4f2dc279877b611cb219ba431e752eea7a64426763c93c4e27eab0bec7ca1"
+    "sha256": "2ea17acf46a8d5138fe853e9e0fde15a0d78638f4025f322b0d1b549ef6e030a"
   },
   "traceability": {
     "status": "GENERATED",
     "path": ".reqweaver/traceability.json",
-    "sha256": "a8e2da00c9a16b52292166a15818fe83f59eda6bff7d7f101f11dadb3a843c95"
+    "sha256": "bae5c9f7f89ba3e51e3dc63977552edf118abb71ce397a8fa6eb774b7053a30b"
   },
   "document_gaps": {
     "schema_version": "1.0",

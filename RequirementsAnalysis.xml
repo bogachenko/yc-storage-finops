@@ -103,6 +103,18 @@
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
+    <USE_CASE id="UC-009">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Получать расходы и метрики потребления за указанный период непосредственно из официальных облачных API.</ACTION>
+      <GOAL>Понимать расходы и потребление за выбранный период без накопления истории внутри пакета.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
   </AAG_SCENARIOS>
   <CONSTRAINT id="CONSTRAINT-001">Не изменять состояние облачных ресурсов.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-002">Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</CONSTRAINT>
