@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T19:14:13.869Z",
+  "updated_at": "2026-12-29T19:24:23.520Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -131,6 +131,48 @@
       "question": "Уточнение Q15: исключаем заведомо тарифицируемые операции с пользовательскими данными из процесса сбора финансовой статистики и не реализуем отдельный калькулятор стоимости работы самой библиотеки? Получаем информацию через Billing API и API управления ресурсами, не скачиваем объекты, не читаем сообщения из потоков и не выполняем YQL-запросы к пользовательским базам данных.",
       "text": "ДА",
       "answered_at": "2026-12-29T19:14:13.869Z"
+    },
+    {
+      "id": "ANS-019",
+      "question_id": "Q19",
+      "question": "Прогноз итоговых расходов до конца текущего календарного месяца по фактическому потреблению с начала месяца, с учётом доступных данных о бесплатных объёмах, ступенчатых тарифах и скидках; по запросу вызывающего кода, без фоновых вычислений и собственной БД?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:24:23.520Z"
+    },
+    {
+      "id": "ANS-020",
+      "question_id": "Q20",
+      "question": "Расчёт стоимости произвольного сценария использования ресурсов по параметрам вызывающего кода независимо от фактического потребления и наличия соответствующих ресурсов?",
+      "text": "Да",
+      "answered_at": "2026-12-29T19:24:23.520Z"
+    },
+    {
+      "id": "ANS-021",
+      "question_id": "Q21",
+      "question": "Специализированное сравнение полной стоимости классов STANDARD, COLD и ICE с учётом срока хранения, операций, извлечения, трафика, минимального срока и переходов, с расчётом точки безубыточности?",
+      "text": "Нет",
+      "answered_at": "2026-12-29T19:24:23.520Z"
+    },
+    {
+      "id": "ANS-022",
+      "question_id": "Q22",
+      "question": "Моделирование расходов различных политик ротации и удаления объектов Object Storage без изменения действующих Lifecycle Rules?",
+      "text": "Нет",
+      "answered_at": "2026-12-29T19:24:23.520Z"
+    },
+    {
+      "id": "ANS-023",
+      "question_id": "Q23",
+      "question": "Специализированное сравнение стоимости Provisioned и On-demand Data Streams при одинаковом сценарии потребления?",
+      "text": "Нет",
+      "answered_at": "2026-12-29T19:24:23.520Z"
+    },
+    {
+      "id": "ANS-024",
+      "question_id": "Q24",
+      "question": "Специализированное сравнение стоимости Serverless и Dedicated YDB по заданному потреблению RU, объёму хранения и конфигурации выделенных ресурсов?",
+      "text": "Нет",
+      "answered_at": "2026-12-29T19:24:23.520Z"
     }
   ],
   "design_tree": [
@@ -164,8 +206,57 @@
       "id": "D-003",
       "parent_id": "D-001",
       "title": "Состав и детализация анализируемых расходов",
-      "status": "OPEN",
-      "rationale": "README main (blob 2f6ec348e5639dfd76b1ba7c3e9ba580b1ab418b) предусматривает фактические расходы, тарифы и историческое потребление для четырёх сервисов, специализированные показатели и прогнозы. Для YDB указаны Serverless и Dedicated, RU, объём хранения, трафик, бесплатные лимиты и сравнение режимов; точный состав и семантика показателей требуют согласования."
+      "status": "RESOLVED",
+      "rationale": "README main (blob 2f6ec348e5639dfd76b1ba7c3e9ba580b1ab418b) предусматривает фактические расходы, тарифы и историческое потребление для четырёх сервисов, специализированные показатели и прогнозы. Для YDB указаны Serverless и Dedicated, RU, объём хранения, трафик, бесплатные лимиты и сравнение режимов; точный состав и семантика показателей требуют согласования.",
+      "decision": "Финансовые данные и показатели в пределах согласованных API и ограничений; прогноз до конца календарного месяца и общий расчёт сценария потребления. Специализированные сравнительные расчёты классов хранения, жизненного цикла объектов и режимов Data Streams/YDB исключены. Сравнительные функции, указанные в README main, противоречат более поздним ответам Q21–Q24 и не являются согласованными требованиями; README не изменён.",
+      "evidence_answer_ids": [
+        "ANS-004",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-009",
+        "ANS-010",
+        "ANS-011",
+        "ANS-012",
+        "ANS-013",
+        "ANS-014",
+        "ANS-015",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-019",
+        "ANS-020",
+        "ANS-021",
+        "ANS-022",
+        "ANS-023",
+        "ANS-024"
+      ],
+      "project_requirement_ids": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028"
+      ]
     },
     {
       "id": "D-004",
@@ -411,6 +502,90 @@
         "REQ-021",
         "REQ-022"
       ]
+    },
+    {
+      "id": "D-020",
+      "parent_id": "D-003",
+      "question_id": "Q19",
+      "title": "Прогноз месячных расходов",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна по запросу вызывающего кода рассчитывать оценочный прогноз итоговых расходов поддерживаемых сервисов до конца текущего календарного месяца по фактическому потреблению с начала месяца, учитывая бесплатные объёмы, ступенчатые тарифы и действующие скидки при наличии соответствующих данных.",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ],
+      "project_requirement_ids": [
+        "REQ-023"
+      ]
+    },
+    {
+      "id": "D-021",
+      "parent_id": "D-003",
+      "question_id": "Q20",
+      "title": "Расчёт сценария потребления",
+      "status": "RESOLVED",
+      "decision": "Библиотека должна рассчитывать оценочную стоимость заданного вызывающим кодом сценария потребления поддерживаемых сервисов по соответствующим тарифам независимо от фактического потребления и наличия моделируемых облачных ресурсов.",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ],
+      "project_requirement_ids": [
+        "REQ-024"
+      ]
+    },
+    {
+      "id": "D-022",
+      "parent_id": "D-003",
+      "question_id": "Q21",
+      "title": "Сравнение классов хранения",
+      "status": "RESOLVED",
+      "decision": "Специализированное сравнение классов Object Storage STANDARD, COLD и ICE, включая расчёт точки безубыточности перехода, не входит в согласованную область функциональности библиотеки.",
+      "evidence_answer_ids": [
+        "ANS-021"
+      ],
+      "project_requirement_ids": [
+        "REQ-025"
+      ]
+    },
+    {
+      "id": "D-023",
+      "parent_id": "D-003",
+      "question_id": "Q22",
+      "title": "Моделирование жизненного цикла",
+      "status": "RESOLVED",
+      "decision": "Моделирование стоимости политик ротации, переходов между классами и удаления объектов Object Storage не входит в согласованную область функциональности библиотеки.",
+      "evidence_answer_ids": [
+        "ANS-022"
+      ],
+      "project_requirement_ids": [
+        "REQ-026"
+      ]
+    },
+    {
+      "id": "D-024",
+      "parent_id": "D-003",
+      "question_id": "Q23",
+      "title": "Сравнение режимов Data Streams",
+      "status": "RESOLVED",
+      "decision": "Специализированное сравнение стоимости режимов Provisioned и On-demand Data Streams не входит в согласованную область функциональности библиотеки.",
+      "evidence_answer_ids": [
+        "ANS-023"
+      ],
+      "project_requirement_ids": [
+        "REQ-027"
+      ]
+    },
+    {
+      "id": "D-025",
+      "parent_id": "D-003",
+      "question_id": "Q24",
+      "title": "Сравнение режимов YDB",
+      "status": "RESOLVED",
+      "decision": "Специализированное сравнение стоимости режимов Serverless и Dedicated Managed Service for YDB не входит в согласованную область функциональности библиотеки.",
+      "evidence_answer_ids": [
+        "ANS-024"
+      ],
+      "project_requirement_ids": [
+        "REQ-028"
+      ]
     }
   ],
   "rounds": [
@@ -519,11 +694,31 @@
         "ANS-018"
       ],
       "completed_at": "2026-12-29T19:14:13.869Z"
+    },
+    {
+      "id": "ROUND-004",
+      "title": "Прогнозирование и моделирование расходов",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "answer_ids": [
+        "ANS-019",
+        "ANS-020",
+        "ANS-021",
+        "ANS-022",
+        "ANS-023",
+        "ANS-024"
+      ],
+      "completed_at": "2026-12-29T19:24:23.520Z"
     }
   ],
-  "frontier": [
-    "D-003"
-  ],
+  "frontier": [],
   "project_requirements": [
     {
       "id": "REQ-001",
@@ -765,6 +960,72 @@
       "created_by": "Grilling",
       "evidence_answer_ids": [
         "ANS-018"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-023",
+      "title": "Прогноз месячных расходов",
+      "text": "Библиотека должна по запросу вызывающего кода рассчитывать оценочный прогноз итоговых расходов поддерживаемых сервисов до конца текущего календарного месяца по фактическому потреблению с начала месяца, учитывая бесплатные объёмы, ступенчатые тарифы и действующие скидки при наличии соответствующих данных.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-024",
+      "title": "Расчёт заданного сценария",
+      "text": "Библиотека должна рассчитывать оценочную стоимость заданного вызывающим кодом сценария потребления поддерживаемых сервисов по соответствующим тарифам независимо от фактического потребления и наличия моделируемых облачных ресурсов.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-025",
+      "title": "Исключение специализированного сравнения классов хранения",
+      "text": "Специализированное сравнение классов Object Storage STANDARD, COLD и ICE, включая расчёт точки безубыточности перехода, не входит в согласованную область функциональности библиотеки.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-021"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-026",
+      "title": "Исключение моделирования политик жизненного цикла",
+      "text": "Моделирование стоимости политик ротации, переходов между классами и удаления объектов Object Storage не входит в согласованную область функциональности библиотеки.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-022"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-027",
+      "title": "Исключение специализированного сравнения режимов Data Streams",
+      "text": "Специализированное сравнение стоимости режимов Provisioned и On-demand Data Streams не входит в согласованную область функциональности библиотеки.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-023"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-028",
+      "title": "Исключение специализированного сравнения режимов YDB",
+      "text": "Специализированное сравнение стоимости режимов Serverless и Dedicated Managed Service for YDB не входит в согласованную область функциональности библиотеки.",
+      "created_at": "2026-12-29T19:24:23.520Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-024"
       ],
       "status": "ACTIVE"
     }
@@ -1057,6 +1318,84 @@
       "evidence_answer_ids": [
         "ANS-018"
       ]
+    },
+    {
+      "id": "TL-023",
+      "from_id": "REQ-023",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-024",
+      "from_id": "REQ-024",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-025",
+      "from_id": "REQ-025",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-021"
+      ]
+    },
+    {
+      "id": "TL-026",
+      "from_id": "REQ-026",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-022"
+      ]
+    },
+    {
+      "id": "TL-027",
+      "from_id": "REQ-027",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-023"
+      ]
+    },
+    {
+      "id": "TL-028",
+      "from_id": "REQ-028",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T19:24:23.520Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-024"
+      ]
     }
   ],
   "grace_model": {
@@ -1093,7 +1432,9 @@
           "REQ-011",
           "REQ-013",
           "REQ-014",
-          "REQ-016"
+          "REQ-016",
+          "REQ-023",
+          "REQ-024"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -1106,7 +1447,9 @@
           "ANS-009",
           "ANS-010",
           "ANS-011",
-          "ANS-013"
+          "ANS-013",
+          "ANS-019",
+          "ANS-020"
         ]
       }
     ],
@@ -2719,6 +3062,348 @@
             ]
           }
         ]
+      },
+      {
+        "id": "UC-012",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Рассчитывать прогноз расходов до конца текущего календарного месяца по фактическому потреблению с начала месяца.",
+        "goal": "Понимать ожидаемые итоговые расходы за месяц.",
+        "project_requirement_ids": [
+          "REQ-023",
+          "REQ-008",
+          "REQ-014",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012",
+          "REQ-015",
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022"
+        ],
+        "evidence_answer_ids": [
+          "ANS-019",
+          "ANS-006",
+          "ANS-011",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009",
+          "ANS-012",
+          "ANS-016",
+          "ANS-017",
+          "ANS-018"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-023"
+            ],
+            "evidence_answer_ids": [
+              "ANS-019"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-008",
+            "project_requirement_ids": [
+              "REQ-019"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-009",
+            "project_requirement_ids": [
+              "REQ-020"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-013",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Рассчитывать стоимость заданного сценария потребления поддерживаемых сервисов независимо от наличия ресурсов.",
+        "goal": "Понимать оценочные расходы при заданном потреблении.",
+        "project_requirement_ids": [
+          "REQ-024",
+          "REQ-008",
+          "REQ-014",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012",
+          "REQ-015",
+          "REQ-017",
+          "REQ-018",
+          "REQ-021",
+          "REQ-022",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028"
+        ],
+        "evidence_answer_ids": [
+          "ANS-020",
+          "ANS-006",
+          "ANS-011",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009",
+          "ANS-012",
+          "ANS-016",
+          "ANS-017",
+          "ANS-018",
+          "ANS-021",
+          "ANS-022",
+          "ANS-023",
+          "ANS-024"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-024"
+            ],
+            "evidence_answer_ids": [
+              "ANS-020"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-006",
+            "project_requirement_ids": [
+              "REQ-017"
+            ],
+            "evidence_answer_ids": [
+              "ANS-016"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-007",
+            "project_requirement_ids": [
+              "REQ-018"
+            ],
+            "evidence_answer_ids": [
+              "ANS-017"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-010",
+            "project_requirement_ids": [
+              "REQ-021"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-011",
+            "project_requirement_ids": [
+              "REQ-022"
+            ],
+            "evidence_answer_ids": [
+              "ANS-018"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-012",
+            "project_requirement_ids": [
+              "REQ-025"
+            ],
+            "evidence_answer_ids": [
+              "ANS-021"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-013",
+            "project_requirement_ids": [
+              "REQ-026"
+            ],
+            "evidence_answer_ids": [
+              "ANS-022"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-014",
+            "project_requirement_ids": [
+              "REQ-027"
+            ],
+            "evidence_answer_ids": [
+              "ANS-023"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-015",
+            "project_requirement_ids": [
+              "REQ-028"
+            ],
+            "evidence_answer_ids": [
+              "ANS-024"
+            ]
+          }
+        ]
       }
     ],
     "constraints": [
@@ -2830,6 +3515,46 @@
         ],
         "evidence_answer_ids": [
           "ANS-018"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-012",
+        "text": "Специализированное сравнение классов Object Storage STANDARD, COLD и ICE, включая расчёт точки безубыточности перехода, не входит в согласованную область функциональности библиотеки.",
+        "project_requirement_ids": [
+          "REQ-025"
+        ],
+        "evidence_answer_ids": [
+          "ANS-021"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-013",
+        "text": "Моделирование стоимости политик ротации, переходов между классами и удаления объектов Object Storage не входит в согласованную область функциональности библиотеки.",
+        "project_requirement_ids": [
+          "REQ-026"
+        ],
+        "evidence_answer_ids": [
+          "ANS-022"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-014",
+        "text": "Специализированное сравнение стоимости режимов Provisioned и On-demand Data Streams не входит в согласованную область функциональности библиотеки.",
+        "project_requirement_ids": [
+          "REQ-027"
+        ],
+        "evidence_answer_ids": [
+          "ANS-023"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-015",
+        "text": "Специализированное сравнение стоимости режимов Serverless и Dedicated Managed Service for YDB не входит в согласованную область функциональности библиотеки.",
+        "project_requirement_ids": [
+          "REQ-028"
+        ],
+        "evidence_answer_ids": [
+          "ANS-024"
         ]
       }
     ]
