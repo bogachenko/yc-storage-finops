@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-29T17:41:40.326Z",
+  "updated_at": "2026-12-29T17:59:22.083Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -75,6 +75,41 @@
       "question": "Оставляем возможность получения данных за указанный период непосредственно из Yandex Cloud API, без их сохранения внутри пакета?",
       "text": "да",
       "answered_at": "2026-12-29T17:41:40.326Z"
+    },
+    {
+      "id": "ANS-011",
+      "question_id": "Q11",
+      "question": "Получаем тарифы непосредственно через официальный API, без жёстко заданных цен в исходном коде библиотеки?",
+      "text": "Да",
+      "answered_at": "2026-12-29T17:59:22.083Z"
+    },
+    {
+      "id": "ANS-012",
+      "question_id": "Q12",
+      "question": "Ограничиваемся показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов?",
+      "text": "Да",
+      "answered_at": "2026-12-29T17:59:22.083Z"
+    },
+    {
+      "id": "ANS-013",
+      "question_id": "Q13",
+      "question": "Должна ли библиотека рассчитывать величину использованного и оставшегося бесплатного объёма с учётом правил тарификации каждого сервиса?",
+      "text": "Да, С учетом периода, потому что период не месяц, скорее всего, а от момента оплаты, **это нужно также перепроверить**.",
+      "answered_at": "2026-12-29T17:59:22.083Z"
+    },
+    {
+      "id": "ANS-014",
+      "question_id": "Q14",
+      "question": "Должна ли библиотека явно различать следующие состояния данных: получено фактическое значение, получено расчётное значение, данные недоступны?",
+      "text": "Задание тебе: Проверить какие показательные доступные, а какие нет и составить таблицу.",
+      "answered_at": "2026-12-29T17:59:22.083Z"
+    },
+    {
+      "id": "ANS-015",
+      "question_id": "Q15",
+      "question": "Должна ли библиотека отдельно рассчитывать оценочную стоимость собственного сбора метрик?",
+      "text": "может тарифицироваться? Меня не устраивает такая формулировка. Может тарифицироваться или не может и от чего это зависит? **Проверить.**",
+      "answered_at": "2026-12-29T17:59:22.083Z"
     }
   ],
   "design_tree": [
@@ -231,6 +266,70 @@
       "project_requirement_ids": [
         "REQ-013"
       ]
+    },
+    {
+      "id": "D-012",
+      "parent_id": "D-003",
+      "question_id": "Q11",
+      "title": "Источник тарифов",
+      "status": "RESOLVED",
+      "decision": "Получение тарифов из официального API, без жёстко заданных цен.",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ],
+      "project_requirement_ids": [
+        "REQ-014"
+      ]
+    },
+    {
+      "id": "D-013",
+      "parent_id": "D-003",
+      "question_id": "Q12",
+      "title": "Границы метрик",
+      "status": "RESOLVED",
+      "decision": "Только показатели финансовой аналитики.",
+      "evidence_answer_ids": [
+        "ANS-012"
+      ],
+      "project_requirement_ids": [
+        "REQ-015"
+      ]
+    },
+    {
+      "id": "D-014",
+      "parent_id": "D-003",
+      "question_id": "Q13",
+      "title": "Бесплатные объёмы",
+      "status": "RESOLVED",
+      "decision": "Расчёт использованных и оставшихся объёмов с учётом официальных правил каждого лимита, в том числе периода и области действия.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ],
+      "project_requirement_ids": [
+        "REQ-016"
+      ]
+    },
+    {
+      "id": "D-015",
+      "parent_id": "D-003",
+      "question_id": "Q14",
+      "title": "Состояния и доступность показателей",
+      "status": "OPEN",
+      "rationale": "Пользователь поручил проверить доступность метрик, но не подтвердил требование о трёх состояниях. Нужна проверка источников, включая полноту данных Billing SKU и сервисных API; доступность отдельных технических метрик остаётся не подтверждённой.",
+      "evidence_answer_ids": [
+        "ANS-014"
+      ]
+    },
+    {
+      "id": "D-016",
+      "parent_id": "D-003",
+      "question_id": "Q15",
+      "title": "Стоимость собственного сбора метрик",
+      "status": "OPEN",
+      "rationale": "Monium тарифицирует чтение через MetricsData.read и prometheusMetrics; Prometheus Remote API не тарифицируется согласно https://yandex.cloud/ru/docs/monium/pricing. Пользователь не подтвердил необходимость оценки стоимости и отдельно спросил, зачем нужен Monium. Выбор дополнительного источника не согласован; сначала выяснить достаточность Billing и сервисных API.",
+      "evidence_answer_ids": [
+        "ANS-015"
+      ]
     }
   ],
   "rounds": [
@@ -313,10 +412,31 @@
         "ANS-010"
       ],
       "completed_at": "2026-12-29T17:41:40.326Z"
+    },
+    {
+      "id": "ROUND-003",
+      "title": "Метрики потребления и тарификация",
+      "status": "OPEN",
+      "question_ids": [
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "answer_ids": [
+        "ANS-011",
+        "ANS-012",
+        "ANS-013",
+        "ANS-014",
+        "ANS-015"
+      ]
     }
   ],
   "frontier": [
-    "D-003"
+    "D-003",
+    "D-015",
+    "D-016"
   ],
   "project_requirements": [
     {
@@ -460,6 +580,39 @@
       "evidence_answer_ids": [
         "ANS-010",
         "ANS-009"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-014",
+      "title": "Получение актуальных тарифов",
+      "text": "Библиотека должна получать актуальные тарифы поддерживаемых сервисов из официального Yandex Cloud API без жёсткого задания цен в исходном коде.",
+      "created_at": "2026-12-29T17:59:22.083Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-015",
+      "title": "Границы собираемых метрик",
+      "text": "Библиотека должна ограничивать сбор метрик показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов.",
+      "created_at": "2026-12-29T17:59:22.083Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-012"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-016",
+      "title": "Использование бесплатных объёмов",
+      "text": "Библиотека должна рассчитывать использованные и оставшиеся бесплатные объёмы потребления с учётом официальных правил тарификации, периода действия и области применения соответствующего лимита.",
+      "created_at": "2026-12-29T17:59:22.083Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-013"
       ],
       "status": "ACTIVE"
     }
@@ -635,6 +788,45 @@
         "ANS-010",
         "ANS-009"
       ]
+    },
+    {
+      "id": "TL-014",
+      "from_id": "REQ-014",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T17:59:22.083Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-015",
+      "from_id": "REQ-015",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T17:59:22.083Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-012"
+      ]
+    },
+    {
+      "id": "TL-016",
+      "from_id": "REQ-016",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-29T17:59:22.083Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
     }
   ],
   "grace_model": {
@@ -669,7 +861,9 @@
           "REQ-009",
           "REQ-010",
           "REQ-011",
-          "REQ-013"
+          "REQ-013",
+          "REQ-014",
+          "REQ-016"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -680,7 +874,9 @@
           "ANS-007",
           "ANS-008",
           "ANS-009",
-          "ANS-010"
+          "ANS-010",
+          "ANS-011",
+          "ANS-013"
         ]
       }
     ],
@@ -989,12 +1185,14 @@
           "REQ-006",
           "REQ-007",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-015"
         ],
         "evidence_answer_ids": [
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-012"
         ],
         "links": [
           {
@@ -1045,6 +1243,16 @@
             ],
             "evidence_answer_ids": [
               "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
             ]
           }
         ]
@@ -1280,13 +1488,15 @@
           "REQ-002",
           "REQ-006",
           "REQ-011",
-          "REQ-012"
+          "REQ-012",
+          "REQ-015"
         ],
         "evidence_answer_ids": [
           "ANS-010",
           "ANS-002",
           "ANS-005",
-          "ANS-009"
+          "ANS-009",
+          "ANS-012"
         ],
         "links": [
           {
@@ -1338,6 +1548,186 @@
             "evidence_answer_ids": [
               "ANS-009"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-010",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Получать актуальные тарифы поддерживаемых сервисов через официальный API.",
+        "goal": "Понимать действующие цены для расчёта расходов.",
+        "project_requirement_ids": [
+          "REQ-014",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012",
+          "REQ-015"
+        ],
+        "evidence_answer_ids": [
+          "ANS-011",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009",
+          "ANS-012"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-014"
+            ],
+            "evidence_answer_ids": [
+              "ANS-011"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UC-011",
+        "actor_ids": [
+          "ACTOR-001"
+        ],
+        "action": "Рассчитывать использованные и оставшиеся бесплатные объёмы с учётом правил соответствующего лимита.",
+        "goal": "Понимать остаток бесплатного потребления.",
+        "project_requirement_ids": [
+          "REQ-016",
+          "REQ-002",
+          "REQ-006",
+          "REQ-011",
+          "REQ-012",
+          "REQ-015"
+        ],
+        "evidence_answer_ids": [
+          "ANS-013",
+          "ANS-002",
+          "ANS-005",
+          "ANS-009",
+          "ANS-012"
+        ],
+        "links": [
+          {
+            "relation": "CONTRIBUTES_TO",
+            "target_id": "GOAL-001",
+            "project_requirement_ids": [
+              "REQ-016"
+            ],
+            "evidence_answer_ids": [
+              "ANS-013"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-001",
+            "project_requirement_ids": [
+              "REQ-002"
+            ],
+            "evidence_answer_ids": [
+              "ANS-002"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-002",
+            "project_requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_answer_ids": [
+              "ANS-005"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-003",
+            "project_requirement_ids": [
+              "REQ-011"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-004",
+            "project_requirement_ids": [
+              "REQ-012"
+            ],
+            "evidence_answer_ids": [
+              "ANS-009"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-005",
+            "project_requirement_ids": [
+              "REQ-015"
+            ],
+            "evidence_answer_ids": [
+              "ANS-012"
+            ]
           }
         ]
       }
@@ -1381,6 +1771,16 @@
         ],
         "evidence_answer_ids": [
           "ANS-009"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-005",
+        "text": "Библиотека должна ограничивать сбор метрик показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов.",
+        "project_requirement_ids": [
+          "REQ-015"
+        ],
+        "evidence_answer_ids": [
+          "ANS-012"
         ]
       }
     ]
