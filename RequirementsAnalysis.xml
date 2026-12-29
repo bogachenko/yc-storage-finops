@@ -65,6 +65,7 @@
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-006">
@@ -113,6 +114,33 @@
         <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-010">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Получать актуальные тарифы поддерживаемых сервисов через официальный API.</ACTION>
+      <GOAL>Понимать действующие цены для расчёта расходов.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
+      </LINKS>
+    </USE_CASE>
+    <USE_CASE id="UC-011">
+      <ACTOR ref="ACTOR-001"></ACTOR>
+      <ACTION>Рассчитывать использованные и оставшиеся бесплатные объёмы с учётом правил соответствующего лимита.</ACTION>
+      <GOAL>Понимать остаток бесплатного потребления.</GOAL>
+      <LINKS>
+        <CONTRIBUTES_TO ref="GOAL-001"></CONTRIBUTES_TO>
+        <CONSTRAINED_BY ref="CONSTRAINT-001"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-002"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-003"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-004"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-005"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
   </AAG_SCENARIOS>
@@ -120,4 +148,5 @@
   <CONSTRAINT id="CONSTRAINT-002">Ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-003">Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-004">Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-005">Библиотека должна ограничивать сбор метрик показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>

@@ -39,6 +39,8 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
 - Раздел ТЗ: Структура АС в целом; связь PROPOSED.
 - Нормативное положение: S01 §4.6.1 — Требования к структуре АС в целом; применимость положения оценивается отдельно.
 - Статус сопоставления: GRACE_XML_PENDING.
@@ -128,6 +130,8 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
 - Раздел ТЗ: Назначение АС; область применения; связь PROPOSED.
 - Нормативное положение: S01 §4.4.2 — Назначение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: PARTIAL.
@@ -230,6 +234,8 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
 - Раздел ТЗ: S01 §4.6.3.4 — Программное обеспечение; taxonomy support-software; связь PROPOSED.
 - Нормативное положение: S01 §4.6.3.4 — Программное обеспечение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: SEPARATE_GRACE_ARTIFACT.
@@ -258,6 +264,8 @@
 - Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
 - Раздел ТЗ: S01 §4.6.3.2 — Информационное обеспечение; taxonomy support-information; связь PROPOSED.
 - Нормативное положение: S01 §4.6.3.2 — Информационное обеспечение АС; применимость положения оценивается отдельно.
 - Статус сопоставления: PARTIAL.
@@ -288,6 +296,66 @@
 - Ответ ANS-009: это не нужно в рамках данного пакета, так как это требует хранения в БД. Это будет GoLang Package и в нем не будет никаких баз данных. Вся эта обязка будет у вызывающего кода. При необходимости. Как понял? ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
 - Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
 - Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-014 — Получение актуальных тарифов
+
+Библиотека должна получать актуальные тарифы поддерживаемых сервисов из официального Yandex Cloud API без жёсткого задания цен в исходном коде.
+
+- Пункты ТЗ: 4.2.6.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q11: Получаем тарифы непосредственно через официальный API, без жёстко заданных цен в исходном коде библиотеки?
+- Ответ ANS-011: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-015 — Границы собираемых метрик
+
+Библиотека должна ограничивать сбор метрик показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов.
+
+- Пункты ТЗ: 4.2.7.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q12: Ограничиваемся показателями, необходимыми для финансовой аналитики, без полноценного мониторинга производительности и работоспособности сервисов?
+- Ответ ANS-012: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
+- Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.2 Функции и задачи.
+  - Нормативное требование S01-NS-4-6-2-A-A01: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A03: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+  - Нормативное требование S01-NS-4-6-2-A-A04: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+
+## REQ-016 — Использование бесплатных объёмов
+
+Библиотека должна рассчитывать использованные и оставшиеся бесплатные объёмы потребления с учётом официальных правил тарификации, периода действия и области применения соответствующего лимита.
+
+- Пункты ТЗ: 4.2.8.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q13: Должна ли библиотека рассчитывать величину использованного и оставшегося бесплатного объёма с учётом правил тарификации каждого сервиса?
+- Ответ ANS-013: Да, С учетом периода, потому что период не месяц, скорее всего, а от момента оплаты, **это нужно также перепроверить**. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: ACTOR#ACTOR-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
 - Раздел ТЗ: Функции и задачи АС; сопоставить с S02 §2.4.1; связь PROPOSED.
 - Нормативное положение: S01 §4.6.2 — Требования к функциям (задачам), выполняемым АС; применимость положения оценивается отдельно.
 - Статус сопоставления: PARTIAL.
