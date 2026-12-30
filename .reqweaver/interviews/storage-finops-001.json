@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-30T06:49:32.333Z",
+  "updated_at": "2026-12-30T06:51:54.087Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -6631,6 +6631,2980 @@
       "confirmed": false,
       "evidence_answer_ids": [
         "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-069",
+      "from_id": "REQ-003",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-070",
+      "from_id": "REQ-004",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-071",
+      "from_id": "REQ-005",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "TL-072",
+      "from_id": "REQ-008",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-073",
+      "from_id": "REQ-016",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-074",
+      "from_id": "REQ-023",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-075",
+      "from_id": "REQ-024",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-076",
+      "from_id": "REQ-001",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "TL-077",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-078",
+      "from_id": "REQ-015",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-012"
+      ]
+    },
+    {
+      "id": "TL-079",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-080",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-081",
+      "from_id": "REQ-025",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-021"
+      ]
+    },
+    {
+      "id": "TL-082",
+      "from_id": "REQ-026",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-022"
+      ]
+    },
+    {
+      "id": "TL-083",
+      "from_id": "REQ-027",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-023"
+      ]
+    },
+    {
+      "id": "TL-084",
+      "from_id": "REQ-028",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-024"
+      ]
+    },
+    {
+      "id": "TL-085",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-086",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-087",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-088",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-089",
+      "from_id": "REQ-030",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-090",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-091",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-092",
+      "from_id": "REQ-039",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-093",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-094",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-095",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-096",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-097",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-098",
+      "from_id": "REQ-012",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-099",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-100",
+      "from_id": "REQ-020",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-101",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-102",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-103",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-104",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-105",
+      "from_id": "REQ-039",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-106",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-107",
+      "from_id": "REQ-043",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-108",
+      "from_id": "REQ-045",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-109",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-110",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-111",
+      "from_id": "REQ-060",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-112",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-113",
+      "from_id": "REQ-014",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-114",
+      "from_id": "REQ-016",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-115",
+      "from_id": "REQ-023",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-116",
+      "from_id": "REQ-024",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-117",
+      "from_id": "REQ-034",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-118",
+      "from_id": "REQ-035",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-119",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-120",
+      "from_id": "REQ-037",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-121",
+      "from_id": "REQ-039",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-122",
+      "from_id": "REQ-040",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-123",
+      "from_id": "REQ-007",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-124",
+      "from_id": "REQ-008",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-125",
+      "from_id": "REQ-009",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-126",
+      "from_id": "REQ-010",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-127",
+      "from_id": "REQ-013",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-010",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-128",
+      "from_id": "REQ-014",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-129",
+      "from_id": "REQ-016",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-130",
+      "from_id": "REQ-018",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-131",
+      "from_id": "REQ-019",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-132",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-133",
+      "from_id": "REQ-034",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-134",
+      "from_id": "REQ-035",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-135",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-136",
+      "from_id": "REQ-037",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-137",
+      "from_id": "REQ-038",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-138",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-139",
+      "from_id": "REQ-048",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-140",
+      "from_id": "REQ-049",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-141",
+      "from_id": "REQ-050",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-142",
+      "from_id": "REQ-051",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-143",
+      "from_id": "REQ-052",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-144",
+      "from_id": "REQ-053",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-145",
+      "from_id": "REQ-054",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-146",
+      "from_id": "REQ-055",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-147",
+      "from_id": "REQ-056",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-148",
+      "from_id": "REQ-057",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-149",
+      "from_id": "REQ-058",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-150",
+      "from_id": "REQ-059",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-151",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-3",
+      "rationale": "Установленный язык программного взаимодействия. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-152",
+      "from_id": "REQ-002",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "TL-153",
+      "from_id": "REQ-012",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-154",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-155",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-156",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-157",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-158",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-159",
+      "from_id": "REQ-039",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-160",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-161",
+      "from_id": "REQ-042",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-162",
+      "from_id": "REQ-043",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-163",
+      "from_id": "REQ-044",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-164",
+      "from_id": "REQ-045",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-165",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-166",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-167",
+      "from_id": "REQ-012",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-168",
+      "from_id": "REQ-020",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-169",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-170",
+      "from_id": "REQ-030",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-171",
+      "from_id": "REQ-031",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-172",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-173",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-174",
+      "from_id": "REQ-044",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-175",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-176",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-177",
+      "from_id": "REQ-060",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-178",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-179",
+      "from_id": "REQ-007",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-180",
+      "from_id": "REQ-008",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-181",
+      "from_id": "REQ-009",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-182",
+      "from_id": "REQ-010",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-183",
+      "from_id": "REQ-013",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-010",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-184",
+      "from_id": "REQ-016",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-185",
+      "from_id": "REQ-023",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-186",
+      "from_id": "REQ-024",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-187",
+      "from_id": "REQ-034",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-188",
+      "from_id": "REQ-035",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-189",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-190",
+      "from_id": "REQ-038",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-191",
+      "from_id": "REQ-048",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-192",
+      "from_id": "REQ-049",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-193",
+      "from_id": "REQ-050",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-194",
+      "from_id": "REQ-051",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-195",
+      "from_id": "REQ-052",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-196",
+      "from_id": "REQ-053",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-197",
+      "from_id": "REQ-054",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-198",
+      "from_id": "REQ-055",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-199",
+      "from_id": "REQ-056",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-200",
+      "from_id": "REQ-057",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-201",
+      "from_id": "REQ-058",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-202",
+      "from_id": "REQ-059",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-203",
+      "from_id": "REQ-018",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-204",
+      "from_id": "REQ-019",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-205",
+      "from_id": "REQ-020",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-206",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-207",
+      "from_id": "REQ-034",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-208",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-209",
+      "from_id": "REQ-038",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-210",
+      "from_id": "REQ-040",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-211",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-212",
+      "from_id": "REQ-042",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-213",
+      "from_id": "REQ-043",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-214",
+      "from_id": "REQ-044",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-215",
+      "from_id": "REQ-045",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-216",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-217",
+      "from_id": "REQ-060",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-218",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-219",
+      "from_id": "REQ-002",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "TL-220",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-221",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-222",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-223",
+      "from_id": "REQ-030",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-224",
+      "from_id": "REQ-031",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-225",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-226",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-227",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-228",
+      "from_id": "REQ-014",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-229",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-230",
+      "from_id": "REQ-020",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-231",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-232",
+      "from_id": "REQ-035",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-233",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-234",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-235",
+      "from_id": "REQ-007",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-236",
+      "from_id": "REQ-008",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-237",
+      "from_id": "REQ-009",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-238",
+      "from_id": "REQ-010",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-239",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-240",
+      "from_id": "REQ-012",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-241",
+      "from_id": "REQ-013",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-010",
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-242",
+      "from_id": "REQ-014",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-243",
+      "from_id": "REQ-016",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-244",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-245",
+      "from_id": "REQ-019",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-246",
+      "from_id": "REQ-020",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-247",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-248",
+      "from_id": "REQ-023",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-249",
+      "from_id": "REQ-024",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-250",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-251",
+      "from_id": "REQ-030",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-252",
+      "from_id": "REQ-031",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-253",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-254",
+      "from_id": "REQ-033",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-255",
+      "from_id": "REQ-034",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-256",
+      "from_id": "REQ-035",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-257",
+      "from_id": "REQ-036",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-258",
+      "from_id": "REQ-037",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-259",
+      "from_id": "REQ-038",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-260",
+      "from_id": "REQ-039",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-261",
+      "from_id": "REQ-040",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-262",
+      "from_id": "REQ-041",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-263",
+      "from_id": "REQ-043",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-264",
+      "from_id": "REQ-045",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-265",
+      "from_id": "REQ-046",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-266",
+      "from_id": "REQ-047",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-267",
+      "from_id": "REQ-048",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-268",
+      "from_id": "REQ-049",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-269",
+      "from_id": "REQ-050",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-270",
+      "from_id": "REQ-051",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-271",
+      "from_id": "REQ-052",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-272",
+      "from_id": "REQ-053",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-273",
+      "from_id": "REQ-054",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-274",
+      "from_id": "REQ-055",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-275",
+      "from_id": "REQ-056",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-276",
+      "from_id": "REQ-057",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-277",
+      "from_id": "REQ-058",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-278",
+      "from_id": "REQ-059",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-279",
+      "from_id": "REQ-060",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-280",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-281",
+      "from_id": "REQ-011",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-282",
+      "from_id": "REQ-017",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-283",
+      "from_id": "REQ-021",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-284",
+      "from_id": "REQ-029",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-285",
+      "from_id": "REQ-030",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-286",
+      "from_id": "REQ-032",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-287",
+      "from_id": "REQ-043",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-288",
+      "from_id": "REQ-060",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-289",
+      "from_id": "REQ-061",
+      "relation": "REFERENCED_IN",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-290",
+      "from_id": "QG-AUDIT-001",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A01",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-291",
+      "from_id": "QG-AUDIT-002",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A02",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-292",
+      "from_id": "QG-AUDIT-003",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A03",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-293",
+      "from_id": "QG-AUDIT-004",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A04",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-294",
+      "from_id": "QG-AUDIT-005",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A05",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-295",
+      "from_id": "QG-AUDIT-006",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A06",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-296",
+      "from_id": "QG-AUDIT-007",
+      "relation": "ENFORCES",
+      "to_id": "S01-NS-3-4-C-A07",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "at": "2026-12-30T06:51:54.087Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
       ]
     }
   ],
