@@ -59,4 +59,11 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 - Actual billing data is distinguished from estimates. Missing values are not treated as zero, and failed API requests return standard Go errors.
 - No specialized storage class comparisons, lifecycle or rotation cost modeling, Data Streams mode comparisons, YDB mode comparisons, or separate calculator for the library's own API costs.
 
+## Delivery and acceptance
+
+- Initiative development without an external customer, contract, or contractual deadlines.
+- Delivery as a source Go module with versioned releases, public API documentation, integration instructions, and test results.
+- No separate executables, installers, or server components.
+- Acceptance based on unit and integration tests, concurrent-access checks, and verification of financial results against approved official APIs.
+
 **Status:** Early development.
