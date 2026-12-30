@@ -1,0 +1,54 @@
+name: GRACE verification
+
+on:
+  push:
+    paths:
+      - '**/*.xml'
+      - '.grace/revision'
+      - '.github/actions/setup-grace/**'
+      - '.github/workflows/grace.yml'
+      - '.github/workflows/reqweaver.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  requirements:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Setup GRACE
+        id: grace
+        uses: ./.github/actions/setup-grace
+        with:
+          source: ${{ vars.GRACE_HOME }}
+      - name: Verify canonical stage context
+        shell: bash
+        env:
+          GRACE_HOME: ${{ steps.grace.outputs.home }}
+          GRACE_PYTHON: ${{ steps.grace.outputs.python }}
+        run: |
+          cd "$GRACE_HOME"
+          "$GRACE_PYTHON" -B scripts/build_grace_context.py --check
+      - name: Validate project XML against pinned GRACE
+        shell: bash
+        env:
+          GRACE_HOME: ${{ steps.grace.outputs.home }}
+          GRACE_PYTHON: ${{ steps.grace.outputs.python }}
+        run: |
+          mapfile -d '' -t xml_files < <(git ls-files -z -- '*.xml')
+          project_files=()
+          for file in "${xml_files[@]}"; do
+            project_files+=("$GITHUB_WORKSPACE/$file")
+          done
+          if [ "${#project_files[@]}" -eq 0 ]; then
+            echo "::notice::No tracked XML files yet; artifact validation not performed."
+          else
+            cd "$GRACE_HOME"
+            "$GRACE_PYTHON" -B -m ra_validator --project "${project_files[@]}" --discover-requirements
+          fi

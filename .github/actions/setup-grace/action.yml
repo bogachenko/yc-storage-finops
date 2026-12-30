@@ -1,0 +1,77 @@
+name: Setup GRACE
+description: Check out the project-pinned GRACE revision and select Python 3.12.
+inputs:
+  source:
+    description: Existing local awesome-grace checkout on the self-hosted runner.
+    required: true
+outputs:
+  home:
+    description: Absolute path to the GRACE checkout.
+    value: ${{ steps.environment.outputs.home }}
+  python:
+    description: Absolute path to the selected Python 3.12 interpreter.
+    value: ${{ steps.environment.outputs.python }}
+runs:
+  using: composite
+  steps:
+    - name: Read GRACE revision
+      id: revision
+      shell: bash
+      run: |
+        revision="$(cat .grace/revision)"
+        if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::Invalid GRACE commit in .grace/revision"
+          false
+        fi
+        printf 'sha=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+    - name: Materialize pinned GRACE from local checkout
+      id: checkout
+      shell: bash
+      env:
+        GRACE_SOURCE: ${{ inputs.source }}
+        EXPECTED_GRACE_SHA: ${{ steps.revision.outputs.sha }}
+        GIT_TERMINAL_PROMPT: '0'
+      run: |
+        test -n "$GRACE_SOURCE"
+        test -d "$GRACE_SOURCE"
+        git -C "$GRACE_SOURCE" rev-parse --git-dir >/dev/null
+        grace_home="$(mktemp -d "$RUNNER_TEMP/grace-toolchain.XXXXXXXX")"
+        git -C "$grace_home" init -q
+        if git -C "$GRACE_SOURCE" cat-file -e "$EXPECTED_GRACE_SHA^{commit}" 2>/dev/null; then
+          git -C "$grace_home" fetch --no-tags --depth=1 "$GRACE_SOURCE" "$EXPECTED_GRACE_SHA"
+        else
+          # Fetch only into the isolated checkout, using runner's existing credentials.
+          remote="$(git -C "$GRACE_SOURCE" remote get-url origin)"
+          git -C "$grace_home" fetch --no-tags --depth=1 "$remote" "$EXPECTED_GRACE_SHA"
+        fi
+        git -C "$grace_home" checkout --detach FETCH_HEAD
+        test "$(git -C "$grace_home" rev-parse HEAD)" = "$EXPECTED_GRACE_SHA"
+        printf 'home=%s\n' "$grace_home" >> "$GITHUB_OUTPUT"
+    - name: Select installed Python 3.12
+      id: environment
+      shell: bash
+      env:
+        EXPECTED_GRACE_SHA: ${{ steps.revision.outputs.sha }}
+        GRACE_CHECKOUT: ${{ steps.checkout.outputs.home }}
+      run: |
+        grace_home="$GRACE_CHECKOUT"
+        test "$(git -C "$grace_home" rev-parse HEAD)" = "$EXPECTED_GRACE_SHA"
+        selected=""
+        for candidate in python3.12 python3 python; do
+          if command -v "$candidate" >/dev/null 2>&1 &&
+             "$candidate" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))'; then
+            selected="$("$candidate" -c 'import sys; print(sys.executable)')"
+            break
+          fi
+        done
+        if [ -z "$selected" ]; then
+          echo "::error::Python 3.12 is not available on the self-hosted runner PATH."
+          false
+        fi
+        "$selected" --version
+        printf 'GRACE revision: %s\n' "$EXPECTED_GRACE_SHA"
+        # ReqWeaver invokes python3 by name; expose the same interpreter.
+        python_bin="$(mktemp -d "$RUNNER_TEMP/grace-python.XXXXXXXX")"
+        ln -s "$selected" "$python_bin/python3"
+        printf '%s\n' "$python_bin" >> "$GITHUB_PATH"
+        printf 'home=%s\npython=%s\n' "$grace_home" "$selected" >> "$GITHUB_OUTPUT"

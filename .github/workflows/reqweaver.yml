@@ -25,6 +25,12 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
+      - name: Setup GRACE
+        id: grace
+        uses: ./.github/actions/setup-grace
+        with:
+          source: ${{ vars.GRACE_HOME }}
+
       - name: Check runner configuration
         shell: bash
         env:
@@ -51,7 +57,7 @@ jobs:
         env:
           REQWEAVER_HOME: ${{ vars.REQWEAVER_HOME }}
           TZ_GUARDRAILS_HOME: ${{ vars.TZ_GUARDRAILS_HOME }}
-          GRACE_HOME: ${{ vars.GRACE_HOME }}
+          GRACE_HOME: ${{ steps.grace.outputs.home }}
         run: |
           "$RUNNER_TEMP/reqweaver" grilling sync \
             --project .reqweaver/project.json \
