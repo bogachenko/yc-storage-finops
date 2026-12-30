@@ -12,6 +12,6 @@ GOTOOLCHAIN=local go mod tidy
 GOTOOLCHAIN=local go list -m all
 GOTOOLCHAIN=local go test -race -v -count=1 ./...
 mkdir -p "$work/bin"
-GOBIN="$work/bin" GOTOOLCHAIN=local go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+GOBIN="$work/bin" GOTOOLCHAIN=local go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 "$work/bin/govulncheck" -version
 "$work/bin/govulncheck" -test ./...
