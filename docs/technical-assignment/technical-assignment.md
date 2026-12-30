@@ -21,6 +21,8 @@ YC Storage FinOps
 - ГОСТ 34.602-2020 — Информационные технологии. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы
 - ГОСТ 19.201-78 — Единая система программной документации. Техническое задание. Требования к содержанию и оформлению
 
+См. п. 11.1.1. <!-- reqweaver:reference REQ-062 -->
+
 <!-- reqweaver:section:end id="TA-01" -->
 
 <!-- reqweaver:section:start id="TA-02" -->
@@ -46,6 +48,8 @@ YC Storage FinOps
 См. п. 4.2.15. <!-- reqweaver:reference REQ-023 -->
 
 См. п. 4.2.16. <!-- reqweaver:reference REQ-024 -->
+
+См. п. 7.4. <!-- reqweaver:reference REQ-072 -->
 
 <!-- reqweaver:section:end id="TA-02.1" -->
 
@@ -415,6 +419,8 @@ YC Storage FinOps
 
 См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
 
+См. п. 4.7.3. <!-- reqweaver:reference REQ-068 -->
+
 <!-- reqweaver:section:end id="TA-04.3.4" -->
 
 <!-- reqweaver:section:start id="TA-04.3.5" -->
@@ -530,6 +536,8 @@ YC Storage FinOps
 
 См. п. 4.2.51. <!-- reqweaver:reference REQ-059 -->
 
+См. п. 7.4. <!-- reqweaver:reference REQ-072 -->
+
 <!-- reqweaver:section:end id="TA-04.4.2" -->
 
 <!-- reqweaver:section:start id="TA-04.4.3" -->
@@ -570,6 +578,12 @@ YC Storage FinOps
 См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
 
 См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
+
+См. п. 7.1. <!-- reqweaver:reference REQ-069 -->
+
+См. п. 7.2. <!-- reqweaver:reference REQ-070 -->
+
+См. п. 7.3. <!-- reqweaver:reference REQ-071 -->
 
 <!-- reqweaver:section:end id="TA-04.4.3" -->
 
@@ -761,6 +775,8 @@ YC Storage FinOps
 
 См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
+См. п. 4.7.1. <!-- reqweaver:reference REQ-063 -->
+
 <!-- reqweaver:section:end id="TA-04.6" -->
 
 <!-- reqweaver:section:start id="TA-04.7" -->
@@ -768,12 +784,22 @@ YC Storage FinOps
 
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.6. <!-- reqweaver:normative-source -->
 
+**4.7.1.** Программное изделие должно поставляться в виде исходного Go-модуля. [REQ-063](provenance.md#req-063)
+
+**4.7.2.** Релизы программного изделия должны иметь версии. [REQ-064](provenance.md#req-064)
+
+**4.7.3.** Отдельные исполняемые файлы, установщики и серверные компоненты не входят в комплект поставки библиотеки. [REQ-068](provenance.md#req-068)
+
 <!-- reqweaver:section:end id="TA-04.7" -->
 
 <!-- reqweaver:section:start id="TA-04.8" -->
 ### 4.8. Транспортирование и хранение
 
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.7. <!-- reqweaver:normative-source -->
+
+См. п. 4.7.1. <!-- reqweaver:reference REQ-063 -->
+
+См. п. 4.7.2. <!-- reqweaver:reference REQ-064 -->
 
 <!-- reqweaver:section:end id="TA-04.8" -->
 
@@ -789,6 +815,16 @@ YC Storage FinOps
 
 <!-- reqweaver:section:start id="TA-07" -->
 ## 7. Порядок контроля и приёмки
+
+**7.1.** При подтверждении выполнения требований к библиотеке должны проводиться модульные тесты. [REQ-069](provenance.md#req-069)
+
+**7.2.** При подтверждении выполнения требований к библиотеке должны проводиться интеграционные тесты. [REQ-070](provenance.md#req-070)
+
+**7.3.** При подтверждении выполнения требований к библиотеке должны проводиться проверки безопасного конкурентного доступа. [REQ-071](provenance.md#req-071)
+
+**7.4.** При подтверждении выполнения требований к библиотеке должна проводиться сверка финансовых результатов с данными согласованных официальных API. [REQ-072](provenance.md#req-072)
+
+См. п. 9.3. <!-- reqweaver:reference REQ-067 -->
 
 <!-- reqweaver:section:end id="TA-07" -->
 
@@ -813,10 +849,20 @@ YC Storage FinOps
 
 См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
+См. п. 9.1. <!-- reqweaver:reference REQ-065 -->
+
+См. п. 9.2. <!-- reqweaver:reference REQ-066 -->
+
 <!-- reqweaver:section:end id="TA-08" -->
 
 <!-- reqweaver:section:start id="TA-09" -->
 ## 9. Требования к документированию
+
+**9.1.** Комплект поставки должен содержать документацию публичного API библиотеки. [REQ-065](provenance.md#req-065)
+
+**9.2.** Комплект поставки должен содержать инструкцию по интеграции библиотеки в вызывающий код. [REQ-066](provenance.md#req-066)
+
+**9.3.** Комплект поставки должен содержать результаты испытаний программного изделия. [REQ-067](provenance.md#req-067)
 
 <!-- reqweaver:section:end id="TA-09" -->
 
@@ -832,6 +878,8 @@ YC Storage FinOps
 
 <!-- reqweaver:section:start id="TA-11.1" -->
 ### 11.1. Основания для разработки
+
+**11.1.1.** Разработка YC Storage FinOps ведётся в инициативном порядке без внешнего заказчика, договора и установленных договорных сроков. [REQ-062](provenance.md#req-062)
 
 <!-- reqweaver:section:end id="TA-11.1" -->
 

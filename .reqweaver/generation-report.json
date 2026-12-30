@@ -1,28 +1,28 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T06:54:19.918861022Z",
-  "input_digest": "dbf84d381e54ff3ffa31ab148734263c11a4bd86081e2b2165997f205da3a8e7",
+  "generated_at": "2026-12-30T06:59:07.386328059Z",
+  "input_digest": "7bbafdce30f1d181333d68c72327b5b081896cad52f13c492547bbf90936b54e",
   "requirements_analysis": {
     "status": "GENERATED",
     "path": "RequirementsAnalysis.xml",
-    "sha256": "bccec53f9cc1a5e5b899154f66dab9fba9a205107b74f6bced9b379d2ba27773",
-    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-3221565129/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-3221565129/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
+    "sha256": "50057c8cfdcc0856f3f6d8d7739ec9b4a03f0053d7fbfa224a10679c64b598c7",
+    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-1796753128/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-1796753128/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
   },
   "technical_assignment": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/technical-assignment.md",
-    "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6"
+    "sha256": "1f9494457afdfdf4984bfe00b37187624a29104b8517319a7c88502b3949ed8e"
   },
   "provenance": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/provenance.md",
-    "sha256": "d716db427b801d7c10129b28aee33eeaf9e4267049f3a374ba6d6c6ba5b4af93"
+    "sha256": "3187a7f43bde339947f453ac5bc6aebe639d1cc7db542e629678d206c188aa7e"
   },
   "traceability": {
     "status": "GENERATED",
     "path": ".reqweaver/traceability.json",
-    "sha256": "d9b3c2ea316ed8095f6508dde9eb87fe2101dd1aac67f345a3939f32a034a885"
+    "sha256": "ec2128e2f7aa468d5d0d093ba3e5bbfbcf8b411772330bef84d3dcbdac777d39"
   },
   "document_gaps": {
     "schema_version": "1.0",
@@ -134,22 +134,6 @@
         "render": true
       },
       {
-        "id": "TA-04.7",
-        "number": "4.7",
-        "title": "Маркировка и упаковка",
-        "parent_id": "TA-04",
-        "order": 340,
-        "render": true
-      },
-      {
-        "id": "TA-04.8",
-        "number": "4.8",
-        "title": "Транспортирование и хранение",
-        "parent_id": "TA-04",
-        "order": 350,
-        "render": true
-      },
-      {
         "id": "TA-05",
         "number": "5",
         "title": "Состав и содержание работ по созданию",
@@ -164,39 +148,10 @@
         "render": true
       },
       {
-        "id": "TA-07",
-        "number": "7",
-        "title": "Порядок контроля и приёмки",
-        "order": 380,
-        "render": true
-      },
-      {
-        "id": "TA-09",
-        "number": "9",
-        "title": "Требования к документированию",
-        "order": 400,
-        "render": true
-      },
-      {
         "id": "TA-10",
         "number": "10",
         "title": "Технико-экономические показатели",
         "order": 410,
-        "render": true
-      },
-      {
-        "id": "TA-11",
-        "number": "11",
-        "title": "Источники и основания разработки",
-        "order": 420,
-        "render": true
-      },
-      {
-        "id": "TA-11.1",
-        "number": "11.1",
-        "title": "Основания для разработки",
-        "parent_id": "TA-11",
-        "order": 430,
         "render": true
       },
       {
