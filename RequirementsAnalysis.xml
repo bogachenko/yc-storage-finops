@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<REQUIREMENTS_ANALYSIS id="RA-YCSTORAGEFINOPS" status="DRAFT">
+<REQUIREMENTS_ANALYSIS id="RA-YCSTORAGEFINOPS" status="HUMAN_APPROVED">
   <PROJECT_GOALS>
     <PROJECT_GOAL id="GOAL-001">Понимать расходы на использование Yandex Cloud Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB.</PROJECT_GOAL>
   </PROJECT_GOALS>
