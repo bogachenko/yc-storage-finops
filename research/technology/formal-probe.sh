@@ -14,8 +14,13 @@ mkdir "$work/java"
 tar -xzf "$work/java.tar.gz" -C "$work/java" --strip-components=1
 cp RationalProbe.dfy ToolchainProbe.tla ToolchainProbe.cfg "$work/"
 cd "$work"
+mkdir -p "$work/bin"
+GOBIN="$work/bin" GOTOOLCHAIN=local go install golang.org/x/tools/cmd/goimports@v0.30.0
+export PATH="$work/bin:$PATH"
+go version -m "$work/bin/goimports"
 "$work/dafny/dafny" --version
-find "$work/dafny" -type f -name z3 -exec {} --version \;
+find "$work/dafny" -type f -iname "*z3*" -print
+find "$work/dafny" -type f -name "z3*" -executable -exec {} --version \;
 "$work/java/bin/java" -version
 "$work/dafny/dafny" verify RationalProbe.dfy
 "$work/dafny/dafny" run --target:go RationalProbe.dfy
