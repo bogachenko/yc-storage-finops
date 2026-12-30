@@ -1,0 +1,25 @@
+name: Technology probes
+on:
+  push:
+    branches: [grace/technology-selection]
+    paths: ['.github/workflows/technology-probes.yml', 'research/technology/**']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: self-hosted
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Probe toolchain and module availability
+        shell: bash
+        run: |
+          go version
+          java -version || true
+          command -v dafny && dafny --version || true
+          cd research/technology
+          GOTOOLCHAIN=local go mod tidy
+          GOTOOLCHAIN=local go list -m all
+          GOTOOLCHAIN=local go test -race -v -count=1 ./...
