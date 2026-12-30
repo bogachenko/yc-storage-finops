@@ -66,4 +66,13 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 - No separate executables, installers, or server components.
 - Acceptance based on unit and integration tests, concurrent-access checks, and verification of financial results against approved official APIs.
 
+## Additional requirements
+
+- Financial calculations return errors when required inputs are missing rather than producing misleading numerical results.
+- Secret credentials must not be disclosed in returned errors or transmitted to unintended services.
+- Standard Go runtime environment; no special hardware, independently deployed infrastructure, or additional system components. Go versions, platforms, and software dependencies are selected during technical design.
+- Digital distribution through this GitHub repository and versioned releases; no special physical media or warehousing requirements.
+- Acceptance requires all agreed requirements to be fulfilled and all required tests to pass, including financial calculation correctness and absence of data races.
+- Development stages: approved technical specification, technical design, implementation, testing, release. No mandatory calendar schedule.
+
 **Status:** Early development.
