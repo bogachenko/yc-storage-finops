@@ -1,0 +1,936 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEVELOPMENT_PLAN id="DP-YCSTORAGEFINOPS" status="DRAFT">
+  <MODULE id="MOD-CORE-QUANTITY" role="FUNCTIONAL_CORE">
+    <NAME>Точные величины</NAME>
+    <RESPONSIBILITY>Сохранять точные рациональные денежные величины и исходные единицы; проверять совместимость валют и единиц; выполнять предметные преобразования единиц по явно заданным правилам.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не конвертировать валюты, не округлять для отображения, не декодировать транспорт.</NON_RESPONSIBILITY>
+    <RISK>Несопоставимые единицы и валюты; недопустимая потеря точности.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Чистые детерминированные вычисления без конкурентного протокола; весь предметный алгоритм подлежит Dafny.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-CORE-USAGE" role="FUNCTIONAL_CORE">
+    <NAME>Интерпретация финансовых данных</NAME>
+    <RESPONSIBILITY>Интерпретировать финансовый смысл исходных данных четырёх сервисов, сопоставлять сервисы, SKU, показатели, периоды и доступные уровни детализации; различать отсутствующее значение и ноль по семантике источника; сохранять фактические начисления, скидки и стоимость до скидок без самостоятельной корректировки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получать данные, не декодировать форматы транспорта, не восстанавливать недоступные показатели из стоимости, не смешивать факт и оценку.</NON_RESPONSIBILITY>
+    <RISK>Двойной учёт пересекающихся детализаций; неоднозначные SKU; доступность полного количества писем Postbox, включая бесплатный объём, не доказана.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Интерпретация полностью заданного снимка данных детерминирована; предметные преобразования в Dafny.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <JUSTIFIED_BY ref="CRITERION-001"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY"/>
+      <DEPENDS_ON ref="MOD-CORE-QUANTITY"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-CORE-TARIFF" role="FUNCTIONAL_CORE">
+    <NAME>Правила тарификации</NAME>
+    <RESPONSIBILITY>Выбирать тариф по периоду потребления; вычислять использованные и оставшиеся бесплатные объёмы по области и периоду лимита; применять ступени, официальные преобразования и скидки по доступным обязательным данным; возвращать ошибку при недостаточности обязательных данных.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получать тарифы, не хранить цены или историю, не корректировать фактический биллинг.</NON_RESPONSIBILITY>
+    <RISK>Неполные исторические тарифы, границы периодов, область действия бесплатного лимита и скидок; не считать отсутствие скидки нулевой скидкой без основания.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Правила вычисляются из явных входов без конкурентного протокола; все предметные функции в Dafny.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY"/>
+      <DEPENDS_ON ref="MOD-CORE-QUANTITY"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-CORE-ESTIMATE" role="FUNCTIONAL_CORE">
+    <NAME>Сценарная оценка</NAME>
+    <RESPONSIBILITY>Вычислять оценочную стоимость заданного сценария потребления через общий механизм тарификации независимо от существования ресурсов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получать облачные данные, не реализовывать специализированные сравнения классов, режимов, ротации или стоимости собственных запросов.</NON_RESPONSIBILITY>
+    <RISK>Недостаточные данные сценария или тарифов; ошибка вместо недостоверного числа.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Детерминированная оценка по явным входам; верификация Dafny.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-014"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-015"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY"/>
+      <DEPENDS_ON ref="MOD-CORE-TARIFF"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-CORE-FORECAST" role="FUNCTIONAL_CORE">
+    <NAME>Прогноз расходов</NAME>
+    <RESPONSIBILITY>Вычислять прогноз потребления и оценочных расходов до конца текущего календарного месяца по фактическому потреблению с начала месяца, явно заданному временному контексту и общим правилам тарификации.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не читать часы, не получать статистику или тарифы, не запускать фоновые расчёты.</NON_RESPONSIBILITY>
+    <RISK>Недостаточное наблюдение, неполные периоды и меняющиеся тарифы; прогноз не является фактическим начислением.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Детерминированное вычисление по явному временному контексту; верификация Dafny.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY"/>
+      <DEPENDS_ON ref="MOD-CORE-TARIFF"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-CLIENT" role="IMPERATIVE_SHELL">
+    <NAME>Публичный клиент Go</NAME>
+    <RESPONSIBILITY>Принимать конфигурацию, контекст и входы вызывающего кода; координировать получение данных и отдельные операции расчёта через мост; владеть переиспользуемыми gRPC-соединениями экземпляра; обеспечивать конкурентное использование и явное закрытие собственных ресурсов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не хранить историю, кеш ответов или глобальное состояние; не читать окружение, конфигурационные файлы и CLI; не логировать; не уничтожать предоставленный общий ограничитель и ресурсы других клиентов; не выполнять предметные вычисления.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Открыт: принимает вызовы; закрывается: не допускает новые сетевые операции, координирует завершение или отмену активных операций; закрыт: собственные сетевые ресурсы освобождены. Конкурентное закрытие не разрушает чужие ресурсы.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Инициализация и освобождение собственных транспортных ресурсов; координация разрешённых сетевых операций через адаптеры.</SIDE_EFFECT>
+    <RISK>Гонки закрытия и активного вызова; зависимость от отменяемости внешнего поставщика.</RISK>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Конкурентные вызовы и закрытие клиента</INTERACTION>
+      <RATIONALE>Порядок закрытия и использования ресурсов влияет на безопасность других вызовов.</RATIONALE>
+      <SAFETY>Не использовать освобождённые ресурсы; не принимать новые сетевые операции после начала закрытия.</SAFETY>
+      <SAFETY>Закрытие одного клиента не закрывает общий ограничитель, соединения или операции других клиентов.</SAFETY>
+      <LIVENESS>При завершении или отмене активных операций и возврате управления внешними зависимостями закрытие освобождает собственные ресурсы.</LIVENESS>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <IMPLEMENTS ref="UC-010"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <IMPLEMENTS ref="UC-012"/>
+      <IMPLEMENTS ref="UC-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-003"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-004"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-019"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-040"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-042"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-043"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-GO"/>
+      <DEPENDS_ON ref="MOD-SHELL-BILLING"/>
+      <DEPENDS_ON ref="MOD-SHELL-PRICING"/>
+      <DEPENDS_ON ref="MOD-SHELL-STORAGE"/>
+      <DEPENDS_ON ref="MOD-SHELL-STREAMS"/>
+      <DEPENDS_ON ref="MOD-SHELL-YDB"/>
+      <DEPENDS_ON ref="MOD-SHELL-BRIDGE"/>
+      <DEPENDS_ON ref="MOD-SHELL-GRPC"/>
+      <DEPENDS_ON ref="MOD-SHELL-HTTPS"/>
+      <DEPENDS_ON ref="MOD-SHELL-CREDENTIALS"/>
+      <DEPENDS_ON ref="MOD-SHELL-REQUEST-CONTROL"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-BRIDGE" role="IMPERATIVE_SHELL">
+    <NAME>Граница Go и Dafny</NAME>
+    <RESPONSIBILITY>Выполнять точное представительное преобразование Go и сгенерированного Dafny Core, передавать явный предметный контекст и возвращать результат или ошибку; изолировать изменяемые рациональные значения от конкурентных вызовов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализовывать бизнес-правила, не использовать float64 для денежных преобразований, не выполнять сеть.</NON_RESPONSIBILITY>
+    <RISK>Потеря точности или разделяемая мутация math/big.Rat; проверять независимость значений.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Локальные преобразования без разделяемого изменяемого состояния; соответствие представлений проверяется отдельно.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-RAT"/>
+      <USES_TECHNOLOGY ref="TECH-DAFNY-RUNTIME"/>
+      <DEPENDS_ON ref="MOD-CORE-QUANTITY"/>
+      <DEPENDS_ON ref="MOD-CORE-USAGE"/>
+      <DEPENDS_ON ref="MOD-CORE-TARIFF"/>
+      <DEPENDS_ON ref="MOD-CORE-ESTIMATE"/>
+      <DEPENDS_ON ref="MOD-CORE-FORECAST"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-BILLING" role="IMPERATIVE_SHELL">
+    <NAME>Адаптер Billing Usage</NAME>
+    <RESPONSIBILITY>Получать фактические начисления, потребление и метаданные официальных ConsumptionCore и Metadata для четырёх сервисов, периода и доступных измерений; декодировать поля, сохранять наличие, точные значения и исходные единицы.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не пересчитывать начисления, не вычислять показатели по цене, не кешировать ответы и не обращаться к Monium.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Локальный вызов: запрос метаданных или отчёта, получение страницы или завершение потока при наличии соответствующего механизма API, результат либо ошибка.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Запросы чтения Billing Usage через управляемый gRPC.</SIDE_EFFECT>
+    <RISK>REQ-053: фактическая доступность полного числа писем не подтверждена; противоречивые формулы credit не использовать для пересчёта expense.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Локальная последовательность получения данных; конкурентный допуск, повторы и отмена принадлежат GRPC и REQUEST-CONTROL.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <JUSTIFIED_BY ref="CRITERION-001"/>
+      <USES_TECHNOLOGY ref="TECH-GENPROTO"/>
+      <USES_TECHNOLOGY ref="TECH-PROTOBUF"/>
+      <DEPENDS_ON ref="MOD-SHELL-GRPC"/>
+      <DEPENDS_ON ref="EXT-BILLING-USAGE"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-PRICING" role="IMPERATIVE_SHELL">
+    <NAME>Адаптер Billing SKU</NAME>
+    <RESPONSIBILITY>Получать официальные тарифы, версии цен и единицы; декодировать данные с сохранением периода и точности.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выбирать предметно применимый тариф, не задавать цены в коде, не кешировать.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Локальный запрос или пагинация: следующая страница, завершение, ошибка или отмена.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Запросы чтения SKU через управляемый gRPC.</SIDE_EFFECT>
+    <RISK>API может не предоставить все исторические версии или правила; не подставлять текущую цену вместо отсутствующей исторической.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Последовательная локальная пагинация; конкурентный протокол делегирован транспортному модулю и координатору.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <USES_TECHNOLOGY ref="TECH-GENPROTO"/>
+      <USES_TECHNOLOGY ref="TECH-PROTOBUF"/>
+      <DEPENDS_ON ref="MOD-SHELL-GRPC"/>
+      <DEPENDS_ON ref="EXT-BILLING-SKU"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-STORAGE" role="IMPERATIVE_SHELL">
+    <NAME>Адаптер Object Storage</NAME>
+    <RESPONSIBILITY>Получать статистику и конфигурацию бакетов через официальные API управления в пределах доступности данных; декодировать транспортные поля и сохранять наличие значений.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не читать пользовательское содержимое, не изменять ресурсы, не интерпретировать финансовые правила, не кешировать.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Локальный вызов: запрос, возможная страница, результат, ошибка или отмена.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Разрешённые запросы чтения через GRPC.</SIDE_EFFECT>
+    <RISK>Официальный API может не предоставлять отдельные показатели; отсутствие не выдавать за ноль.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Локальная последовательность вызова; конкурентная координация и повторы делегированы транспорту и REQUEST-CONTROL.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <USES_TECHNOLOGY ref="TECH-GENPROTO"/>
+      <USES_TECHNOLOGY ref="TECH-PROTOBUF"/>
+      <DEPENDS_ON ref="MOD-SHELL-GRPC"/>
+      <DEPENDS_ON ref="EXT-STORAGE"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-STREAMS" role="IMPERATIVE_SHELL">
+    <NAME>Адаптер Data Streams</NAME>
+    <RESPONSIBILITY>Получать конфигурацию потоков через официальные API управления в пределах доступности данных; декодировать транспортные поля и сохранять наличие значений.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не читать пользовательское содержимое, не изменять ресурсы, не интерпретировать финансовые правила, не кешировать.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Локальный вызов: запрос, возможная страница, результат, ошибка или отмена.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Разрешённые запросы чтения через HTTPS.</SIDE_EFFECT>
+    <RISK>Официальный API может не предоставлять отдельные показатели; отсутствие не выдавать за ноль.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Локальная последовательность вызова; конкурентная координация и повторы делегированы транспорту и REQUEST-CONTROL.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-003"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <USES_TECHNOLOGY ref="TECH-HTTP"/>
+      <USES_TECHNOLOGY ref="TECH-SIGNER"/>
+      <DEPENDS_ON ref="MOD-SHELL-HTTPS"/>
+      <DEPENDS_ON ref="EXT-STREAMS"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-YDB" role="IMPERATIVE_SHELL">
+    <NAME>Адаптер Managed Service for YDB</NAME>
+    <RESPONSIBILITY>Получать конфигурацию управляемых баз через официальные API управления в пределах доступности данных; декодировать транспортные поля и сохранять наличие значений.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не читать пользовательское содержимое, не изменять ресурсы, не интерпретировать финансовые правила, не кешировать.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Локальный вызов: запрос, возможная страница, результат, ошибка или отмена.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Разрешённые запросы чтения через GRPC.</SIDE_EFFECT>
+    <RISK>Официальный API может не предоставлять отдельные показатели; отсутствие не выдавать за ноль.</RISK>
+    <TLA_ANALYSIS applicability="NOT_REQUIRED">
+      <RATIONALE>Локальная последовательность вызова; конкурентная координация и повторы делегированы транспорту и REQUEST-CONTROL.</RATIONALE>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <IMPLEMENTS ref="UC-004"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <USES_TECHNOLOGY ref="TECH-GENPROTO"/>
+      <USES_TECHNOLOGY ref="TECH-PROTOBUF"/>
+      <DEPENDS_ON ref="MOD-SHELL-GRPC"/>
+      <DEPENDS_ON ref="EXT-YDB"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-GRPC" role="IMPERATIVE_SHELL">
+    <NAME>Управляемый gRPC-транспорт</NAME>
+    <RESPONSIBILITY>Исполнять разрешённую gRPC-попытку через координатор с TLS, отключёнными настроенными повторами и одноразовым PerRPCCredentials; не допускать повторной фактической отправки с уже использованным допуском; обслуживать соединения экземпляра в пределах жизненного цикла CLIENT.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выбирать финансовые правила, не выполнять самостоятельные повторы, не получать или обновлять токены автономно.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Соединение доступно или закрывается; допуск попытки не использован, использован либо аннулирован; RPC завершён, отказан или отменён.</TECHNICAL_STATE>
+    <SIDE_EFFECT>TLS-соединения, разрешённые unary и streaming RPC, освобождение транспортных ресурсов.</SIDE_EFFECT>
+    <RISK>WithDisableRetry сам по себе не исключает прозрачный повтор; исследования не доказывают все сценарии gRPC.</RISK>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Управляемая попытка и прозрачные повторы gRPC</INTERACTION>
+      <RATIONALE>Внутренние транспортные переходы могут инициировать повтор вне координатора.</RATIONALE>
+      <SAFETY>Каждая фактическая управляемая RPC-отправка имеет свежий допуск; использованный допуск не разрешает повторную отправку.</SAFETY>
+      <SAFETY>Секреты передаются только предназначенному API по проверенному TLS.</SAFETY>
+      <LIVENESS>При возврате транспорта или поддерживаемой отмене попытка завершается и сообщает результат координатору.</LIVENESS>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-GRPC"/>
+      <USES_TECHNOLOGY ref="TECH-XNET"/>
+      <DEPENDS_ON ref="MOD-SHELL-REQUEST-CONTROL"/>
+      <DEPENDS_ON ref="MOD-SHELL-CREDENTIALS"/>
+      <DEPENDS_ON ref="EXT-BILLING-USAGE"/>
+      <DEPENDS_ON ref="EXT-BILLING-SKU"/>
+      <DEPENDS_ON ref="EXT-STORAGE"/>
+      <DEPENDS_ON ref="EXT-YDB"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-HTTPS" role="IMPERATIVE_SHELL">
+    <NAME>Управляемый HTTPS-транспорт</NAME>
+    <RESPONSIBILITY>Выполнять одну разрешённую HTTP/1.1 попытку через координатор с проверкой TLS, без keep-alive, HTTP/2 и автоматического redirect согласно TECH-HTTP; подписывать предназначенные запросы Signature V4 предоставленными credentials.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не повторять запросы самостоятельно, не передавать секреты другим адресатам, не выполнять предметные вычисления.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Подготовка и подписание запроса, отправка, чтение и закрытие ответа, завершение или отказ.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Проверенное TLS-соединение, разрешённый HTTPS-запрос, чтение и закрытие ответа.</SIDE_EFFECT>
+    <RISK>Дополнительные TLS handshake; скрытая повторная отправка или redirect; исследованы ограниченные сценарии.</RISK>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Управляемая попытка HTTPS и транспортные отказы</INTERACTION>
+      <RATIONALE>Повтор или redirect вне координатора нарушает учёт попыток и изоляцию секретов.</RATIONALE>
+      <SAFETY>Не отправлять новый HTTP-запрос без свежего допуска; не следовать redirect автоматически.</SAFETY>
+      <SAFETY>Не передавать секреты непредназначенному адресату.</SAFETY>
+      <LIVENESS>При завершении или отмене транспорта освобождать ресурсы и сообщать исход координатору.</LIVENESS>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-HTTP"/>
+      <USES_TECHNOLOGY ref="TECH-SIGNER"/>
+      <DEPENDS_ON ref="MOD-SHELL-REQUEST-CONTROL"/>
+      <DEPENDS_ON ref="MOD-SHELL-CREDENTIALS"/>
+      <DEPENDS_ON ref="EXT-STREAMS"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-CREDENTIALS" role="IMPERATIVE_SHELL">
+    <NAME>Граница учётных данных</NAME>
+    <RESPONSIBILITY>Принимать готовые credentials либо обращаться к предоставленному поставщику; сериализовать обращения в пределах экземпляра с отменяемым ожиданием; передавать данные только предназначенному транспорту и исключать секреты из ошибок.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получать и не обновлять токены самостоятельно, не назначать роли, не кешировать credentials; межклиентская координация общего поставщика принадлежит владельцу.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Ожидание допуска к поставщику, активное обращение, завершение или отмена ожидания; освобождение допуска при возврате поставщика.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Вызов предоставленного пользовательского поставщика credentials.</SIDE_EFFECT>
+    <RISK>Поставщик может игнорировать контекст; библиотека не гарантирует завершение такого обращения.</RISK>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Конкурентные обращения к поставщику</INTERACTION>
+      <RATIONALE>Сериализация обеспечивает безопасный доступ в пределах экземпляра, ожидание должно быть отменяемым.</RATIONALE>
+      <SAFETY>Не более одного активного обращения к поставщику в экземпляре; после наблюдаемой отмены ожидания не начинать обращение.</SAFETY>
+      <SAFETY>Не раскрывать секреты в возвращаемых ошибках.</SAFETY>
+      <LIVENESS>Отменённый ожидающий вызов завершается; при возврате поставщика допуск освобождается.</LIVENESS>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-018"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-GO"/>
+    </LINKS>
+  </MODULE>
+  <MODULE id="MOD-SHELL-REQUEST-CONTROL" role="IMPERATIVE_SHELL">
+    <NAME>Координатор сетевых попыток</NAME>
+    <RESPONSIBILITY>Управлять общей областью квоты ConsumptionCore и Metadata и областями других API по документированным ограничениям; сериализовать попытки в области квоты, обеспечивать минимальный интервал после завершения попытки, отменяемый допуск, ограниченные настраиваемые и отключаемые повторы временных ошибок; каждый повтор заново проходит допуск.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не зависеть от транспорта, не хранить финансовые данные, не координировать сторонние процессы; не уничтожать внешний общий ограничитель при закрытии клиента.</NON_RESPONSIBILITY>
+    <TECHNICAL_STATE>Ожидание, допуск, активная попытка, завершение, cooldown, ожидание повтора, отмена; после начатой попытки cooldown сохраняется при отказе или отмене; результат может возвращаться до истечения cooldown.</TECHNICAL_STATE>
+    <SIDE_EFFECT>Отменяемое ожидание и координация по времени; исполнение предоставленной сетевой операции через управляемый допуск.</SIDE_EFFECT>
+    <RISK>Разрыв между допуском и отправкой; неизвестная независимость квот; удалённые интервалы не гарантируются при произвольной сети.</RISK>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Общий допуск и квоты нескольких клиентов и транспортов</INTERACTION>
+      <RATIONALE>Выдача разрешений сама по себе не обеспечивает интервалы отправки; конкуренция меняет безопасность протокола.</RATIONALE>
+      <SAFETY>В области квоты не более одной активной попытки; новая попытка не начинается до истечения интервала после предыдущей.</SAFETY>
+      <SAFETY>ConsumptionCore и Metadata используют одну область; все повторы учитываются; закрытие клиента не сбрасывает общий cooldown.</SAFETY>
+      <LIVENESS>При конечных попытках, истечении интервала и предпосылках справедливости допустимые ожидающие вызовы получают возможность выполнения; отменённое ожидание завершается.</LIVENESS>
+    </TLA_ANALYSIS>
+    <TLA_ANALYSIS applicability="REQUIRED">
+      <INTERACTION>Ограниченные повторы, отмена и освобождение допуска</INTERACTION>
+      <RATIONALE>Порядок событий результата, отмены и повторной попытки влияет на корректность.</RATIONALE>
+      <SAFETY>Количество попыток ограничено конфигурацией; отключение повторов исключает управляемые повторы; после наблюдаемой отмены новая попытка не начинается.</SAFETY>
+      <SAFETY>Ошибка или отмена начатой попытки не отменяет обязательный cooldown.</SAFETY>
+      <LIVENESS>При конечном возврате транспорта операция завершается успехом, ошибкой, исчерпанием попыток или отменой; допуск освобождается.</LIVENESS>
+    </TLA_ANALYSIS>
+    <LINKS>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-036"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <USES_TECHNOLOGY ref="TECH-RATE"/>
+      <USES_TECHNOLOGY ref="TECH-RETRY"/>
+      <USES_TECHNOLOGY ref="TECH-TLC"/>
+    </LINKS>
+  </MODULE>
+  <EXTERNAL_SYSTEM id="EXT-BILLING-USAGE">
+    <NAME>Yandex Cloud Billing Usage API</NAME>
+    <DESCRIPTION>ConsumptionCore и Metadata; фактические начисления, потребление и доступные измерения; консервативная общая область квоты.</DESCRIPTION>
+  </EXTERNAL_SYSTEM>
+  <EXTERNAL_SYSTEM id="EXT-BILLING-SKU">
+    <NAME>Yandex Cloud Billing SKU API</NAME>
+    <DESCRIPTION>Официальные цены, версии и единицы тарификации.</DESCRIPTION>
+  </EXTERNAL_SYSTEM>
+  <EXTERNAL_SYSTEM id="EXT-STORAGE">
+    <NAME>Yandex Cloud Object Storage API</NAME>
+    <DESCRIPTION>BucketService, только разрешённая статистика и конфигурация.</DESCRIPTION>
+  </EXTERNAL_SYSTEM>
+  <EXTERNAL_SYSTEM id="EXT-STREAMS">
+    <NAME>Yandex Cloud Data Streams API</NAME>
+    <DESCRIPTION>Официальный HTTP API управления, только чтение конфигурации.</DESCRIPTION>
+  </EXTERNAL_SYSTEM>
+  <EXTERNAL_SYSTEM id="EXT-YDB">
+    <NAME>Yandex Cloud Managed Service for YDB API</NAME>
+    <DESCRIPTION>DatabaseService, только чтение конфигурации.</DESCRIPTION>
+  </EXTERNAL_SYSTEM>
+  <DATA_FLOW id="FLOW-001">
+    <NAME>ACTOR-001 → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="ACTOR-001"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Конфигурация, контекст, период, параметры получения или полностью заданного расчёта, предоставленный ограничитель и credentials.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-002">
+    <NAME>MOD-SHELL-CLIENT → ACTOR-001</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="ACTOR-001"/>
+    <DATA>Финансовые данные, оценка или ошибка Go.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-003">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-BILLING</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-BILLING"/>
+    <DATA>Период, аккаунт, сервис и измерения</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-004">
+    <NAME>MOD-SHELL-BILLING → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-BILLING"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Декодированные данные, наличие полей, исходные значения либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-005">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-PRICING</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-PRICING"/>
+    <DATA>Идентификаторы SKU и параметры получения тарифов</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-006">
+    <NAME>MOD-SHELL-PRICING → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-PRICING"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Декодированные данные, наличие полей, исходные значения либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-007">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-STORAGE</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-STORAGE"/>
+    <DATA>Идентификатор бакета</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-008">
+    <NAME>MOD-SHELL-STORAGE → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-STORAGE"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Декодированные данные, наличие полей, исходные значения либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-009">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-STREAMS</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-STREAMS"/>
+    <DATA>Идентификатор потока</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-010">
+    <NAME>MOD-SHELL-STREAMS → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-STREAMS"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Декодированные данные, наличие полей, исходные значения либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-011">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-YDB</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-YDB"/>
+    <DATA>Идентификатор базы</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-012">
+    <NAME>MOD-SHELL-YDB → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-YDB"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Декодированные данные, наличие полей, исходные значения либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-013">
+    <NAME>MOD-SHELL-BILLING → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-BILLING"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Разрешённая операция чтения, целевой API и контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-014">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-BILLING</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-BILLING"/>
+    <DATA>Ответ транспорта либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-015">
+    <NAME>MOD-SHELL-PRICING → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-PRICING"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Разрешённая операция чтения, целевой API и контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-016">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-PRICING</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-PRICING"/>
+    <DATA>Ответ транспорта либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-017">
+    <NAME>MOD-SHELL-STORAGE → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-STORAGE"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Разрешённая операция чтения, целевой API и контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-018">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-STORAGE</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-STORAGE"/>
+    <DATA>Ответ транспорта либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-019">
+    <NAME>MOD-SHELL-STREAMS → MOD-SHELL-HTTPS</NAME>
+    <SOURCE ref="MOD-SHELL-STREAMS"/>
+    <TARGET ref="MOD-SHELL-HTTPS"/>
+    <DATA>Разрешённая операция чтения, целевой API и контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-020">
+    <NAME>MOD-SHELL-HTTPS → MOD-SHELL-STREAMS</NAME>
+    <SOURCE ref="MOD-SHELL-HTTPS"/>
+    <TARGET ref="MOD-SHELL-STREAMS"/>
+    <DATA>Ответ транспорта либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-021">
+    <NAME>MOD-SHELL-YDB → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-YDB"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Разрешённая операция чтения, целевой API и контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-022">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-YDB</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-YDB"/>
+    <DATA>Ответ транспорта либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-023">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-REQUEST-CONTROL</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <DATA>Область квоты, контекст, предоставленная операция и исход попытки.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-024">
+    <NAME>MOD-SHELL-REQUEST-CONTROL → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Допуск, решение о повторе либо окончательный исход.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-025">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-CREDENTIALS</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-CREDENTIALS"/>
+    <DATA>Контекст и целевой API.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-026">
+    <NAME>MOD-SHELL-CREDENTIALS → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-CREDENTIALS"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Предназначенные учётные данные либо безопасная ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-027">
+    <NAME>MOD-SHELL-HTTPS → MOD-SHELL-REQUEST-CONTROL</NAME>
+    <SOURCE ref="MOD-SHELL-HTTPS"/>
+    <TARGET ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <DATA>Область квоты, контекст, предоставленная операция и исход попытки.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-028">
+    <NAME>MOD-SHELL-REQUEST-CONTROL → MOD-SHELL-HTTPS</NAME>
+    <SOURCE ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <TARGET ref="MOD-SHELL-HTTPS"/>
+    <DATA>Допуск, решение о повторе либо окончательный исход.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-029">
+    <NAME>MOD-SHELL-HTTPS → MOD-SHELL-CREDENTIALS</NAME>
+    <SOURCE ref="MOD-SHELL-HTTPS"/>
+    <TARGET ref="MOD-SHELL-CREDENTIALS"/>
+    <DATA>Контекст и целевой API.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-030">
+    <NAME>MOD-SHELL-CREDENTIALS → MOD-SHELL-HTTPS</NAME>
+    <SOURCE ref="MOD-SHELL-CREDENTIALS"/>
+    <TARGET ref="MOD-SHELL-HTTPS"/>
+    <DATA>Предназначенные учётные данные либо безопасная ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-031">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-CREDENTIALS</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-CREDENTIALS"/>
+    <DATA>Предоставленные credentials или поставщик, конфигурация экземпляра.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-032">
+    <NAME>MOD-SHELL-CREDENTIALS → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-CREDENTIALS"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Результат настройки границы учётных данных.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-033">
+    <NAME>MOD-SHELL-CREDENTIALS → ACTOR-001</NAME>
+    <SOURCE ref="MOD-SHELL-CREDENTIALS"/>
+    <TARGET ref="ACTOR-001"/>
+    <DATA>Запрос к предоставленному поставщику с контекстом.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-034">
+    <NAME>ACTOR-001 → MOD-SHELL-CREDENTIALS</NAME>
+    <SOURCE ref="ACTOR-001"/>
+    <TARGET ref="MOD-SHELL-CREDENTIALS"/>
+    <DATA>Готовые credentials либо ошибка поставщика.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-035">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-REQUEST-CONTROL</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <DATA>Конфигурация допуска и повторов, предоставленный общий ограничитель.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-036">
+    <NAME>MOD-SHELL-REQUEST-CONTROL → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-REQUEST-CONTROL"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Ссылка на координацию экземпляра или ошибка настройки.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-037">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Управление собственными соединениями экземпляра.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-038">
+    <NAME>MOD-SHELL-GRPC → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Состояние и результат освобождения соединений.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-039">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-HTTPS</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-HTTPS"/>
+    <DATA>Конфигурация транспорта экземпляра.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-040">
+    <NAME>MOD-SHELL-HTTPS → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-HTTPS"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Результат настройки или освобождения ресурсов.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-041">
+    <NAME>MOD-SHELL-GRPC → EXT-BILLING-USAGE</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="EXT-BILLING-USAGE"/>
+    <DATA>Авторизованный разрешённый запрос чтения.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-042">
+    <NAME>EXT-BILLING-USAGE → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="EXT-BILLING-USAGE"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Официальный ответ либо транспортный отказ.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-043">
+    <NAME>MOD-SHELL-GRPC → EXT-BILLING-SKU</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="EXT-BILLING-SKU"/>
+    <DATA>Авторизованный разрешённый запрос чтения.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-044">
+    <NAME>EXT-BILLING-SKU → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="EXT-BILLING-SKU"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Официальный ответ либо транспортный отказ.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-045">
+    <NAME>MOD-SHELL-GRPC → EXT-STORAGE</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="EXT-STORAGE"/>
+    <DATA>Авторизованный разрешённый запрос чтения.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-046">
+    <NAME>EXT-STORAGE → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="EXT-STORAGE"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Официальный ответ либо транспортный отказ.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-047">
+    <NAME>MOD-SHELL-HTTPS → EXT-STREAMS</NAME>
+    <SOURCE ref="MOD-SHELL-HTTPS"/>
+    <TARGET ref="EXT-STREAMS"/>
+    <DATA>Авторизованный разрешённый запрос чтения.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-048">
+    <NAME>EXT-STREAMS → MOD-SHELL-HTTPS</NAME>
+    <SOURCE ref="EXT-STREAMS"/>
+    <TARGET ref="MOD-SHELL-HTTPS"/>
+    <DATA>Официальный ответ либо транспортный отказ.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-049">
+    <NAME>MOD-SHELL-GRPC → EXT-YDB</NAME>
+    <SOURCE ref="MOD-SHELL-GRPC"/>
+    <TARGET ref="EXT-YDB"/>
+    <DATA>Авторизованный разрешённый запрос чтения.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-050">
+    <NAME>EXT-YDB → MOD-SHELL-GRPC</NAME>
+    <SOURCE ref="EXT-YDB"/>
+    <TARGET ref="MOD-SHELL-GRPC"/>
+    <DATA>Официальный ответ либо транспортный отказ.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-051">
+    <NAME>MOD-SHELL-CLIENT → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-SHELL-CLIENT"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Декодированные данные или предоставленные входы, явный временной контекст.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-052">
+    <NAME>MOD-SHELL-BRIDGE → MOD-SHELL-CLIENT</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-SHELL-CLIENT"/>
+    <DATA>Точные предметные результаты или ошибка в представлении Go.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-053">
+    <NAME>MOD-SHELL-BRIDGE → MOD-CORE-QUANTITY</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-CORE-QUANTITY"/>
+    <DATA>Величины и правила преобразования</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-054">
+    <NAME>MOD-CORE-QUANTITY → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-CORE-QUANTITY"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Детерминированный предметный результат либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-055">
+    <NAME>MOD-SHELL-BRIDGE → MOD-CORE-USAGE</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-CORE-USAGE"/>
+    <DATA>Исходные финансовые данные и семантика полей</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-056">
+    <NAME>MOD-CORE-USAGE → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-CORE-USAGE"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Детерминированный предметный результат либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-057">
+    <NAME>MOD-SHELL-BRIDGE → MOD-CORE-TARIFF</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-CORE-TARIFF"/>
+    <DATA>Тарифы, периоды, потребление, скидки и лимиты</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-058">
+    <NAME>MOD-CORE-TARIFF → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-CORE-TARIFF"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Детерминированный предметный результат либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-059">
+    <NAME>MOD-SHELL-BRIDGE → MOD-CORE-ESTIMATE</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-CORE-ESTIMATE"/>
+    <DATA>Сценарий потребления и тарифные данные</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-060">
+    <NAME>MOD-CORE-ESTIMATE → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-CORE-ESTIMATE"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Детерминированный предметный результат либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-061">
+    <NAME>MOD-SHELL-BRIDGE → MOD-CORE-FORECAST</NAME>
+    <SOURCE ref="MOD-SHELL-BRIDGE"/>
+    <TARGET ref="MOD-CORE-FORECAST"/>
+    <DATA>Потребление с начала месяца, тарифы и явный временной контекст</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-062">
+    <NAME>MOD-CORE-FORECAST → MOD-SHELL-BRIDGE</NAME>
+    <SOURCE ref="MOD-CORE-FORECAST"/>
+    <TARGET ref="MOD-SHELL-BRIDGE"/>
+    <DATA>Детерминированный предметный результат либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-063">
+    <NAME>MOD-CORE-USAGE → MOD-CORE-QUANTITY</NAME>
+    <SOURCE ref="MOD-CORE-USAGE"/>
+    <TARGET ref="MOD-CORE-QUANTITY"/>
+    <DATA>Величины, валюты и единицы</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-064">
+    <NAME>MOD-CORE-QUANTITY → MOD-CORE-USAGE</NAME>
+    <SOURCE ref="MOD-CORE-QUANTITY"/>
+    <TARGET ref="MOD-CORE-USAGE"/>
+    <DATA>Результат предметного вычисления либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-065">
+    <NAME>MOD-CORE-TARIFF → MOD-CORE-QUANTITY</NAME>
+    <SOURCE ref="MOD-CORE-TARIFF"/>
+    <TARGET ref="MOD-CORE-QUANTITY"/>
+    <DATA>Величины и правила преобразования</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-066">
+    <NAME>MOD-CORE-QUANTITY → MOD-CORE-TARIFF</NAME>
+    <SOURCE ref="MOD-CORE-QUANTITY"/>
+    <TARGET ref="MOD-CORE-TARIFF"/>
+    <DATA>Результат предметного вычисления либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-067">
+    <NAME>MOD-CORE-ESTIMATE → MOD-CORE-TARIFF</NAME>
+    <SOURCE ref="MOD-CORE-ESTIMATE"/>
+    <TARGET ref="MOD-CORE-TARIFF"/>
+    <DATA>Сценарное потребление и применимые тарифные данные</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-068">
+    <NAME>MOD-CORE-TARIFF → MOD-CORE-ESTIMATE</NAME>
+    <SOURCE ref="MOD-CORE-TARIFF"/>
+    <TARGET ref="MOD-CORE-ESTIMATE"/>
+    <DATA>Результат предметного вычисления либо ошибка.</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-069">
+    <NAME>MOD-CORE-FORECAST → MOD-CORE-TARIFF</NAME>
+    <SOURCE ref="MOD-CORE-FORECAST"/>
+    <TARGET ref="MOD-CORE-TARIFF"/>
+    <DATA>Прогнозное потребление и тарифные данные</DATA>
+  </DATA_FLOW>
+  <DATA_FLOW id="FLOW-070">
+    <NAME>MOD-CORE-TARIFF → MOD-CORE-FORECAST</NAME>
+    <SOURCE ref="MOD-CORE-TARIFF"/>
+    <TARGET ref="MOD-CORE-FORECAST"/>
+    <DATA>Результат предметного вычисления либо ошибка.</DATA>
+  </DATA_FLOW>
+  <RISK>Фактическая доступность показателей и квоты проверяются по официальным API; технологические probes не доказывают будущую реализацию.</RISK>
+  <RISK>Все предметные вычисления Core специфицируются и верифицируются в Dafny; Go Core генерируется из проверенного исходника. TLA+/TLC моделирует применимые протоколы, не доказывает произвольную реальную сеть или всю систему.</RISK>
+  <RISK>Требуется последующая проверка соответствия финансовых результатов официальным API, точного моста, транспортных попыток, гонок и уязвимостей; результаты проверок не являются узлами нормативной цепочки.</RISK>
+  <RISK>Неизвестные обязательные данные не заменяются нулём или выдуманными значениями. Cloud Postbox обслуживается Billing Usage без отдельного адаптера до доказанной необходимости.</RISK>
+</DEVELOPMENT_PLAN>
