@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T06:49:44.799586345Z",
+  "generated_at": "2026-12-30T06:52:09.4800603Z",
   "nodes": [
     {
       "id": "ACTOR-001",
@@ -24881,6 +24881,2752 @@
       "evidence_answer_ids": [
         "ANS-043"
       ]
+    },
+    {
+      "id": "TL-069",
+      "from_id": "REQ-003",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-070",
+      "from_id": "REQ-004",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-003"
+      ]
+    },
+    {
+      "id": "TL-071",
+      "from_id": "REQ-005",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-004"
+      ]
+    },
+    {
+      "id": "TL-072",
+      "from_id": "REQ-008",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-073",
+      "from_id": "REQ-016",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-074",
+      "from_id": "REQ-023",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-075",
+      "from_id": "REQ-024",
+      "to_id": "TZSEC-S01-CL-4-4-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Цели финансового анализа всех сервисов и наблюдаемые результаты. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-076",
+      "from_id": "REQ-001",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-001"
+      ]
+    },
+    {
+      "id": "TL-077",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-078",
+      "from_id": "REQ-015",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-012"
+      ]
+    },
+    {
+      "id": "TL-079",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-080",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-081",
+      "from_id": "REQ-025",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-021"
+      ]
+    },
+    {
+      "id": "TL-082",
+      "from_id": "REQ-026",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-022"
+      ]
+    },
+    {
+      "id": "TL-083",
+      "from_id": "REQ-027",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-023"
+      ]
+    },
+    {
+      "id": "TL-084",
+      "from_id": "REQ-028",
+      "to_id": "TZSEC-S01-CL-4-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Область применения и её ограничения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-024"
+      ]
+    },
+    {
+      "id": "TL-085",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-086",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-087",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-088",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-089",
+      "from_id": "REQ-030",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-090",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-091",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-092",
+      "from_id": "REQ-039",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-093",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-094",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-095",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-096",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S01-CL-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Условия интеграции и границы ответственности вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-097",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-098",
+      "from_id": "REQ-012",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-099",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-100",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-101",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-102",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-103",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-104",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-105",
+      "from_id": "REQ-039",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-106",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-107",
+      "from_id": "REQ-043",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-108",
+      "from_id": "REQ-045",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-109",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-110",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-111",
+      "from_id": "REQ-060",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-112",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S01-CL-4-6-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Способ использования, внешнее взаимодействие, режим работы и диагностика. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-113",
+      "from_id": "REQ-014",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-114",
+      "from_id": "REQ-016",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-115",
+      "from_id": "REQ-023",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-116",
+      "from_id": "REQ-024",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-117",
+      "from_id": "REQ-034",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-118",
+      "from_id": "REQ-035",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-119",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-120",
+      "from_id": "REQ-037",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-121",
+      "from_id": "REQ-039",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-122",
+      "from_id": "REQ-040",
+      "to_id": "TZSEC-S01-CL-4-6-3-1",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Исходные тарифы, финансовые методы, точность и детерминированность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-123",
+      "from_id": "REQ-007",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-124",
+      "from_id": "REQ-008",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-125",
+      "from_id": "REQ-009",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-126",
+      "from_id": "REQ-010",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-127",
+      "from_id": "REQ-013",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "TL-128",
+      "from_id": "REQ-014",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-129",
+      "from_id": "REQ-016",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-130",
+      "from_id": "REQ-018",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-131",
+      "from_id": "REQ-019",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-132",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-133",
+      "from_id": "REQ-034",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-134",
+      "from_id": "REQ-035",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-135",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-136",
+      "from_id": "REQ-037",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-137",
+      "from_id": "REQ-038",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-138",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-139",
+      "from_id": "REQ-048",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-140",
+      "from_id": "REQ-049",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-141",
+      "from_id": "REQ-050",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-142",
+      "from_id": "REQ-051",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-143",
+      "from_id": "REQ-052",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-144",
+      "from_id": "REQ-053",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-145",
+      "from_id": "REQ-054",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-146",
+      "from_id": "REQ-055",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-147",
+      "from_id": "REQ-056",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-148",
+      "from_id": "REQ-057",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-149",
+      "from_id": "REQ-058",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-150",
+      "from_id": "REQ-059",
+      "to_id": "TZSEC-S01-CL-4-6-3-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав, семантика, получение, представление и хранение данных. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-151",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-6-3-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Установленный язык программного взаимодействия. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-152",
+      "from_id": "REQ-002",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "TL-153",
+      "from_id": "REQ-012",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-154",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-155",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-156",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-157",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-158",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-159",
+      "from_id": "REQ-039",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-160",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-161",
+      "from_id": "REQ-042",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-162",
+      "from_id": "REQ-043",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-163",
+      "from_id": "REQ-044",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-164",
+      "from_id": "REQ-045",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-165",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-166",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S01-CL-4-6-3-4",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Состав программного изделия и ограничения его программного окружения. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-167",
+      "from_id": "REQ-012",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-168",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-169",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-170",
+      "from_id": "REQ-030",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-171",
+      "from_id": "REQ-031",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-172",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-173",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-174",
+      "from_id": "REQ-044",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-175",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-176",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-177",
+      "from_id": "REQ-060",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-178",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S01-CL-4-6-3-7",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Организация вызовов, обработка сбоев, ответственность вызывающего кода. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-179",
+      "from_id": "REQ-007",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-180",
+      "from_id": "REQ-008",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-181",
+      "from_id": "REQ-009",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-182",
+      "from_id": "REQ-010",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-183",
+      "from_id": "REQ-013",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "TL-184",
+      "from_id": "REQ-016",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-185",
+      "from_id": "REQ-023",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-186",
+      "from_id": "REQ-024",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-187",
+      "from_id": "REQ-034",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-188",
+      "from_id": "REQ-035",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-189",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-190",
+      "from_id": "REQ-038",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-191",
+      "from_id": "REQ-048",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-192",
+      "from_id": "REQ-049",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-193",
+      "from_id": "REQ-050",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-194",
+      "from_id": "REQ-051",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-195",
+      "from_id": "REQ-052",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-196",
+      "from_id": "REQ-053",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-197",
+      "from_id": "REQ-054",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-198",
+      "from_id": "REQ-055",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-199",
+      "from_id": "REQ-056",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-200",
+      "from_id": "REQ-057",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-201",
+      "from_id": "REQ-058",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-202",
+      "from_id": "REQ-059",
+      "to_id": "TZSEC-S01-CL-4-6-4-2",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Наблюдаемые показатели назначения; количественные критерии ещё требуют отдельной проверки. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-203",
+      "from_id": "REQ-018",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-204",
+      "from_id": "REQ-019",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-205",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-206",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-207",
+      "from_id": "REQ-034",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-208",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-209",
+      "from_id": "REQ-038",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-210",
+      "from_id": "REQ-040",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-211",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-212",
+      "from_id": "REQ-042",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-213",
+      "from_id": "REQ-043",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-214",
+      "from_id": "REQ-044",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-037"
+      ]
+    },
+    {
+      "id": "TL-215",
+      "from_id": "REQ-045",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-216",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-217",
+      "from_id": "REQ-060",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-218",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S01-CL-4-6-4-3",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Надёжность программного интерфейса, корректность результата, отмена, retry и конкурентность. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-219",
+      "from_id": "REQ-002",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-002"
+      ]
+    },
+    {
+      "id": "TL-220",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-221",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-222",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-223",
+      "from_id": "REQ-030",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-224",
+      "from_id": "REQ-031",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-225",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-226",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S01-CL-4-6-4-8",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Уже согласованные ограничения доступа; специальные меры защиты ещё не согласованы. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-227",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-228",
+      "from_id": "REQ-014",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-229",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-230",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-231",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-232",
+      "from_id": "REQ-035",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-233",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-234",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S01-CL-4-6-4-12",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Применение Go, официальных API, единиц и стандартных механизмов ошибок/контекста. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-235",
+      "from_id": "REQ-007",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-005"
+      ]
+    },
+    {
+      "id": "TL-236",
+      "from_id": "REQ-008",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-006"
+      ]
+    },
+    {
+      "id": "TL-237",
+      "from_id": "REQ-009",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-007"
+      ]
+    },
+    {
+      "id": "TL-238",
+      "from_id": "REQ-010",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-008"
+      ]
+    },
+    {
+      "id": "TL-239",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-240",
+      "from_id": "REQ-012",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-241",
+      "from_id": "REQ-013",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-010"
+      ]
+    },
+    {
+      "id": "TL-242",
+      "from_id": "REQ-014",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-011"
+      ]
+    },
+    {
+      "id": "TL-243",
+      "from_id": "REQ-016",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-013"
+      ]
+    },
+    {
+      "id": "TL-244",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-245",
+      "from_id": "REQ-019",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-246",
+      "from_id": "REQ-020",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-017"
+      ]
+    },
+    {
+      "id": "TL-247",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-248",
+      "from_id": "REQ-023",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-019"
+      ]
+    },
+    {
+      "id": "TL-249",
+      "from_id": "REQ-024",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-020"
+      ]
+    },
+    {
+      "id": "TL-250",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-251",
+      "from_id": "REQ-030",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-252",
+      "from_id": "REQ-031",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-253",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-254",
+      "from_id": "REQ-033",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-028"
+      ]
+    },
+    {
+      "id": "TL-255",
+      "from_id": "REQ-034",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-029"
+      ]
+    },
+    {
+      "id": "TL-256",
+      "from_id": "REQ-035",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-030"
+      ]
+    },
+    {
+      "id": "TL-257",
+      "from_id": "REQ-036",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-031"
+      ]
+    },
+    {
+      "id": "TL-258",
+      "from_id": "REQ-037",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-032"
+      ]
+    },
+    {
+      "id": "TL-259",
+      "from_id": "REQ-038",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-033"
+      ]
+    },
+    {
+      "id": "TL-260",
+      "from_id": "REQ-039",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-261",
+      "from_id": "REQ-040",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-034"
+      ]
+    },
+    {
+      "id": "TL-262",
+      "from_id": "REQ-041",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-035"
+      ]
+    },
+    {
+      "id": "TL-263",
+      "from_id": "REQ-043",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-264",
+      "from_id": "REQ-045",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-038"
+      ]
+    },
+    {
+      "id": "TL-265",
+      "from_id": "REQ-046",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-039"
+      ]
+    },
+    {
+      "id": "TL-266",
+      "from_id": "REQ-047",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-040"
+      ]
+    },
+    {
+      "id": "TL-267",
+      "from_id": "REQ-048",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-268",
+      "from_id": "REQ-049",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-269",
+      "from_id": "REQ-050",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-270",
+      "from_id": "REQ-051",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-271",
+      "from_id": "REQ-052",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-272",
+      "from_id": "REQ-053",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-273",
+      "from_id": "REQ-054",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-274",
+      "from_id": "REQ-055",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-275",
+      "from_id": "REQ-056",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-276",
+      "from_id": "REQ-057",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-277",
+      "from_id": "REQ-058",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-278",
+      "from_id": "REQ-059",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-279",
+      "from_id": "REQ-060",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-280",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S02-CL-2-4-5",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Согласованные условия информационной и программной совместимости: входы, выходы, язык, методы, API и границы состояния. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-281",
+      "from_id": "REQ-011",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-009"
+      ]
+    },
+    {
+      "id": "TL-282",
+      "from_id": "REQ-017",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-016"
+      ]
+    },
+    {
+      "id": "TL-283",
+      "from_id": "REQ-021",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-018"
+      ]
+    },
+    {
+      "id": "TL-284",
+      "from_id": "REQ-029",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-025"
+      ]
+    },
+    {
+      "id": "TL-285",
+      "from_id": "REQ-030",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-026"
+      ]
+    },
+    {
+      "id": "TL-286",
+      "from_id": "REQ-032",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-027"
+      ]
+    },
+    {
+      "id": "TL-287",
+      "from_id": "REQ-043",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-036"
+      ]
+    },
+    {
+      "id": "TL-288",
+      "from_id": "REQ-060",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-289",
+      "from_id": "REQ-061",
+      "to_id": "TZSEC-S01-CL-4-10",
+      "relation": "REFERENCED_IN",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предпосылки использования: интеграция, конфигурация, учётные данные, права и ограничитель. Редакционная ссылка на существующее требование; не нормативное происхождение.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-290",
+      "from_id": "QG-AUDIT-001",
+      "to_id": "S01-NS-3-4-C-A01",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-291",
+      "from_id": "QG-AUDIT-002",
+      "to_id": "S01-NS-3-4-C-A02",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-292",
+      "from_id": "QG-AUDIT-003",
+      "to_id": "S01-NS-3-4-C-A03",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-293",
+      "from_id": "QG-AUDIT-004",
+      "to_id": "S01-NS-3-4-C-A04",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-294",
+      "from_id": "QG-AUDIT-005",
+      "to_id": "S01-NS-3-4-C-A05",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-295",
+      "from_id": "QG-AUDIT-006",
+      "to_id": "S01-NS-3-4-C-A06",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
+    },
+    {
+      "id": "TL-296",
+      "from_id": "QG-AUDIT-007",
+      "to_id": "S01-NS-3-4-C-A07",
+      "relation": "ENFORCES",
+      "status": "PROPOSED",
+      "origin": "COVERAGE_ASSESSMENT",
+      "rationale": "Предложение связать фактически выполненную процедуру аудита с применимым критерием; Q44 подтвердил применимость, но не связь и не результат проверки текущей редакции.",
+      "evidence_answer_ids": [
+        "ANS-041",
+        "ANS-044"
+      ]
     }
   ],
   "document_evidence": {
@@ -25095,7 +27841,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-02.1",
-          "sha256": "daea2d9cc611cfcacaaef8a6ced93385793049b5e3a42f46231468f97dfaac60"
+          "sha256": "e5238118e88a74e8246f7baa81593854a42d0c7e960e27be8d45a6d767156f39"
         },
         {
           "kind": "HEADING",
@@ -25105,7 +27851,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-02.2",
-          "sha256": "c7f65e2204fe4a7ba0d572012856f01eb735ec66c33f25a80d691511bae29615"
+          "sha256": "3fcf809e82be6e95207ab23b92bd07ddedf1d1f38b9158424a1c4eb5b2543eaf"
         },
         {
           "kind": "HEADING",
@@ -25115,7 +27861,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-03",
-          "sha256": "2a7b8d678f23c89a783bfa1d6fce689ecfad0cb4fc32967854b2046482022928"
+          "sha256": "91702a35ff592568f4290e93fc583eacf8d7a79b6f9fd3843af281d60c76129d"
         },
         {
           "kind": "HEADING",
@@ -25135,7 +27881,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.1",
-          "sha256": "a423222252cd4cff14716cd8eab079016359cc279ccd3c810e70a6ca107dbb05"
+          "sha256": "2345b78a9adc984ca831e5e24f116fa8d8d76093fa0c42f14d7b82d6f2af66c3"
         },
         {
           "kind": "HEADING",
@@ -25165,7 +27911,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.1",
-          "sha256": "840b4d984b64c96fcbab2d0ed38ef833ba8be1cb34ce342859933337da6d698a"
+          "sha256": "39528bfbf61674ddce9c366ef680a11baeb44f5ec43351d7606b6068be102b14"
         },
         {
           "kind": "HEADING",
@@ -25175,7 +27921,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.2",
-          "sha256": "69878b6dff1179e43e02207989016257c172bfaafc8b0ad7e83a9350c758cc86"
+          "sha256": "9e03e794867cfc3c43bba06bed88f656b3c5c808170049ab8b8952d57e84075c"
         },
         {
           "kind": "HEADING",
@@ -25185,7 +27931,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.3",
-          "sha256": "ec3d931e0d8ccf811751968a40c9489aa15ab87536cfe9fc351dfee8ebad66a9"
+          "sha256": "ef5840463d623750cbfa787366609c5f31531e59a73d87fe53bb415afe53fb90"
         },
         {
           "kind": "HEADING",
@@ -25195,7 +27941,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.4",
-          "sha256": "90feb5b2912837517a2d4b1361294657114928b1c145c9981af26c0ce85e6345"
+          "sha256": "7cca81924648c2fe0d6c8df6ad94e32606fefeab1493b31c254f736926e7337c"
         },
         {
           "kind": "HEADING",
@@ -25225,7 +27971,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.7",
-          "sha256": "3dd011a8b1dff88f35e7713e6e18a8e2e360075facde83c1ac9a8a8388a2d184"
+          "sha256": "ae8609ddfe5f6839e355331276feb2efd4d2a9c4c585c50fb7022f0107077745"
         },
         {
           "kind": "HEADING",
@@ -25265,7 +28011,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.2",
-          "sha256": "3670aa35477887aeccdb91fabd5cc748000e497bcc003140a3d5e588fd9e52d7"
+          "sha256": "f4b4187922759451a07d60e5ad2a7b02580db1253ff6afe377b6413c7dfb035d"
         },
         {
           "kind": "HEADING",
@@ -25275,7 +28021,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.3",
-          "sha256": "2c87f97df5b7a8e86306dd0fd2b5b1bd2e576706252ee1a53a61ffb1dd648c3b"
+          "sha256": "88f72312bf9dfae622a60b8571c65c71e8ee22c39703888411c8373fa95ed218"
         },
         {
           "kind": "HEADING",
@@ -25325,7 +28071,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.8",
-          "sha256": "c407ed6f0e88b46ef61a06bf5816a4c2d0d390a8b56f6940a103a0914d5ea3f0"
+          "sha256": "cda75027fe89a22546e7fc63cbd151d7c2126191690c07e7509541b0f4dc7021"
         },
         {
           "kind": "HEADING",
@@ -25365,7 +28111,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.12",
-          "sha256": "8be4e8a7695b5a31457cefb7e0e7290304479192327da771724fb9f4deb685d3"
+          "sha256": "98ed416f9a03861d94c2083d22c3985eef7d8cb46d7f03b2a23f1399b4e944a3"
         },
         {
           "kind": "HEADING",
@@ -25395,7 +28141,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.6",
-          "sha256": "621a56090a70357ecab3ecec1a99df0423257545792e27c48c6e74d7f5a64b1f"
+          "sha256": "efe39d49dac9800b08084d2c5e5d71b9e3c0de2dde2315d6af4d2873ce9dfea6"
         },
         {
           "kind": "HEADING",
@@ -25455,7 +28201,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-08",
-          "sha256": "2e19987d9d062f6764db5c81889b36ec79742a98b27203da14ffb794ff86e33b"
+          "sha256": "86d727edac6db0aacd46cd50bfa97febaf17daaccd203aeea48af7df0afda2bd"
         },
         {
           "kind": "HEADING",
@@ -25529,14 +28275,1562 @@
         }
       ]
     },
-    "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
-    "entries": null,
+    "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
+    "entries": [
+      {
+        "requirement_id": "REQ-001",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "2.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-002",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-002",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-003",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-004",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-005",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-3",
+        "canonical_section_id": "TA-04.3.3",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-015",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.7",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-018",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.10",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-018",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.10",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-025",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.17",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-026",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.18",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-027",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.19",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-028",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.20",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-042",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.34",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-042",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.34",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      }
+    ],
     "normative_evidence": [
       {
         "statement_id": "S01-NS-4-1-A-A01",
         "kind": "STRUCTURE",
         "locator": "TA-01",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25545,7 +29839,7 @@
         "statement_id": "S01-NS-4-1-A-A02",
         "kind": "STRUCTURE",
         "locator": "TA-02",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 2. Цели и назначение; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25554,7 +29848,7 @@
         "statement_id": "S01-NS-4-1-A-A03",
         "kind": "STRUCTURE",
         "locator": "TA-03",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 3. Характеристика объекта автоматизации и условия эксплуатации; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25563,7 +29857,7 @@
         "statement_id": "S01-NS-4-1-A-A04",
         "kind": "STRUCTURE",
         "locator": "TA-04",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25572,7 +29866,7 @@
         "statement_id": "S01-NS-4-1-A-A05",
         "kind": "STRUCTURE",
         "locator": "TA-05",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25581,7 +29875,7 @@
         "statement_id": "S01-NS-4-1-A-A06",
         "kind": "STRUCTURE",
         "locator": "TA-06",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 6. Порядок разработки и управления изменениями; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25590,7 +29884,7 @@
         "statement_id": "S01-NS-4-1-A-A07",
         "kind": "STRUCTURE",
         "locator": "TA-07",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25599,7 +29893,7 @@
         "statement_id": "S01-NS-4-1-A-A09",
         "kind": "STRUCTURE",
         "locator": "TA-09",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25608,7 +29902,7 @@
         "statement_id": "S01-NS-4-1-A-A10",
         "kind": "STRUCTURE",
         "locator": "TA-11.2",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 11.2. Источники разработки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25617,7 +29911,7 @@
         "statement_id": "S02-NS-1-4-A-A01",
         "kind": "STRUCTURE",
         "locator": "TA-01",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25626,7 +29920,7 @@
         "statement_id": "S02-NS-1-4-A-A02",
         "kind": "STRUCTURE",
         "locator": "TA-11.1",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 11.1. Основания для разработки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25635,7 +29929,7 @@
         "statement_id": "S02-NS-1-4-A-A03",
         "kind": "STRUCTURE",
         "locator": "TA-02.2",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 2.2. Назначение и область применения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25644,7 +29938,7 @@
         "statement_id": "S02-NS-1-4-A-A04",
         "kind": "STRUCTURE",
         "locator": "TA-04",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25653,7 +29947,7 @@
         "statement_id": "S02-NS-1-4-A-A05",
         "kind": "STRUCTURE",
         "locator": "TA-09",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25662,7 +29956,7 @@
         "statement_id": "S02-NS-1-4-A-A06",
         "kind": "STRUCTURE",
         "locator": "TA-10",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 10. Технико-экономические показатели; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25671,7 +29965,7 @@
         "statement_id": "S02-NS-1-4-A-A07",
         "kind": "STRUCTURE",
         "locator": "TA-05",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -25680,7 +29974,7 @@
         "statement_id": "S02-NS-1-4-A-A08",
         "kind": "STRUCTURE",
         "locator": "TA-07",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"

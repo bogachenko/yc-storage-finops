@@ -4,29 +4,6 @@
   "layout_id": "TA-COMBINED-01",
   "missing_sections": [
     {
-      "id": "TA-03",
-      "number": "3",
-      "title": "Характеристика объекта автоматизации и условия эксплуатации",
-      "order": 50,
-      "render": true
-    },
-    {
-      "id": "TA-04.3.1",
-      "number": "4.3.1",
-      "title": "Математическое обеспечение",
-      "parent_id": "TA-04.3",
-      "order": 100,
-      "render": true
-    },
-    {
-      "id": "TA-04.3.3",
-      "number": "4.3.3",
-      "title": "Лингвистическое обеспечение",
-      "parent_id": "TA-04.3",
-      "order": 120,
-      "render": true
-    },
-    {
       "id": "TA-04.3.5",
       "number": "4.3.5",
       "title": "Техническое обеспечение",
@@ -43,14 +20,6 @@
       "render": true
     },
     {
-      "id": "TA-04.3.7",
-      "number": "4.3.7",
-      "title": "Организационное обеспечение",
-      "parent_id": "TA-04.3",
-      "order": 160,
-      "render": true
-    },
-    {
       "id": "TA-04.3.8",
       "number": "4.3.8",
       "title": "Методическое обеспечение",
@@ -59,35 +28,11 @@
       "render": true
     },
     {
-      "id": "TA-04.4",
-      "number": "4.4",
-      "title": "Общие технические требования",
-      "parent_id": "TA-04",
-      "order": 180,
-      "render": true
-    },
-    {
       "id": "TA-04.4.1",
       "number": "4.4.1",
       "title": "Персонал и пользователи",
       "parent_id": "TA-04.4",
       "order": 190,
-      "render": true
-    },
-    {
-      "id": "TA-04.4.2",
-      "number": "4.4.2",
-      "title": "Показатели назначения",
-      "parent_id": "TA-04.4",
-      "order": 200,
-      "render": true
-    },
-    {
-      "id": "TA-04.4.3",
-      "number": "4.4.3",
-      "title": "Надёжность",
-      "parent_id": "TA-04.4",
-      "order": 210,
       "render": true
     },
     {
@@ -123,14 +68,6 @@
       "render": true
     },
     {
-      "id": "TA-04.4.8",
-      "number": "4.4.8",
-      "title": "Защита информации",
-      "parent_id": "TA-04.4",
-      "order": 260,
-      "render": true
-    },
-    {
       "id": "TA-04.4.9",
       "number": "4.4.9",
       "title": "Сохранность информации",
@@ -155,14 +92,6 @@
       "render": true
     },
     {
-      "id": "TA-04.4.12",
-      "number": "4.4.12",
-      "title": "Стандартизация и унификация",
-      "parent_id": "TA-04.4",
-      "order": 300,
-      "render": true
-    },
-    {
       "id": "TA-04.4.13",
       "number": "4.4.13",
       "title": "Дополнительные требования",
@@ -176,14 +105,6 @@
       "title": "Состав и параметры технических средств",
       "parent_id": "TA-04",
       "order": 320,
-      "render": true
-    },
-    {
-      "id": "TA-04.6",
-      "number": "4.6",
-      "title": "Информационная и программная совместимость",
-      "parent_id": "TA-04",
-      "order": 330,
       "render": true
     },
     {
@@ -221,13 +142,6 @@
       "number": "7",
       "title": "Порядок контроля и приёмки",
       "order": 380,
-      "render": true
-    },
-    {
-      "id": "TA-08",
-      "number": "8",
-      "title": "Подготовка объекта автоматизации к вводу в действие",
-      "order": 390,
       "render": true
     },
     {

@@ -309,7 +309,7 @@
           "statement_id": "S01-NS-4-1-A-A01",
           "kind": "STRUCTURE",
           "locator": "TA-01",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -341,7 +341,7 @@
           "statement_id": "S01-NS-4-1-A-A02",
           "kind": "STRUCTURE",
           "locator": "TA-02",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 2. Цели и назначение; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -373,7 +373,7 @@
           "statement_id": "S01-NS-4-1-A-A03",
           "kind": "STRUCTURE",
           "locator": "TA-03",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 3. Характеристика объекта автоматизации и условия эксплуатации; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -405,7 +405,7 @@
           "statement_id": "S01-NS-4-1-A-A04",
           "kind": "STRUCTURE",
           "locator": "TA-04",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -437,7 +437,7 @@
           "statement_id": "S01-NS-4-1-A-A05",
           "kind": "STRUCTURE",
           "locator": "TA-05",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -469,7 +469,7 @@
           "statement_id": "S01-NS-4-1-A-A06",
           "kind": "STRUCTURE",
           "locator": "TA-06",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 6. Порядок разработки и управления изменениями; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -501,7 +501,7 @@
           "statement_id": "S01-NS-4-1-A-A07",
           "kind": "STRUCTURE",
           "locator": "TA-07",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -554,7 +554,7 @@
           "statement_id": "S01-NS-4-1-A-A09",
           "kind": "STRUCTURE",
           "locator": "TA-09",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -586,7 +586,7 @@
           "statement_id": "S01-NS-4-1-A-A10",
           "kind": "STRUCTURE",
           "locator": "TA-11.2",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ### 11.2. Источники разработки; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5721,7 +5721,7 @@
           "statement_id": "S02-NS-1-4-A-A01",
           "kind": "STRUCTURE",
           "locator": "TA-01",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5753,7 +5753,7 @@
           "statement_id": "S02-NS-1-4-A-A02",
           "kind": "STRUCTURE",
           "locator": "TA-11.1",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ### 11.1. Основания для разработки; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5785,7 +5785,7 @@
           "statement_id": "S02-NS-1-4-A-A03",
           "kind": "STRUCTURE",
           "locator": "TA-02.2",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ### 2.2. Назначение и область применения; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5817,7 +5817,7 @@
           "statement_id": "S02-NS-1-4-A-A04",
           "kind": "STRUCTURE",
           "locator": "TA-04",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5849,7 +5849,7 @@
           "statement_id": "S02-NS-1-4-A-A05",
           "kind": "STRUCTURE",
           "locator": "TA-09",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5881,7 +5881,7 @@
           "statement_id": "S02-NS-1-4-A-A06",
           "kind": "STRUCTURE",
           "locator": "TA-10",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 10. Технико-экономические показатели; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5913,7 +5913,7 @@
           "statement_id": "S02-NS-1-4-A-A07",
           "kind": "STRUCTURE",
           "locator": "TA-05",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -5945,7 +5945,7 @@
           "statement_id": "S02-NS-1-4-A-A08",
           "kind": "STRUCTURE",
           "locator": "TA-07",
-          "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+          "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
           "verdict": "PASS",
           "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
           "observed_at": "0001-01-01T00:00:00Z"
@@ -7331,7 +7331,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-02.1",
-          "sha256": "daea2d9cc611cfcacaaef8a6ced93385793049b5e3a42f46231468f97dfaac60"
+          "sha256": "e5238118e88a74e8246f7baa81593854a42d0c7e960e27be8d45a6d767156f39"
         },
         {
           "kind": "HEADING",
@@ -7341,7 +7341,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-02.2",
-          "sha256": "c7f65e2204fe4a7ba0d572012856f01eb735ec66c33f25a80d691511bae29615"
+          "sha256": "3fcf809e82be6e95207ab23b92bd07ddedf1d1f38b9158424a1c4eb5b2543eaf"
         },
         {
           "kind": "HEADING",
@@ -7351,7 +7351,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-03",
-          "sha256": "2a7b8d678f23c89a783bfa1d6fce689ecfad0cb4fc32967854b2046482022928"
+          "sha256": "91702a35ff592568f4290e93fc583eacf8d7a79b6f9fd3843af281d60c76129d"
         },
         {
           "kind": "HEADING",
@@ -7371,7 +7371,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.1",
-          "sha256": "a423222252cd4cff14716cd8eab079016359cc279ccd3c810e70a6ca107dbb05"
+          "sha256": "2345b78a9adc984ca831e5e24f116fa8d8d76093fa0c42f14d7b82d6f2af66c3"
         },
         {
           "kind": "HEADING",
@@ -7401,7 +7401,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.1",
-          "sha256": "840b4d984b64c96fcbab2d0ed38ef833ba8be1cb34ce342859933337da6d698a"
+          "sha256": "39528bfbf61674ddce9c366ef680a11baeb44f5ec43351d7606b6068be102b14"
         },
         {
           "kind": "HEADING",
@@ -7411,7 +7411,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.2",
-          "sha256": "69878b6dff1179e43e02207989016257c172bfaafc8b0ad7e83a9350c758cc86"
+          "sha256": "9e03e794867cfc3c43bba06bed88f656b3c5c808170049ab8b8952d57e84075c"
         },
         {
           "kind": "HEADING",
@@ -7421,7 +7421,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.3",
-          "sha256": "ec3d931e0d8ccf811751968a40c9489aa15ab87536cfe9fc351dfee8ebad66a9"
+          "sha256": "ef5840463d623750cbfa787366609c5f31531e59a73d87fe53bb415afe53fb90"
         },
         {
           "kind": "HEADING",
@@ -7431,7 +7431,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.4",
-          "sha256": "90feb5b2912837517a2d4b1361294657114928b1c145c9981af26c0ce85e6345"
+          "sha256": "7cca81924648c2fe0d6c8df6ad94e32606fefeab1493b31c254f736926e7337c"
         },
         {
           "kind": "HEADING",
@@ -7461,7 +7461,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.3.7",
-          "sha256": "3dd011a8b1dff88f35e7713e6e18a8e2e360075facde83c1ac9a8a8388a2d184"
+          "sha256": "ae8609ddfe5f6839e355331276feb2efd4d2a9c4c585c50fb7022f0107077745"
         },
         {
           "kind": "HEADING",
@@ -7501,7 +7501,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.2",
-          "sha256": "3670aa35477887aeccdb91fabd5cc748000e497bcc003140a3d5e588fd9e52d7"
+          "sha256": "f4b4187922759451a07d60e5ad2a7b02580db1253ff6afe377b6413c7dfb035d"
         },
         {
           "kind": "HEADING",
@@ -7511,7 +7511,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.3",
-          "sha256": "2c87f97df5b7a8e86306dd0fd2b5b1bd2e576706252ee1a53a61ffb1dd648c3b"
+          "sha256": "88f72312bf9dfae622a60b8571c65c71e8ee22c39703888411c8373fa95ed218"
         },
         {
           "kind": "HEADING",
@@ -7561,7 +7561,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.8",
-          "sha256": "c407ed6f0e88b46ef61a06bf5816a4c2d0d390a8b56f6940a103a0914d5ea3f0"
+          "sha256": "cda75027fe89a22546e7fc63cbd151d7c2126191690c07e7509541b0f4dc7021"
         },
         {
           "kind": "HEADING",
@@ -7601,7 +7601,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.4.12",
-          "sha256": "8be4e8a7695b5a31457cefb7e0e7290304479192327da771724fb9f4deb685d3"
+          "sha256": "98ed416f9a03861d94c2083d22c3985eef7d8cb46d7f03b2a23f1399b4e944a3"
         },
         {
           "kind": "HEADING",
@@ -7631,7 +7631,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.6",
-          "sha256": "621a56090a70357ecab3ecec1a99df0423257545792e27c48c6e74d7f5a64b1f"
+          "sha256": "efe39d49dac9800b08084d2c5e5d71b9e3c0de2dde2315d6af4d2873ce9dfea6"
         },
         {
           "kind": "HEADING",
@@ -7691,7 +7691,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-08",
-          "sha256": "2e19987d9d062f6764db5c81889b36ec79742a98b27203da14ffb794ff86e33b"
+          "sha256": "86d727edac6db0aacd46cd50bfa97febaf17daaccd203aeea48af7df0afda2bd"
         },
         {
           "kind": "HEADING",
@@ -7765,14 +7765,1562 @@
         }
       ]
     },
-    "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
-    "entries": null,
+    "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
+    "entries": [
+      {
+        "requirement_id": "REQ-001",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "2.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-002",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-002",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.1.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-003",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-004",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-005",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "2.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-007",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-008",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.2",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-009",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.3",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-010",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.4",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-3",
+        "canonical_section_id": "TA-04.3.3",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-011",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.3.4.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-012",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.3.2.1",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-013",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.5",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-014",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.6",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-015",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.7",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-016",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.8",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-017",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.9",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-018",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.10",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-018",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.10",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-019",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.11",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-020",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.12",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-021",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.13",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-023",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.15",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-4-1",
+        "canonical_section_id": "TA-02.1",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-024",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.16",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-025",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.17",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-026",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.18",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-027",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.19",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-028",
+        "document_section_id": "TZSEC-S01-CL-4-4-2",
+        "canonical_section_id": "TA-02.2",
+        "point": "4.2.20",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-029",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.21",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-030",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.22",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-031",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.23",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-032",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.24",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-033",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.25",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-034",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.26",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-035",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.27",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-036",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.28",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-037",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.29",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-038",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.30",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-039",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.31",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-1",
+        "canonical_section_id": "TA-04.3.1",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-040",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.32",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-12",
+        "canonical_section_id": "TA-04.4.12",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-041",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.33",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-042",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.34",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-042",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.34",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-043",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.35",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-044",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.36",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-045",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.37",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-046",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.38",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-4",
+        "canonical_section_id": "TA-04.3.4",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-8",
+        "canonical_section_id": "TA-04.4.8",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-047",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.39",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-048",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.40",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-049",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.41",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-050",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.42",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-051",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.43",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-052",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.44",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-053",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.45",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-054",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.46",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-055",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.47",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-056",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.48",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-057",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.49",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-058",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.50",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-2",
+        "canonical_section_id": "TA-04.3.2",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-2",
+        "canonical_section_id": "TA-04.4.2",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-059",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.51",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-060",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.52",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-10",
+        "canonical_section_id": "TA-08",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-5",
+        "canonical_section_id": "TA-03",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-1",
+        "canonical_section_id": "TA-04.1",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-3-7",
+        "canonical_section_id": "TA-04.3.7",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S01-CL-4-6-4-3",
+        "canonical_section_id": "TA-04.4.3",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      },
+      {
+        "requirement_id": "REQ-061",
+        "document_section_id": "TZSEC-S02-CL-2-4-5",
+        "canonical_section_id": "TA-04.6",
+        "point": "4.2.53",
+        "kind": "EDITORIAL_REFERENCE"
+      }
+    ],
     "normative_evidence": [
       {
         "statement_id": "S01-NS-4-1-A-A01",
         "kind": "STRUCTURE",
         "locator": "TA-01",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7781,7 +9329,7 @@
         "statement_id": "S01-NS-4-1-A-A02",
         "kind": "STRUCTURE",
         "locator": "TA-02",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 2. Цели и назначение; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7790,7 +9338,7 @@
         "statement_id": "S01-NS-4-1-A-A03",
         "kind": "STRUCTURE",
         "locator": "TA-03",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 3. Характеристика объекта автоматизации и условия эксплуатации; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7799,7 +9347,7 @@
         "statement_id": "S01-NS-4-1-A-A04",
         "kind": "STRUCTURE",
         "locator": "TA-04",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7808,7 +9356,7 @@
         "statement_id": "S01-NS-4-1-A-A05",
         "kind": "STRUCTURE",
         "locator": "TA-05",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7817,7 +9365,7 @@
         "statement_id": "S01-NS-4-1-A-A06",
         "kind": "STRUCTURE",
         "locator": "TA-06",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 6. Порядок разработки и управления изменениями; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7826,7 +9374,7 @@
         "statement_id": "S01-NS-4-1-A-A07",
         "kind": "STRUCTURE",
         "locator": "TA-07",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7835,7 +9383,7 @@
         "statement_id": "S01-NS-4-1-A-A09",
         "kind": "STRUCTURE",
         "locator": "TA-09",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7844,7 +9392,7 @@
         "statement_id": "S01-NS-4-1-A-A10",
         "kind": "STRUCTURE",
         "locator": "TA-11.2",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 11.2. Источники разработки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7853,7 +9401,7 @@
         "statement_id": "S02-NS-1-4-A-A01",
         "kind": "STRUCTURE",
         "locator": "TA-01",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 1. Общие сведения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7862,7 +9410,7 @@
         "statement_id": "S02-NS-1-4-A-A02",
         "kind": "STRUCTURE",
         "locator": "TA-11.1",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 11.1. Основания для разработки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7871,7 +9419,7 @@
         "statement_id": "S02-NS-1-4-A-A03",
         "kind": "STRUCTURE",
         "locator": "TA-02.2",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ### 2.2. Назначение и область применения; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7880,7 +9428,7 @@
         "statement_id": "S02-NS-1-4-A-A04",
         "kind": "STRUCTURE",
         "locator": "TA-04",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 4. Требования к системе и программному изделию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7889,7 +9437,7 @@
         "statement_id": "S02-NS-1-4-A-A05",
         "kind": "STRUCTURE",
         "locator": "TA-09",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 9. Требования к документированию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7898,7 +9446,7 @@
         "statement_id": "S02-NS-1-4-A-A06",
         "kind": "STRUCTURE",
         "locator": "TA-10",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 10. Технико-экономические показатели; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7907,7 +9455,7 @@
         "statement_id": "S02-NS-1-4-A-A07",
         "kind": "STRUCTURE",
         "locator": "TA-05",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 5. Состав и содержание работ по созданию; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"
@@ -7916,7 +9464,7 @@
         "statement_id": "S02-NS-1-4-A-A08",
         "kind": "STRUCTURE",
         "locator": "TA-07",
-        "sha256": "6c5fd69bc573e280109772f9f7d6b3f83e9725b3cb0162f1f5a3f91baf42d6f0",
+        "sha256": "b0594b70b29661c3ae9de5fb55a30503c78055943ca1c96ba6e330ce671cdef6",
         "verdict": "PASS",
         "details": "Required heading exists: ## 7. Порядок контроля и приёмки; content not assessed.",
         "observed_at": "0001-01-01T00:00:00Z"

@@ -33,6 +33,20 @@ YC Storage FinOps
 
 **2.1.1.** Библиотека должна обеспечивать анализ расходов на Yandex Cloud Object Storage для понимания затрат на его использование. [REQ-001](provenance.md#req-001)
 
+См. п. 2.2.1. <!-- reqweaver:reference REQ-003 -->
+
+См. п. 2.2.2. <!-- reqweaver:reference REQ-004 -->
+
+См. п. 2.2.3. <!-- reqweaver:reference REQ-005 -->
+
+См. п. 4.2.2. <!-- reqweaver:reference REQ-008 -->
+
+См. п. 4.2.8. <!-- reqweaver:reference REQ-016 -->
+
+См. п. 4.2.15. <!-- reqweaver:reference REQ-023 -->
+
+См. п. 4.2.16. <!-- reqweaver:reference REQ-024 -->
+
 <!-- reqweaver:section:end id="TA-02.1" -->
 
 <!-- reqweaver:section:start id="TA-02.2" -->
@@ -46,10 +60,52 @@ YC Storage FinOps
 
 **2.2.4.** В текущей области применения библиотека должна ограничивать мониторинг сервисами Object Storage, Cloud Postbox, Data Streams и Managed Service for YDB. [REQ-006](provenance.md#req-006)
 
+См. п. 2.1.1. <!-- reqweaver:reference REQ-001 -->
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.2.7. <!-- reqweaver:reference REQ-015 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.17. <!-- reqweaver:reference REQ-025 -->
+
+См. п. 4.2.18. <!-- reqweaver:reference REQ-026 -->
+
+См. п. 4.2.19. <!-- reqweaver:reference REQ-027 -->
+
+См. п. 4.2.20. <!-- reqweaver:reference REQ-028 -->
+
 <!-- reqweaver:section:end id="TA-02.2" -->
 
 <!-- reqweaver:section:start id="TA-03" -->
 ## 3. Характеристика объекта автоматизации и условия эксплуатации
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.22. <!-- reqweaver:reference REQ-030 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.31. <!-- reqweaver:reference REQ-039 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-03" -->
 
@@ -64,6 +120,38 @@ YC Storage FinOps
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.1. <!-- reqweaver:normative-source -->
 
 **4.1.1.** Библиотека должна работать без изменения состояния облачных ресурсов. [REQ-002](provenance.md#req-002)
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.3.2.1. <!-- reqweaver:reference REQ-012 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.12. <!-- reqweaver:reference REQ-020 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.31. <!-- reqweaver:reference REQ-039 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.35. <!-- reqweaver:reference REQ-043 -->
+
+См. п. 4.2.37. <!-- reqweaver:reference REQ-045 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
+
+См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-04.1" -->
 
@@ -194,6 +282,26 @@ YC Storage FinOps
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.1. <!-- reqweaver:normative-source -->
 
+См. п. 4.2.6. <!-- reqweaver:reference REQ-014 -->
+
+См. п. 4.2.8. <!-- reqweaver:reference REQ-016 -->
+
+См. п. 4.2.15. <!-- reqweaver:reference REQ-023 -->
+
+См. п. 4.2.16. <!-- reqweaver:reference REQ-024 -->
+
+См. п. 4.2.26. <!-- reqweaver:reference REQ-034 -->
+
+См. п. 4.2.27. <!-- reqweaver:reference REQ-035 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.29. <!-- reqweaver:reference REQ-037 -->
+
+См. п. 4.2.31. <!-- reqweaver:reference REQ-039 -->
+
+См. п. 4.2.32. <!-- reqweaver:reference REQ-040 -->
+
 <!-- reqweaver:section:end id="TA-04.3.1" -->
 
 <!-- reqweaver:section:start id="TA-04.3.2" -->
@@ -203,12 +311,70 @@ YC Storage FinOps
 
 **4.3.2.1.** Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код. [REQ-012](provenance.md#req-012)
 
+См. п. 4.2.1. <!-- reqweaver:reference REQ-007 -->
+
+См. п. 4.2.2. <!-- reqweaver:reference REQ-008 -->
+
+См. п. 4.2.3. <!-- reqweaver:reference REQ-009 -->
+
+См. п. 4.2.4. <!-- reqweaver:reference REQ-010 -->
+
+См. п. 4.2.5. <!-- reqweaver:reference REQ-013 -->
+
+См. п. 4.2.6. <!-- reqweaver:reference REQ-014 -->
+
+См. п. 4.2.8. <!-- reqweaver:reference REQ-016 -->
+
+См. п. 4.2.10. <!-- reqweaver:reference REQ-018 -->
+
+См. п. 4.2.11. <!-- reqweaver:reference REQ-019 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.26. <!-- reqweaver:reference REQ-034 -->
+
+См. п. 4.2.27. <!-- reqweaver:reference REQ-035 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.29. <!-- reqweaver:reference REQ-037 -->
+
+См. п. 4.2.30. <!-- reqweaver:reference REQ-038 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.40. <!-- reqweaver:reference REQ-048 -->
+
+См. п. 4.2.41. <!-- reqweaver:reference REQ-049 -->
+
+См. п. 4.2.42. <!-- reqweaver:reference REQ-050 -->
+
+См. п. 4.2.43. <!-- reqweaver:reference REQ-051 -->
+
+См. п. 4.2.44. <!-- reqweaver:reference REQ-052 -->
+
+См. п. 4.2.45. <!-- reqweaver:reference REQ-053 -->
+
+См. п. 4.2.46. <!-- reqweaver:reference REQ-054 -->
+
+См. п. 4.2.47. <!-- reqweaver:reference REQ-055 -->
+
+См. п. 4.2.48. <!-- reqweaver:reference REQ-056 -->
+
+См. п. 4.2.49. <!-- reqweaver:reference REQ-057 -->
+
+См. п. 4.2.50. <!-- reqweaver:reference REQ-058 -->
+
+См. п. 4.2.51. <!-- reqweaver:reference REQ-059 -->
+
 <!-- reqweaver:section:end id="TA-04.3.2" -->
 
 <!-- reqweaver:section:start id="TA-04.3.3" -->
 #### 4.3.3. Лингвистическое обеспечение
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.3. <!-- reqweaver:normative-source -->
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
 
 <!-- reqweaver:section:end id="TA-04.3.3" -->
 
@@ -218,6 +384,36 @@ YC Storage FinOps
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.4. <!-- reqweaver:normative-source -->
 
 **4.3.4.1.** Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом. [REQ-011](provenance.md#req-011)
+
+См. п. 4.1.1. <!-- reqweaver:reference REQ-002 -->
+
+См. п. 4.3.2.1. <!-- reqweaver:reference REQ-012 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.31. <!-- reqweaver:reference REQ-039 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.34. <!-- reqweaver:reference REQ-042 -->
+
+См. п. 4.2.35. <!-- reqweaver:reference REQ-043 -->
+
+См. п. 4.2.36. <!-- reqweaver:reference REQ-044 -->
+
+См. п. 4.2.37. <!-- reqweaver:reference REQ-045 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
 
 <!-- reqweaver:section:end id="TA-04.3.4" -->
 
@@ -235,6 +431,30 @@ YC Storage FinOps
 #### 4.3.7. Организационное обеспечение
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.7. <!-- reqweaver:normative-source -->
+
+См. п. 4.3.2.1. <!-- reqweaver:reference REQ-012 -->
+
+См. п. 4.2.12. <!-- reqweaver:reference REQ-020 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.22. <!-- reqweaver:reference REQ-030 -->
+
+См. п. 4.2.23. <!-- reqweaver:reference REQ-031 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.36. <!-- reqweaver:reference REQ-044 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
+
+См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-04.3.7" -->
 
@@ -262,6 +482,54 @@ YC Storage FinOps
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.2. <!-- reqweaver:normative-source -->
 
+См. п. 4.2.1. <!-- reqweaver:reference REQ-007 -->
+
+См. п. 4.2.2. <!-- reqweaver:reference REQ-008 -->
+
+См. п. 4.2.3. <!-- reqweaver:reference REQ-009 -->
+
+См. п. 4.2.4. <!-- reqweaver:reference REQ-010 -->
+
+См. п. 4.2.5. <!-- reqweaver:reference REQ-013 -->
+
+См. п. 4.2.8. <!-- reqweaver:reference REQ-016 -->
+
+См. п. 4.2.15. <!-- reqweaver:reference REQ-023 -->
+
+См. п. 4.2.16. <!-- reqweaver:reference REQ-024 -->
+
+См. п. 4.2.26. <!-- reqweaver:reference REQ-034 -->
+
+См. п. 4.2.27. <!-- reqweaver:reference REQ-035 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.30. <!-- reqweaver:reference REQ-038 -->
+
+См. п. 4.2.40. <!-- reqweaver:reference REQ-048 -->
+
+См. п. 4.2.41. <!-- reqweaver:reference REQ-049 -->
+
+См. п. 4.2.42. <!-- reqweaver:reference REQ-050 -->
+
+См. п. 4.2.43. <!-- reqweaver:reference REQ-051 -->
+
+См. п. 4.2.44. <!-- reqweaver:reference REQ-052 -->
+
+См. п. 4.2.45. <!-- reqweaver:reference REQ-053 -->
+
+См. п. 4.2.46. <!-- reqweaver:reference REQ-054 -->
+
+См. п. 4.2.47. <!-- reqweaver:reference REQ-055 -->
+
+См. п. 4.2.48. <!-- reqweaver:reference REQ-056 -->
+
+См. п. 4.2.49. <!-- reqweaver:reference REQ-057 -->
+
+См. п. 4.2.50. <!-- reqweaver:reference REQ-058 -->
+
+См. п. 4.2.51. <!-- reqweaver:reference REQ-059 -->
+
 <!-- reqweaver:section:end id="TA-04.4.2" -->
 
 <!-- reqweaver:section:start id="TA-04.4.3" -->
@@ -270,6 +538,38 @@ YC Storage FinOps
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.2. <!-- reqweaver:normative-source -->
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.3. <!-- reqweaver:normative-source -->
+
+См. п. 4.2.10. <!-- reqweaver:reference REQ-018 -->
+
+См. п. 4.2.11. <!-- reqweaver:reference REQ-019 -->
+
+См. п. 4.2.12. <!-- reqweaver:reference REQ-020 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.26. <!-- reqweaver:reference REQ-034 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.30. <!-- reqweaver:reference REQ-038 -->
+
+См. п. 4.2.32. <!-- reqweaver:reference REQ-040 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.34. <!-- reqweaver:reference REQ-042 -->
+
+См. п. 4.2.35. <!-- reqweaver:reference REQ-043 -->
+
+См. п. 4.2.36. <!-- reqweaver:reference REQ-044 -->
+
+См. п. 4.2.37. <!-- reqweaver:reference REQ-045 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-04.4.3" -->
 
@@ -296,6 +596,22 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.4.8" -->
 #### 4.4.8. Защита информации
 
+См. п. 4.1.1. <!-- reqweaver:reference REQ-002 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.22. <!-- reqweaver:reference REQ-030 -->
+
+См. п. 4.2.23. <!-- reqweaver:reference REQ-031 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
+
 <!-- reqweaver:section:end id="TA-04.4.8" -->
 
 <!-- reqweaver:section:start id="TA-04.4.9" -->
@@ -318,6 +634,22 @@ YC Storage FinOps
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.12. <!-- reqweaver:normative-source -->
 
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.2.6. <!-- reqweaver:reference REQ-014 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.12. <!-- reqweaver:reference REQ-020 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.27. <!-- reqweaver:reference REQ-035 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
 <!-- reqweaver:section:end id="TA-04.4.12" -->
 
 <!-- reqweaver:section:start id="TA-04.4.13" -->
@@ -336,6 +668,98 @@ YC Storage FinOps
 ### 4.6. Информационная и программная совместимость
 
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.5. <!-- reqweaver:normative-source -->
+
+См. п. 4.2.1. <!-- reqweaver:reference REQ-007 -->
+
+См. п. 4.2.2. <!-- reqweaver:reference REQ-008 -->
+
+См. п. 4.2.3. <!-- reqweaver:reference REQ-009 -->
+
+См. п. 4.2.4. <!-- reqweaver:reference REQ-010 -->
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.3.2.1. <!-- reqweaver:reference REQ-012 -->
+
+См. п. 4.2.5. <!-- reqweaver:reference REQ-013 -->
+
+См. п. 4.2.6. <!-- reqweaver:reference REQ-014 -->
+
+См. п. 4.2.8. <!-- reqweaver:reference REQ-016 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.11. <!-- reqweaver:reference REQ-019 -->
+
+См. п. 4.2.12. <!-- reqweaver:reference REQ-020 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.15. <!-- reqweaver:reference REQ-023 -->
+
+См. п. 4.2.16. <!-- reqweaver:reference REQ-024 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.22. <!-- reqweaver:reference REQ-030 -->
+
+См. п. 4.2.23. <!-- reqweaver:reference REQ-031 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.25. <!-- reqweaver:reference REQ-033 -->
+
+См. п. 4.2.26. <!-- reqweaver:reference REQ-034 -->
+
+См. п. 4.2.27. <!-- reqweaver:reference REQ-035 -->
+
+См. п. 4.2.28. <!-- reqweaver:reference REQ-036 -->
+
+См. п. 4.2.29. <!-- reqweaver:reference REQ-037 -->
+
+См. п. 4.2.30. <!-- reqweaver:reference REQ-038 -->
+
+См. п. 4.2.31. <!-- reqweaver:reference REQ-039 -->
+
+См. п. 4.2.32. <!-- reqweaver:reference REQ-040 -->
+
+См. п. 4.2.33. <!-- reqweaver:reference REQ-041 -->
+
+См. п. 4.2.35. <!-- reqweaver:reference REQ-043 -->
+
+См. п. 4.2.37. <!-- reqweaver:reference REQ-045 -->
+
+См. п. 4.2.38. <!-- reqweaver:reference REQ-046 -->
+
+См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
+
+См. п. 4.2.40. <!-- reqweaver:reference REQ-048 -->
+
+См. п. 4.2.41. <!-- reqweaver:reference REQ-049 -->
+
+См. п. 4.2.42. <!-- reqweaver:reference REQ-050 -->
+
+См. п. 4.2.43. <!-- reqweaver:reference REQ-051 -->
+
+См. п. 4.2.44. <!-- reqweaver:reference REQ-052 -->
+
+См. п. 4.2.45. <!-- reqweaver:reference REQ-053 -->
+
+См. п. 4.2.46. <!-- reqweaver:reference REQ-054 -->
+
+См. п. 4.2.47. <!-- reqweaver:reference REQ-055 -->
+
+См. п. 4.2.48. <!-- reqweaver:reference REQ-056 -->
+
+См. п. 4.2.49. <!-- reqweaver:reference REQ-057 -->
+
+См. п. 4.2.50. <!-- reqweaver:reference REQ-058 -->
+
+См. п. 4.2.51. <!-- reqweaver:reference REQ-059 -->
+
+См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-04.6" -->
 
@@ -370,6 +794,24 @@ YC Storage FinOps
 
 <!-- reqweaver:section:start id="TA-08" -->
 ## 8. Подготовка объекта автоматизации к вводу в действие
+
+См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
+
+См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
+
+См. п. 4.2.13. <!-- reqweaver:reference REQ-021 -->
+
+См. п. 4.2.21. <!-- reqweaver:reference REQ-029 -->
+
+См. п. 4.2.22. <!-- reqweaver:reference REQ-030 -->
+
+См. п. 4.2.24. <!-- reqweaver:reference REQ-032 -->
+
+См. п. 4.2.35. <!-- reqweaver:reference REQ-043 -->
+
+См. п. 4.2.52. <!-- reqweaver:reference REQ-060 -->
+
+См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
 
 <!-- reqweaver:section:end id="TA-08" -->
 
