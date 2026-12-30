@@ -47,7 +47,7 @@ Go library for monitoring and analyzing the costs of [Yandex Cloud Object Storag
 - Configuration is passed explicitly through the Go API, without automatically reading environment variables, configuration files, or YC CLI profiles.
 - Independent client instances support different credentials and billing accounts without package-level global state or shared configuration.
 - Network methods accept context.Context for caller-controlled cancellation and deadlines.
-- API request rate limits are respected; callers can supply a shared rate limiter to multiple client instances.
+- API request rate limits are respected for requests using the same limiter, including retries; callers can supply a shared rate limiter to multiple client instances. Coordination of requests by other processes or applications using the same IP address remains the caller's responsibility.
 - Automatic retries for temporary failures are bounded, configurable, and can be disabled.
 - A single client supports safe concurrent calls from multiple goroutines.
 - No internal caching of tariffs, statistics, or API responses; cache management remains with the caller.
