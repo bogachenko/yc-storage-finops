@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T07:48:58.024201423Z",
+  "generated_at": "2026-12-30T08:04:25.151526176Z",
   "nodes": [
     {
       "id": "ACTOR-001",
@@ -916,6 +916,14 @@
       "question_id": "Q54"
     },
     {
+      "id": "ANS-055",
+      "type": "INTERVIEW_ANSWER",
+      "label": "ANS-055",
+      "text": "ДА",
+      "session_id": "storage-finops-001",
+      "question_id": "Q55"
+    },
+    {
       "id": "QUESTION:storage-finops-001:Q1",
       "type": "INTERVIEW_QUESTION",
       "label": "Q1",
@@ -1263,6 +1271,13 @@
       "type": "INTERVIEW_QUESTION",
       "label": "Q54",
       "text": "Утверждаем последовательность: ТЗ → техническое проектирование → реализация → испытания → выпуск, без обязательного календарного графика?",
+      "session_id": "storage-finops-001"
+    },
+    {
+      "id": "QUESTION:storage-finops-001:Q55",
+      "type": "INTERVIEW_QUESTION",
+      "label": "Q55",
+      "text": "Утверждаем согласованные 84 требования как рабочую основу технического проектирования, сохраняя открытые нормативные замечания в отдельном реестре?",
       "session_id": "storage-finops-001"
     },
     {
@@ -3844,6 +3859,13 @@
       "id": "EDGE:ANSWER-QUESTION:ANS-054",
       "from_id": "ANS-054",
       "to_id": "QUESTION:storage-finops-001:Q54",
+      "relation": "ANSWERS",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:ANSWER-QUESTION:ANS-055",
+      "from_id": "ANS-055",
+      "to_id": "QUESTION:storage-finops-001:Q55",
       "relation": "ANSWERS",
       "origin": "INTERVIEW_SESSION"
     },
@@ -11486,6 +11508,13 @@
       "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-054",
       "from_id": "storage-finops-001",
       "to_id": "ANS-054",
+      "relation": "CONTAINS_ANSWER",
+      "origin": "INTERVIEW_SESSION"
+    },
+    {
+      "id": "EDGE:SESSION-ANSWER:storage-finops-001:ANS-055",
+      "from_id": "storage-finops-001",
+      "to_id": "ANS-055",
       "relation": "CONTAINS_ANSWER",
       "origin": "INTERVIEW_SESSION"
     },

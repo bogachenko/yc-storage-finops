@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T07:48:58.024201423Z",
-  "input_digest": "1477dee136d10738223b3239d5bc5ba501a721d6fc5c73f7fe3d510569c92569",
+  "generated_at": "2026-12-30T08:04:25.151526176Z",
+  "input_digest": "8b2ccf74a4ad66631ff639b6730d087f46655cbd10a139a63cc8701d14cf9ded",
   "requirements_analysis": {
     "status": "GENERATED",
     "path": "RequirementsAnalysis.xml",
     "sha256": "0ff7b7b6f429d0e5819bff5efab13459c2606021b415d4cb5b36ffa6a64af542",
-    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-249780129/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-249780129/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
+    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-3310536797/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-3310536797/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
   },
   "technical_assignment": {
     "status": "GENERATED",
@@ -22,7 +22,7 @@
   "traceability": {
     "status": "GENERATED",
     "path": ".reqweaver/traceability.json",
-    "sha256": "fd0a891378f92e8ff0d8f1bb2daf8d5865160e750c1b12ca0148195c23bc7e77"
+    "sha256": "3b4901d8ccdfd5593cf65940667226ea09c2138eefe7aedd355b1d6e73265dee"
   },
   "document_gaps": {
     "schema_version": "1.0",
