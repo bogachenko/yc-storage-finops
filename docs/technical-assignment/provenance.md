@@ -8,6 +8,7 @@
 
 - Пункты ТЗ: 2.1.1.
 - Проект перекрёстной ссылки: TZSEC-S01-CL-4-4-2 → п. 2.1.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-5 → п. 2.1.1.
 - Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
 - Вопрос Q1: Правильно ли, что основная бизнес-цель YC Storage FinOps — снижение расходов на Yandex Cloud Object Storage посредством анализа фактического потребления ресурсов и моделирования альтернативных вариантов хранения?
 - Ответ ANS-001: Да в общем даже скорее просто хотя бы анализировать не обязательно с целью снижения расходов. Просто понимать какие расходы есть. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
@@ -22,6 +23,7 @@
   - Нормативное требование S01-NS-4-4-1-A-A01-02: применимость APPLICABLE, подтверждение CONFIRMED.
   - Нормативное требование S01-NS-4-4-1-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
 - Редакционная ссылка: TZSEC-S01-CL-4-4-2; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-5; связь PROPOSED. Не подтверждает нормативное покрытие.
 
 ## REQ-002 — Отсутствие изменения облачных ресурсов
 
@@ -72,6 +74,7 @@
 
 - Пункты ТЗ: 2.2.1.
 - Проект перекрёстной ссылки: TZSEC-S01-CL-4-4-1 → п. 2.2.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-5 → п. 2.2.1.
 - Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
 - Вопрос Q3: Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса.
 - Ответ ANS-003: Хорошо, давай Продолжение. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
@@ -85,6 +88,7 @@
   - Нормативное требование S01-NS-4-4-2-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
   - Нормативное требование S01-NS-4-4-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 - Редакционная ссылка: TZSEC-S01-CL-4-4-1; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-5; связь PROPOSED. Не подтверждает нормативное покрытие.
 
 ## REQ-004 — Анализ расходов Data Streams
 
@@ -92,6 +96,7 @@
 
 - Пункты ТЗ: 2.2.2.
 - Проект перекрёстной ссылки: TZSEC-S01-CL-4-4-1 → п. 2.2.2.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-5 → п. 2.2.2.
 - Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
 - Вопрос Q3: Предлагаемая актуализация: расширить анализ расходов на Object Storage, Cloud Postbox и Data Streams; REQ-002 оставить без изменений — исключительно read-only; GOAL-001 расширить на все три поддерживаемых сервиса.
 - Ответ ANS-003: Хорошо, давай Продолжение. ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
@@ -105,6 +110,7 @@
   - Нормативное требование S01-NS-4-4-2-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
   - Нормативное требование S01-NS-4-4-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 - Редакционная ссылка: TZSEC-S01-CL-4-4-1; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-5; связь PROPOSED. Не подтверждает нормативное покрытие.
 
 ## REQ-005 — Анализ расходов Managed Service for YDB
 
@@ -112,6 +118,7 @@
 
 - Пункты ТЗ: 2.2.3.
 - Проект перекрёстной ссылки: TZSEC-S01-CL-4-4-1 → п. 2.2.3.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-5 → п. 2.2.3.
 - Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
 - Вопрос Q5: Уточнение области применения, инициированное пользователем: добавление Managed Service for YDB в README.
 - Ответ ANS-004: Добавил **Managed Service for YDB** в [README.md](https://github.com/bogachenko/yc-storage-finops/blob/main/README.md?utm_source=chatgpt.com). ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
@@ -125,6 +132,7 @@
   - Нормативное требование S01-NS-4-4-2-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
   - Нормативное требование S01-NS-4-4-2-A-A02: применимость UNRESOLVED, подтверждение UNCONFIRMED.
 - Редакционная ссылка: TZSEC-S01-CL-4-4-1; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-5; связь PROPOSED. Не подтверждает нормативное покрытие.
 
 ## REQ-006 — Границы мониторинга сервисов
 
@@ -2156,4 +2164,328 @@
   - Нормативное требование S02-NS-2-7-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
 - Редакционная ссылка: TZSEC-S01-CL-4-4-1; связь PROPOSED. Не подтверждает нормативное покрытие.
 - Редакционная ссылка: TZSEC-S01-CL-4-6-4-2; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-073 — Обработка недостаточности обязательных данных
+
+При отсутствии обязательных данных для финансового расчёта библиотека должна возвращать ошибку вместо недостоверного числового результата.
+
+- Пункты ТЗ: 4.3.1.1.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-6-2 → п. 4.3.1.1.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-6-4-3 → п. 4.3.1.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-5 → п. 4.3.1.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q49: Если отсутствуют обязательные данные для финансового расчёта, библиотека должна возвращать ошибку, а не формировать недостоверное числовое значение?
+- Ответ ANS-049: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-037; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: S01 §4.6.3.1 — Математическое обеспечение; taxonomy support-mathematical; связь PROPOSED.
+- Нормативное положение: S01 §4.6.3.1 — Математическое обеспечение АС; применимость положения оценивается отдельно.
+- Статус сопоставления: GAP.
+- Раздел единой структуры ТЗ: 4.3.1 Математическое обеспечение.
+  - Нормативное требование S01-NS-4-6-3-1-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S01-NS-4-6-3-1-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S01-NS-4-6-3-1-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-6-2; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S01-CL-4-6-4-3; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-5; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-074 — Защита секретов в ошибках
+
+Библиотека не должна раскрывать секретные учётные данные в возвращаемых ошибках.
+
+- Пункты ТЗ: 4.4.8.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-5 → п. 4.4.8.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q50: Запрещаем раскрытие секретных учётных данных в возвращаемых ошибках и передачу их не предназначенным для этого сервисам?
+- Ответ ANS-050: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-038; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: S01 §4.6.4.8 — Защита информации; связь PROPOSED.
+- Нормативное положение: S01 §4.6.4.8 — Защита информации от несанкционированного доступа; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.4.8 Защита информации.
+  - Нормативное требование S01-NS-4-6-4-8-A: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-5; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-075 — Ограничение передачи секретов
+
+Библиотека не должна передавать секретные учётные данные сервисам, для которых эти данные не предназначены.
+
+- Пункты ТЗ: 4.4.8.2.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-5 → п. 4.4.8.2.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q50: Запрещаем раскрытие секретных учётных данных в возвращаемых ошибках и передачу их не предназначенным для этого сервисам?
+- Ответ ANS-050: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-039; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: S01 §4.6.4.8 — Защита информации; связь PROPOSED.
+- Нормативное положение: S01 §4.6.4.8 — Защита информации от несанкционированного доступа; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 4.4.8 Защита информации.
+  - Нормативное требование S01-NS-4-6-4-8-A: применимость UNRESOLVED, подтверждение UNCONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-5; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-076 — Среда исполнения Go
+
+Библиотека должна работать в стандартной среде исполнения Go; конкретные версии Go и поддерживаемые платформы определяются на этапе технического проектирования.
+
+- Пункты ТЗ: 3.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-4 → п. 3.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-5 → п. 3.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q51: Ограничиваем требования стандартной средой исполнения Go без специального оборудования, самостоятельно развёртываемой инфраструктуры и дополнительных системных компонентов?
+- Ответ ANS-051: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-040; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Условия эксплуатации; сопоставить с S01 §4.5 и §4.6.4.7; связь PROPOSED.
+- Нормативное положение: S02 §2.4.3 — Условия эксплуатации; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 3 Характеристика объекта автоматизации и условия эксплуатации.
+  - Нормативное требование S02-NS-2-4-3-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03-02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-4; связь PROPOSED. Не подтверждает нормативное покрытие.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-5; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-077 — Отсутствие специального оборудования
+
+Для использования библиотеки не должно требоваться специальное оборудование.
+
+- Пункты ТЗ: 4.5.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-3 → п. 4.5.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q51: Ограничиваем требования стандартной средой исполнения Go без специального оборудования, самостоятельно развёртываемой инфраструктуры и дополнительных системных компонентов?
+- Ответ ANS-051: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-041; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Состав и параметры технических средств; сопоставить с S01 §4.6.3.5; связь PROPOSED.
+- Нормативное положение: S02 §2.4.4 — Требования к составу и параметрам технических средств; применимость положения оценивается отдельно.
+- Статус сопоставления: GAP.
+- Раздел единой структуры ТЗ: 4.5 Состав и параметры технических средств.
+  - Нормативное требование S02-NS-2-4-4-A: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-3; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-078 — Отсутствие собственной развёртываемой инфраструктуры
+
+Использование библиотеки не должно требовать развёртывания самостоятельной инфраструктуры для неё.
+
+- Пункты ТЗ: 3.2.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-10 → п. 3.2.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q51: Ограничиваем требования стандартной средой исполнения Go без специального оборудования, самостоятельно развёртываемой инфраструктуры и дополнительных системных компонентов?
+- Ответ ANS-051: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-042; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Условия эксплуатации; сопоставить с S01 §4.5 и §4.6.4.7; связь PROPOSED.
+- Нормативное положение: S02 §2.4.3 — Условия эксплуатации; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 3 Характеристика объекта автоматизации и условия эксплуатации.
+  - Нормативное требование S02-NS-2-4-3-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03-02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-10; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-079 — Отсутствие дополнительных системных компонентов
+
+Использование библиотеки не должно требовать дополнительных системных компонентов помимо стандартной среды исполнения Go и согласованных внешних API; выбор программных зависимостей относится к техническому проектированию.
+
+- Пункты ТЗ: 3.3.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-6-3-4 → п. 3.3.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q51: Ограничиваем требования стандартной средой исполнения Go без специального оборудования, самостоятельно развёртываемой инфраструктуры и дополнительных системных компонентов?
+- Ответ ANS-051: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: CONSTRAINT#CONSTRAINT-043; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Условия эксплуатации; сопоставить с S01 §4.5 и §4.6.4.7; связь PROPOSED.
+- Нормативное положение: S02 §2.4.3 — Условия эксплуатации; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 3 Характеристика объекта автоматизации и условия эксплуатации.
+  - Нормативное требование S02-NS-2-4-3-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-3-A-A03-02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-6-3-4; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-080 — Цифровое распространение
+
+Библиотека должна распространяться в цифровом виде через существующий репозиторий github.com/bogachenko/yc-storage-finops и его версионированные релизы.
+
+- Пункты ТЗ: 4.8.1.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-6 → п. 4.8.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q52: Распространяем библиотеку в цифровом виде через существующий GitHub-репозиторий и версионированные релизы, без специальных требований к физическим носителям и складированию?
+- Ответ ANS-052: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Раздел ТЗ: Транспортирование и хранение программного изделия; связь PROPOSED.
+- Нормативное положение: S02 §2.4.7 — Требования к транспортированию и хранению; применимость положения оценивается отдельно.
+- Статус сопоставления: GAP.
+- Раздел единой структуры ТЗ: 4.8 Транспортирование и хранение.
+  - Нормативное требование S02-NS-2-4-7-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A04: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A05: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-6; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-081 — Отсутствие требований к физическим носителям
+
+К поставке библиотеки не предъявляются специальные требования к физическим носителям и складированию.
+
+- Пункты ТЗ: 4.8.2.
+- Проект перекрёстной ссылки: TZSEC-S02-CL-2-4-6 → п. 4.8.2.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q52: Распространяем библиотеку в цифровом виде через существующий GitHub-репозиторий и версионированные релизы, без специальных требований к физическим носителям и складированию?
+- Ответ ANS-052: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Раздел ТЗ: Транспортирование и хранение программного изделия; связь PROPOSED.
+- Нормативное положение: S02 §2.4.7 — Требования к транспортированию и хранению; применимость положения оценивается отдельно.
+- Статус сопоставления: GAP.
+- Раздел единой структуры ТЗ: 4.8 Транспортирование и хранение.
+  - Нормативное требование S02-NS-2-4-7-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A03: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A04: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-4-7-A-A05: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S02-CL-2-4-6; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-082 — Условие приёмки изделия
+
+Программное изделие подлежит приёмке при выполнении всех согласованных требований и успешном прохождении предусмотренных испытаний, включая подтверждение отсутствия гонок данных и корректности финансовых вычислений.
+
+- Пункты ТЗ: 7.5.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-4-1 → п. 7.5.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q53: Считаем изделие принятым при выполнении всех согласованных требований и успешном прохождении предусмотренных испытаний, включая отсутствие гонок данных и корректность финансовых вычислений?
+- Ответ ANS-053: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Представлено в RequirementsAnalysis: SUCCESS_CRITERION#CRITERION-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-001; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-002; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-003; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-004; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-005; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-006; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-007; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-008; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-009; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-010; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-011; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-012; связь CONFIRMED.
+- Представлено в RequirementsAnalysis: USE_CASE#UC-013; связь CONFIRMED.
+- Раздел ТЗ: Порядок контроля и приёмки; сопоставить с S01 §4.9; связь PROPOSED.
+- Нормативное положение: S02 §2.7 — Порядок контроля и приемки; применимость положения оценивается отдельно.
+- Статус сопоставления: PARTIAL.
+- Раздел единой структуры ТЗ: 7 Порядок контроля и приёмки.
+  - Нормативное требование S02-NS-2-7-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-7-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-4-1; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-083 — Последовательность стадий
+
+Разработка должна выполняться в последовательности: формирование и утверждение технического задания, техническое проектирование, реализация, испытания, выпуск.
+
+- Пункты ТЗ: 5.1.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-8 → п. 5.1.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q54: Утверждаем последовательность: ТЗ → техническое проектирование → реализация → испытания → выпуск, без обязательного календарного графика?
+- Ответ ANS-054: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Раздел ТЗ: Стадии и этапы разработки; сопоставить с S01 §4.7/§4.8; связь PROPOSED.
+- Нормативное положение: S02 §2.6 — Стадии и этапы разработки; применимость положения оценивается отдельно.
+- Статус сопоставления: SEPARATE_GRACE_ARTIFACT.
+- Раздел единой структуры ТЗ: 5 Состав и содержание работ по созданию.
+  - Нормативное требование S02-NS-2-6-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-6-A-A01-02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-6-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-8; связь PROPOSED. Не подтверждает нормативное покрытие.
+
+## REQ-084 — Календарный график
+
+Обязательный календарный график разработки не устанавливается.
+
+- Пункты ТЗ: 5.2.
+- Проект перекрёстной ссылки: TZSEC-S01-CL-4-8 → п. 5.2.
+- Сессия: storage-finops-001 ([файл](../../.reqweaver/interviews/storage-finops-001.json)).
+- Вопрос Q54: Утверждаем последовательность: ТЗ → техническое проектирование → реализация → испытания → выпуск, без обязательного календарного графика?
+- Ответ ANS-054: Да ([сессия storage-finops-001](../../.reqweaver/interviews/storage-finops-001.json)).
+- Раздел ТЗ: Стадии и этапы разработки; сопоставить с S01 §4.7/§4.8; связь PROPOSED.
+- Нормативное положение: S02 §2.6 — Стадии и этапы разработки; применимость положения оценивается отдельно.
+- Статус сопоставления: SEPARATE_GRACE_ARTIFACT.
+- Раздел единой структуры ТЗ: 5 Состав и содержание работ по созданию.
+  - Нормативное требование S02-NS-2-6-A-A01: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-6-A-A01-02: применимость APPLICABLE, подтверждение CONFIRMED.
+  - Нормативное требование S02-NS-2-6-A-A02: применимость APPLICABLE, подтверждение CONFIRMED.
+- Редакционная ссылка: TZSEC-S01-CL-4-8; связь PROPOSED. Не подтверждает нормативное покрытие.
 

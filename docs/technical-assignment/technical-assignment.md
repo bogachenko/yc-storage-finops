@@ -51,6 +51,8 @@ YC Storage FinOps
 
 См. п. 7.4. <!-- reqweaver:reference REQ-072 -->
 
+См. п. 7.5. <!-- reqweaver:reference REQ-082 -->
+
 <!-- reqweaver:section:end id="TA-02.1" -->
 
 <!-- reqweaver:section:start id="TA-02.2" -->
@@ -87,6 +89,12 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-03" -->
 ## 3. Характеристика объекта автоматизации и условия эксплуатации
 
+**3.1.** Библиотека должна работать в стандартной среде исполнения Go; конкретные версии Go и поддерживаемые платформы определяются на этапе технического проектирования. [REQ-076](provenance.md#req-076)
+
+**3.2.** Использование библиотеки не должно требовать развёртывания самостоятельной инфраструктуры для неё. [REQ-078](provenance.md#req-078)
+
+**3.3.** Использование библиотеки не должно требовать дополнительных системных компонентов помимо стандартной среды исполнения Go и согласованных внешних API; выбор программных зависимостей относится к техническому проектированию. [REQ-079](provenance.md#req-079)
+
 См. п. 4.3.4.1. <!-- reqweaver:reference REQ-011 -->
 
 См. п. 4.2.9. <!-- reqweaver:reference REQ-017 -->
@@ -110,6 +118,8 @@ YC Storage FinOps
 См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
 
 См. п. 4.2.53. <!-- reqweaver:reference REQ-061 -->
+
+См. п. 4.5.1. <!-- reqweaver:reference REQ-077 -->
 
 <!-- reqweaver:section:end id="TA-03" -->
 
@@ -272,6 +282,8 @@ YC Storage FinOps
 
 **4.2.53.** Координация запросов сторонних приложений и процессов, использующих тот же IP-адрес и не проходящих через общий ограничитель библиотеки, остаётся ответственностью вызывающего кода. [REQ-061](provenance.md#req-061)
 
+См. п. 4.3.1.1. <!-- reqweaver:reference REQ-073 -->
+
 <!-- reqweaver:section:end id="TA-04.2" -->
 
 <!-- reqweaver:section:start id="TA-04.3" -->
@@ -285,6 +297,8 @@ YC Storage FinOps
 #### 4.3.1. Математическое обеспечение
 
 Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.1. <!-- reqweaver:normative-source -->
+
+**4.3.1.1.** При отсутствии обязательных данных для финансового расчёта библиотека должна возвращать ошибку вместо недостоверного числового результата. [REQ-073](provenance.md#req-073)
 
 См. п. 4.2.6. <!-- reqweaver:reference REQ-014 -->
 
@@ -420,6 +434,8 @@ YC Storage FinOps
 См. п. 4.2.39. <!-- reqweaver:reference REQ-047 -->
 
 См. п. 4.7.3. <!-- reqweaver:reference REQ-068 -->
+
+См. п. 3.3. <!-- reqweaver:reference REQ-079 -->
 
 <!-- reqweaver:section:end id="TA-04.3.4" -->
 
@@ -585,6 +601,8 @@ YC Storage FinOps
 
 См. п. 7.3. <!-- reqweaver:reference REQ-071 -->
 
+См. п. 4.3.1.1. <!-- reqweaver:reference REQ-073 -->
+
 <!-- reqweaver:section:end id="TA-04.4.3" -->
 
 <!-- reqweaver:section:start id="TA-04.4.4" -->
@@ -609,6 +627,10 @@ YC Storage FinOps
 
 <!-- reqweaver:section:start id="TA-04.4.8" -->
 #### 4.4.8. Защита информации
+
+**4.4.8.1.** Библиотека не должна раскрывать секретные учётные данные в возвращаемых ошибках. [REQ-074](provenance.md#req-074)
+
+**4.4.8.2.** Библиотека не должна передавать секретные учётные данные сервисам, для которых эти данные не предназначены. [REQ-075](provenance.md#req-075)
 
 См. п. 4.1.1. <!-- reqweaver:reference REQ-002 -->
 
@@ -675,6 +697,10 @@ YC Storage FinOps
 ### 4.5. Состав и параметры технических средств
 
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.4. <!-- reqweaver:normative-source -->
+
+**4.5.1.** Для использования библиотеки не должно требоваться специальное оборудование. [REQ-077](provenance.md#req-077)
+
+См. п. 3.1. <!-- reqweaver:reference REQ-076 -->
 
 <!-- reqweaver:section:end id="TA-04.5" -->
 
@@ -777,6 +803,14 @@ YC Storage FinOps
 
 См. п. 4.7.1. <!-- reqweaver:reference REQ-063 -->
 
+См. п. 4.3.1.1. <!-- reqweaver:reference REQ-073 -->
+
+См. п. 4.4.8.1. <!-- reqweaver:reference REQ-074 -->
+
+См. п. 4.4.8.2. <!-- reqweaver:reference REQ-075 -->
+
+См. п. 3.1. <!-- reqweaver:reference REQ-076 -->
+
 <!-- reqweaver:section:end id="TA-04.6" -->
 
 <!-- reqweaver:section:start id="TA-04.7" -->
@@ -790,12 +824,20 @@ YC Storage FinOps
 
 **4.7.3.** Отдельные исполняемые файлы, установщики и серверные компоненты не входят в комплект поставки библиотеки. [REQ-068](provenance.md#req-068)
 
+См. п. 4.8.1. <!-- reqweaver:reference REQ-080 -->
+
+См. п. 4.8.2. <!-- reqweaver:reference REQ-081 -->
+
 <!-- reqweaver:section:end id="TA-04.7" -->
 
 <!-- reqweaver:section:start id="TA-04.8" -->
 ### 4.8. Транспортирование и хранение
 
 Нормативная основа: ГОСТ 19.201-78, п. 2.4.7. <!-- reqweaver:normative-source -->
+
+**4.8.1.** Библиотека должна распространяться в цифровом виде через существующий репозиторий github.com/bogachenko/yc-storage-finops и его версионированные релизы. [REQ-080](provenance.md#req-080)
+
+**4.8.2.** К поставке библиотеки не предъявляются специальные требования к физическим носителям и складированию. [REQ-081](provenance.md#req-081)
 
 См. п. 4.7.1. <!-- reqweaver:reference REQ-063 -->
 
@@ -806,10 +848,18 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-05" -->
 ## 5. Состав и содержание работ по созданию
 
+**5.1.** Разработка должна выполняться в последовательности: формирование и утверждение технического задания, техническое проектирование, реализация, испытания, выпуск. [REQ-083](provenance.md#req-083)
+
+**5.2.** Обязательный календарный график разработки не устанавливается. [REQ-084](provenance.md#req-084)
+
 <!-- reqweaver:section:end id="TA-05" -->
 
 <!-- reqweaver:section:start id="TA-06" -->
 ## 6. Порядок разработки и управления изменениями
+
+См. п. 5.1. <!-- reqweaver:reference REQ-083 -->
+
+См. п. 5.2. <!-- reqweaver:reference REQ-084 -->
 
 <!-- reqweaver:section:end id="TA-06" -->
 
@@ -823,6 +873,8 @@ YC Storage FinOps
 **7.3.** При подтверждении выполнения требований к библиотеке должны проводиться проверки безопасного конкурентного доступа. [REQ-071](provenance.md#req-071)
 
 **7.4.** При подтверждении выполнения требований к библиотеке должна проводиться сверка финансовых результатов с данными согласованных официальных API. [REQ-072](provenance.md#req-072)
+
+**7.5.** Программное изделие подлежит приёмке при выполнении всех согласованных требований и успешном прохождении предусмотренных испытаний, включая подтверждение отсутствия гонок данных и корректности финансовых вычислений. [REQ-082](provenance.md#req-082)
 
 См. п. 9.3. <!-- reqweaver:reference REQ-067 -->
 
@@ -853,6 +905,8 @@ YC Storage FinOps
 
 См. п. 9.2. <!-- reqweaver:reference REQ-066 -->
 
+См. п. 3.2. <!-- reqweaver:reference REQ-078 -->
+
 <!-- reqweaver:section:end id="TA-08" -->
 
 <!-- reqweaver:section:start id="TA-09" -->
@@ -868,6 +922,14 @@ YC Storage FinOps
 
 <!-- reqweaver:section:start id="TA-10" -->
 ## 10. Технико-экономические показатели
+
+См. п. 2.1.1. <!-- reqweaver:reference REQ-001 -->
+
+См. п. 2.2.1. <!-- reqweaver:reference REQ-003 -->
+
+См. п. 2.2.2. <!-- reqweaver:reference REQ-004 -->
+
+См. п. 2.2.3. <!-- reqweaver:reference REQ-005 -->
 
 <!-- reqweaver:section:end id="TA-10" -->
 
