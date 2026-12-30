@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-QUANTITY" status="DRAFT" module_ref="MC-CORE-QUANTITY">
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-QUANTITY" status="HUMAN_APPROVED" module_ref="MC-CORE-QUANTITY">
   <CLASS_CONTRACT id="CC-QUANTITY-MEASURE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
     <CLASS>QuantityMeasure</CLASS>
     <INTENT>Явная семантическая идентичность единицы измерения, размерности и, для денег, валюты.</INTENT>
