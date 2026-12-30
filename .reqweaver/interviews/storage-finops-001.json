@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-30T07:11:02.104Z",
+  "updated_at": "2026-12-30T07:14:28.370Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -19142,6 +19142,1377 @@
         "ANS-038",
         "ANS-043",
         "ANS-048"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-2-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-02.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "150362eae8fa522910e4ca00f460c818c4fbfeb1deca08622a978ccf76f363e5",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-02.2",
+            "sha256": "3fcf809e82be6e95207ab23b92bd07ddedf1d1f38b9158424a1c4eb5b2543eaf"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-02.1",
+            "sha256": "6a8bf94d86f8a0861aaf585a0964e39d3db103fabff33cfb75e70f4f187375ac"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 2.2 и целевых пунктах сохранено назначение анализа расходов четырёх сервисов; новое условие приёмки и ограничение окружения не меняют вид деятельности.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-3-A",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-02",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "b474331d504686ded93305a579ffb764e9e9d763a03303d7cd99a2012ad72699",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-02",
+            "sha256": "d3777e0e1dc8353df2d079b1d80353081d1bbbb012f787e5a6dfb79ad842ab9a"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-02.1",
+            "sha256": "6a8bf94d86f8a0861aaf585a0964e39d3db103fabff33cfb75e70f4f187375ac"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-02.2",
+            "sha256": "3fcf809e82be6e95207ab23b92bd07ddedf1d1f38b9158424a1c4eb5b2543eaf"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Функциональное назначение — финансовый анализ четырёх сервисов; эксплуатационное — Go-библиотека для вызывающего кода. Добавлен критерий приёмки; назначение сохранено.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-005",
+        "ANS-009"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A04",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.1",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "fe6b1b47e36584024bacb01df07aba8693d2937f3b85505455c2bf97768c17e8",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.1",
+            "sha256": "2345b78a9adc984ca831e5e24f116fa8d8d76093fa0c42f14d7b82d6f2af66c3"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Режимы работы описаны в 4.1 ссылками на независимые экземпляры, вычисления без сети при полных данных, контекст и конкурентные вызовы; новый запрет самостоятельной инфраструктуры совместим.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009",
+        "ANS-028",
+        "ANS-034",
+        "ANS-035",
+        "ANS-038",
+        "ANS-039"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A05",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.1",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "a251002d35af620a11f1880bab3b66ea4952dd4d4c2f78488e7e57fb04011097",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.1",
+            "sha256": "2345b78a9adc984ca831e5e24f116fa8d8d76093fa0c42f14d7b82d6f2af66c3"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Способ диагностики через возвращаемые ошибки, отмену и отсутствие собственного логирования сохранён. Новый запрет утечки секретов не исключает диагностику.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-017",
+        "ANS-035",
+        "ANS-040"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-2-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "af5d5c333ca0534cfb191a3f85b675b4548f66f669108653a34fb4d18f40c2d8",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Перечень финансовых функций в 4.2 сохранён, добавлена ссылка на ошибку при отсутствии обязательных данных; функциональная область не расширена.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-010",
+        "ANS-009",
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-042",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "3f9ba98d80a78132aa87f426dadbf11292bbd986ac92e86f0baedb3702b781a4",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 4.2 перечислены согласованные функции и показатели. Недостоверный расчёт при неполном входе теперь явно запрещён.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-010",
+        "ANS-009",
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-042",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A03",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "e1f5e2205215466be15d75b4ce8d74dd4ccc5919c36385d22b045afd21404723",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Временные характеристики сохранены: период данных, прогноза и тарифов, deadline, ограничения запросов и повторов. Фиксированное время ответа внешнего API не гарантируется.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-010",
+        "ANS-009",
+        "ANS-019",
+        "ANS-032",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-1-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.1",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "5cb44806ecd610f0753e388e28b122309e3247548ff58e2c3d335535b689da59",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Ограничения математических методов содержатся в 4.3.1, включая официальный тариф, периоды, исходные единицы, точность, детерминированность и новый отказ при неполном входе.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-034",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-1-A-A03",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.1",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "559adb369f88a490e2f681383d33dd8554a42b8bf99f5618eed08614bc37465e",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Способы использования расчётов сохранены: free tier, прогноз, сценарий, выполнение без сети при полных входах и ошибка при недостаточности обязательных данных.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-034",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "5481f674cb1bfe0970d08bb15906e0dab4f536309c9ef17c9008f26431f666b2",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.2",
+            "sha256": "9e03e794867cfc3c43bba06bed88f656b3c5c808170049ab8b8952d57e84075c"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Состав финансовых данных и показателей в 4.3.2 сохранён; новая политика недостаточности входа не меняет состав и доступность данных.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-005",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-010",
+        "ANS-009",
+        "ANS-011",
+        "ANS-013",
+        "ANS-030",
+        "ANS-031",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "ac934871401329de5d80280d42bc88cafcf0263d42706a8df589a362bcafe47a",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.2",
+            "sha256": "9e03e794867cfc3c43bba06bed88f656b3c5c808170049ab8b8952d57e84075c"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "История и кеширование остаются у вызывающего кода. Новое цифровое распространение относится к исходному изделию, а не хранению финансовой истории.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009",
+        "ANS-010",
+        "ANS-039"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07-03",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "3ac15106ddd1884af95906d8337fc821f0b09618ee1ff27abc50f52deb3bb5d4",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.2",
+            "sha256": "9e03e794867cfc3c43bba06bed88f656b3c5c808170049ab8b8952d57e84075c"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Актуализация данных по запросу без собственного кеширования и возврат начислений на момент запроса сохранены.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-010",
+        "ANS-009",
+        "ANS-011",
+        "ANS-033",
+        "ANS-039"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-3-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.3.3",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "4733494b4ea6833258891e935341488420d98e4fc0f27cb0442be12ec6dd2495",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.3",
+            "sha256": "ef5840463d623750cbfa787366609c5f31531e59a73d87fe53bb415afe53fb90"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 4.3.3 по-прежнему дана действительная ссылка на Go; новый запрет дополнительных системных компонентов не меняет язык.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A03-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.4.3",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "416a9a55b430e4e88fecb3b13d8684b4a5e3879b0d24157f66b950db92951fce",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.4.3",
+            "sha256": "4bf0ce4962b90cc0864fe4dc2b77732ee771f9c0f2d769ace411c44d422d72ca"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Требования надёжности ПО сохранены и дополнены ошибкой при недостаточном входе; методы проверки сохранены. Прохождение испытаний не утверждается.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-017",
+        "ANS-028",
+        "ANS-034",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-043",
+        "ANS-048",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A04",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "f4ee3c0f5986e26419f14c2da767d480529f8e1ee030e1a0aaacc365e2f656c3",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Go установлен как язык и стандартная среда; версия и платформы остаются предметом проектирования.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009",
+        "ANS-047",
+        "ANS-051"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-2-A-A03",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.2",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "bf04809a5aacff002c1302c56fca9f4435fa05b5aeb995980ee6dfd423bb07d7",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Результаты перечислены по категориям. Q49 устраняет неопределённость при отсутствии обязательного входа, но поля конфигураций и доступность результатов финансовых API требуют уточнения.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-042",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "885935f8ef90df8d496b3ff29406143d31b321ab586241b1b707b5f090cb51e2",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Входные категории и ошибка при недостаточности данных определены; конкретные обязательные параметры по функциям ещё должны быть сопоставлены с API при проектировании.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-010",
+        "ANS-009",
+        "ANS-020",
+        "ANS-025",
+        "ANS-027",
+        "ANS-034",
+        "ANS-035",
+        "ANS-036",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A01-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "8f8cadefbdce184ccdc8c6e176d00657479378bfb8229d4c89b9be9bdf0ba813",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Определены категории результата и ошибки при недостаточном входе. Нужна детализация структур результатов по официальным API, без преждевременного выбора типов Go.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-006",
+        "ANS-007",
+        "ANS-008",
+        "ANS-017",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-033",
+        "ANS-042",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-2-A",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.4.3",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "da1d769ae17391fb717e011c219fe7a4633436b6a30524332fcbf89c86189689",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.4.3",
+            "sha256": "4bf0ce4962b90cc0864fe4dc2b77732ee771f9c0f2d769ace411c44d422d72ca"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Введён отказ при отсутствии обязательных входных данных. Условия контроля остальных недопустимых входов и характеристики восстановления остаются не полностью определёнными.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-017",
+        "ANS-035",
+        "ANS-037",
+        "ANS-038",
+        "ANS-043",
+        "ANS-048",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A01-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.4.3",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "61dc1634a86815bfc1fafd3cd1c69ebb62917c225027643302ffae2405a56ab7",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.4.3",
+            "sha256": "4bf0ce4962b90cc0864fe4dc2b77732ee771f9c0f2d769ace411c44d422d72ca"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.1",
+            "sha256": "e3dcadbbffb1c773225e7e84c2b4d9355232e1087b86ed4a08c25df7838be98c"
+          }
+        ]
+      },
+      "verdict": "FAIL",
+      "details": "Числовые пределы времени и числа повторов управляются вызывающим кодом, но количественные значения показателей надёжности в разделе не приведены. Не заменять их выдуманным SLA; остаётся нормативный пробел.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-043",
+        "ANS-048",
+        "ANS-049"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A06",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "3f4aa973cf389a67efc66eb773885420528045eebeae9ad187dc4f8ad44b6202",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.4.8",
+            "sha256": "cce52fe8ae448babd9805a3788e9403816c857e49228543a05852656b383f301"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 4.6 и 4.4.8 теперь прямо заданы запреты раскрытия секретов и передачи нецелевым сервисам, минимальные права и изоляция клиентов. Конкретные меры реализации определяются при проектировании.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-025",
+        "ANS-026",
+        "ANS-028",
+        "ANS-040",
+        "ANS-050"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A03",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "e51948626c1c49d13715fbc0cfef4fceae56cba828a63947e29b7f4f31c0eea7",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Исходная Go-форма поставки и язык определены; требования к совместимости исходных кодов и лицензии ещё не установлены.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009",
+        "ANS-047",
+        "ANS-051"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A05",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.6",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "e7c7c5003626bc68e0a420b2d958313284b32d2f424d10e71dbf94b6524f8d0e",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.6",
+            "sha256": "3ee13f591c67c164bb77fe44929ce14c10b309051304547087a14b6e2e8e2597"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.3.4",
+            "sha256": "0e283ff042b9c6af17d99577ee5fd17563711bff88c49fb4c5c55bdbcb865a52"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Go, согласованные API и отсутствие специальных компонентов определены; версии и допустимые зависимости явно отнесены к техническому проектированию. Не фиксировать их в ТЗ без необходимости.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-009",
+        "ANS-016",
+        "ANS-018",
+        "ANS-051"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-07",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "5dfff7560228a714f407655e1a9f47668556217b1e06d4af98c23961b31482a7",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Все ранее согласованные виды испытаний сохранены в 7.1–7.4, дополнены условием итоговой приёмки.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-048"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-7-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-07",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "6075c2f952cdfe047fa5812bbe26769490118c7fea498eb4b28f2ea4db2faa4b",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Виды испытаний сохранены в 7.1–7.4. Требование относится к будущим испытаниям, а не результату исполнения.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-048"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.7",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "77ad07c3401021178523402842c29323cf20b49e81321a71c15eabc54b9cb30c",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Версионирование релизов сохранено в 4.7.2; цифровой канал поставки согласован.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-047"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A02-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.7",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "6bc7e134b27995901a5446acee07ed4d9adb8cd46a2c0745b1c47920edf6d887",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Цифровой канал и исходный модуль определены, специальных требований к физическим носителям нет. Конкретный способ упаковки релизного артефакта ещё не описан.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-047",
+        "ANS-052"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-07",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "4ab929a8b001b7e286eef49b0e7012a9754f889a69e7acf18c1c2b043bd9709e",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-09",
+            "sha256": "5841efd04a2601f6337e5a77118f829b102d529880db3b2b77332d589a0eed1a"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 7.5 задано условие приёмки: выполнение всех согласованных требований и успешное прохождение испытаний. Результаты входят в комплект поставки.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-047",
+        "ANS-048",
+        "ANS-053"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-7-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-07",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "06e09160a4fa80b1a5ee2aed2702148ab1366c47a1366f178267c94efbe70cce",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-07",
+            "sha256": "47dfe8ef4ce50dda939abe5a77f37983704a4111fd42793af3e29148ccd44e06"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-09",
+            "sha256": "5841efd04a2601f6337e5a77118f829b102d529880db3b2b77332d589a0eed1a"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Общее условие приёмки теперь установлено в 7.5; результаты испытаний предусмотрены в 9.3.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-047",
+        "ANS-048",
+        "ANS-053"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-5-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-03",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "07610cb4596c089f420b40bfe277abfc2bffda07d546c140a169c9bbe3ca3631",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.5",
+            "sha256": "43b29425bca3a2bf2568193b97bd59f76767004d503c419580404196d1a1fd28"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.2",
+            "sha256": "425afb4d6b0fd449d8e334eea40b6190b0236e9f95ce1d8a03af803982d98e69"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В разделе 3 указаны среда Go, отсутствие специального оборудования и инфраструктуры, явно передаваемая конфигурация и необходимые права.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-051",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-3-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-03",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "9ab9c509b50f42e726d77b1af11f9a4a080622a190a6a5516206d1aeee077969",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.5",
+            "sha256": "43b29425bca3a2bf2568193b97bd59f76767004d503c419580404196d1a1fd28"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Условия эксплуатации определены для цифрового пакета: стандартная среда Go, без специальных физических требований и самостоятельной инфраструктуры. Конкретные платформы отнесены к проектированию.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-051"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-4-A",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.5",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "1e932cad986fcc135678b4583835624ccc961af95fe4886570ce314f6c45b717",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.5",
+            "sha256": "43b29425bca3a2bf2568193b97bd59f76767004d503c419580404196d1a1fd28"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-03",
+            "sha256": "3d9431544e46f9e20d0d31c6a30a81fe0584e73fb9086fbc565a13b407f057a3"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Специальное оборудование не требуется; стандартная среда Go определена. Основные характеристики поддерживаемых вычислительных средств остаются на проектировании.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-051"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.7",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "5ae4a83408747358686132eff6fdc1a898a88103ee73f8c8ffb9b86e339d753e",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Вариант поставки определён однозначно: цифровой исходный модуль, без отдельных исполняемых файлов и физических носителей со специальными требованиями.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-047",
+        "ANS-052"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.8",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "47ea89944242b216ecf0e3465e32b98a0ba26bac98b2138905dc4e31b29a122f",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.7",
+            "sha256": "f78bb89ce527bbfbde489bfd09f230957daf72455cdb16d1817b59ba90027bda"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Передача осуществляется в цифровом виде через репозиторий и релизы; специальных условий физической перевозки нет.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-052",
+        "ANS-047"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.8",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "b74641e0f1c3a863038276626937820c61aa4941a5155a5c590c55ab0c378b1f",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Место цифрового размещения изделия указано: конкретный GitHub-репозиторий и релизы.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-052"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A04",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.8",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "a56c0cac5edbbddb7d9bd1b638ee9b628b6fbdb20cc77c826ed39dc78d20d6d6",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 4.8.2 прямо указано отсутствие специальных требований к складированию цифрового изделия.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-052"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A05",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-04.8",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "e9061976f0013e23242a6e3a0a1a5ea33b72972988fd8d72b5fa19b4d7c2ded6",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-04.8",
+            "sha256": "b880afe240bfbe09c2143e4527ce59a65f4a58a1b2968d9774676af8076d6144"
+          }
+        ]
+      },
+      "verdict": "INCONCLUSIVE",
+      "details": "Цифровое распространение установлено, но срок хранения релизов не задан. Не выводить бессрочное хранение из наличия репозитория.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-052"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-7-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-05",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "f64378a6883060f3aab5d8d417e71443df6e9e5e62e3733f517ace7b34e0d4dc",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-05",
+            "sha256": "f1c260d96c2224fc750cb9cd3ad764e32ec90b713edad193f6894fe2ebc0e234"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "Раздел 5 определяет последовательность этапов создания и отсутствие обязательного календарного графика.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-054"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-6-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-05",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "e6709620bb9883bd7248bdd41950c560cda2bac977f20777045c1996e7118485",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-05",
+            "sha256": "f1c260d96c2224fc750cb9cd3ad764e32ec90b713edad193f6894fe2ebc0e234"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 5.1 установлены стадии: ТЗ, техническое проектирование, реализация, испытания, выпуск.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-054"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-6-A-A01-02",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-05",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "fbd5ec9e1149f107a6eff7375442b5b63dceb58e4ea759e83514ec361204b6ff",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-05",
+            "sha256": "f1c260d96c2224fc750cb9cd3ad764e32ec90b713edad193f6894fe2ebc0e234"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В 5.1–5.2 зафиксированы этапы работ и отсутствие обязательного календарного графика.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-054"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A01",
+      "kind": "DOCUMENT_REVIEW",
+      "locator": "TA-06",
+      "sha256": "85cdcfc4b7e1031d8b9721506ca4102fb47bc16549bf8c027ec08ca4bc19b1d3",
+      "scope": {
+        "statement_sha256": "f64d8dde4cc06290bc6764cf07afa99185d0662b639dc46690ee0958dff32da4",
+        "targets": [
+          {
+            "kind": "SECTION",
+            "locator": "TA-06",
+            "sha256": "b764605c16586ad267ddd88eac95ee0d19550ab5ae35e08095f948763e046253"
+          },
+          {
+            "kind": "SECTION",
+            "locator": "TA-05",
+            "sha256": "f1c260d96c2224fc750cb9cd3ad764e32ec90b713edad193f6894fe2ebc0e234"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "details": "В разделе 6 через ссылки на 5.1–5.2 определён согласованный последовательный порядок разработки; календарный график не обязателен.",
+      "reviewer": "Grilling",
+      "observed_at": "2026-12-30T07:14:28.370Z",
+      "evidence_answer_ids": [
+        "ANS-044",
+        "ANS-054"
       ]
     }
   ]
