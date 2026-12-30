@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<DEVELOPMENT_PLAN id="DP-YCSTORAGEFINOPS" status="DRAFT">
+<DEVELOPMENT_PLAN id="DP-YCSTORAGEFINOPS" status="HUMAN_APPROVED">
   <MODULE id="MOD-CORE-QUANTITY" role="FUNCTIONAL_CORE">
     <NAME>Точные величины</NAME>
     <RESPONSIBILITY>Сохранять точные рациональные денежные величины и исходные единицы; проверять совместимость валют и единиц; выполнять предметные преобразования единиц по явно заданным правилам.</RESPONSIBILITY>
