@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-QUANTITY" status="DRAFT" module_ref="MC-CORE-QUANTITY">
+  <CLASS_CONTRACT id="CC-QUANTITY-MEASURE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>QuantityMeasure</CLASS>
+    <INTENT>Явная семантическая идентичность единицы измерения, размерности и, для денег, валюты.</INTENT>
+    <RESPONSIBILITY>Неизменяемый тип-значение Dafny: Physical(unit: string, dimension: string) или Monetary(unit: string, currency: string). В Physical идентификатор dimension задаёт подтверждённую физическую размерность; в Monetary размерность денежная и различается по валюте. Поля сохраняют переданные идентификаторы без нормализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Допустимый для вычисления дескриптор имеет непустые обязательные идентификаторы. Если денежный источник задаёт сумму непосредственно в валюте и не задаёт отдельной денежной единицы, unit равен исходному коду валюты. Проверяемая допустимость не означает доказанности внешней семантики: вызывающий модуль передаёт подтверждённые идентификаторы.</RESPONSIBILITY>
+    <RESPONSIBILITY>Тип допускает представление некорректного входного кандидата до проверки MakeQuantity или ConvertUnit; пустые или неподтверждённые идентификаторы не становятся корректной величиной.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не определяет смысл SKU, не устанавливает официальные соответствия единиц, не осуществляет конвертацию валют и не выводит валюту из числового значения.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Варианты Physical и Monetary различимы; денежная валюта не является физической размерностью.</INVARIANT>
+      <INVARIANT>Для допустимого дескриптора unit и соответственно dimension или currency непусты. Равенство дескрипторов требует совпадения варианта и всех идентификаторов; совпадение названий единицы само по себе недостаточно.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Разные валюты, разные физические размерности и физический/денежный варианты не смешиваются.</PROPERTY>
+      <PROPERTY>Идентификаторы сохраняются точно; неизвестный дескриптор не подменяется выдуманным.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Формально определить допустимость дескриптора и равенство измерений; доказать различимость вариантов, сохранение идентификаторов и невозможность признания несовместимых валют или размерностей равными. Истинность внешнего соответствия идентификаторов является явной предпосылкой, а не доказанным свойством.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-QUANTITY-PRESENCE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>QuantityPresence</CLASS>
+    <INTENT>Различать отсутствие величины и наличие точного значения, включая ноль.</INTENT>
+    <RESPONSIBILITY>Неизменяемый параметрический тип-значение Dafny QuantityPresence&lt;T&gt; с взаимоисключающими вариантами Missing и Present(value: T). Используется только для явной передачи наличия величины или правила в данном модуле, а не как универсальная система статусов API.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохраняет предоставленный вызывающим модулем признак наличия; Present(0) не равнозначен Missing.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не определяет по полям ответа API, считается ли значение отсутствующим; не трактует неуспешный запрос как Missing.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно один вариант; Missing не содержит числового значения. Present сохраняет своё значение независимо от его знака и величины.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Missing, Present(0) и Present(ненулевое значение) различимы; перенос значения не меняет вариант.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать различимость вариантов и отсутствие преобразования Missing в Present(0); сохранить признак наличия на всех допустимых путях функций, включая отказ при обязательном отсутствующем входе.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-QUANTITY-VALUE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>Quantity</CLASS>
+    <INTENT>Неизменяемая точная рациональная величина с исходной семантикой измерения.</INTENT>
+    <RESPONSIBILITY>Тип-значение Dafny Quantity с полями magnitude: QuantityPresence&lt;real&gt; и measure: QuantityMeasure. real — точное рациональное значение канонической реализации Dafny, без преобразования в двоичное число с плавающей точкой.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохраняет величину, единицу, размерность, валюту и явное наличие. Для исходной величины measure совпадает с подтверждённым дескриптором источника; у вычисленной величины measure соответствует её результату. При преобразовании исходная величина сохраняется отдельно в результате ConvertUnit.</RESPONSIBILITY>
+    <RESPONSIBILITY>Корректные значения удовлетворяют инвариантам типа; конструирующие и принимающие функции обязаны обеспечить или требовать этот инвариант. Не вводится ограничение знака, целочисленности или масштаба для общей рациональной величины.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует транспорт, SKU, периоды, факт против оценки, скидки, правила округления тарификации или допустимость объединения данных по бизнес-областям.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>measure является допустимым QuantityMeasure; Present содержит точное real, Missing не содержит числовой величины.</INVARIANT>
+      <INVARIANT>Валюта и единица не изменяются неявно; арифметика над величинами с отсутствующим обязательным числовым значением не производится.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Рациональные дроби, отрицательные, нулевые и большие значения сохраняются без потери точности; исходные дескрипторы неизменны.</PROPERTY>
+      <PROPERTY>Отсутствие не равно фактическому нулю; сложение и преобразование не меняют входные значения.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать инвариант корректной величины для всех создающих её функций, точность представления и сохранение дескриптора; обеспечить явное различение отсутствия и нуля, отсутствие разделяемой мутации и неявной валютной конвертации.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-QUANTITY-RESULT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>QuantityResult</CLASS>
+    <INTENT>Возвращать однозначный результат либо отказ предметной операции без недостоверного значения.</INTENT>
+    <RESPONSIBILITY>Неизменяемый параметрический тип-значение Dafny QuantityResult&lt;T&gt; с вариантами Ok(value: T) и Err(reason: QuantityError). QuantityError — конечный тип причин InvalidMeasure, ZeroDenominator, MissingMagnitude, IncompatibleMeasure, MissingRule, InvalidRule; эти имена задают локальные причины модуля, а не публичные коды Go или универсальные статусы API.</RESPONSIBILITY>
+    <RESPONSIBILITY>Успешное представление необязательного отсутствующего значения может содержать Quantity с Missing; Err означает отказ операции, а не отсутствие необязательного поля.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не формирует Go error, не скрывает частичный результат в Err, не выполняет логирование, retry или транспортную классификацию.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно один вариант; Ok содержит значение своего типа, Err содержит одну причину и не содержит успешного или частичного результата.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Успешное отсутствующее значение, успешный ноль и ошибка различимы; причина ошибки не превращается в значение.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать взаимоисключаемость вариантов, отсутствие результата при Err и соответствие каждой возвращаемой причины условиям отказа функции; для одинаковых входов возвращаются одинаковые вариант и причина.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-QUANTITY-CONVERSION-RULE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UnitConversionRule</CLASS>
+    <INTENT>Явно передавать применимое точное правило изменения единицы, не включая выбор тарифа.</INTENT>
+    <RESPONSIBILITY>Неизменяемый тип-значение Dafny UnitConversionRule с полями source: QuantityMeasure, target: QuantityMeasure, factorNumerator: int, factorDenominator: int. Отношение числителя к знаменателю задаёт точный множитель из исходной единицы в целевую.</RESPONSIBILITY>
+    <RESPONSIBILITY>Допустимый кандидат содержит два корректных дескриптора одной физической размерности либо одной валюты; множитель строго положителен и знаменатель ненулевой. При равных дескрипторах множитель равен единице. Некорректные кандидаты представимы до проверки ConvertUnit.</RESPONSIBILITY>
+    <RESPONSIBILITY>Правило передаётся явно из применимого официального правила единиц, уже разрешённого в необходимом контексте. Если множитель зависит от периода или других условий тарифа, выбор контекста и разрешение множителя выполняет владелец тарификации. Проверка структуры не удостоверяет официальный источник или актуальность.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не хранит каталог правил, не ищет тариф, не угадывает коэффициент по названиям единиц; не включает округление, тарифные ступени, скидки, свободные лимиты или конвертацию валют.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Для допустимого правила source и target не смешивают физическую и денежную размерности; валюта при денежном преобразовании сохраняется.</INVARIANT>
+      <INVARIANT>Допустимый коэффициент — положительное точное рациональное число; тождественное преобразование не меняет значение.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Некорректный кандидат не применяется; ConvertUnit возвращает причину отказа без числового результата. Отсутствие официального правила не восполняется неявным коэффициентом.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Различимы прямое и обратное направление правила; нулевой знаменатель, неположительный коэффициент, разные валюты и разные размерности не дают допустимого преобразования.</PROPERTY>
+      <PROPERTY>При корректном обратном правиле с обратным коэффициентом исходное рациональное значение восстанавливается точно.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Формально определить допустимость правила, исключить деление на ноль, доказать сохранение размерности и валюты, точность положительного коэффициента и обратимость совместимых представлений. Официальная применимость переданного правила остаётся внешней предпосылкой.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-QUANTITY-MAKE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>MakeQuantity</FUNCTION>
+    <INTENT>Создать точную классифицированную величину из явного представления и признака наличия.</INTENT>
+    <RESPONSIBILITY>Принять рациональное представление в виде целочисленного числителя и знаменателя либо явное отсутствие. Сохранить дескриптор измерения без изменения и получить точный real при наличии числового значения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не разбирает строки, форматы API, Go-структуры или двоичные float; не определяет наличие по семантике источника, не выбирает единицу и валюту, не округляет.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="raw" type="QuantityPresence&lt;(int, int)&gt;">Missing либо Present пары (числитель, знаменатель); знак числителя или знаменателя не запрещён, знаменатель ноль представим как некорректный вход.</INPUT>
+      <INPUT name="measure" type="QuantityMeasure">Предоставленный вызывающим модулем дескриптор; может быть некорректным кандидатом.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="QuantityResult&lt;Quantity&gt;">Ok с точной величиной, в том числе с Missing для явно отсутствующего значения, либо Err с причиной.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Аргументы типизированы; признак наличия уже определён вызывающим модулем. Для известных идентификаторов их внешняя семантика предоставлена вызывающим модулем. Не требовать ненулевого знаменателя или непустых идентификаторов как предусловия: эти случаи должны приводить к возвращаемой ошибке.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Если measure недопустим, возвращает Err(InvalidMeasure). Иначе при raw = Missing возвращает Ok с Missing и неизменным measure. Иначе при нулевом знаменателе возвращает Err(ZeroDenominator).</CONDITION>
+      <CONDITION>Для Present(numerator, denominator) с ненулевым знаменателем и допустимым measure возвращает Ok, magnitude = Present точного математического отношения numerator/denominator; отрицательный знаменатель не меняет математического смысла. measure результата в точности равен входному.</CONDITION>
+      <CONDITION>При любом исходе не изменяет аргументы или внешнее состояние; одинаковые входы дают одинаковые результат или ошибку.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Корректный Quantity сохраняет точную рациональную величину, дескриптор, наличие; Missing не заменяется нулём.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Порядок отказа фиксирован: InvalidMeasure, затем ZeroDenominator для Present. Ошибка не содержит частичной величины. Повторный вызов безопасен, зависит только от входов; сетевые таймауты, retry и освобождение внешних ресурсов неприменимы.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное создание дробных, больших и знаковых рациональных величин; нуль с ненулевым знаменателем допустим.</PROPERTY>
+      <PROPERTY>Явное отсутствие сохраняется, нулевой знаменатель отклоняется, недопустимый дескриптор не подменяется; детерминированность.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать полноту и взаимоисключаемость исходов для всех типизированных входов, отсутствие деления на ноль, точное равенство результата рациональному отношению, сохранение дескриптора и наличия, инвариант Quantity, детерминизм и отсутствие внешних эффектов.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-RESULT"/>
+      <RECEIVES ref="FLOW-053"/>
+      <EMITS ref="FLOW-054"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-QUANTITY-COMPATIBLE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>AreCompatible</FUNCTION>
+    <INTENT>Определить возможность непосредственной арифметики в одной и той же единице без преобразования.</INTENT>
+    <RESPONSIBILITY>Проверить допустимость обоих дескрипторов, совпадение их вариантов и всех семантических идентификаторов. Разные единицы одной размерности не считаются непосредственно совместимыми до явного преобразования.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не проверяет наличие числового значения, не подтверждает допустимость сложения фактов по SKU, периоду, детализации или области лимита, не подбирает правило преобразования.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="left" type="QuantityMeasure">Первый дескриптор-кандидат.</INPUT>
+      <INPUT name="right" type="QuantityMeasure">Второй дескриптор-кандидат.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="compatible" type="bool">Истина только для двух допустимых совпадающих дескрипторов.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Аргументы типизированы. Для известных идентификаторов внешняя семантика задана вызывающим модулем; недопустимые дескрипторы разрешены как вход проверки.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат true тогда и только тогда, когда оба дескриптора допустимы, относятся к одному варианту и все соответствующие идентификаторы в точности равны.</CONDITION>
+      <CONDITION>В остальных случаях результат false. Аргументы не изменяются; результат зависит только от них.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Симметрия совместимости; для допустимого дескриптора совместимость с собой. Никакой неявной конвертации или сравнения по одному названию единицы.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Функция — тотальная проверка, false означает отсутствие непосредственной совместимости, а не успешный арифметический результат. Недопустимый дескриптор даёт false; вызывающие вычисления при несовместимости возвращают Err. Повторный вызов безопасен.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Одинаковые допустимые дескрипторы совместимы; различие валют, вариантов, размерностей, единиц или недопустимость хотя бы одного дескриптора дают false.</PROPERTY>
+      <PROPERTY>Симметрия, рефлексивность для допустимых дескрипторов, детерминированность.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать эквивалентность результата точному условию совместимости, симметрию и рефлексивность на допустимых дескрипторах, исключение ложной совместимости несовпадающих размерностей и валют, тотальность и детерминизм.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-QUANTITY-ADD" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>AddQuantities</FUNCTION>
+    <INTENT>Сложить две присутствующие непосредственно совместимые рациональные величины.</INTENT>
+    <RESPONSIBILITY>Проверить непосредственную совместимость измерений через AreCompatible и наличие обеих величин. Выполнить точное сложение без округления, сохранив общий дескриптор.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не приводит единицы автоматически, не конвертирует валюты, не заменяет отсутствие нулём. Допустимость объединения фактов по SKU, периоду и детализации, отсутствие двойного учёта и применение тарифных правил обеспечивают вызывающие предметные модули.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="left" type="Quantity">Первая корректная классифицированная величина, допускающая Missing.</INPUT>
+      <INPUT name="right" type="Quantity">Вторая корректная классифицированная величина, допускающая Missing.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="QuantityResult&lt;Quantity&gt;">Ok с точной суммой в неизменном общем измерении либо Err с причиной.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Обе величины удовлетворяют инварианту Quantity, обеспеченному создателями; наличие и совместимость не являются предусловиями и проверяются функцией. Вызывающий предметный модуль устанавливает допустимость объединения данных.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При несовместимости дескрипторов возвращает Err(IncompatibleMeasure). Если дескрипторы совместимы, но хотя бы одна magnitude = Missing, возвращает Err(MissingMagnitude).</CONDITION>
+      <CONDITION>При совместимости и наличии обеих величин возвращает Ok с Present суммы двух точных real и measure, равным обоим входным дескрипторам; исходные значения не изменяются.</CONDITION>
+      <CONDITION>Нулевые и отрицательные допустимые значения складываются по обычной точной арифметике; нет скрытого округления, конвертации или изменения признака наличия. Одинаковые входы дают одинаковый исход.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Успешная сумма имеет ту же валюту, размерность и единицу; два отсутствия либо отсутствие и ноль не становятся числовой суммой.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>При корректных Quantity порядок отказов: IncompatibleMeasure, затем MissingMagnitude. Err не содержит частичной суммы. Повторный вызов безопасен; внешние ресурсы, таймауты и retry неприменимы.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точная сумма совместимых дробей; коммутативность при успехе, ассоциативность последовательного успешного сложения одинаковых дескрипторов и нейтральность присутствующего нуля с тем же дескриптором.</PROPERTY>
+      <PROPERTY>Разные единицы, валюты, размерности или отсутствующие обязательные значения отклоняются без частичного результата.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать, что успех эквивалентен совместимости и присутствию обоих значений, точность суммы и сохранение дескриптора, замкнутость инварианта Quantity, коммутативность и ассоциативность при выполнении их условий, корректность отказов и детерминизм.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-RESULT"/>
+      <RECEIVES ref="FLOW-063"/>
+      <EMITS ref="FLOW-064"/>
+      <RECEIVES ref="FLOW-065"/>
+      <EMITS ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-QUANTITY-CONVERT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ConvertUnit</FUNCTION>
+    <INTENT>Выполнить точное явное преобразование присутствующей величины в указанную совместимую единицу и сохранить исходное значение.</INTENT>
+    <RESPONSIBILITY>Принять исходную величину, явно запрошенный целевой дескриптор и явно предоставленное применимое правило. Проверить направление, допустимость дескрипторов, размерность, валюту и рациональный коэффициент. Умножить исходное значение на точный коэффициент только после успешных проверок.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть пару неизменённой исходной величины и новой величины в целевом измерении; тем самым исходные единицы и числовое значение остаются доступны вызывающему модулю.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выбирает тариф или период действия правила, не ищет коэффициент, не устанавливает истинность официальных сведений, не округляет тарифицируемое потребление, не преобразует валюты или несовместимые размерности.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="source" type="Quantity">Корректная исходная величина, допускающая Missing.</INPUT>
+      <INPUT name="target" type="QuantityMeasure">Явно запрошенный целевой дескриптор-кандидат.</INPUT>
+      <INPUT name="rule" type="QuantityPresence&lt;UnitConversionRule&gt;">Missing при отсутствии правила либо Present явно предоставленного кандидата правила из применимого официального контекста.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="QuantityResult&lt;(Quantity, Quantity)&gt;">Ok пары (неизменённая исходная величина, вычисленная величина в target) либо Err без частичного результата.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет получателя, аргументы или внешнее состояние; формирует только новое неизменяемое значение.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, обращение к внешним источникам и разделяемая мутация запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>source удовлетворяет инварианту Quantity; target и rule могут быть некорректными или отсутствующими кандидатами. Наличие обязательного числа и правила, их применимость по проверяемым полям и ненулевой знаменатель не являются предусловиями. Вызывающий модуль отвечает за предоставление правила, соответствующего официальному контексту; функция проверяет его структуру, но не истинность внешнего источника.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Если target недопустим, возвращает Err(InvalidMeasure); иначе если source и target принадлежат разным вариантам, физическим размерностям или валютам, возвращает Err(IncompatibleMeasure); иначе при source.magnitude = Missing возвращает Err(MissingMagnitude); иначе при rule = Missing возвращает Err(MissingRule).</CONDITION>
+      <CONDITION>Для Present правила проверяет через AreCompatible точное совпадение rule.source с source.measure и rule.target с target; при несовпадении или недопустимости дескрипторов возвращает Err(InvalidRule). Затем при нулевом factorDenominator возвращает Err(ZeroDenominator); при неположительном отношении или отличном от единицы коэффициенте для равных source.measure и target возвращает Err(InvalidRule).</CONDITION>
+      <CONDITION>Только при выполнении всех проверок возвращает Ok((source, converted)), где первый компонент равен source, второй содержит Present(source.magnitude × точное отношение factorNumerator/factorDenominator) и measure, точно равный target. Исходное значение, исходная единица и валюта сохранены; валюта и размерность результата не меняются.</CONDITION>
+      <CONDITION>Для обратного явно предоставленного допустимого правила с обратным коэффициентом и обратным направлением точное преобразование converted восстанавливает исходное число и исходный дескриптор. Никакой коэффициент не выводится из совпадения названий. При одинаковых единицах преобразование с явно предоставленным тождественным правилом оставляет значение неизменным.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Преобразование сохраняет вид измерения, физическую размерность или валюту; исходное значение не мутирует; вычисленная величина удовлетворяет инварианту Quantity. Отсутствующее обязательное число не заменяется нулём.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Порядок проверок и причин соответствует перечисленным постусловиям; Err содержит одну причину, не содержит ни приближённого, ни частичного преобразованного результата. Если официальное правило не предоставлено, преобразование не выполняется даже при совпадении единиц; при отсутствии необходимости в преобразовании вызывающий модуль вправе использовать исходную величину. Повторный вызов безопасен; внешние ресурсы, таймауты и retry неприменимы.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное прямое и обратное преобразование совместимых единиц при явных взаимно обратных коэффициентах; сохранение исходного значения, целевого дескриптора и валюты; тождественное правило сохраняет число.</PROPERTY>
+      <PROPERTY>Нулевой знаменатель, неположительный коэффициент, неверное направление, неправильная размерность, другая валюта, отсутствующий вход или правило не дают числового результата.</PROPERTY>
+      <PROPERTY>Различные дробные и большие значения, включая ноль и отрицательные величины, не округляются; результат и причины отказа детерминированы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать полноту и взаимоисключаемость исходов согласно порядку проверок, отсутствие деления на ноль, точное умножение на допустимый рациональный коэффициент, сохранение исходного и целевого дескрипторов, размерности и валюты, тождественность и обратимость при явном обратном правиле, инвариант результата, отсутствие неявной конвертации и округления, детерминизм. Не выдавать доказательство структурных проверок за доказательство официальной применимости правила.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-QUANTITY"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-CONVERSION-RULE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-RESULT"/>
+      <RECEIVES ref="FLOW-053"/>
+      <EMITS ref="FLOW-054"/>
+      <RECEIVES ref="FLOW-065"/>
+      <EMITS ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
