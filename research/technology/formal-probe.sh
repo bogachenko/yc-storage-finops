@@ -22,6 +22,6 @@ go version -m "$work/bin/goimports"
 find "$work/dafny" -type f -iname "*z3*" -print
 find "$work/dafny" -type f -name "z3*" -executable -exec {} --version \;
 "$work/java/bin/java" -version
-"$work/dafny/dafny" verify RationalProbe.dfy
-"$work/dafny/dafny" run --target:go RationalProbe.dfy
+"$work/dafny/dafny" verify --solver-path "$work/dafny/z3/bin/z3-4.12.1" RationalProbe.dfy
+"$work/dafny/dafny" run --solver-path "$work/dafny/z3/bin/z3-4.12.1" --target:go RationalProbe.dfy
 "$work/java/bin/java" -cp "$work/tla2tools.jar" tlc2.TLC -workers 1 -config ToolchainProbe.cfg ToolchainProbe.tla

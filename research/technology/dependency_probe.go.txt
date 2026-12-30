@@ -1,0 +1,27 @@
+package probes
+
+import (
+ "context"
+ "net/http"
+ "strings"
+ "testing"
+ "time"
+ "github.com/aws/aws-sdk-go-v2/aws"
+ "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
+ usage "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1"
+ billing "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/v1"
+ storage "github.com/yandex-cloud/go-genproto/yandex/cloud/storage/v1"
+ ydb "github.com/yandex-cloud/go-genproto/yandex/cloud/ydb/v1"
+ "google.golang.org/grpc"
+ "google.golang.org/grpc/credentials/insecure"
+)
+
+func TestAPIClientCompatibility(t *testing.T) {
+ cc,e:=grpc.NewClient("passthrough:///127.0.0.1:1",grpc.WithTransportCredentials(insecure.NewCredentials()),grpc.WithDisableRetry());if e!=nil{t.Fatal(e)};defer cc.Close()
+ if usage.NewConsumptionCoreServiceClient(cc)==nil || usage.NewMetadataServiceClient(cc)==nil || billing.NewSkuServiceClient(cc)==nil || storage.NewBucketServiceClient(cc)==nil || ydb.NewDatabaseServiceClient(cc)==nil {t.Fatal("nil API client")}
+}
+func TestSignerCompatibility(t *testing.T){
+ req,e:=http.NewRequest("POST","https://example.invalid/",nil);if e!=nil{t.Fatal(e)}
+ e=v4.NewSigner().SignHTTP(context.Background(),aws.Credentials{AccessKeyID:"TESTKEY",SecretAccessKey:"test-only-secret"},req,"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","kinesis","ru-central1",time.Unix(0,0).UTC());if e!=nil{t.Fatal(e)}
+ if !strings.HasPrefix(req.Header.Get("Authorization"),"AWS4-HMAC-SHA256 Credential=TESTKEY/"){t.Fatal("missing signature")}
+}

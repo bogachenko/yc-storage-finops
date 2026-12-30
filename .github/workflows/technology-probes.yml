@@ -27,3 +27,7 @@ jobs:
         shell: bash
         working-directory: research/technology
         run: bash formal-probe.sh
+      - name: Verify API and rational bridge dependencies
+        shell: bash
+        working-directory: research/technology
+        run: bash dependency-probe.sh
