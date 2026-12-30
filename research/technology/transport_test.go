@@ -94,3 +94,41 @@ func TestSharedGateGRPC(t *testing.T){
  mu.Lock();defer mu.Unlock();if len(times)!=4{t.Fatalf("calls=%d",len(times))};for i:=1;i<len(times);i++{d:=times[i].Sub(times[i-1]);t.Logf("server interval=%s",d);if d<g.interval{t.Fatal("interval violated")}}
  canceled,stop:=context.WithCancel(ctx);stop();if e:=g.run(canceled,func()error{t.Error("canceled call dispatched");return nil});!errors.Is(e,context.Canceled){t.Fatalf("error=%v",e)}
 }
+
+
+// Test-only guard; no secrets are used. Production credentials must require TLS.
+type singleAttemptCredentials struct { calls atomic.Int32 }
+func (*singleAttemptCredentials) RequireTransportSecurity() bool { return false }
+func (g *singleAttemptCredentials) GetRequestMetadata(ctx context.Context,_ ...string)(map[string]string,error){
+ if e:=ctx.Err();e!=nil{return nil,e}
+ if g.calls.Add(1)!=1{return nil,errors.New("transport replay blocked")}
+ return nil,nil
+}
+func TestGRPCRefusedStreamSingleAttempt(t *testing.T) {
+ // HTTP/2 server explicitly refuses the first RPC before application processing.
+ // Subsequent streams are refused as well; stats count all attempted RPCs.
+ ln,err:=net.Listen("tcp","127.0.0.1:0"); if err!=nil { t.Fatal(err) }; defer ln.Close()
+ var streams atomic.Int32
+ done:=make(chan struct{})
+ go func(){ defer close(done); c,e:=ln.Accept(); if e!=nil{return}; defer c.Close(); c.SetDeadline(time.Now().Add(4*time.Second))
+  pre:=make([]byte,len(http2.ClientPreface)); if _,e=io.ReadFull(c,pre);e!=nil{return}
+  f:=http2.NewFramer(c,c); if f.WriteSettings()!=nil{return}
+  for { frame,e:=f.ReadFrame();if e!=nil{return};switch x:=frame.(type){
+  case *http2.SettingsFrame: if !x.IsAck(){if f.WriteSettingsAck()!=nil{return}}
+  case *http2.HeadersFrame: streams.Add(1);if f.WriteRSTStream(x.StreamID,http2.ErrCodeRefusedStream)!=nil{return}
+  case *http2.PingFrame: if !x.IsAck(){if f.WritePing(true,x.Data)!=nil{return}}
+  } }
+ }()
+ s:=new(attemptStats)
+ cc,e:=grpc.NewClient("passthrough:///"+ln.Addr().String(),grpc.WithTransportCredentials(insecure.NewCredentials()),grpc.WithDisableRetry(),grpc.WithStatsHandler(s)); if e!=nil{t.Fatal(e)}
+ ctx,cancel:=context.WithTimeout(context.Background(),3*time.Second);defer cancel()
+ guard:=new(singleAttemptCredentials)
+ _,e=hp.NewHealthClient(cc).Check(ctx,&hp.HealthCheckRequest{},grpc.PerRPCCredentials(guard))
+ cc.Close();ln.Close();<-done
+ if e==nil{t.Fatal("expected refused stream failure")}
+ t.Logf("logical calls=1 stats begins=%d transparent=%d wire streams=%d error=%v",s.begins.Load(),s.transparent.Load(),streams.Load(),e)
+ if streams.Load()==0 {t.Fatal("fault injection did not reach server")}
+ if streams.Load()!=1 || guard.calls.Load()!=2 {t.Fatalf("guard failed: wire=%d credential calls=%d",streams.Load(),guard.calls.Load())}
+ t.Logf("credential guard rejected second attempt: %v",e)
+}
+
