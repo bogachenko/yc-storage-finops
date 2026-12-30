@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-TARIFF" status="DRAFT" module_ref="MC-CORE-TARIFF">
+  <CLASS_CONTRACT id="CC-TARIFF-PERIOD" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffPeriod</CLASS>
+    <INTENT>Однозначные временные границы.</INTENT>
+    <RESPONSIBILITY>Datatype с start:int, end:int, timeBasis:string. Интервал полуоткрытый [start,end), start &lt; end; шкала и календарные границы предоставлены явно согласно официальной семантике. Для событий отдельная отметка времени, принадлежность интервалу start ≤ t &lt; end. Срок цены, накопления и лимита различаются; не считать любой лимит календарным месяцем.</RESPONSIBILITY>
+    <RESPONSIBILITY>Открытая граница версии представляется явным вариантом OpenEnd, а не произвольной датой; оценочный запрос всегда имеет конечные границы. Несовместимые шкалы не сравниваются без подтверждённого соответствия.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Границы однозначны; нет чтения часов или вычисления неизвестного календарного контекста.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Смена версии ровно на границе, несовместимая шкала, пустой интервал, открытая версия.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-CONTEXT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffContext</CLASS>
+    <INTENT>Идентичность применимости тарифа и общих областей.</INTENT>
+    <RESPONSIBILITY>Datatype с service:TariffService (ObjectStorage, CloudPostbox, DataStreams, ManagedYDB), skuId:string, billingAccount:QuantityPresence&lt;string&gt;, dimensions:map&lt;string,string&gt;, sourceContext:string. Идентификаторы ресурса, облака, каталога и иные измерения используются только по явной официальной семантике. Отсутствующий идентификатор не wildcard. Контекст применимости включает требуемые официальные признаки, территорию, режим и договорный аккаунт, если они влияют на цену.</RESPONSIBILITY>
+    <RESPONSIBILITY>Общий ключ накопления определяется официальным идентификатором правила, областью и периодом, не произвольным ресурсом либо версией цены. Для сценария идентификатор моделируемого ресурса может быть условным; реальное существование не требуется.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Цена договора применима только подтверждённому аккаунту; область лимита не сужается до ресурса без правила.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Чужой аккаунт, неизвестный режим, общая область нескольких ресурсов, сценарный ресурс.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-CONSUMPTION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffConsumption</CLASS>
+    <INTENT>Полное физическое потребление для оценки.</INTENT>
+    <RESPONSIBILITY>Datatype с id:string, context:TariffContext, period:TariffPeriod, quantity:Quantity, meaning:ConsumptionMeaning, evidence:string. ConsumptionMeaning различает полное аддитивное потребление, тарифицируемую часть, подтверждённый интеграл/состояние и разовое событие с отметкой времени; правила применимости определяют, какой вид достаточен. Исходное число, мера, происхождение и период сохраняются. Для расчёта требуются Present и неотрицательное потребление, если специальная официальная семантика коррекции не представлена поддерживаемой операцией; неподдерживаемая коррекция отклоняется.</RESPONSIBILITY>
+    <RESPONSIBILITY>Детализация для разбиения должна точно покрывать исходное потребление без пересечения и сохранять его величину по применимой аддитивной семантике. Для состояния или событий требуются исходные данные, позволяющие подтвердить распределение; не делить пропорционально длительности без подтверждённого правила. GL-01: платные письма Postbox не заменяют полный объём. GL-03: физические величины и единицы должны быть достаточны; деньги не источник физического объёма.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Неизвестное число не ноль; не смешивать полный и платный объём; не фабриковать временную детализацию.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Платный Postbox, отсутствующее число, нулевое подтверждённое потребление, несовместимые единицы, неполное разбиение.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-VERSION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffVersion</CLASS>
+    <INTENT>Историческая версия официальной цены и правил.</INTENT>
+    <RESPONSIBILITY>Datatype с versionId:string, skuId:string, validity:TariffValidity, applicability:TariffApplicability, moneyMeasure:QuantityMeasure, plan:TariffPlan, evidence:string. TariffValidity задаёт начало и конечную либо явно открытую границу. TariffApplicability задаёт подтверждённые измерения и вариант PublicPrice или ContractPrice(accountId); цена выбирается по официальному правилу применимости/приоритета, а не минимальной цене или порядку записей.</RESPONSIBILITY>
+    <RESPONSIBILITY>Предоставленный каталог содержит подтверждения полноты применимых версий, договорных условий и обязательных правил для запрошенного периода; неизвестность договорной цены при возможной применимости не означает публичную цену. Подтверждённое отсутствие договорной цены допускает публичную по официальному правилу. Договорная цена уже является ценой; повторное применение той же экономической льготы как скидки запрещено.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно одна применимая версия на сегмент; историческая цена не заменяется текущей; исходная валюта сохраняется.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Разрыв/перекрытие версий, чужой аккаунт, неизвестные договорные условия, подтверждённая договорная цена.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-TARIFF-PLAN"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-COUNTER" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffCounterRule</CLASS>
+    <INTENT>Правило общего бесплатного лимита или накопительной ступени.</INTENT>
+    <RESPONSIBILITY>Datatype с key:CounterKey, measure:QuantityMeasure, period:TariffPeriod, kind:CounterKind, cap:QuantityPresence&lt;Quantity&gt;, evidence:string. CounterKey содержит стабильный официальный идентификатор накопления, официальную область и идентичность периода; не включает версию цены, если официального сброса нет. CounterKind — FreeAllowance либо TierAccumulation; для бесплатного лимита cap обязателен, конечен и неотрицателен; ступенчатый накопитель может не иметь верхнего предела.</RESPONSIBILITY>
+    <RESPONSIBILITY>Правило явно определяет, что именно накапливается, момент списания и официальный сброс/перенос, совместимость единиц между версиями, применимость к SKU и совместное использование. При изменении единиц использовать только официальное преобразование. Не сбрасывать при смене версии, ресурса или отдельного вызова без подтверждённого правила. Неизвестное применимое правило исключает расчёт.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ключ един для общего лимита/ступени; значение накопления неотрицательно; переходы определены официальным правилом.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Два ресурса с одним ключом, смена цены без сброса, документированный сброс, неизвестное правило.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-STATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffState</CLASS>
+    <INTENT>Неизменяемое состояние накопления и применения общих льгот.</INTENT>
+    <RESPONSIBILITY>Datatype с counters:map&lt;CounterKey,CounterValue&gt;, applied: set&lt;BenefitApplicationKey&gt;, cursor:int, timeBasis:string, provenance:string. CounterValue хранит точную накопленную Quantity, правило/период и подтверждённое состояние на cursor. BenefitApplicationKey идентифицирует экономическую льготу, официальную область, период и конкретную допустимую кратность применения; повторный технический шаг не создаёт новую льготу. Начальные и конечные состояния — значения Dafny, не изменяемые объекты.</RESPONSIBILITY>
+    <RESPONSIBILITY>Начальное состояние задаётся явно с покрытием всех необходимых предшествующих объёмов, либо строится из подтверждённого полного потребления области от начала официального периода. Нулевой накопитель разрешён только при подтверждённом начале периода/нулевом предшествующем потреблении. Состояние содержит общий накопленный объём и отдельно необходимые сведения использования льготы, без предположения, что платный объём равен полному.</RESPONSIBILITY>
+    <RESPONSIBILITY>Состояние должно покрывать все применимые общие области, включая потребление других ресурсов, если оно влияет на расчёт. Переходы состояния не теряют накопление при смене версии; сброс только по явному правилу. Вызов расчёта повторно с тем же состоянием является независимым моделированием, не фактическим списанием.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет неявного нуля; состояние каждого общего ключа единственно; льгота не применяется сверх официальной кратности.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неизвестное предшествующее потребление, общий лимит нескольких SKU, повторный вызов, перенос состояния между версиями.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-OPERATION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffOperation</CLASS>
+    <INTENT>Закрытый набор типизированных тарифных операций.</INTENT>
+    <RESPONSIBILITY>Datatype с вариантами Convert(operationId, rule, targetMeasure), Free(operationId,counterKey,applicationKey), Price(operationId,priceRule), TierPrice(operationId,tierRule,counterKey), Discount(operationId,discountRule,applicationKey), Round(operationId,roundRule). Параметры — данные, не код. PriceRule содержит точную неотрицательную денежную цену за положительную физическую базовую величину, её меру и применимость. TierRule содержит точные упорядоченные границы, цены, базовые величины, официальную область накопления и явно подтверждённый режим Marginal либо Volume; другие режимы отклоняются, если не выражаются этими поддерживаемыми операциями без изменения смысла.</RESPONSIBILITY>
+    <RESPONSIBILITY>DiscountRule имеет явный вариант NoDiscount (подтверждённое отсутствие), Percent(rate), FixedAmount(amount) либо Unknown. Percent задаёт точную долю от 0 до 1, FixedAmount — совместимую денежную величину; база, область, кратность, порядок и правило ограничения суммы подтверждаются официально. Unknown не допускается в обязательном расчёте. Договорная цена не является дополнительной Discount. RoundRule содержит точный положительный шаг, режим Floor, Ceiling, NearestTiesUp либо NearestTiesEven, меру, базу и официальную область/момент применения; неподдерживаемый режим отклоняется.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для Free, TierPrice, Discount и Round указываются официальный идентификатор применения и кратность/область. Операция над отдельным сегментом допустима только когда официальный этап относится к этому сегменту; общая скидка, ступень Volume или округление на периоде выполняются на соответствующей полной области, не повторяются на её частях. Если расчёт нельзя выразить закрытым набором в официальном порядке, возвращается ошибка, а не приближение.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет произвольного кода; параметры типизированы; цена, лимит, скидка и округление не меняют смысл официального правила.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неизвестный режим, отрицательная цена, нулевой шаг, неизвестная скидка, договорная льгота повторно, общая операция на части.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-CONVERSION-RULE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-PLAN" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffPlan</CLASS>
+    <INTENT>Подтверждённая последовательность обязательных операций.</INTENT>
+    <RESPONSIBILITY>Datatype с operations:seq&lt;TariffOperation&gt;, requiredOperationIds:set&lt;string&gt;, officialOrder:seq&lt;string&gt;, evidence:string, discountApplicability:DiscountApplicability. Последний вариант — ConfirmedNone, ConfirmedRules либо Unknown; ConfirmedNone требует отсутствия денежных скидочных операций, кроме явного NoDiscount, ConfirmedRules требует всех применимых правил, Unknown блокирует обязательный расчёт.</RESPONSIBILITY>
+    <RESPONSIBILITY>План явно описывает тип входа/выхода, область каждой операции, официальную последовательность, обязательные шаги и допустимую кратность. Операции уровня сегмента, общей области или периода группируются в порядке, подтверждённом источником; нельзя выполнить общий шаг независимо на каждом сегменте. Совместимость промежуточных мер и смыслов проверяется до выдачи результата. Не вводить универсальный порядок Free/Convert/Round/Discount для всех SKU.</RESPONSIBILITY>
+    <RESPONSIBILITY>Каждый требуемый шаг должен присутствовать ровно с подтверждённой кратностью, без лишних или повторных шагов; отсутствующий обязательный этап не подразумевается. При невозможности выразить официальный порядок или область закрытыми типами вернуть ошибку.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Последовательность конечна, подтверждена и типобезопасна; нет повторной экономической льготы.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пропущенная, переставленная, дублированная операция, несовместимый промежуточный тип, неизвестная скидка.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-OPERATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-FRAME" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffFrame</CLASS>
+    <INTENT>Промежуточное неизменяемое значение типизированной последовательности.</INTENT>
+    <RESPONSIBILITY>Datatype с original:seq&lt;TariffConsumption&gt;, physical:QuantityPresence&lt;Quantity&gt;, money:QuantityPresence&lt;Quantity&gt;, state:TariffState, steps:seq&lt;TariffStepRecord&gt;. Физическая и денежная стадии различены; ценовая операция создаёт денежное значение из подтверждённой физической величины, а не наоборот. TariffStepRecord хранит идентификатор, применённый контекст/область, исходное и итоговое значение, ссылку на официальное правило и состояние до/после.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для операций общей области вход содержит все необходимые совместимые сегменты и подтверждённую полноту; промежуточное значение не подменяет исходное. Суммирование только при совместимости мер и семантики, без повторного учёта. Следы не являются фактическим Billing API.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обратного вывода физического из денег; исходные величины неизменны; переходы состояния явны.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Несовместимые стадии, отсутствие физического значения, повторный шаг, потеря исходной единицы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-REQUEST" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffRequest</CLASS>
+    <INTENT>Полностью явный вход оценки или расчёта лимитов.</INTENT>
+    <RESPONSIBILITY>Datatype с context, period, consumption:seq&lt;TariffConsumption&gt;, versions:seq&lt;TariffVersion&gt;, counterRules:seq&lt;TariffCounterRule&gt;, initialization:TariffInitialization, splitEvidence, coverageEvidence, scheduleEvidence, allocation:QuantityPresence&lt;TariffAllocation&gt;. TariffInitialization — Explicit(state,evidence) либо FullPeriod(evidence); неизвестное состояние представляется отсутствием обязательного подтверждения и проверяется. Допускаются контексты сценария, прогноза и запроса лимита; расчёт не требует существования моделируемого ресурса.</RESPONSIBILITY>
+    <RESPONSIBILITY>Полнота относится к официальным областям всех применимых общих правил, включая другие ресурсы и периоды накопления. При явном состоянии требуется подтверждение отсутствия необработанного промежутка до начала следующего потребления либо полные данные этого промежутка. Порядок событий при равных временных отметках или пересечении сегментов определяется официальной семантикой; если от него зависит цена/распределение и он неизвестен, соответствующий расчёт отклоняется. При достаточном общем потреблении и независимости общей стоимости от распределения детализация не обязательна.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Явные временные границы, правила, область и состояние; нет внешних источников или неизвестного предшествующего нуля.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Офлайн-сценарий, общий прогноз, неизвестная история, перекрывающиеся сегменты, отсутствующая детализация.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+      <DEPENDS_ON ref="CC-TARIFF-VERSION"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-ALLOCATION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffAllocation</CLASS>
+    <INTENT>Подтверждённое распределение общего результата.</INTENT>
+    <RESPONSIBILITY>Datatype с scope, period, ruleId, evidence, resourceShares:seq&lt;ResourceShare&gt;. ResourceShare связывает ресурс/исходный сегмент и подтверждённую долю использования общего лимита/скидки и стоимости в совместимых мерах. Допустимо только при официально подтверждённом правиле распределения или достаточных данных использования, однозначно определяющих распределение. Пропорции, хронология или равные доли не выбираются произвольно.</RESPONSIBILITY>
+    <RESPONSIBILITY>Детализированные значения выводятся из уже рассчитанного общего результата и единого состояния, не повторным независимым расходованием общего лимита. Сумма деталей равна общему результату в соответствующей мере; официальный остаток округления распределяется только по подтверждённому правилу. Если законное распределение отсутствует, отдельная ошибка детализации не уничтожает общий результат.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Общая льгота не дублируется; распределение сохраняет общий итог и состояние.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Два ресурса, неизвестное распределение, остаток округления, несовместимые доли.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-COST" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffCost</CLASS>
+    <INTENT>Результат оценочной тарификации и сведения лимитов.</INTENT>
+    <RESPONSIBILITY>Datatype с total:Quantity, components:seq&lt;TariffStepRecord&gt;, initial:TariffState, final:TariffState, limitBalances:seq&lt;LimitBalance&gt;, provenance:string. LimitBalance содержит ключ бесплатного лимита, период, measure, capacity, used, remaining — точные совместимые величины. Использовано в пределах лимита, остаток неотрицателен; полное накопленное потребление сохраняется отдельно. Если официальный смысл использованного объёма зависит от иных сведений, их наличие обязательно.</RESPONSIBILITY>
+    <RESPONSIBILITY>Результат является расчётным, не фактическим начислением. Валюта и исходные единицы сохранены в происхождении. Общая стоимость не требует выдачи детализации; детали запрашиваются отдельно. Несопоставимые валюты не суммируются; запрос единого итога при несовместимости возвращает ошибку.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Начальное/конечное состояния неизменяемы; стоимость не корректирует Billing API; лимит учитывается один раз.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нулевой остаток, превышение лимита, две валюты, историческая цена, общий итог без детализации.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-TARIFF-RESULT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>TariffResult</CLASS>
+    <INTENT>Детерминированный тип результата.</INTENT>
+    <RESPONSIBILITY>Datatype TariffResult&lt;T&gt; = Ok(value:T) | Err(reason:TariffError). TariffError — закрытые причины InvalidInput, MissingRequired, AmbiguousVersion, MissingVersion, IncompatibleMeasure, IncompatibleContext, InvalidRule, UnsupportedRule, IncompleteCoverage, UnknownInitialState, DuplicateBenefit, InvalidSequence, AllocationUnavailable, QuantityFailure. Ошибка соответствующего расчёта не выдаёт частичное число или новое состояние как успешное.</RESPONSIBILITY>
+    <RESPONSIBILITY>Порядок проверок определяется контрактом функции, при множественных нарушениях — первая проверка и исходный порядок входов; не полагаться на порядок обхода множества/map. Ошибка детализации не изменяет независимо полученный общий итог.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Одинаковые входы дают одинаковый результат; нет скрытого частичного успеха.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Одновременные ошибки, отсутствие обязательного тарифа, ошибка детализации при успешном общем итоге.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-SELECT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>SelectTariffVersion</FUNCTION>
+    <INTENT>Выбрать единственную исторически применимую версию.</INTENT>
+    <RESPONSIBILITY>Проверить контекст, SKU, период сегмента, полноту каталога и применимость всех кандидатных версий. Применить только явно подтверждённый официальный приоритет публичных/договорных цен; договорная цена требует точного аккаунта и остальных признаков. Не выбирать наиболее дешёвую или последнюю цену.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="context" type="TariffContext">Контекст потребления.</INPUT>
+      <INPUT name="period" type="TariffPeriod">Сегмент либо содержащий событие интервал.</INPUT>
+      <INPUT name="versions" type="seq&lt;TariffVersion&gt;">Кандидаты и подтверждения применимости.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffVersion&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; отсутствующие и неоднозначные версии проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok только при единственной подтверждённо применимой версии на весь сегмент, с исходной валютой и планом. Неизвестные договорные условия, пробел или неоднозначность исключают Ok.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакой подстановки текущей цены; версия не расширяет область применимости.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput, IncompatibleContext, MissingVersion либо AmbiguousVersion в порядке проверки; недостаточное подтверждение — MissingRequired.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Граница версии, пробел, перекрытие, договорный и публичный тариф, чужой/неизвестный аккаунт.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать однозначность выбора по явным правилам и покрытие периода; внешняя истинность каталога не доказывается.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-VERSION"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-SPLIT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>SplitTariffConsumption</FUNCTION>
+    <INTENT>Подготовить сегменты по всем применимым границам.</INTENT>
+    <RESPONSIBILITY>Определить границы версий, официальных периодов накопления и лимитов, требуемых областей скидок и округления. Разделить только при достаточной подтверждённой детализации и семантике. Проверить положительные интервалы, принадлежность событий, отсутствие пропусков/пересечений, покрытие исходного объёма и сохранение меры; использовать AreCompatible и AddQuantities при аддитивном разбиении.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не выводить распределение объёма из длительности или денег без официального правила. Упорядочить сегменты согласно подтверждённой семантике; при неоднозначности порядка, влияющей на общий результат, вернуть ошибку. При независимости общего результата от распределения допускается подтверждённый агрегированный сегмент для общей области.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="request" type="TariffRequest">Потребление, границы и доказательства разбиения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;seq&lt;TariffConsumption&gt;&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный запрос; недостаточная детализация допускается как проверяемый отказ.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok даёт конечное разбиение без двойного учёта, с точным сохранением исходного потребления по применимой семантике; каждый сегмент покрывается однозначной версией и правилом периода. Событие принадлежит ровно одной допустимой области времени.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет выдуманного распределения; исходный снимок неизменен.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput, IncompleteCoverage, IncompatibleMeasure, MissingVersion, AmbiguousVersion или MissingRequired по порядку проверки.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Граница цены и лимита различаются; недостаточная детализация; событие на границе; сохранение суммы; неаддитивное состояние.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать покрытие, непересечение, сохранение величин и принадлежность сегмента версии; внешняя достаточность данных является предпосылкой.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+      <CALLS ref="FC-TARIFF-SELECT"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-INITIAL" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>InitializeTariffState</FUNCTION>
+    <INTENT>Подтвердить начальное состояние применимых общих накопителей.</INTENT>
+    <RESPONSIBILITY>Для Explicit проверить ключи, период, меру, курсор, полноту предшествующего потребления и применённых льгот. Для FullPeriod подтвердить полное покрытие каждой применимой официальной области от начала её периода; нулевые начальные значения допустимы только в подтверждённой точке начала до потребления. Если периоды начинаются раньше запрошенного интервала, необходимы полные данные предшествующей части либо явное состояние. Не считать отсутствующие записи нулём.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать точные нулевые величины через MakeQuantity только по подтверждённому нулю, а не из Missing. Сохранить явное исходное состояние без коррекции.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="request" type="TariffRequest">Явное состояние либо полное потребление области.</INPUT>
+      <INPUT name="segments" type="seq&lt;TariffConsumption&gt;">Проверенное разбиение и контекст.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffState&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; отсутствие обязательного начального состояния проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит все необходимые ключи и подтверждённое накопление, согласованные с курсором и официальными периодами. При FullPeriod нулевой старт допустим только до полного потребления соответствующей области; предшествующие сегменты учитываются в дальнейшем состоянии, а не забываются.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет неизвестного нуля и разделяемой мутации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput, UnknownInitialState, IncompleteCoverage, IncompatibleMeasure или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нулевой старт, неизвестный объём до сценария, потребление других ресурсов, несовместимая мера, пропущенный интервал.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать отсутствие неявной инициализации, сохранение Explicit и полноту ключей по явным подтверждениям.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-ADVANCE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>AdvanceTariffState</FUNCTION>
+    <INTENT>Согласовать состояние при переходе границ.</INTENT>
+    <RESPONSIBILITY>Проверить хронологию, непрерывность необходимого покрытия и официальные правила перехода. Переносить накопленные величины, использованные льготы и ключи между версиями цены, если сброс не предусмотрен. При подтверждённом завершении периода/сбросе создать новый ключ и состояние, сохранив историю в следе результата. При изменении меры применять ConvertUnit только по официальному правилу; не переносить несовместимое число.</RESPONSIBILITY>
+    <RESPONSIBILITY>Переход не списывает потребление сам: обновление накопления происходит только в соответствующей операции. Не сбрасывать по смене ресурса, SKU или версии без подтверждённого правила.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="state" type="TariffState">Предыдущее неизменяемое состояние.</INPUT>
+      <INPUT name="segment" type="TariffConsumption">Следующий сегмент.</INPUT>
+      <INPUT name="rules" type="seq&lt;TariffCounterRule&gt;">Правила перехода и применимости.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffState&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные значения; неизвестный переход проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok сохраняет накопление и использованные льготы во всех продолжающихся областях, создаёт новые значения только по подтверждённому переходу; cursor согласован с сегментом. Исходное состояние неизменно.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Ни один общий накопитель не сбрасывается неявно.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput, UnknownInitialState, InvalidRule, IncompatibleMeasure, IncompleteCoverage или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Смена цены без сброса; официальный новый период; смена единицы; неизвестный переход.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать сохранение накопления при отсутствии сброса, корректность явного перехода и неизменность предыдущего состояния.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <CALLS ref="FC-QUANTITY-CONVERT"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-VALIDATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ValidateTariffPlan</FUNCTION>
+    <INTENT>Проверить применимость всей последовательности до вычисления итога.</INTENT>
+    <RESPONSIBILITY>Проверить подтверждение официального порядка и обязательных операций, точное соответствие их идентификаторов и кратности, параметры каждого закрытого варианта, контекст, историческую версию, договорный аккаунт и скидочную применимость. Проверить тип и меру каждого промежуточного результата, полноту областей общих операций, отсутствие дублирования лимитов/скидок и повторного применения договорной льготы. Проверить, что последовательность заканчивается требуемой денежной величиной либо явно запрошенным результатом лимита.</RESPONSIBILITY>
+    <RESPONSIBILITY>Выполнить проверку всей последовательности и межсегментного расписания по явным входам, а не только текущего шага. Если параметры динамически зависят от промежуточного результата, повторить соответствующую проверку при вычислении; ошибка не публикует частичный итог. Не принимать Unknown как отсутствие скидки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="plan" type="TariffPlan">Последовательность операций.</INPUT>
+      <INPUT name="frame" type="TariffFrame">Исходные данные и состояние.</INPUT>
+      <INPUT name="version" type="TariffVersion">Выбранная историческая версия.</INPUT>
+      <INPUT name="request" type="TariffRequest">Полный контекст области и расписания.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;bool&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; недопустимая последовательность является проверяемым случаем.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok(true) только при структурно и семантически согласованном плане по представленным подтверждениям. Отсутствующий обязательный шаг, лишняя льгота, неизвестный режим, несовместимая мера или область дают Err.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет универсального порядка и произвольных выражений; общая операция не повторяется по сегментам.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>MissingRequired, InvalidSequence, DuplicateBenefit, InvalidRule, UnsupportedRule, IncompatibleMeasure или IncompatibleContext по первой проверке.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пропуск, перестановка, повтор лимита, повтор скидки, договорная цена плюс та же льгота, неизвестная скидка, несовместимые промежуточные результаты.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать соответствие конечной последовательности подтверждённому порядку, типизацию переходов и отсутствие повторного применения льгот.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-PLAN"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <DEPENDS_ON ref="CC-TARIFF-VERSION"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-CONVERT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyTariffConversion</FUNCTION>
+    <INTENT>Применить официальное преобразование единиц.</INTENT>
+    <RESPONSIBILITY>Проверить текущую физическую стадию, применимость rule и целевую меру; вызвать ConvertUnit. Сохранить исходную величину и точный преобразованный результат в следе. Не менять валюту или размерность.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="frame" type="TariffFrame">Текущая величина и состояние.</INPUT>
+      <INPUT name="rule" type="UnitConversionRule">Официальное правило.</INPUT>
+      <INPUT name="target" type="QuantityMeasure">Целевая мера.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; неизвестная величина или правило проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит точный converted из ConvertUnit, исходный original и неизменённое состояние; Err не возвращает частичный результат.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет округления или неявной конвертации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>MissingRequired, InvalidRule, IncompatibleMeasure либо QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Прямое/обратное преобразование, нулевой знаменатель, несовместимая размерность.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точность через контракт ConvertUnit, сохранение исходной меры и состояния.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <DEPENDS_ON ref="CC-QUANTITY-CONVERSION-RULE"/>
+      <CALLS ref="FC-QUANTITY-CONVERT"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-FREE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyFreeAllowance</FUNCTION>
+    <INTENT>Однократно учесть общий бесплатный объём.</INTENT>
+    <RESPONSIBILITY>Проверить применимость ключа, область, период, единицы, полноту физического потребления и состояние. Для подтверждённого обычного лимита с ёмкостью L и ранее накопленным полным объёмом a вычислить remainingBefore=max(0,L-a), covered=min(x,remainingBefore), billable=x-covered, nextAccumulated=a+x, used=min(L,nextAccumulated), remaining=max(0,L-nextAccumulated). Если официальный смысл отличается, применять только поддерживаемое подтверждённое правило; иначе UnsupportedRule. Использовать AddQuantities для накопления и MakeQuantity для новых точных значений; сохранить исходное x.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверить идентичность применения по общей области и допустимой официальной кратности; одно и то же потребление не списывается повторно. Общий лимит обрабатывается один раз на подтверждённом наборе, либо последовательными непересекающимися порциями с единым состоянием; не создавать лимит для каждого ресурса. Платный объём не заменяет полный (GL-01).</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="frame" type="TariffFrame">Полный физический вход и состояние.</INPUT>
+      <INPUT name="rule" type="TariffCounterRule">Подтверждённое правило бесплатного объёма.</INPUT>
+      <INPUT name="applicationKey" type="BenefitApplicationKey">Идентичность допустимого применения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; отрицательное, неизвестное или повторное применение проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит точный billable, след covered/used/remaining и новое состояние с единым ключом; x=covered+billable, 0≤covered≤x, 0≤used≤L, used+remaining=L. Предыдущее состояние неизменно. При ошибке не публиковать новое состояние.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет повторного списания, отрицательного остатка или синтетического полного объёма.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>UnknownInitialState, MissingRequired, DuplicateBenefit, IncompatibleMeasure, InvalidRule, UnsupportedRule или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Ниже/на/выше границы; предыдущее потребление; два ресурса; повтор применения; платный Postbox.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать сохранение объёма, границы лимита, точное обновление общего накопителя, отсутствие двойного списания и неизменность исходного состояния.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-TIER" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyTariffPrice</FUNCTION>
+    <INTENT>Вычислить обычную либо ступенчатую стоимость.</INTENT>
+    <RESPONSIBILITY>Для Price проверить подтверждённую цену p за положительную базу b и точную совместимость физической меры; стоимость = x/b × p. Для TierPrice проверить упорядоченные непересекающиеся ступени с полным покрытием требуемого диапазона, положительные базы, совместимые цены/валюты, официальный режим и начальное накопление a. Marginal: стоимость порции x — сумма по ступеням длины пересечения [a,a+x) с каждой ступенью, делённой на её базу и умноженной на цену. Обновить накопление a+x ровно один раз по официально указанной семантике полного либо тарифицируемого объёма.</RESPONSIBILITY>
+    <RESPONSIBILITY>Volume: единая цена ступени применяется к полному объёму официальной области по подтверждённому правилу выбора границы (включение/исключение задано явно); если цена должна переоценить весь период, требуется полный объём и достаточный исторический контекст. Для частичного запроса не выводить приращение из разности полных цен без подтверждённого правила. При смене версий сохранять накопление, но не применять новую цену к прошлому потреблению без официального правила. Не смешивать режимы и не заменять неизвестный режим Marginal.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создавать денежные Quantity через MakeQuantity, суммировать совместимые денежные компоненты через AddQuantities; точные real операции отношения/умножения выполняются в Dafny с положительным знаменателем. Сохранить исходную валюту и физическое происхождение.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="frame" type="TariffFrame">Физическая величина и накопление.</INPUT>
+      <INPUT name="operation" type="TariffOperation">Только Price или TierPrice.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; неверный вариант, неизвестная цена и нулевая база проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит точную денежную величину в валюте выбранной цены и новое состояние при накопительной операции. Marginal покрывает порцию без двойного учёта; Volume применяется только к подтверждённой области согласно правилам. Не выполняет скидку или округление неявно.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет деления на ноль, валютной конвертации, повторного накопления или произвольной переоценки прошлого.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRule, MissingRequired, UnknownInitialState, IncompatibleMeasure, UnsupportedRule, IncompleteCoverage или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Обычная цена, переход ступени, точная граница, Volume против Marginal, историческая смена, несовместимые валюты.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точные формулы, покрытие ступеней, положительность баз, сохранение накопления и валюты; выбор официальной семантики опирается на подтверждённые данные.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-OPERATION"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-DISCOUNT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyTariffDiscount</FUNCTION>
+    <INTENT>Применить подтверждённую скидку в её официальной области.</INTENT>
+    <RESPONSIBILITY>Проверить денежную стадию, идентичность экономической льготы, область, период, базу, порядок и кратность. NoDiscount сохраняет значение без списания; Unknown даёт ошибку. Percent: discount=base×rate; FixedAmount: discount=amount в совместимой мере. Вычесть скидку по подтверждённому правилу ограничения/допустимости; не предполагать ограничение нулём или возможность отрицательной цены без официального основания. Если правило не выражается поддерживаемой операцией, вернуть UnsupportedRule.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не применять уже учтённую договорную льготу повторно; общую скидку учитывать единожды на полной области, не на каждом ресурсе/сегменте. Сохранить до/после и применённую скидку в следе, состояние льготы обновить неизменяемо.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="frame" type="TariffFrame">Денежная величина и состояние.</INPUT>
+      <INPUT name="operation" type="TariffOperation">Только Discount.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; неизвестность, несовместимость и повтор проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok возвращает точный результат официальной скидки и след; NoDiscount сохраняет сумму; исходное состояние неизменно. Неизвестная обязательная скидка или повтор льготы не даёт Ok.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не удваивать льготу; не менять валюту; не корректировать факт.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>MissingRequired, DuplicateBenefit, InvalidRule, UnsupportedRule, IncompatibleMeasure либо QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отсутствие против неизвестности, процент/сумма, чужая валюта, общая скидка, договорная цена плюс та же льгота.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точность расчёта скидки, проверку кратности, сохранение валюты и неизменность исходного состояния.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-OPERATION"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-ROUND" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyTariffRounding</FUNCTION>
+    <INTENT>Выполнить только обязательное официальное округление.</INTENT>
+    <RESPONSIBILITY>Проверить явно заданные этап, область, меру и положительный точный шаг s. Для x/s вычислить целый k по заданному Floor, Ceiling, NearestTiesUp (при равенстве выбрать больший целый), NearestTiesEven (при равенстве выбрать чётный); результат k×s. Проверить официальную семантику знака и граничных случаев; неподдерживаемый режим отклонить. MakeQuantity формирует точное значение; исходное значение остаётся в следе.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не округлять для отображения и не повторять округление на дочерних сегментах, если официальный этап относится к общей области.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="frame" type="TariffFrame">Текущая типизированная величина.</INPUT>
+      <INPUT name="operation" type="TariffOperation">Только Round с точным шагом и мерой.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; неизвестный режим, шаг и область проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok даёт точный кратный шагу результат по указанному режиму и сохраняет исходное значение, меру и состояние накопления; округление не выполняется на иных этапах.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет деления на ноль, неявного округления или потери исходной точности.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRule, UnsupportedRule, IncompatibleMeasure, MissingRequired либо QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное кратное, середина, отрицательное число при допустимой семантике, нулевой шаг, округление общей области.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать математическое соответствие режиму и шагу, сохранение меры и отсутствие округления вне подтверждённого этапа.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-OPERATION"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-APPLY" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ApplyTariffPlan</FUNCTION>
+    <INTENT>Исполнить закрытую подтверждённую последовательность.</INTENT>
+    <RESPONSIBILITY>Вызвать ValidateTariffPlan для всего применимого плана, затем последовательно применять закрытые варианты Convert, Free, Price/TierPrice, Discount, Round через соответствующие функции; после каждого шага проверить тип, меру, область, обязательное состояние и кратность. Для общих шагов использовать единую подтверждённую область, а не повторять их по сегментам. Проверить итоговую стадию и все обязательные операции; при первом отказе вернуть Err без частичного итога или опубликованного состояния.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="plan" type="TariffPlan">Подтверждённая последовательность.</INPUT>
+      <INPUT name="frame" type="TariffFrame">Начальная стадия и состояние.</INPUT>
+      <INPUT name="version" type="TariffVersion">Применимая версия.</INPUT>
+      <INPUT name="request" type="TariffRequest">Контекст и расписание областей.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffFrame&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; план и промежуточные результаты проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok равен композиции всех и только обязательных допустимых шагов в официальном порядке с точным следом и конечным состоянием. Err не выдаёт частичный результат. Исходные значения неизменны.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет произвольного исполнения, пропуска, дублирования льготы, несовместимого перехода или неявного округления.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Первая ошибка ValidateTariffPlan или конкретной операции; незавершённая обязательная стадия — InvalidSequence.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Разные официальные порядки, отсутствующий шаг, повтор льготы, несовместимый промежуточный результат, ошибка позднего шага.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать по индукции по конечной последовательности корректность композиции, сохранение инвариантов и отсутствие частичного успеха.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-PLAN"/>
+      <DEPENDS_ON ref="CC-TARIFF-FRAME"/>
+      <CALLS ref="FC-TARIFF-VALIDATE"/>
+      <CALLS ref="FC-TARIFF-CONVERT"/>
+      <CALLS ref="FC-TARIFF-FREE"/>
+      <CALLS ref="FC-TARIFF-TIER"/>
+      <CALLS ref="FC-TARIFF-DISCOUNT"/>
+      <CALLS ref="FC-TARIFF-ROUND"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-REMAINING" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ReadFreeAllowanceBalances</FUNCTION>
+    <INTENT>Вычислить использованный и оставшийся бесплатный объём.</INTENT>
+    <RESPONSIBILITY>По подтверждённым правилам и конечному состоянию выбрать каждый применимый общий ключ ровно один раз. Для обычного лимита L и накопления a вычислить used=min(L,a), remaining=L-used; если официальная семантика использованного объёма отличается, требовать подтверждённые необходимые сведения и поддерживаемое правило. Проверить меру, период и область; не выводить used из денежных скидок. MakeQuantity формирует точные величины.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не требовать распределения между ресурсами для общего баланса. Неизвестное состояние или правило не означает полный остаток.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="state" type="TariffState">Подтверждённое состояние.</INPUT>
+      <INPUT name="rules" type="seq&lt;TariffCounterRule&gt;">Применимые правила лимитов.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;seq&lt;LimitBalance&gt;&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; недостающие правила и значения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok возвращает ровно один баланс каждого применимого бесплатного ключа, 0≤used≤L, remaining≥0, used+remaining=L для поддерживаемого обычного правила. Состояние неизменно.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Общий лимит не дублируется и не восстанавливается из денег.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>UnknownInitialState, MissingRequired, InvalidRule, UnsupportedRule, IncompatibleMeasure или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой подтверждённый перечень лимитов, неизвестный лимит, превышение, общий ключ нескольких ресурсов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точность баланса, отсутствие отрицательного остатка и дублирования ключей.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <DEPENDS_ON ref="CC-TARIFF-STATE"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-EVALUATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>EvaluateTariff</FUNCTION>
+    <INTENT>Вычислить общую оценочную стоимость и состояния лимитов.</INTENT>
+    <RESPONSIBILITY>Проверить запрос, полноту физического потребления и правил; выполнить SplitTariffConsumption, InitializeTariffState, затем выбрать исторические версии и построить подтверждённое расписание операций для сегментов и полных общих областей. Проверить расписание целиком до публикации результата: каждая обязательная операция выполнена с официальной областью, порядком и кратностью, накопление и льготы не дублируются. Перед очередным сегментом согласовать состояние через AdvanceTariffState, затем выполнить ApplyTariffPlan в рамках подтверждённого расписания. Для общей операции объединить только совместимые непересекающиеся входы, если официальное правило допускает такое объединение; не применять общий шаг к каждой части.</RESPONSIBILITY>
+    <RESPONSIBILITY>Учесть подтверждённые предшествующие объёмы в состоянии, не включать их в стоимость запрошенного интервала без явной семантики запроса. Для Volume и иных общих операций требовать полный применимый контекст; не выделять стоимость части произвольно. Суммировать только окончательные непересекающиеся денежные компоненты через AddQuantities, при подтверждённом нулевом потреблении и применимом правиле допускается явный точный ноль; неизвестный/пустой вход не означает ноль. Получить ReadFreeAllowanceBalances для конечного состояния.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не требовать распределения общего лимита между ресурсами для общего итога; запрос детализации обрабатывается отдельно. Если общая стоимость сама зависит от неизвестного порядка или состава потребления, вернуть ошибку. GL-01 и GL-03 сохраняются. Результат оценочный, не корректирует Billing API.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="request" type="TariffRequest">Полный явный вход расчёта.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffCost&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный запрос; обязательная полнота, применимость и совместимость проверяются как ошибки, а не исключающие проверку предусловия.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит точную общую стоимость в исходной валюте, след всех применённых версий и операций, неизменённое начальное и вычисленное конечное состояния, балансы общих лимитов. Каждая единица потребления и льгота учитывается согласно официальной семантике без двойного учёта. Смена цены не сбрасывает накопление без правила.</CONDITION>
+      <CONDITION>При первой ошибке вернуть её без частичного итога; невозможность детализации не препятствует общему Ok при достаточности общего входа. Одинаковые входы дают одинаковый результат.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет неявного нуля, текущей цены вместо исторической, повторного лимита/скидки, валютной конвертации, корректировки факта.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Первая ошибка в порядке проверки запроса, разбиения, состояния, версий/расписания, операций, суммирования и балансов. Неизвестность обязательных правил даёт Err.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Сценарий без существующего ресурса, полный прогнозный месяц, две версии с сохранением накопления, общий лимит нескольких ресурсов без детализации, неизвестная скидка, несовместимые валюты, недостаточность GL-01/GL-03.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать композиционную корректность расчёта, точное суммирование, сохранение состояния, отсутствие двойного учёта, независимость общего итога от необязательной детализации и детерминированный отказ.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+      <CALLS ref="FC-TARIFF-SPLIT"/>
+      <CALLS ref="FC-TARIFF-INITIAL"/>
+      <CALLS ref="FC-TARIFF-SELECT"/>
+      <CALLS ref="FC-TARIFF-ADVANCE"/>
+      <CALLS ref="FC-TARIFF-APPLY"/>
+      <CALLS ref="FC-TARIFF-REMAINING"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <RECEIVES ref="FLOW-057"/>
+      <EMITS ref="FLOW-058"/>
+      <RECEIVES ref="FLOW-067"/>
+      <EMITS ref="FLOW-068"/>
+      <RECEIVES ref="FLOW-069"/>
+      <EMITS ref="FLOW-070"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-TARIFF-ALLOCATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>AllocateTariffCost</FUNCTION>
+    <INTENT>Получить детализацию общего результата без повторного расходования льгот.</INTENT>
+    <RESPONSIBILITY>Проверить подтверждённое правило или достаточные данные использования, точное соответствие области, периода, исходных сегментов и результата. Проверить, что доли непересекаются, полностью покрывают общий итог и совместимы по валюте/единице; использовать AddQuantities и AreCompatible. Применить официальное правило распределения остатка округления, если оно необходимо; не выбирать произвольные пропорции. Не повторно запускать общие лимиты или скидки по ресурсам.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не хранит историю, не корректирует фактический биллинг и не выполняет инфраструктурных эффектов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения только по явным входам; не изменяет исходные значения, внешнее или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, получение тарифов, корректировка фактических начислений, валютная конвертация, произвольные исполняемые выражения и внешние интерпретаторы запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INPUTS>
+      <INPUT name="cost" type="TariffCost">Успешный общий результат.</INPUT>
+      <INPUT name="allocation" type="TariffAllocation">Подтверждённое распределение.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;seq&lt;ResourceShare&gt;&gt;">Типизированный результат либо ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; отсутствие подтверждения и несовместимость проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит детали, сумма которых равна соответствующим общим величинам, без изменения cost.initial/cost.final и без нового списания. Err(AllocationUnavailable) при отсутствии обоснованного распределения; cost остаётся корректным независимо от результата детализации.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Сохраняется общий итог и состояние; нет произвольного распределения.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>AllocationUnavailable, IncompatibleContext, IncompatibleMeasure, InvalidRule или QuantityFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Общий итог без деталей, два ресурса, повторная льгота, остаток округления, несовместимое распределение.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать сохранение общей суммы, отсутствие двойного использования лимита и неизменность общего результата при успехе или отказе детализации.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-TARIFF"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+      <DEPENDS_ON ref="CC-TARIFF-ALLOCATION"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <EMITS ref="FLOW-065"/>
+      <RECEIVES ref="FLOW-066"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
