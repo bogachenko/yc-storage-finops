@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TECHNOLOGY id="TECH-YCSTORAGEFINOPS" status="HUMAN_APPROVED">
+  <TECHNOLOGY_ITEM id="TECH-GO">
+    <NAME>Go</NAME>
+    <ROLE>Язык реализации; компилятор; стандартная библиотека</ROLE>
+    <VERSION>1.27.4-X:nodwarf5</VERSION>
+    <RATIONALE>Проверенный на runner компилятор для Go-пакета и сгенерированного Core. Версия среды разработки, не обещание минимальной поддерживаемой версии потребителя.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="tested-platform">linux/amd64</PARAMETER>
+      <PARAMETER name="GOTOOLCHAIN">local</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-003" />
+      <JUSTIFIED_BY ref="CONSTRAINT-040" />
+      <JUSTIFIED_BY ref="CONSTRAINT-043" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-DAFNY">
+    <NAME>Dafny</NAME>
+    <ROLE>Формальная верификация и генерация Go Core</ROLE>
+    <VERSION>4.11.0</VERSION>
+    <RATIONALE>Проверка всех вычислительных функций Core согласно GRACE; точные real и генерация Go подтверждены запуском 52755994554 и 52757334461.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="target">go</PARAMETER>
+      <PARAMETER name="solver-path">z3/bin/z3-4.12.1</PARAMETER>
+      <PARAMETER name="release-sha256">a46a9ff7cdd720f7955854c78e95df13f4cfe6b80691b05f8654fe19e8267179</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-021" />
+      <JUSTIFIED_BY ref="CONSTRAINT-023" />
+      <JUSTIFIED_BY ref="CONSTRAINT-026" />
+      <JUSTIFIED_BY ref="CONSTRAINT-027" />
+      <JUSTIFIED_BY ref="CONSTRAINT-037" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <DEPENDS_ON ref="TECH-Z3" />
+      <DEPENDS_ON ref="TECH-GOIMPORTS" />
+      <DEPENDS_ON ref="TECH-DAFNY-RUNTIME" />
+      <COMPATIBLE_WITH ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-Z3">
+    <NAME>Z3</NAME>
+    <ROLE>SMT-солвер</ROLE>
+    <VERSION>4.12.1</VERSION>
+    <RATIONALE>Явно выбранный солвер из дистрибутива Dafny, верификация успешно выполнена.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-021" />
+      <JUSTIFIED_BY ref="CONSTRAINT-027" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-GOIMPORTS">
+    <NAME>golang.org/x/tools/cmd/goimports</NAME>
+    <ROLE>Инструмент генерации Go</ROLE>
+    <VERSION>v0.30.0</VERSION>
+    <RATIONALE>Обязательный инструмент Go backend Dafny; отсутствие воспроизведено, установка устраняет сбой.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-003" />
+      <JUSTIFIED_BY ref="CONSTRAINT-040" />
+      <DEPENDS_ON ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-DAFNY-RUNTIME">
+    <NAME>DafnyRuntimeGo/v4</NAME>
+    <ROLE>Runtime сгенерированного Go</ROLE>
+    <VERSION>v4.11.0</VERSION>
+    <RATIONALE>Соответствует релизу Dafny; точные рациональные значения, проверена совместимость.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-021" />
+      <JUSTIFIED_BY ref="CONSTRAINT-026" />
+      <JUSTIFIED_BY ref="CONSTRAINT-027" />
+      <JUSTIFIED_BY ref="CONSTRAINT-043" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <COMPATIBLE_WITH ref="TECH-DAFNY" />
+      <COMPATIBLE_WITH ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-RAT">
+    <NAME>math/big.Rat</NAME>
+    <ROLE>Точное представление рациональных величин на Go-границе</ROLE>
+    <VERSION>1.27.4-X:nodwarf5</VERSION>
+    <RATIONALE>Пять точных roundtrip-тестов с Dafny real без float64; независимость значений проверена.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="conversion">RealOfFrac / Num / Denom; без float64</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-021" />
+      <JUSTIFIED_BY ref="CONSTRAINT-023" />
+      <JUSTIFIED_BY ref="CONSTRAINT-026" />
+      <JUSTIFIED_BY ref="CONSTRAINT-027" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <COMPATIBLE_WITH ref="TECH-DAFNY-RUNTIME" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-TLC">
+    <NAME>TLA+/TLC</NAME>
+    <ROLE>Проверка конечных моделей протоколов</ROLE>
+    <VERSION>1.8.0 (rev. 52a6ba2)</VERSION>
+    <RATIONALE>Проверка инструментария пройдена; модели конкурентности, повторов и ограничения частоты относятся к последующим этапам.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="release-sha256">660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8</PARAMETER>
+      <PARAMETER name="workers">1 (эксперимент)</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-029" />
+      <JUSTIFIED_BY ref="CONSTRAINT-030" />
+      <JUSTIFIED_BY ref="CONSTRAINT-031" />
+      <JUSTIFIED_BY ref="CONSTRAINT-032" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <DEPENDS_ON ref="TECH-JAVA" />
+      <COMPATIBLE_WITH ref="TECH-JAVA" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-JAVA">
+    <NAME>Eclipse Temurin JRE</NAME>
+    <ROLE>Среда исполнения TLC при разработке</ROLE>
+    <VERSION>21.0.13.1+2</VERSION>
+    <RATIONALE>Изолированный запуск TLC; не требуется пользователю библиотеки.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="release-sha256">18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-032" />
+      <JUSTIFIED_BY ref="CONSTRAINT-043" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-GRPC">
+    <NAME>gRPC-Go</NAME>
+    <ROLE>Клиентский транспорт официальных API</ROLE>
+    <VERSION>v1.71.0</VERSION>
+    <RATIONALE>Проверены TLS, unary и streaming, REFUSED_STREAM и GOAWAY. WithDisableRetry не исключает прозрачный повтор; одноразовый PerRPCCredentials блокирует повтор в проверенных сценариях.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="retry">WithDisableRetry; одноразовый допуск каждой управляемой попытки</PARAMETER>
+      <PARAMETER name="security">TLS с проверкой сертификата</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-006" />
+      <JUSTIFIED_BY ref="CONSTRAINT-009" />
+      <JUSTIFIED_BY ref="CONSTRAINT-010" />
+      <JUSTIFIED_BY ref="CONSTRAINT-028" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <JUSTIFIED_BY ref="CONSTRAINT-039" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <DEPENDS_ON ref="TECH-PROTOBUF" />
+      <DEPENDS_ON ref="TECH-XNET" />
+      <COMPATIBLE_WITH ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-GENPROTO">
+    <NAME>Yandex Cloud go-genproto</NAME>
+    <ROLE>Официальные типы и gRPC-клиенты</ROLE>
+    <VERSION>v0.157.0</VERSION>
+    <RATIONALE>Проверена компиляция ConsumptionCore, Metadata, SKU, Bucket, Database с gRPC-Go. Реальные облачные операции не выполнялись.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="revision">afcfe5126d7ee7ab72cf308130d40d794009241a</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-002" />
+      <JUSTIFIED_BY ref="CONSTRAINT-006" />
+      <JUSTIFIED_BY ref="CONSTRAINT-010" />
+      <JUSTIFIED_BY ref="CONSTRAINT-025" />
+      <DEPENDS_ON ref="TECH-GRPC" />
+      <DEPENDS_ON ref="TECH-PROTOBUF" />
+      <COMPATIBLE_WITH ref="TECH-GRPC" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-PROTOBUF">
+    <NAME>google.golang.org/protobuf</NAME>
+    <ROLE>Protocol Buffers runtime</ROLE>
+    <VERSION>v1.36.4</VERSION>
+    <RATIONALE>Разрешённая и проверенная зависимость официальных клиентов.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-006" />
+      <JUSTIFIED_BY ref="CONSTRAINT-010" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <COMPATIBLE_WITH ref="TECH-GRPC" />
+      <COMPATIBLE_WITH ref="TECH-GENPROTO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-XNET">
+    <NAME>golang.org/x/net</NAME>
+    <ROLE>HTTP/2 поддержка gRPC и тестовый фрейминг</ROLE>
+    <VERSION>v0.35.0</VERSION>
+    <RATIONALE>Разрешённая версия, использована в проверках реальных HTTP/2 потоков.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-009" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <DEPENDS_ON ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-HTTP">
+    <NAME>net/http</NAME>
+    <ROLE>HTTPS транспорт</ROLE>
+    <VERSION>1.27.4-X:nodwarf5</VERSION>
+    <RATIONALE>Проверены GET и POST, разрыв соединения, TLS и отказ от redirect. Отключение повторного использования соединений увеличивает стоимость TLS handshake.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="protocol">HTTP/1.1</PARAMETER>
+      <PARAMETER name="DisableKeepAlives">true</PARAMETER>
+      <PARAMETER name="ForceAttemptHTTP2">false</PARAMETER>
+      <PARAMETER name="TLSNextProto">пустая карта</PARAMETER>
+      <PARAMETER name="CheckRedirect">http.ErrUseLastResponse</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-006" />
+      <JUSTIFIED_BY ref="CONSTRAINT-009" />
+      <JUSTIFIED_BY ref="CONSTRAINT-010" />
+      <JUSTIFIED_BY ref="CONSTRAINT-028" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <JUSTIFIED_BY ref="CONSTRAINT-039" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <COMPATIBLE_WITH ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-SIGNER">
+    <NAME>AWS SDK v2 aws/signer/v4</NAME>
+    <ROLE>AWS Signature V4</ROLE>
+    <VERSION>v1.49.0</VERSION>
+    <RATIONALE>Подписание HTTP-запроса проверено с фиктивными данными; не используется собственное получение credentials.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-016" />
+      <JUSTIFIED_BY ref="CONSTRAINT-038" />
+      <JUSTIFIED_BY ref="CONSTRAINT-039" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <DEPENDS_ON ref="TECH-HTTP" />
+      <DEPENDS_ON ref="TECH-SMITHY" />
+      <COMPATIBLE_WITH ref="TECH-HTTP" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-SMITHY">
+    <NAME>github.com/aws/smithy-go</NAME>
+    <ROLE>Зависимость AWS SDK v2</ROLE>
+    <VERSION>v1.28.11</VERSION>
+    <RATIONALE>Версия разрешена и проверена при компиляции signer.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-016" />
+      <JUSTIFIED_BY ref="CONSTRAINT-039" />
+      <DEPENDS_ON ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-RATE">
+    <NAME>golang.org/x/time/rate</NAME>
+    <ROLE>Управляемый ограничитель</ROLE>
+    <VERSION>v0.11.0</VERSION>
+    <RATIONALE>Обычная выдача разрешений не гарантирует интервалы отправки; исследована последовательная координация с cooldown после завершения попытки. Не является доказательством всех реальных квот.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="burst">1 в эксперименте</PARAMETER>
+      <PARAMETER name="coordination">общий limiter, сериализация попыток, отменяемое ожидание</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-028" />
+      <JUSTIFIED_BY ref="CONSTRAINT-029" />
+      <JUSTIFIED_BY ref="CONSTRAINT-030" />
+      <JUSTIFIED_BY ref="CONSTRAINT-032" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <COMPATIBLE_WITH ref="TECH-GRPC" />
+      <COMPATIBLE_WITH ref="TECH-HTTP" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-RETRY">
+    <NAME>Go standard library context/time/errors/sync</NAME>
+    <ROLE>Управляемые сетевые повторы и координация</ROLE>
+    <VERSION>1.27.4-X:nodwarf5</VERSION>
+    <RATIONALE>Без внешней библиотеки повторов; каждая попытка через общий допуск, ограничение числа и отмена подлежат реализации и проверке.</RATIONALE>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-009" />
+      <JUSTIFIED_BY ref="CONSTRAINT-028" />
+      <JUSTIFIED_BY ref="CONSTRAINT-031" />
+      <JUSTIFIED_BY ref="CONSTRAINT-032" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <DEPENDS_ON ref="TECH-GO" />
+      <DEPENDS_ON ref="TECH-RATE" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-RACE">
+    <NAME>Go Race Detector</NAME>
+    <ROLE>Динамическая проверка гонок</ROLE>
+    <VERSION>1.27.4-X:nodwarf5</VERSION>
+    <RATIONALE>Все исследовательские Go-тесты прошли с -race на linux/amd64; не доказывает отсутствие гонок во всех сценариях.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="command">go test -race -v -count=1 ./...</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-032" />
+      <JUSTIFIED_BY ref="CONSTRAINT-035" />
+      <JUSTIFIED_BY ref="CRITERION-002" />
+      <DEPENDS_ON ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+  <TECHNOLOGY_ITEM id="TECH-VULN">
+    <NAME>govulncheck</NAME>
+    <ROLE>Анализ известных уязвимостей Go</ROLE>
+    <VERSION>v1.11.0</VERSION>
+    <RATIONALE>Успешный анализ исследовательских путей вызовов в запуске 52759680517; база от 2026-12-16. Повторить на промышленном коде.</RATIONALE>
+    <CONFIGURATION>
+      <PARAMETER name="command">govulncheck -test ./...</PARAMETER>
+    </CONFIGURATION>
+    <LINKS>
+      <JUSTIFIED_BY ref="CONSTRAINT-038" />
+      <JUSTIFIED_BY ref="CONSTRAINT-039" />
+      <JUSTIFIED_BY ref="CRITERION-002" />
+      <DEPENDS_ON ref="TECH-GO" />
+    </LINKS>
+  </TECHNOLOGY_ITEM>
+</TECHNOLOGY>
