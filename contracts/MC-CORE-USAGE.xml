@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-USAGE" status="DRAFT" module_ref="MC-CORE-USAGE">
+  <CLASS_CONTRACT id="CC-USAGE-SERVICE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageService</CLASS>
+    <INTENT>Закрытый datatype Dafny: ObjectStorage, CloudPostbox, DataStreams, ManagedYDB.</INTENT>
+    <RESPONSIBILITY>Закрытый datatype Dafny: ObjectStorage, CloudPostbox, DataStreams, ManagedYDB. Идентификатор источника и SKU не являются идентификатором сервиса без явного подтверждения принадлежности.</RESPONSIBILITY>
+    <RESPONSIBILITY>Неизвестная, неоднозначная или неподдерживаемая принадлежность представляется отсутствием классификации, а не пятым сервисом. Такие строки не включаются в итоги поддерживаемого сервиса.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ни одна неподтверждённая принадлежность не превращается в подтверждённую; поддерживаются только четыре сервиса.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Четыре допустимых сервиса; неизвестные и конфликтующие сопоставления не дают классификации.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-SCOPE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageScope</CLASS>
+    <INTENT>Неизменяемый datatype с полями level: DetailLevel и identifiers: map&lt;string,string&gt;.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с полями level: DetailLevel и identifiers: map&lt;string,string&gt;. DetailLevel — локальный закрытый набор BillingAccount, Cloud, Folder, Service, Resource, SKU. Карта содержит предоставленные идентификаторы платёжного аккаунта, облака, каталога, сервиса, ресурса и SKU; обязательность идентификаторов зависит от уровня и подтверждённой схемы источника. Отсутствующий ключ не является wildcard, нулём или подтверждением принадлежности дочерней области.</RESPONSIBILITY>
+    <RESPONSIBILITY>Содержит ровно исходную область детализации; сравнение вложенности или непересечения допускается только по подтверждённой семантике, не по различию строк идентификаторов. Запрошенная область ограничена поддерживаемыми сервисами.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходные уровни и идентификаторы не переписываются; отсутствие измерения не доказывает непересечение.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Сохранение шести уровней; отсутствующий resourceId не превращается в отдельный ресурс; одинаковый SKU в разных представлениях не доказывает независимость.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <DEPENDS_ON ref="CC-USAGE-SERVICE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-SOURCE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageProvenance</CLASS>
+    <INTENT>Неизменяемый datatype с sourceId, reportId, snapshotId, rowId, sourceSemanticsId: string, scope: UsageScope, period: UsagePeriod, retrievedAt: QuantityPresence&lt;int&gt;, sourceEvidence: string.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с sourceId, reportId, snapshotId, rowId, sourceSemanticsId: string, scope: UsageScope, period: UsagePeriod, retrievedAt: QuantityPresence&lt;int&gt;, sourceEvidence: string. UsagePeriod — локальный datatype с start, end: int и timeBasis: string; границы трактуются как полуоткрытый интервал [start,end) только при явно подтверждённой семантике источника и общей временной шкале. Иначе границы сохраняются как исходные, но не используются для доказательства покрытия. retrievedAt — явно переданная отметка момента получения, не время вычисления.</RESPONSIBILITY>
+    <RESPONSIBILITY>Идентификаторы обозначают предоставленный контекст происхождения, а не доказательство подлинности, полноты или уникальности внешнего отчёта. Снимок сохраняет все исходные представления, включая пересекающиеся и повторяющиеся строки; rowId уникален внутри предоставленного представления либо неоднозначность фиксируется при проверке.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Период, область и происхождение исходного значения не заменяются оценкой или текущим временем; сравнимость контекстов требует явного подтверждения.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Разные снимки, источники, временные шкалы и несовпадающие периоды не считаются автоматически совместимыми.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <DEPENDS_ON ref="CC-USAGE-SCOPE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-SEMANTICS" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageSemantics</CLASS>
+    <INTENT>Неизменяемый datatype с явными кандидатами сопоставлений serviceId/SKU → UsageService, правилами конкретных полей и sourceSemanticsId.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с явными кандидатами сопоставлений serviceId/SKU → UsageService, правилами конкретных полей и sourceSemanticsId. Правило поля задаёт идентичность источника, SKU, fieldId, применимый период и область, предметный показатель, QuantityMeasure, правило интерпретации присутствия и пригодность для суммирования. Присутствие определяется семантикой конкретного API; отсутствие не подменяется нулём. Сопоставления подтверждаются внешней документацией или представленными метаданными; совпадение названий не является доказательством.</RESPONSIBILITY>
+    <RESPONSIBILITY>Локальные предметные варианты показателя включают ActualCharge, Discount, BeforeDiscount и Physical(metricId, consumptionMeaning). Для физических величин consumptionMeaning различает подтверждённое полное потребление, тарифицируемую часть, показатель состояния/конфигурации и иной явно подтверждённый финансовый показатель. Не считать RU, объём трафика, количество писем, тарифицируемые группы операций универсальным числом API-запросов. Подтверждённая аддитивность должна быть указана отдельно для конкретного показателя, единицы и области.</RESPONSIBILITY>
+    <RESPONSIBILITY>Денежные значения Billing API интерпретируются независимо от физической семантики SKU. Для Postbox не выводить полное количество писем из платной части, free_credit или денег (GL-01). Для остальных сервисов не выводить недоступные физические показатели из стоимости; не подменять фактическое потребление конфигурацией или оценкой (GL-03).</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Правило применяется только при однозначном совпадении идентичности, области, периода и источника; неизвестная физическая семантика не уничтожает подтверждённые денежные поля; денежные категории различны.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неоднозначные SKU, конфликтующие правила, неизвестная единица, отсутствие поля, фактический ноль, Postbox paid/full, RU и конфигурация не смешиваются.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-SERVICE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-RAW" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>RawUsageRecord</CLASS>
+    <INTENT>Неизменяемый datatype с provenance: UsageProvenance, sourceServiceId: QuantityPresence&lt;string&gt;, skuId: QuantityPresence&lt;string&gt;, fields: seq&lt;RawUsageField&gt;.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с provenance: UsageProvenance, sourceServiceId: QuantityPresence&lt;string&gt;, skuId: QuantityPresence&lt;string&gt;, fields: seq&lt;RawUsageField&gt;. RawUsageField — локальное значение с fieldId: string, raw: QuantityPresence&lt;(int,int)&gt;, measure: QuantityPresence&lt;QuantityMeasure&gt;, presenceEvidence: string. raw сохраняет точное исходное число или отсутствие; семантика присутствия конкретного поля предоставляется явно, а не угадывается по нулю. Неизвестная семантика и некорректные кандидаты представимы для проверки.</RESPONSIBILITY>
+    <RESPONSIBILITY>Включает только финансовые данные из согласованных источников, переданные через мост. Поля фактических начислений, скидок и стоимости до скидок сохраняются независимо, включая исходные знаки, валюты и точность. Не требует наличия физического показателя для сохранения денежных полей.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходные числа, единицы, валюты, признаки наличия, идентификаторы и происхождение не изменяются; отсутствие не равно Present(0).</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Сохранение отрицательных и нулевых значений, отсутствующих полей, точного отношения, отдельных денежных полей и исходного SKU.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-SOURCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-RECORD" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>InterpretedUsageRecord</CLASS>
+    <INTENT>Неизменяемый datatype с raw: RawUsageRecord, service: QuantityPresence&lt;UsageService&gt;, fields: seq&lt;InterpretedUsageField&gt;.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с raw: RawUsageRecord, service: QuantityPresence&lt;UsageService&gt;, fields: seq&lt;InterpretedUsageField&gt;. Локальный InterpretedUsageField хранит ссылку на исходное поле (его позиция и fieldId), показатель и точную Quantity при подтверждённой семантике либо локальную причину невозможности интерпретации. Причина относится к конкретной проверке/расчёту, не является универсальным статусом данных. При неизвестной семантике исходное поле остаётся в raw.</RESPONSIBILITY>
+    <RESPONSIBILITY>Подтверждённые денежные поля классифицируются независимо от неизвестных физических полей. Для неоднозначной принадлежности сервиса raw сохраняется, но запись не участвует в итогах сервиса и может препятствовать полноте соответствующей области. Никакие фактические денежные поля не корректируются на основании других полей или расчётов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>raw равен входной записи; интерпретированные поля имеют точную исходную величину, измерение и происхождение; без подтверждения семантики нет интерпретированной физической величины; неподтверждённый сервис не включается в его итог.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Денежная запись с неизвестной физической семантикой сохраняется; неподтверждённая принадлежность не учитывается в итоге; отсутствующий показатель не синтезируется.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-RAW"/>
+      <DEPENDS_ON ref="CC-USAGE-SERVICE"/>
+      <DEPENDS_ON ref="CC-USAGE-SEMANTICS"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-SNAPSHOT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageSnapshot</CLASS>
+    <INTENT>Неизменяемый datatype с records: seq&lt;RawUsageRecord&gt;, retrieval: RetrievalEvidence.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с records: seq&lt;RawUsageRecord&gt;, retrieval: RetrievalEvidence. RetrievalEvidence — локальный datatype, содержащий объявленные идентификаторы ожидаемых частей отчёта, фактически успешно полученные части, их периоды и контекст источника, подтверждённую семантику отчёта и явные сведения о внешних ограничениях полноты. Успешное получение всех объявленных частей не означает полноты реального потребления (GL-02).</RESPONSIBILITY>
+    <RESPONSIBILITY>Интерпретированный снимок InterpretedUsageSnapshot хранит неизменяемый исходный UsageSnapshot и seq&lt;InterpretedUsageRecord&gt; в исходном порядке; каждый элемент сохраняется ровно один раз, включая неподтверждённые, повторные и пересекающиеся строки. Это представление фактов, не обещание полного итога.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Количество, порядок и происхождение исходных записей сохраняются; отсутствие записи не равно нулю; граница вызывающего кода, завершение суток и получение страниц не доказывают внешнюю полноту.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой и неполный снимок не становятся нулевым полным итогом; пересекающиеся отчёты не склеиваются; неполная загрузка не считается полной.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <DEPENDS_ON ref="CC-USAGE-RAW"/>
+      <DEPENDS_ON ref="CC-USAGE-RECORD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-REQUEST" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageTotalRequest</CLASS>
+    <INTENT>Неизменяемый datatype с service: UsageService, scope: UsageScope, period: UsagePeriod, metric: UsageMetric, measure: QuantityMeasure, sourceContext: string.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с service: UsageService, scope: UsageScope, period: UsagePeriod, metric: UsageMetric, measure: QuantityMeasure, sourceContext: string. UsageMetric — локальный тип с денежными вариантами ActualCharge, Discount, BeforeDiscount и Physical с подтверждённой идентичностью показателя и смыслом потребления. Запрос относится к одному показателю и одной валюте/единице; запрошенная область должна быть однозначной и ограниченной выбранным сервисом.</RESPONSIBILITY>
+    <RESPONSIBILITY>Запрос полного итога не является доказательством полноты. Денежные категории не складываются между собой, не выводятся друг из друга и не смешиваются с физическими. Состояние/конфигурация не суммируется без подтверждённой аддитивной семантики.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Единственная семантика, мера, область, период и контекст; никакой неявной конвертации или выбора текущего тарифа.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Запрос разных валют, несовпадающих семантик, неаддитивного физического показателя и неизвестного периода не даёт неподтверждённого итога.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-SCOPE"/>
+      <DEPENDS_ON ref="CC-USAGE-SERVICE"/>
+      <DEPENDS_ON ref="CC-USAGE-SEMANTICS"/>
+      <DEPENDS_ON ref="CC-QUANTITY-MEASURE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-COVERAGE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageCoverageEvidence</CLASS>
+    <INTENT>Неизменяемый datatype с идентичностью запроса и снимка, выбранными ссылками на исходные строки/поля, явным описанием покрываемых элементарных областей, подтверждениями семантики источника, полноты покрытия и совместимости происхождения.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с идентичностью запроса и снимка, выбранными ссылками на исходные строки/поля, явным описанием покрываемых элементарных областей, подтверждениями семантики источника, полноты покрытия и совместимости происхождения. Элементарная область задаётся предоставленными однозначными идентификаторами и временным интервалом; если источник не позволяет доказать такое разбиение, вычисленный полный итог запрещён. Ссылки привязаны к позиции и происхождению конкретной строки, не к одному числовому значению.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для выбранного набора требуется подтверждение попарного непересечения покрываемых элементарных областей и равенства их объединения запрошенной области, отсутствие непроверенных пропусков и потенциально относящихся к ней неклассифицированных записей, которые могут изменить итог. Исключение таких записей допустимо только при подтверждении, что они не относятся к запросу либо полностью учтены непосредственно предоставленным итогом с подтверждённой областью. Не использовать простые флаги как доказательство внешней полноты.</RESPONSIBILITY>
+    <RESPONSIBILITY>Подтверждения внешней истинности, включая полноту ConsumptionCore и границы (GL-02), достаточность SKU и единиц (GL-03), являются явными предпосылками применимости; структурные проверки не доказывают истинность источника. Прямой итог требует подтверждённого соответствия запрошенной области, показателя, периода, валюты/единицы, происхождения и полноты именно этого предоставленного итога.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Никакой повторный учёт элементарной области; покрытие не объявляется полным при неразрешённой неопределённости; доказательства относятся к конкретному снимку и запросу.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Дубли, пересечение, пропуск, несовместимый снимок, неизвестная принадлежность, неполная детализация и неподтверждённая полнота препятствуют итогу; прямой итог не требует суммы дочерних строк.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <DEPENDS_ON ref="CC-USAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-USAGE-SNAPSHOT"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-TOTAL" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageTotal</CLASS>
+    <INTENT>Неизменяемый datatype с request: UsageTotalRequest, value: Quantity, origin: TotalOrigin, evidence: UsageCoverageEvidence.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с request: UsageTotalRequest, value: Quantity, origin: TotalOrigin, evidence: UsageCoverageEvidence. TotalOrigin — Direct(sourceRow,sourceField) либо Aggregated(sourceFields); прямое значение является исходным фактом Billing API, вычисленное — точной суммой подтверждённых фактических значений, не тарифной оценкой. Оба происхождения различаются явно.</RESPONSIBILITY>
+    <RESPONSIBILITY>При сравнении прямого и вычисленного итога сохранить оба отдельно, без корректировки, распределения остатка, замены одного другим или автоматического выбора по совпадению чисел.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Успешный полный итог имеет Present величину и подтверждённое покрытие; исходные значения неизменны; нет округления или смешения показателей.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Прямой и агрегированный итог сохраняются раздельно даже при расхождении; отсутствие данных не даёт нулевой итог.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-USAGE-COVERAGE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-USAGE-RESULT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>UsageResult</CLASS>
+    <INTENT>Обобщённый datatype Dafny UsageResult&lt;T&gt; = Ok(value:T) | Err(reason:UsageError).</INTENT>
+    <RESPONSIBILITY>Обобщённый datatype Dafny UsageResult&lt;T&gt; = Ok(value:T) | Err(reason:UsageError). Локальный UsageError — закрытые причины конкретной операции: InvalidInput, AmbiguousSemantics, MissingRequired, IncompatibleMeasure, IncompatibleContext, IncompleteCoverage, Overlap, NonAdditive, UnclassifiedScope, QuantityFailure. Причины не являются универсальным статусом доступности данных; локальный отсутствующий необязательный показатель остаётся отсутствующим.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверки конечны и детерминированы; при нескольких отказах применяется порядок условий конкретной функции, затем исходный порядок записей/полей. Err полного расчёта не уничтожает исходный снимок и не возвращает частичный итог как полный.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет числового значения в Err; одинаковые входы дают одинаковый исход.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Одновременные нарушения дают детерминированную ошибку; исходные факты доступны независимо от ошибки итога.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-CLASSIFY" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ClassifyUsageService</FUNCTION>
+    <INTENT>По явным сопоставлениям исходного serviceId, SKU, происхождения и периода выбрать единственный подтверждённый поддерживаемый сервис.</INTENT>
+    <RESPONSIBILITY>По явным сопоставлениям исходного serviceId, SKU, происхождения и периода выбрать единственный подтверждённый поддерживаемый сервис. При отсутствии или конфликте подтверждений вернуть Missing; не выводить принадлежность из названия SKU или денежной величины.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="record" type="RawUsageRecord">Исходная запись.</INPUT>
+      <INPUT name="semantics" type="UsageSemantics">Явные кандидатные подтверждения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="service" type="QuantityPresence&lt;UsageService&gt;">Present единственного подтверждённого сервиса либо Missing.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; неопределённые и конфликтующие сопоставления разрешены как проверяемые случаи.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Present тогда и только тогда, когда применимые подтверждения однозначно устанавливают один поддерживаемый сервис без конфликта; иначе Missing. Исходная запись не изменяется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Неподтверждённый сервис не присваивается; денежная величина не участвует в классификации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Неоднозначность выражается Missing принадлежности; расчёт, требующий подтверждения, отклоняется отдельно.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отсутствующий SKU при подтверждённом сервисе, конфликт SKU и serviceId, неподдерживаемый сервис, неизвестная принадлежность.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать однозначность классификации по явным входам, отсутствие выдуманного сервиса и детерминизм; истинность внешних сопоставлений вне доказательства.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <DEPENDS_ON ref="CC-USAGE-RAW"/>
+      <DEPENDS_ON ref="CC-USAGE-SEMANTICS"/>
+      <DEPENDS_ON ref="CC-USAGE-SERVICE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-PRESENCE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-FIELD" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>InterpretUsageField</FUNCTION>
+    <INTENT>Выбрать однозначное применимое правило поля по источнику, SKU (когда необходимо), области, периоду и идентичности поля.</INTENT>
+    <RESPONSIBILITY>Выбрать однозначное применимое правило поля по источнику, SKU (когда необходимо), области, периоду и идентичности поля. Денежная семантика Billing не зависит от физической классификации SKU. Проверить признак наличия по предоставленной семантике, соответствие исходной меры и вида показателя; вызвать MakeQuantity для точного исходного raw и подтверждённой меры. Не менять валюту, единицу, знак или число.</RESPONSIBILITY>
+    <RESPONSIBILITY>При отсутствующем необязательном поле с известной мерой сохранить Quantity с Missing; если семантика или мера неизвестна, сохранить исходный кандидат вне интерпретированной величины. Отсутствие необходимой семантики/числа для конкретного расчёта проверяется отдельно. GL-01: paid Postbox не становится full; GL-03: неизвестный физический показатель не выводится из денег.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="record" type="RawUsageRecord">Запись с происхождением.</INPUT>
+      <INPUT name="fieldIndex" type="int">Позиция исходного поля; некорректная позиция проверяется.</INPUT>
+      <INPUT name="semantics" type="UsageSemantics">Явные правила.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;InterpretedUsageField&gt;">Точная интерпретация либо локальная причина невозможности.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы, индекс и правила могут быть некорректными.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Сначала проверяется индекс, затем однозначность и применимость правила, затем мера и присутствие, затем результат MakeQuantity. Ok сохраняет исходную ссылку, показатель, точное число/отсутствие и исходную меру. Err не создаёт интерпретированного числа; raw доступен вызывающему модулю.</CONDITION>
+      <CONDITION>Денежные категории независимы; никакая физическая величина не вычисляется из денег.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Неизменность raw; отсутствие не становится нулём; неизвестная семантика не становится подтверждённой.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput для индекса, AmbiguousSemantics для отсутствующего/конфликтующего правила, IncompatibleMeasure для несовместимой меры, QuantityFailure для ошибки точной величины; без частичного числового результата.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Три денежные категории, отрицательные значения, точное отношение, Missing и Present(0), неизвестная физическая семантика, нулевой знаменатель, Postbox paid/full.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать сохранение исходных значений и присутствия через MakeQuantity, независимость денежных полей, отказ при неоднозначности и отсутствие вывода физической величины из денег.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-RAW"/>
+      <DEPENDS_ON ref="CC-USAGE-SEMANTICS"/>
+      <DEPENDS_ON ref="CC-USAGE-RECORD"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-QUANTITY-MAKE"/>
+      <EMITS ref="FLOW-063"/>
+      <RECEIVES ref="FLOW-064"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-INTERPRET" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>InterpretUsageSnapshot</FUNCTION>
+    <INTENT>Для каждой исходной строки в исходном порядке вызвать ClassifyUsageService и InterpretUsageField для каждого исходного поля.</INTENT>
+    <RESPONSIBILITY>Для каждой исходной строки в исходном порядке вызвать ClassifyUsageService и InterpretUsageField для каждого исходного поля. Сохранить raw целиком, результат подтверждённой классификации, успешные интерпретации и локальные причины неприменимости конкретных полей. Не исключать строки из исходного снимка и не объединять представления.</RESPONSIBILITY>
+    <RESPONSIBILITY>При неизвестной принадлежности не относить запись к сервису; при неизвестной физической семантике сохранить независимо подтверждённые денежные поля. Не заявлять полноту снимка или запрошенного итога по факту интерпретации. Структурно непригодные обязательные данные для конкретного расчёта не препятствуют независимому возврату исходных фактов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="UsageSnapshot">Исходный финансовый снимок и сведения получения.</INPUT>
+      <INPUT name="semantics" type="UsageSemantics">Предоставленная семантика.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;InterpretedUsageSnapshot&gt;">Интерпретированный снимок с исходными представлениями либо ошибка структуры, не позволяющей сохранить их.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Снимок и правила типизированы; неизвестные сопоставления, отсутствующие поля и пересекающиеся представления допустимы.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok сохраняет исходный снимок, число и порядок строк и полей; каждая исходная запись представлена ровно один раз. Подтверждённые денежные поля сохраняются точно даже при неизвестной физической семантике; причины неприменимости отдельных полей локальны. Неподтверждённые записи не получают принадлежность.</CONDITION>
+      <CONDITION>Err только при непригодной структуре, не позволяющей сформировать согласованное представление; неопределённость отдельного поля не превращается в потерю остальных фактов. Ни Ok, ни граница вызывающего кода не являются подтверждением полноты.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет дедупликации, агрегирования, оценки или корректировки исходных величин; независимые представления сохранены.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput при структурной непригодности; ошибки отдельных полей сохраняются локально, не маскируются нулём. Полный расчёт с обязательными отсутствующими данными отклоняется отдельной функцией.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Смешанный снимок известных/неизвестных SKU, неполные поля, разные уровни и дубли; фактические начисления, скидки, до скидок сохраняются раздельно.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать взаимно однозначное сохранение исходных записей и полей, неизменность подтверждённых денежных данных, отсутствие ложной классификации и детерминизм.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <JUSTIFIED_BY ref="CRITERION-001"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-USAGE-SNAPSHOT"/>
+      <DEPENDS_ON ref="CC-USAGE-RECORD"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-USAGE-CLASSIFY"/>
+      <CALLS ref="FC-USAGE-FIELD"/>
+      <RECEIVES ref="FLOW-055"/>
+      <EMITS ref="FLOW-056"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-CHECK-OBSERVATION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>CheckUsageObservation</FUNCTION>
+    <INTENT>Проверить объективные условия OBS-01–OBS-08 в пределах предметной интерпретации: однозначность и положительность границ; соответствие заявленной семантике источника по явным сведениям; успешное получение всех предусмотренных частей по переданным свидетельствам; наличие обязательных полей; идентификацию SKU, единиц и области; отсутствие необработанных пересечений и пропусков; принадлежность значений интервалам.</INTENT>
+    <RESPONSIBILITY>Проверить объективные условия OBS-01–OBS-08 в пределах предметной интерпретации: однозначность и положительность границ; соответствие заявленной семантике источника по явным сведениям; успешное получение всех предусмотренных частей по переданным свидетельствам; наличие обязательных полей; идентификацию SKU, единиц и области; отсутствие необработанных пересечений и пропусков; принадлежность значений интервалам. Проверки применяются к конкретному запрошенному показателю и области, не требуют неизвестной физической семантики для независимого денежного факта.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сопоставить объявленные части и фактически полученные части, проверить согласованность идентичностей и периодов. Не утверждать фактическую внешнюю полноту из успешности загрузки, календарной границы или заявленного интервала (GL-02). GL-01 и GL-03: для полного Postbox и физического показателя требовать именно достаточную подтверждённую семантику и данные.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Снимок с переданными свидетельствами получения.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Запрошенный показатель, область и период.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Явные сведения о применимости и покрытии.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;bool&gt;">Ok(true) только при выполнении применимых объективных условий; иначе Err.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; отсутствие и противоречие свидетельств проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Проверить последовательно границы/семантику, свидетельства получения, обязательные данные, идентичности и меры, интервалы/пропуски/пересечения. Ok(true) означает лишь выполнение проверяемых условий для запроса по представленным данным; не доказывает внешнюю полноту. При недостаточности Err, не числовой итог.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Отсутствие доказательства внешней полноты не превращается в доказательство; денежная достоверность не зависит от физической интерпретации, если она не нужна запросу.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput или IncompatibleContext для границ/семантики; MissingRequired для обязательных данных; AmbiguousSemantics, IncompatibleMeasure, Overlap или IncompleteCoverage по первой нарушенной проверке.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Положительность и границы, отсутствующая часть, пропуск и пересечение, значение вне периода, неизвестный SKU/единица, полнота Postbox; успешная загрузка не доказывает полноту.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать проверяемые условия OBS-01–OBS-08 по явным входам и детерминированный отказ при их нарушении; истинность внешнего отчёта и реальная полнота GL-01–GL-03 не являются выводом Dafny.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-USAGE-SNAPSHOT"/>
+      <DEPENDS_ON ref="CC-USAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-USAGE-COVERAGE"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-CHECK-COVERAGE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>CheckUsageCoverage</FUNCTION>
+    <INTENT>Для вычисленного полного итога проверить применимые OBS через CheckUsageObservation, затем однозначность принадлежности сервиса и выбранных ссылок, соответствие показателя, области, периода, происхождения и единиц/валюты; использовать AreCompatible для точного совпадения мер.</INTENT>
+    <RESPONSIBILITY>Для вычисленного полного итога проверить применимые OBS через CheckUsageObservation, затем однозначность принадлежности сервиса и выбранных ссылок, соответствие показателя, области, периода, происхождения и единиц/валюты; использовать AreCompatible для точного совпадения мер. Проверить подтверждённую аддитивность, наличие обязательных величин, попарное непересечение элементарных областей и точное равенство их объединения запрошенной области.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверить, что ни одна неклассифицированная запись, потенциально относящаяся к запросу, не оставляет неопределённость полноты; исключение возможно только при явном подтверждении неприменимости. Не считать различие идентификаторов, равенство чисел, наличие итоговой строки или флаг полноты доказательством. Не агрегировать разные снимки/периоды/источники без явной подтверждённой совместимости и разбиения. Пустой набор не даёт полный числовой итог.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Снимок фактов.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Один показатель и область полного итога.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Конкретный набор источников и подтверждений покрытия.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;seq&lt;Quantity&gt;&gt;">Непустая последовательность точных Present величин в подтверждённом порядке либо Err.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; конфликтующее и недостаточное покрытие проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok только при выполнении OBS, однозначных ссылках и принадлежности, совместимых показателях/мерах/периодах/происхождении, подтверждённой аддитивности, наличии всех обязательных величин, непересечении и полном покрытии. Последовательность содержит ровно выбранные исходные величины без изменения. Неопределённая принадлежность, способная изменить итог, исключает Ok.</CONDITION>
+      <CONDITION>Внешняя истинность подтверждений — предпосылка применения, не формальный вывод. При ошибке не возвращает частичный набор как подтверждённое покрытие.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет двойного учёта, скрытой конвертации, смешения денежных категорий или ложной полноты.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Сначала ошибка CheckUsageObservation; затем InvalidInput/UnclassifiedScope, IncompatibleContext, IncompatibleMeasure, NonAdditive, MissingRequired, Overlap, IncompleteCoverage в порядке проверок.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Аккаунт и ресурс пересекаются; дубли, неполное покрытие, неподтверждённая принадлежность, несовместимый период/валюта/единица/семантика/происхождение, неаддитивный показатель; допустимое разбиение.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать попарное непересечение выбранных областей и точное покрытие по предоставленной модели, соответствие ссылок и мер, отсутствие двойного учёта и отказ при неопределённой полноте.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <DEPENDS_ON ref="CC-USAGE-COVERAGE"/>
+      <DEPENDS_ON ref="CC-USAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-USAGE-SNAPSHOT"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-063"/>
+      <RECEIVES ref="FLOW-064"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-AGGREGATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>AggregateUsageTotal</FUNCTION>
+    <INTENT>Вызвать CheckUsageCoverage; суммировать только возвращённую непустую последовательность точных совместимых Present величин через AddQuantities, начиная с первого исходного значения, без синтеза нуля.</INTENT>
+    <RESPONSIBILITY>Вызвать CheckUsageCoverage; суммировать только возвращённую непустую последовательность точных совместимых Present величин через AddQuantities, начиная с первого исходного значения, без синтеза нуля. Сохранить request, исходные ссылки и evidence, origin Aggregated. Денежные показатели агрегируются отдельно; не пересчитывать фактические начисления по скидкам, тарифам или физическим величинам.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Исходные представления.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Запрошенный полный итог.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Подтверждения разбиения и выбранные ссылки.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;UsageTotal&gt;">Точная вычисленная сумма либо Err.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; полнота и совместимость проверяются, не являются исключающими проверку предусловиями.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При ошибке CheckUsageCoverage вернуть её; при ошибке AddQuantities вернуть QuantityFailure без частичного итога. Ok содержит точную сумму всех и только подтверждённых исходных значений, исходную меру, origin Aggregated и неизменное происхождение. Исходные значения не изменяются; нет коррекции прямого итога.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Сумма только одного показателя, валюты и единицы; нет округления, двойного учёта и ложной полноты.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Неизвестное или неполное покрытие, несовместимость, отсутствие обязательного числа и арифметическая ошибка не дают частичный итог.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное суммирование, нулевые/отрицательные исходные значения, независимые денежные категории, отсутствие поля, пересечение, несовместимость, пустой набор.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точную сумму подтверждённых значений через AddQuantities, сохранение меры и происхождения, отсутствие двойного учёта при доказанном покрытии и детерминированный отказ.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-TOTAL"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-USAGE-CHECK-COVERAGE"/>
+      <CALLS ref="FC-QUANTITY-ADD"/>
+      <EMITS ref="FLOW-063"/>
+      <RECEIVES ref="FLOW-064"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-DIRECT-TOTAL" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ReadDirectUsageTotal</FUNCTION>
+    <INTENT>Проверить, что предоставленная ссылка указывает на один непосредственно возвращённый источником полный итог именно запрошенного сервиса, показателя, области и периода, с подтверждённой семантикой и происхождением; применить CheckUsageObservation к этому представлению, проверить совместимость меры через AreCompatible и наличие величины.</INTENT>
+    <RESPONSIBILITY>Проверить, что предоставленная ссылка указывает на один непосредственно возвращённый источником полный итог именно запрошенного сервиса, показателя, области и периода, с подтверждённой семантикой и происхождением; применить CheckUsageObservation к этому представлению, проверить совместимость меры через AreCompatible и наличие величины. Не требовать суммирования дочерних представлений и не подменять прямое значение вычисленной суммой.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверить, что неопределённые записи не опровергают заявленное покрытие: требуется явное подтверждение полноты именно прямого итога и того, что потенциально относящиеся к нему неклассифицированные строки учтены либо неприменимы. Если область источника шире запрошенного сервиса или полнота не подтверждена, не выдавать полный итог; исходная запись остаётся доступной.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Снимок с независимыми представлениями.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Один запрошенный итог.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Ссылка на прямой итог и подтверждение его соответствия и покрытия.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;UsageTotal&gt;">Неизменённая фактическая величина с origin Direct либо Err.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; отсутствие прямого итога, неоднозначность ссылки и недостаточность подтверждения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok только для однозначной прямой записи с Present величиной, точной областью/периодом/показателем, совместимой мерой и подтверждённым покрытием; value равна исходной Quantity, origin Direct содержит исходную ссылку. При конфликте с вычисленной суммой value не меняется. Err не уничтожает исходный факт.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет суммирования, распределения, вычисления скидок или коррекции фактической величины; неподтверждённая полнота исключает полный итог.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput для ссылки, ошибка применимых OBS, UnclassifiedScope, IncompatibleContext, IncompatibleMeasure, MissingRequired или IncompleteCoverage в порядке проверок.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Прямой итог аккаунта нельзя выдавать за итог сервиса; прямой итог не складывается с дочерними строками; отсутствие подтверждения полноты или неизвестная принадлежность не маскируется.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точное сохранение прямой величины и происхождения, соответствие запросу по явным подтверждениям, отказ при недостаточности и независимость от вычисленной суммы.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-TOTAL"/>
+      <DEPENDS_ON ref="CC-USAGE-COVERAGE"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-063"/>
+      <RECEIVES ref="FLOW-064"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-USAGE-RECONCILE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>CompareUsageTotals</FUNCTION>
+    <INTENT>Принять непосредственно предоставленный итог и независимо вычисленную сумму.</INTENT>
+    <RESPONSIBILITY>Принять непосредственно предоставленный итог и независимо вычисленную сумму. Проверить origin Direct и Aggregated, точное совпадение запроса, подтверждённую совместимость происхождения и мер через AreCompatible, наличие обоих чисел. Вернуть неизменённую пару и признак точного равенства математических величин. Не вычислять или распределять остаток и не корректировать исходные факты.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не выбирает тарифы, не корректирует исходные факты и не подменяет факт оценкой.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="direct" type="UsageTotal">Прямой итог с подтверждённым покрытием.</INPUT>
+      <INPUT name="aggregated" type="UsageTotal">Независимый вычисленный итог.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="UsageResult&lt;(UsageTotal,UsageTotal,bool)&gt;">Неизменённые итоги и признак равенства либо Err.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет аргументы, внешнее или разделяемое состояние; результат вычисляется исключительно из явных входов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Любые внешние эффекты, сеть, часы, файловый ввод-вывод, логирование, разделяемая мутация, получение тарифов, декодирование транспортных форматов и вывод физических величин из денежных запрещены.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные корректно созданные итоги; несовпадающие запросы и происхождения допускаются как проверяемые случаи.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При совместимых запросах, происхождении, мерах и Present числах вернуть Ok((direct,aggregated,equal)), где equal истинно тогда и только тогда, когда точные величины равны. Оба значения и все ссылки неизменны независимо от equal. При несовместимости Err, не сравнение несопоставимых величин.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Расхождение не является основанием корректировки; сравнение не доказывает полноту, не заменяет ни один итог.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidInput для неправильных origin, IncompatibleContext для запроса/происхождения, IncompatibleMeasure или MissingRequired; исходные итоги доступны независимо.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Равные и различающиеся суммы, разные валюты, категории и периоды; при расхождении оба значения сохраняются.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точность признака равенства для совместимых величин, неизменность обоих итогов и детерминированный отказ при несовместимости.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-USAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <DEPENDS_ON ref="CC-USAGE-TOTAL"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <CALLS ref="FC-QUANTITY-COMPATIBLE"/>
+      <EMITS ref="FLOW-063"/>
+      <RECEIVES ref="FLOW-064"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
