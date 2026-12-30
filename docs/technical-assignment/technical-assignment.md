@@ -61,12 +61,18 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.1" -->
 ### 4.1. Структура и функционирование системы
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.1. <!-- reqweaver:normative-source -->
+
 **4.1.1.** Библиотека должна работать без изменения состояния облачных ресурсов. [REQ-002](provenance.md#req-002)
 
 <!-- reqweaver:section:end id="TA-04.1" -->
 
 <!-- reqweaver:section:start id="TA-04.2" -->
 ### 4.2. Функции и задачи
+
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.1. <!-- reqweaver:normative-source -->
+
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.2. <!-- reqweaver:normative-source -->
 
 **4.2.1.** Библиотека должна обеспечивать мониторинг количества API-запросов к поддерживаемым сервисам при наличии соответствующих метрик в официальных API Yandex Cloud. [REQ-007](provenance.md#req-007)
 
@@ -179,15 +185,21 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.3" -->
 ### 4.3. Виды обеспечения
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.3" -->
 
 <!-- reqweaver:section:start id="TA-04.3.1" -->
 #### 4.3.1. Математическое обеспечение
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.1. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.3.1" -->
 
 <!-- reqweaver:section:start id="TA-04.3.2" -->
 #### 4.3.2. Информационное обеспечение
+
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.2. <!-- reqweaver:normative-source -->
 
 **4.3.2.1.** Библиотека не должна использовать базы данных или самостоятельно хранить накопленную историю расходов и потребления; при необходимости хранение выполняет вызывающий код. [REQ-012](provenance.md#req-012)
 
@@ -196,10 +208,14 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.3.3" -->
 #### 4.3.3. Лингвистическое обеспечение
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.3. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.3.3" -->
 
 <!-- reqweaver:section:start id="TA-04.3.4" -->
 #### 4.3.4. Программное обеспечение
+
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.4. <!-- reqweaver:normative-source -->
 
 **4.3.4.1.** Программное изделие должно представлять собой пакет языка Go, предназначенный для использования вызывающим кодом. [REQ-011](provenance.md#req-011)
 
@@ -218,15 +234,21 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.3.7" -->
 #### 4.3.7. Организационное обеспечение
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.7. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.3.7" -->
 
 <!-- reqweaver:section:start id="TA-04.3.8" -->
 #### 4.3.8. Методическое обеспечение
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.3.8. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.3.8" -->
 
 <!-- reqweaver:section:start id="TA-04.4" -->
 ### 4.4. Общие технические требования
+
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4. <!-- reqweaver:normative-source -->
 
 <!-- reqweaver:section:end id="TA-04.4" -->
 
@@ -238,10 +260,16 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.4.2" -->
 #### 4.4.2. Показатели назначения
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.2. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.4.2" -->
 
 <!-- reqweaver:section:start id="TA-04.4.3" -->
 #### 4.4.3. Надёжность
+
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.2. <!-- reqweaver:normative-source -->
+
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.3. <!-- reqweaver:normative-source -->
 
 <!-- reqweaver:section:end id="TA-04.4.3" -->
 
@@ -288,6 +316,8 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.4.12" -->
 #### 4.4.12. Стандартизация и унификация
 
+Нормативная основа: ГОСТ 34.602-2020, п. 4.6.4.12. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.4.12" -->
 
 <!-- reqweaver:section:start id="TA-04.4.13" -->
@@ -298,20 +328,28 @@ YC Storage FinOps
 <!-- reqweaver:section:start id="TA-04.5" -->
 ### 4.5. Состав и параметры технических средств
 
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.4. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.5" -->
 
 <!-- reqweaver:section:start id="TA-04.6" -->
 ### 4.6. Информационная и программная совместимость
+
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.5. <!-- reqweaver:normative-source -->
 
 <!-- reqweaver:section:end id="TA-04.6" -->
 
 <!-- reqweaver:section:start id="TA-04.7" -->
 ### 4.7. Маркировка и упаковка
 
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.6. <!-- reqweaver:normative-source -->
+
 <!-- reqweaver:section:end id="TA-04.7" -->
 
 <!-- reqweaver:section:start id="TA-04.8" -->
 ### 4.8. Транспортирование и хранение
+
+Нормативная основа: ГОСТ 19.201-78, п. 2.4.7. <!-- reqweaver:normative-source -->
 
 <!-- reqweaver:section:end id="TA-04.8" -->
 
