@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-30T06:26:02.380Z",
+  "updated_at": "2026-12-30T06:33:10.444Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -285,6 +285,27 @@
       "question": "Исключаем самостоятельное логирование библиотеки в stdout, stderr и файлы? Возвращаем результаты и ошибки, а вызывающий код самостоятельно решает, что и куда записывать.",
       "text": "Да",
       "answered_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ANS-041",
+      "question_id": "Q41",
+      "question": "Используем ГОСТ 19.201-78 как основной стандарт для программного изделия, а ГОСТ 34.602-2020 — в части применимых к библиотеке положений? Сохраняем совместный нормативный профиль, определяя применимость каждого положения отдельно.",
+      "text": "Да",
+      "answered_at": "2026-12-30T06:33:10.444Z"
+    },
+    {
+      "id": "ANS-042",
+      "question_id": "Q42",
+      "question": "Утверждаем перечень финансовых показателей с учётом доступности через согласованные API: Object Storage — объём хранения, количество объектов, распределение по классам, тарифицируемые операции, трафик; Cloud Postbox — количество писем, бесплатный лимит, расходы; Data Streams — конфигурация потоков, тарифицируемое потребление, бесплатные лимиты, расходы; YDB — конфигурация баз, RU, объём хранения, тарифицируемый трафик, бесплатные лимиты, расходы?",
+      "text": "Да",
+      "answered_at": "2026-12-30T06:33:10.444Z"
+    },
+    {
+      "id": "ANS-043",
+      "question_id": "Q43",
+      "question": "Библиотека гарантирует соблюдение ограничений для запросов, проходящих через общий ограничитель. Координация сторонних приложений и процессов, использующих тот же IP-адрес, остаётся ответственностью вызывающего кода?",
+      "text": "Да",
+      "answered_at": "2026-12-30T06:33:10.444Z"
     }
   ],
   "design_tree": [
@@ -926,6 +947,65 @@
       "project_requirement_ids": [
         "REQ-047"
       ]
+    },
+    {
+      "id": "D-042",
+      "parent_id": "D-003",
+      "question_id": "Q41",
+      "title": "Нормативный профиль",
+      "status": "RESOLVED",
+      "decision": "ГОСТ 19.201-78 — основной стандарт программного изделия; ГОСТ 34.602-2020 используется в части применимых положений. Оба источника сохраняются в профиле, применимость каждого атомарного положения определяется отдельно.",
+      "evidence_answer_ids": [
+        "ANS-041"
+      ],
+      "project_requirement_ids": [
+        "REQ-011"
+      ]
+    },
+    {
+      "id": "D-043",
+      "parent_id": "D-003",
+      "question_id": "Q42",
+      "title": "Показатели по поддерживаемым сервисам",
+      "status": "RESOLVED",
+      "decision": "Согласованный перечень финансовых показателей предоставляется при доступности данных через согласованные официальные API; существующие REQ-008 и REQ-016 распространяются на расходы и бесплатные лимиты поддерживаемых сервисов. Исключения REQ-017/018/021 и REQ-025–028 сохраняются.",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "project_requirement_ids": [
+        "REQ-048",
+        "REQ-049",
+        "REQ-050",
+        "REQ-051",
+        "REQ-052",
+        "REQ-053",
+        "REQ-054",
+        "REQ-055",
+        "REQ-056",
+        "REQ-057",
+        "REQ-058",
+        "REQ-059",
+        "REQ-008",
+        "REQ-016"
+      ]
+    },
+    {
+      "id": "D-044",
+      "parent_id": "D-037",
+      "question_id": "Q43",
+      "title": "Граница ответственности ограничителя",
+      "status": "RESOLVED",
+      "decision": "Ограничение частоты контролируется для запросов через общий ограничитель, включая повторы. Координация внешних запросов с того же IP — ответственность вызывающего кода.",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ],
+      "project_requirement_ids": [
+        "REQ-060",
+        "REQ-061",
+        "REQ-042",
+        "REQ-043",
+        "REQ-045"
+      ]
     }
   ],
   "rounds": [
@@ -1118,6 +1198,22 @@
         "ANS-040"
       ],
       "completed_at": "2026-12-29T19:56:51.264Z"
+    },
+    {
+      "id": "ROUND-008",
+      "title": "Устранение замечаний исходного аудита",
+      "status": "COMPLETED",
+      "question_ids": [
+        "Q41",
+        "Q42",
+        "Q43"
+      ],
+      "answer_ids": [
+        "ANS-041",
+        "ANS-042",
+        "ANS-043"
+      ],
+      "completed_at": "2026-12-30T06:33:10.444Z"
     }
   ],
   "frontier": [],
@@ -1639,13 +1735,167 @@
         "ANS-040"
       ],
       "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-048",
+      "title": "Объём хранения Object Storage",
+      "text": "Библиотека должна предоставлять объём хранения Object Storage при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-049",
+      "title": "Количество объектов Object Storage",
+      "text": "Библиотека должна предоставлять количество объектов Object Storage при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-050",
+      "title": "Распределение хранения по классам",
+      "text": "Библиотека должна предоставлять распределение объёма хранения Object Storage по классам хранения при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-051",
+      "title": "Тарифицируемые операции Object Storage",
+      "text": "Библиотека должна предоставлять сведения о тарифицируемых операциях Object Storage при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-052",
+      "title": "Трафик Object Storage",
+      "text": "Библиотека должна предоставлять сведения о сетевом трафике Object Storage при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-053",
+      "title": "Потребление писем Cloud Postbox",
+      "text": "Библиотека должна предоставлять количество писем Cloud Postbox при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-054",
+      "title": "Конфигурация потоков Data Streams",
+      "text": "Библиотека должна предоставлять конфигурацию потоков Data Streams при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-055",
+      "title": "Тарифицируемое потребление Data Streams",
+      "text": "Библиотека должна предоставлять сведения о тарифицируемом потреблении Data Streams при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-056",
+      "title": "Конфигурация баз YDB",
+      "text": "Библиотека должна предоставлять конфигурацию баз Managed Service for YDB при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-057",
+      "title": "Потребление RU YDB",
+      "text": "Библиотека должна предоставлять потребление Request Units (RU) Managed Service for YDB при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-058",
+      "title": "Объём хранения YDB",
+      "text": "Библиотека должна предоставлять объём хранения Managed Service for YDB при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-059",
+      "title": "Тарифицируемый трафик YDB",
+      "text": "Библиотека должна предоставлять сведения о тарифицируемом сетевом трафике Managed Service for YDB при наличии соответствующих данных в согласованных официальных API.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-042"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-060",
+      "title": "Область гарантии ограничения частоты",
+      "text": "Гарантия соблюдения ограничений частоты запросов распространяется на запросы библиотеки, проходящие через один и тот же управляемый ограничитель, включая повторные запросы.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "REQ-061",
+      "title": "Координация внешних запросов",
+      "text": "Координация запросов сторонних приложений и процессов, использующих тот же IP-адрес и не проходящих через общий ограничитель библиотеки, остаётся ответственностью вызывающего кода.",
+      "created_at": "2026-12-30T06:33:10.444Z",
+      "created_by": "Grilling",
+      "evidence_answer_ids": [
+        "ANS-043"
+      ],
+      "status": "ACTIVE"
     }
   ],
   "applicability_decisions": [
     {
       "statement_id": "S01-NS-3-4-C-A01",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1689,13 +1939,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A02",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1739,13 +1990,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A03",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1789,13 +2041,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A04",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1839,13 +2092,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A05",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1889,13 +2143,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A06",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1939,13 +2194,14 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     },
     {
       "statement_id": "S01-NS-3-4-C-A07",
       "applicability": "APPLICABLE",
-      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости.",
+      "rationale": "Предложение применить критерий качества из совместного профиля к ТЗ Go-пакета; проведён исходный аудит. Не является подтверждением нормативной применимости. Q41 подтвердил совместный профиль и необходимость индивидуальной оценки; решение по конкретному положению ещё не подтверждено.",
       "at": "2026-12-30T06:26:02.380Z",
       "actor": "Grilling",
       "confirmed": false,
@@ -1989,7 +2245,8 @@
         "ANS-037",
         "ANS-038",
         "ANS-039",
-        "ANS-040"
+        "ANS-040",
+        "ANS-041"
       ]
     }
   ],
@@ -2607,367 +2864,185 @@
       ]
     },
     {
-      "id": "TL-048",
-      "from_id": "QG-AUDIT-001",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A01",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-055",
+      "from_id": "REQ-048",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-049",
-      "from_id": "QG-AUDIT-002",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A02",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-056",
+      "from_id": "REQ-049",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-050",
-      "from_id": "QG-AUDIT-003",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A03",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-057",
+      "from_id": "REQ-050",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-051",
-      "from_id": "QG-AUDIT-004",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A04",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-058",
+      "from_id": "REQ-051",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-052",
-      "from_id": "QG-AUDIT-005",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A05",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-059",
+      "from_id": "REQ-052",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-053",
-      "from_id": "QG-AUDIT-006",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A06",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-060",
+      "from_id": "REQ-053",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
       ]
     },
     {
-      "id": "TL-054",
-      "from_id": "QG-AUDIT-007",
-      "relation": "ENFORCES",
-      "to_id": "S01-NS-3-4-C-A07",
-      "rationale": "Реальная процедура исходного аудита по этому критерию, нормативное применение и связь предложены до подтверждения пользователя.",
-      "at": "2026-12-30T06:26:02.380Z",
+      "id": "TL-061",
+      "from_id": "REQ-054",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
       "actor": "Grilling",
       "confirmed": false,
       "evidence_answer_ids": [
-        "ANS-001",
-        "ANS-002",
-        "ANS-003",
-        "ANS-004",
-        "ANS-005",
-        "ANS-006",
-        "ANS-007",
-        "ANS-008",
-        "ANS-009",
-        "ANS-010",
-        "ANS-011",
-        "ANS-012",
-        "ANS-013",
-        "ANS-014",
-        "ANS-015",
-        "ANS-016",
-        "ANS-017",
-        "ANS-018",
-        "ANS-019",
-        "ANS-020",
-        "ANS-021",
-        "ANS-022",
-        "ANS-023",
-        "ANS-024",
-        "ANS-025",
-        "ANS-026",
-        "ANS-027",
-        "ANS-028",
-        "ANS-029",
-        "ANS-030",
-        "ANS-031",
-        "ANS-032",
-        "ANS-033",
-        "ANS-034",
-        "ANS-035",
-        "ANS-036",
-        "ANS-037",
-        "ANS-038",
-        "ANS-039",
-        "ANS-040"
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-062",
+      "from_id": "REQ-055",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-063",
+      "from_id": "REQ-056",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-064",
+      "from_id": "REQ-057",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-065",
+      "from_id": "REQ-058",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-066",
+      "from_id": "REQ-059",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-042"
+      ]
+    },
+    {
+      "id": "TL-067",
+      "from_id": "REQ-060",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
+      ]
+    },
+    {
+      "id": "TL-068",
+      "from_id": "REQ-061",
+      "relation": "DOCUMENTED_IN",
+      "to_id": "TZSEC-S01-CL-4-6-2",
+      "rationale": "Основное редакционное размещение в TA-04.2.",
+      "at": "2026-12-30T06:33:10.444Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-043"
       ]
     }
   ],
@@ -3070,7 +3145,14 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-048",
+          "REQ-049",
+          "REQ-050",
+          "REQ-051",
+          "REQ-052",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-001",
@@ -3093,17 +3175,25 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-042",
+          "ANS-043"
         ],
         "links": [
           {
             "relation": "CONTRIBUTES_TO",
             "target_id": "GOAL-001",
             "project_requirement_ids": [
-              "REQ-001"
+              "REQ-001",
+              "REQ-048",
+              "REQ-049",
+              "REQ-050",
+              "REQ-051",
+              "REQ-052"
             ],
             "evidence_answer_ids": [
-              "ANS-001"
+              "ANS-001",
+              "ANS-042"
             ]
           },
           {
@@ -3364,6 +3454,26 @@
             ],
             "evidence_answer_ids": [
               "ANS-040"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
             ]
           }
         ]
@@ -3402,7 +3512,10 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-053",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -3425,17 +3538,21 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-042",
+          "ANS-043"
         ],
         "links": [
           {
             "relation": "CONTRIBUTES_TO",
             "target_id": "GOAL-001",
             "project_requirement_ids": [
-              "REQ-003"
+              "REQ-003",
+              "REQ-053"
             ],
             "evidence_answer_ids": [
-              "ANS-003"
+              "ANS-003",
+              "ANS-042"
             ]
           },
           {
@@ -3696,6 +3813,26 @@
             ],
             "evidence_answer_ids": [
               "ANS-040"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
             ]
           }
         ]
@@ -3734,7 +3871,11 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-054",
+          "REQ-055",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-003",
@@ -3757,17 +3898,22 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-042",
+          "ANS-043"
         ],
         "links": [
           {
             "relation": "CONTRIBUTES_TO",
             "target_id": "GOAL-001",
             "project_requirement_ids": [
-              "REQ-004"
+              "REQ-004",
+              "REQ-054",
+              "REQ-055"
             ],
             "evidence_answer_ids": [
-              "ANS-003"
+              "ANS-003",
+              "ANS-042"
             ]
           },
           {
@@ -4028,6 +4174,26 @@
             ],
             "evidence_answer_ids": [
               "ANS-040"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
             ]
           }
         ]
@@ -4066,7 +4232,13 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-056",
+          "REQ-057",
+          "REQ-058",
+          "REQ-059",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-004",
@@ -4089,17 +4261,24 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-042",
+          "ANS-043"
         ],
         "links": [
           {
             "relation": "CONTRIBUTES_TO",
             "target_id": "GOAL-001",
             "project_requirement_ids": [
-              "REQ-005"
+              "REQ-005",
+              "REQ-056",
+              "REQ-057",
+              "REQ-058",
+              "REQ-059"
             ],
             "evidence_answer_ids": [
-              "ANS-004"
+              "ANS-004",
+              "ANS-042"
             ]
           },
           {
@@ -4361,6 +4540,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -4396,7 +4595,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-002",
@@ -4416,7 +4617,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -4668,6 +4870,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -4704,7 +4926,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-006",
@@ -4726,7 +4950,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -4988,6 +5213,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -5024,7 +5269,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-007",
@@ -5046,7 +5293,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -5308,6 +5556,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -5344,7 +5612,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-008",
@@ -5366,7 +5636,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -5628,6 +5899,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -5666,7 +5957,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-010",
@@ -5690,7 +5983,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -5972,6 +6266,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -6009,7 +6323,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-011",
@@ -6032,7 +6348,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -6304,6 +6621,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -6341,7 +6678,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-013",
@@ -6363,7 +6702,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -6635,6 +6975,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -6677,7 +7037,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-019",
@@ -6704,7 +7066,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -7006,6 +7369,26 @@
             "evidence_answer_ids": [
               "ANS-040"
             ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
           }
         ]
       },
@@ -7050,7 +7433,9 @@
           "REQ-044",
           "REQ-045",
           "REQ-046",
-          "REQ-047"
+          "REQ-047",
+          "REQ-060",
+          "REQ-061"
         ],
         "evidence_answer_ids": [
           "ANS-020",
@@ -7081,7 +7466,8 @@
           "ANS-037",
           "ANS-038",
           "ANS-039",
-          "ANS-040"
+          "ANS-040",
+          "ANS-043"
         ],
         "links": [
           {
@@ -7402,6 +7788,26 @@
             ],
             "evidence_answer_ids": [
               "ANS-040"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-035",
+            "project_requirement_ids": [
+              "REQ-060"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
+            ]
+          },
+          {
+            "relation": "CONSTRAINED_BY",
+            "target_id": "CONSTRAINT-036",
+            "project_requirement_ids": [
+              "REQ-061"
+            ],
+            "evidence_answer_ids": [
+              "ANS-043"
             ]
           }
         ]
@@ -7746,6 +8152,26 @@
         ],
         "evidence_answer_ids": [
           "ANS-040"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-035",
+        "text": "Гарантия соблюдения ограничений частоты запросов распространяется на запросы библиотеки, проходящие через один и тот же управляемый ограничитель, включая повторные запросы.",
+        "project_requirement_ids": [
+          "REQ-060"
+        ],
+        "evidence_answer_ids": [
+          "ANS-043"
+        ]
+      },
+      {
+        "id": "CONSTRAINT-036",
+        "text": "Координация запросов сторонних приложений и процессов, использующих тот же IP-адрес и не проходящих через общий ограничитель библиотеки, остаётся ответственностью вызывающего кода.",
+        "project_requirement_ids": [
+          "REQ-061"
+        ],
+        "evidence_answer_ids": [
+          "ANS-043"
         ]
       }
     ]
