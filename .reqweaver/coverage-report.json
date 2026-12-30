@@ -91,7 +91,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -112,7 +112,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -133,7 +133,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -154,7 +154,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -175,7 +175,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -196,7 +196,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -217,7 +217,7 @@
       "clause_number": "3.4",
       "clause_title": "Общие положения",
       "applicability": "UNRESOLVED",
-      "confirmation": "UNCONFIRMED",
+      "confirmation": "PENDING_CONFIRMATION",
       "coverage": "UNRESOLVED",
       "content_assessment": "NOT_ASSESSED",
       "mapping_status": "DIRECT_QUALITY_GATE",
@@ -7009,7 +7009,7 @@
         {
           "kind": "SECTION",
           "locator": "TA-04.2",
-          "sha256": "e1584ea830d438dc5016318b6f2ea70a64f9a5c96f8cb18e23a8393078df84c6"
+          "sha256": "90a03aa1c1a46d9d26a0f066d86379edac7a5526e94e3dc7b4f2b8cf4ca48805"
         },
         {
           "kind": "HEADING",
@@ -7393,7 +7393,7 @@
         }
       ]
     },
-    "sha256": "a7839456aec5c27f677b4e704a760a763c8db13ab7869bb4ce9545ae58f474e1",
+    "sha256": "7de23d410fa7b6c2e39c90ba56efc3d965eda752dffdb8a0aeca3e9c0324d70a",
     "entries": null
   }
 }

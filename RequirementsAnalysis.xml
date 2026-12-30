@@ -39,6 +39,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-002">
@@ -73,6 +75,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-003">
@@ -107,6 +111,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-004">
@@ -141,6 +147,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-005">
@@ -173,6 +181,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-006">
@@ -206,6 +216,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-007">
@@ -239,6 +251,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-008">
@@ -272,6 +286,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-009">
@@ -307,6 +323,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-010">
@@ -341,6 +359,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-011">
@@ -375,6 +395,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-012">
@@ -412,6 +434,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
     <USE_CASE id="UC-013">
@@ -451,6 +475,8 @@
         <CONSTRAINED_BY ref="CONSTRAINT-032"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-033"></CONSTRAINED_BY>
         <CONSTRAINED_BY ref="CONSTRAINT-034"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-035"></CONSTRAINED_BY>
+        <CONSTRAINED_BY ref="CONSTRAINT-036"></CONSTRAINED_BY>
       </LINKS>
     </USE_CASE>
   </AAG_SCENARIOS>
@@ -488,4 +514,6 @@
   <CONSTRAINT id="CONSTRAINT-032">Один экземпляр клиента библиотеки должен поддерживать безопасные одновременные вызовы из нескольких goroutine без гонок данных с соблюдением ограничений API.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-033">Библиотека не должна самостоятельно кешировать тарифы, статистику и ответы API; кеширование и управление актуальностью сохранённых данных остаются ответственностью вызывающего кода.</CONSTRAINT>
   <CONSTRAINT id="CONSTRAINT-034">Библиотека не должна самостоятельно записывать журналы в stdout, stderr или файлы; результаты и ошибки возвращаются вызывающему коду, который отвечает за логирование.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-035">Гарантия соблюдения ограничений частоты запросов распространяется на запросы библиотеки, проходящие через один и тот же управляемый ограничитель, включая повторные запросы.</CONSTRAINT>
+  <CONSTRAINT id="CONSTRAINT-036">Координация запросов сторонних приложений и процессов, использующих тот же IP-адрес и не проходящих через общий ограничитель библиотеки, остаётся ответственностью вызывающего кода.</CONSTRAINT>
 </REQUIREMENTS_ANALYSIS>
