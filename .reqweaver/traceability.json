@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T06:33:22.124591169Z",
+  "generated_at": "2026-12-30T06:44:48.529491172Z",
   "nodes": [
     {
       "id": "ACTOR-001",
@@ -1131,7 +1131,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-4-1",
       "clause_number": "4.4.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-4-1-A-A01-02",
@@ -1141,7 +1141,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-4-1",
       "clause_number": "4.4.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-4-1-A-A02",
@@ -1151,7 +1151,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-4-1",
       "clause_number": "4.4.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-4-2-A-A01",
@@ -1161,7 +1161,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-4-2",
       "clause_number": "4.4.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-4-2-A-A02",
@@ -1221,7 +1221,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A03-02",
@@ -1231,7 +1231,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A03-03",
@@ -1241,7 +1241,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A03-04",
@@ -1251,7 +1251,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A04",
@@ -1261,7 +1261,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A05",
@@ -1271,7 +1271,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-1",
       "clause_number": "4.6.1",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-1-A-A06",
@@ -1301,7 +1301,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-2",
       "clause_number": "4.6.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-2-A-A02",
@@ -1321,7 +1321,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-2",
       "clause_number": "4.6.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-2-A-A04",
@@ -1331,7 +1331,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-2",
       "clause_number": "4.6.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A01",
@@ -1341,7 +1341,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A01-02",
@@ -1351,7 +1351,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A01-03",
@@ -1361,7 +1361,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A02",
@@ -1371,7 +1371,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A03",
@@ -1381,7 +1381,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A04",
@@ -1391,7 +1391,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A04-02",
@@ -1411,7 +1411,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A06",
@@ -1421,7 +1421,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A07",
@@ -1431,7 +1431,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A07-02",
@@ -1441,7 +1441,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A07-03",
@@ -1451,7 +1451,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-2-A-A07-04",
@@ -1461,7 +1461,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-2",
       "clause_number": "4.6.3.2",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-4-A-A01",
@@ -1471,7 +1471,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-4",
       "clause_number": "4.6.3.4",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-4-A-A01-02",
@@ -1481,7 +1481,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-4",
       "clause_number": "4.6.3.4",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-4-A-A02",
@@ -1491,7 +1491,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-4",
       "clause_number": "4.6.3.4",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-4-A-A03",
@@ -1501,7 +1501,7 @@
       "source_id": "S01",
       "clause_id": "S01-CL-4-6-3-4",
       "clause_number": "4.6.3.4",
-      "status": "UNRESOLVED/UNCONFIRMED"
+      "status": "UNRESOLVED/PENDING_CONFIRMATION"
     },
     {
       "id": "S01-NS-4-6-3-4-A-A04",

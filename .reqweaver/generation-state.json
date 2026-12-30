@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "updated_at": "2026-12-30T06:33:22.124591169Z",
-  "last_input_digest": "2b017598625bebf90431d2d5934d7486800ba6a67e3b86485afb07705e1f2782",
-  "provenance_hash": "39ed03c756626f384faa4afa187d251a1df8c443d3c9ddb03c9755fcdf59a63f",
+  "updated_at": "2026-12-30T06:44:48.529491172Z",
+  "last_input_digest": "264971d729d76f00724d300214152f35b5e806e6cfaf3b0312debc4b02c23a8d",
+  "provenance_hash": "1d4af284b30491aa5874cbdc4ef40520e2a9cf1efd5936f64b68f5e696b55233",
   "markdown_sections": {
     "TA-01": "b3e767b01a91f4a4e61a9058f3debb9a8f7dc1ed230e3d8e836875f2fb0844c5",
     "TA-02": "96594f4fb47917c21cd9cd19172f76f06fe72f02702d5fefad20f080bf0c7fdf",
@@ -281,6 +281,22 @@
         "provenance.md": "39ed03c756626f384faa4afa187d251a1df8c443d3c9ddb03c9755fcdf59a63f",
         "technical-assignment.md": "7de23d410fa7b6c2e39c90ba56efc3d965eda752dffdb8a0aeca3e9c0324d70a",
         "traceability.json": "bd2682b65503c962324849e887fab6034af5a213fd012a7fd5d26d897ae12814"
+      },
+      "statuses": {
+        "provenance": "GENERATED",
+        "requirements_analysis": "GENERATED",
+        "technical_assignment": "GENERATED",
+        "traceability": "GENERATED"
+      }
+    },
+    {
+      "generated_at": "2026-12-30T06:44:48.529491172Z",
+      "input_digest": "264971d729d76f00724d300214152f35b5e806e6cfaf3b0312debc4b02c23a8d",
+      "artifact_hashes": {
+        "RequirementsAnalysis.xml": "bccec53f9cc1a5e5b899154f66dab9fba9a205107b74f6bced9b379d2ba27773",
+        "provenance.md": "1d4af284b30491aa5874cbdc4ef40520e2a9cf1efd5936f64b68f5e696b55233",
+        "technical-assignment.md": "7de23d410fa7b6c2e39c90ba56efc3d965eda752dffdb8a0aeca3e9c0324d70a",
+        "traceability.json": "ceb35a77869243ee823ee684a228e054eb9b41cb483db6aa31d3191b90198470"
       },
       "statuses": {
         "provenance": "GENERATED",

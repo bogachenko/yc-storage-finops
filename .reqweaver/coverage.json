@@ -6,9 +6,9 @@
   "applicability_snapshot": {
     "schema_version": "1.0",
     "project_id": "yc-storage-finops",
-    "updated_at": "2026-12-30T06:26:02.38Z",
-    "digest": "44f8ab65fddfecbb573ff0b4a662bc74804ad041e0aedd2423b34fede3fdb4dc",
-    "assessment_digest": "ee97e994b1779b1187c73b444e06fba1288334ca5f3125a083171e4e16731260",
+    "updated_at": "2026-12-30T06:44:34.191Z",
+    "digest": "681b56272ecbe225b50157757a16676e02884f6a6eb704b99ced7757d165b696",
+    "assessment_digest": "a91698c7169c89575d8d64f1a1eef4801380e61b4152b42220391184513b2cea",
     "sources": [
       {
         "source_id": "S01",
@@ -42,7 +42,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "При этом название вида работ отражается в наименовании ТЗ.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-3-2-A",
@@ -56,7 +56,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "ТЗ на АС разрабатывают на систему в целом.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-3-4-B",
@@ -198,7 +198,7 @@
         "verbatim_text": "Изменения к ТЗ на АС оформляют дополнением.",
         "normalized_text": "Изменения к ТЗ на АС оформляют дополнением.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-3-5-A-A02",
@@ -214,7 +214,7 @@
         "verbatim_text": "Дополнение является неотъемлемой частью ТЗ на АС.",
         "normalized_text": "Дополнение является неотъемлемой частью ТЗ на АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-3-5-A-A03",
@@ -230,7 +230,7 @@
         "verbatim_text": "Порядок согласования и утверждения дополнения к ТЗ на АС должен быть аналогичен порядку согласования и утверждения ТЗ на АС.",
         "normalized_text": "Порядок согласования и утверждения дополнения к ТЗ на АС должен быть аналогичен порядку согласования и утверждения ТЗ на АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A01",
@@ -246,7 +246,7 @@
         "verbatim_text": "общие сведения",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «общие сведения».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A02",
@@ -262,7 +262,7 @@
         "verbatim_text": "цели и назначение создания автоматизированной системы",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «цели и назначение создания автоматизированной системы».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A03",
@@ -278,7 +278,7 @@
         "verbatim_text": "характеристика объектов автоматизации",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «характеристика объектов автоматизации».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A04",
@@ -294,7 +294,7 @@
         "verbatim_text": "требования к автоматизированной системе",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «требования к автоматизированной системе».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A05",
@@ -310,7 +310,7 @@
         "verbatim_text": "состав и содержание работ по созданию автоматизированной системы",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «состав и содержание работ по созданию автоматизированной системы».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A06",
@@ -326,7 +326,7 @@
         "verbatim_text": "порядок разработки автоматизированной системы",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «порядок разработки автоматизированной системы».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A07",
@@ -342,7 +342,7 @@
         "verbatim_text": "порядок контроля и приемки автоматизированной системы",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «порядок контроля и приемки автоматизированной системы».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A08",
@@ -374,7 +374,7 @@
         "verbatim_text": "требования к документированию",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «требования к документированию».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-1-A-A10",
@@ -390,7 +390,7 @@
         "verbatim_text": "источники разработки",
         "normalized_text": "ТЗ на АС должно содержать обязательный раздел «источники разработки».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-10-A-A01",
@@ -406,7 +406,7 @@
         "verbatim_text": "перечень мероприятий, которые необходимо осуществить при подготовке объекта автоматизации к вводу АС в действие",
         "normalized_text": "В разделе о подготовке объекта автоматизации к вводу АС в действие приводят перечень мероприятий, которые необходимо осуществить при подготовке объекта автоматизации к вводу АС в действие.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-10-A-A02",
@@ -422,7 +422,7 @@
         "verbatim_text": "создание условий функционирования объекта автоматизации, при которых гарантируется соответствие создаваемой АС требованиям ТЗ на АС",
         "normalized_text": "В перечень мероприятий включают создание условий функционирования объекта автоматизации, при которых гарантируется соответствие создаваемой АС требованиям ТЗ на АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-10-A-A03",
@@ -470,7 +470,7 @@
         "verbatim_text": "перечень подлежащих разработке документов",
         "normalized_text": "В разделе «Требования к документированию» приводят перечень подлежащих разработке документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-11-A-A02",
@@ -486,7 +486,7 @@
         "verbatim_text": "вид представления",
         "normalized_text": "В разделе «Требования к документированию» приводят вид представления документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-11-A-A02-02",
@@ -502,7 +502,7 @@
         "verbatim_text": "количество документов",
         "normalized_text": "В разделе «Требования к документированию» приводят количество документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-11-A-A03",
@@ -518,7 +518,7 @@
         "verbatim_text": "ЕСКД",
         "normalized_text": "В разделе «Требования к документированию» приводят требования по использованию ЕСКД при разработке документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-11-A-A03-02",
@@ -534,7 +534,7 @@
         "verbatim_text": "ЕСПД при разработке документов",
         "normalized_text": "В разделе «Требования к документированию» приводят требования по использованию ЕСПД при разработке документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-11-A-A04",
@@ -582,7 +582,7 @@
         "verbatim_text": "документы и информационные материалы (технико-экономическое обоснование, отчеты о законченных научно-исследовательских работах, информационные материалы на отечественные, зарубежные системы-аналоги и др.), на основании которых разрабатывалось ТЗ",
         "normalized_text": "В разделе «Источники разработки» перечисляют документы и информационные материалы, на основании которых разрабатывалось ТЗ.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-12-A-A03",
@@ -598,7 +598,7 @@
         "verbatim_text": "которые должны быть использованы при создании АС",
         "normalized_text": "Перечисленные документы и информационные материалы должны быть использованы при создании АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-2-B",
@@ -628,7 +628,7 @@
         "verbatim_text": "полное наименование АС",
         "normalized_text": "В разделе «Общие сведения» указывают полное наименование АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-3-A-A01-02",
@@ -644,7 +644,7 @@
         "verbatim_text": "условное обозначение",
         "normalized_text": "В разделе «Общие сведения» указывают условное обозначение АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-3-A-A02",
@@ -708,7 +708,7 @@
         "verbatim_text": "перечень документов, на основании которых создается АС",
         "normalized_text": "В разделе «Общие сведения» указывают перечень документов, на основании которых создается АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-3-A-A05-02",
@@ -820,7 +820,7 @@
         "verbatim_text": "наименования",
         "normalized_text": "В подразделе «Цели создания АС» приводят наименования технических, технологических, производственно-экономических или других показателей объекта автоматизации, которые должны быть достигнуты в результате создания АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-4-1-A-A01-02",
@@ -836,7 +836,7 @@
         "verbatim_text": "требуемые значения технических, технологических, производственно-экономических или других показателей объекта автоматизации",
         "normalized_text": "В подразделе «Цели создания АС» приводят требуемые значения технических, технологических, производственно-экономических или других показателей объекта автоматизации, которые должны быть достигнуты в результате создания АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-4-1-A-A02",
@@ -852,7 +852,7 @@
         "verbatim_text": "критерии оценки достижения целей создания АС",
         "normalized_text": "В подразделе «Цели создания АС» указывают критерии оценки достижения целей создания АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-4-2-A-A01",
@@ -868,7 +868,7 @@
         "verbatim_text": "вид автоматизируемой деятельности (управление, проектирование и т. п.) применительно к объекту автоматизации в целом",
         "normalized_text": "В подразделе «Назначение АС» указывают вид автоматизируемой деятельности применительно к объекту автоматизации в целом.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-4-2-A-A02",
@@ -900,7 +900,7 @@
         "verbatim_text": "Цели создания АС",
         "normalized_text": "Раздел «Цели и назначение создания автоматизированной системы» должен включать подраздел «Цели создания АС».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-4-A-A02",
@@ -916,7 +916,7 @@
         "verbatim_text": "Назначение АС",
         "normalized_text": "Раздел «Цели и назначение создания автоматизированной системы» должен включать подраздел «Назначение АС».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-5-A-A01",
@@ -932,7 +932,7 @@
         "verbatim_text": "основные сведения об объекте автоматизации или ссылки на документы, содержащие такие сведения",
         "normalized_text": "В разделе «Характеристика объекта автоматизации» приводят основные сведения об объекте автоматизации или ссылки на документы, содержащие такие сведения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-5-A-A02",
@@ -948,7 +948,7 @@
         "verbatim_text": "сведения об условиях эксплуатации объекта автоматизации",
         "normalized_text": "В разделе «Характеристика объекта автоматизации» приводят сведения об условиях эксплуатации объекта автоматизации.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-5-A-A03",
@@ -964,7 +964,7 @@
         "verbatim_text": "характеристиках окружающей среды",
         "normalized_text": "В разделе «Характеристика объекта автоматизации» приводят сведения о характеристиках окружающей среды.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A01",
@@ -1044,7 +1044,7 @@
         "verbatim_text": "взаимосвязям создаваемой АС со смежными АС",
         "normalized_text": "В подразделе указывают требования к взаимосвязям создаваемой АС со смежными АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A03-02",
@@ -1060,7 +1060,7 @@
         "verbatim_text": "интероперабельности",
         "normalized_text": "В подразделе указывают требования к интероперабельности создаваемой АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A03-03",
@@ -1076,7 +1076,7 @@
         "verbatim_text": "совместимости",
         "normalized_text": "В подразделе указывают требования к совместимости создаваемой АС со смежными АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A03-04",
@@ -1092,7 +1092,7 @@
         "verbatim_text": "способы обмена информацией",
         "normalized_text": "В подразделе указывают способы обмена информацией между создаваемой АС и смежными АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A04",
@@ -1108,7 +1108,7 @@
         "verbatim_text": "режимам функционирования АС",
         "normalized_text": "В подразделе требований к структуре АС в целом указывают требования к режимам функционирования АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A05",
@@ -1124,7 +1124,7 @@
         "verbatim_text": "диагностированию АС",
         "normalized_text": "В подразделе требований к структуре АС в целом указывают требования к диагностированию АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-1-A-A06",
@@ -1172,7 +1172,7 @@
         "verbatim_text": "перечень функций (задач), подлежащих автоматизации для АС в целом или для каждой подсистемы (при их наличии)",
         "normalized_text": "В подразделе требований к функциям (задачам) АС приводят перечень функций (задач), подлежащих автоматизации для АС в целом или для каждой подсистемы (при их наличии).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-2-A-A02",
@@ -1204,7 +1204,7 @@
         "verbatim_text": "Для каждой функции (задачи) должен быть указан результат ее выполнения",
         "normalized_text": "Для каждой функции (задачи) указывают результат ее выполнения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-2-A-A04",
@@ -1220,7 +1220,7 @@
         "verbatim_text": "при необходимости, приведены основные характеристики результата",
         "normalized_text": "При необходимости для каждой функции (задачи) приводят основные характеристики результата.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-1-A-A01",
@@ -1236,7 +1236,7 @@
         "verbatim_text": "составу",
         "normalized_text": "Для математического обеспечения АС приводят требования к составу математических методов и моделей, типовых алгоритмов и алгоритмов, подлежащих разработке.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-1-A-A02",
@@ -1252,7 +1252,7 @@
         "verbatim_text": "области применения (ограничениям)",
         "normalized_text": "Для математического обеспечения АС приводят требования к области применения (ограничениям) математических методов и моделей, типовых алгоритмов и алгоритмов, подлежащих разработке.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-1-A-A03",
@@ -1268,7 +1268,7 @@
         "verbatim_text": "способам использования в АС математических методов и моделей, типовых алгоритмов и алгоритмов, подлежащих разработке",
         "normalized_text": "Для математического обеспечения АС приводят требования к способам использования в АС математических методов и моделей, типовых алгоритмов и алгоритмов, подлежащих разработке.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A01",
@@ -1284,7 +1284,7 @@
         "verbatim_text": "составу",
         "normalized_text": "Для информационного обеспечения АС приводят требования к составу данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A01-02",
@@ -1300,7 +1300,7 @@
         "verbatim_text": "структуре",
         "normalized_text": "Для информационного обеспечения АС приводят требования к структуре данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A01-03",
@@ -1316,7 +1316,7 @@
         "verbatim_text": "способам организации данных",
         "normalized_text": "Для информационного обеспечения АС приводят требования к способам организации данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A02",
@@ -1332,7 +1332,7 @@
         "verbatim_text": "информационному обмену между компонентами АС и со смежными АС",
         "normalized_text": "Для информационного обеспечения АС приводят требования к информационному обмену между компонентами АС и со смежными АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A03",
@@ -1348,7 +1348,7 @@
         "verbatim_text": "информационной совместимости со смежными АС",
         "normalized_text": "Для информационного обеспечения АС приводят требования к информационной совместимости со смежными АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A04",
@@ -1364,7 +1364,7 @@
         "verbatim_text": "использованию действующих",
         "normalized_text": "Для информационного обеспечения АС приводят требования к использованию действующих классификаторов, справочников и форм документов.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A04-02",
@@ -1396,7 +1396,7 @@
         "verbatim_text": "применению систем управления базами данных",
         "normalized_text": "Для информационного обеспечения АС приводят требования к применению систем управления базами данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A06",
@@ -1412,7 +1412,7 @@
         "verbatim_text": "представлению данных в АС",
         "normalized_text": "Для информационного обеспечения АС приводят требования к представлению данных в АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A07",
@@ -1428,7 +1428,7 @@
         "verbatim_text": "контролю",
         "normalized_text": "Для информационного обеспечения АС приводят требования к контролю данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A07-02",
@@ -1444,7 +1444,7 @@
         "verbatim_text": "хранению",
         "normalized_text": "Для информационного обеспечения АС приводят требования к хранению данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A07-03",
@@ -1460,7 +1460,7 @@
         "verbatim_text": "обновлению",
         "normalized_text": "Для информационного обеспечения АС приводят требования к обновлению данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-2-A-A07-04",
@@ -1476,7 +1476,7 @@
         "verbatim_text": "восстановлению данных",
         "normalized_text": "Для информационного обеспечения АС приводят требования к восстановлению данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-3-A-A01",
@@ -1492,7 +1492,7 @@
         "verbatim_text": "языкам, используемым в АС",
         "normalized_text": "Для лингвистического обеспечения АС приводят требования к языкам, используемым в АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-3-A-A01-02",
@@ -1524,7 +1524,7 @@
         "verbatim_text": "способам организации диалога",
         "normalized_text": "Для лингвистического обеспечения АС приводят требования к способам организации диалога.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-3-A-A03",
@@ -1588,7 +1588,7 @@
         "verbatim_text": "составу",
         "normalized_text": "Для программного обеспечения АС приводят требования к составу программного обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-4-A-A01-02",
@@ -1604,7 +1604,7 @@
         "verbatim_text": "видам программного обеспечения",
         "normalized_text": "Для программного обеспечения АС приводят требования к видам программного обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-4-A-A02",
@@ -1620,7 +1620,7 @@
         "verbatim_text": "выбору используемого программного обеспечения",
         "normalized_text": "Для программного обеспечения АС приводят требования к выбору используемого программного обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-4-A-A03",
@@ -1636,7 +1636,7 @@
         "verbatim_text": "разрабатываемому программному обеспечению",
         "normalized_text": "Для программного обеспечения АС приводят требования к разрабатываемому программному обеспечению.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-4-A-A04",
@@ -1700,7 +1700,7 @@
         "verbatim_text": "конструктивным",
         "normalized_text": "Для технического обеспечения АС приводят требования к конструктивным характеристикам средств технического обеспечения АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-5-A-A02-03",
@@ -1732,7 +1732,7 @@
         "verbatim_text": "количественные значения показателей метрологического обеспечения",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят количественные значения показателей метрологического обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A02",
@@ -1748,7 +1748,7 @@
         "verbatim_text": "методам (методикам) измерений",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к методам (методикам) измерений параметров и их характеристик.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A02-02",
@@ -1764,7 +1764,7 @@
         "verbatim_text": "измерительного контроля параметров и их характеристик",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к методам измерительного контроля параметров и их характеристик.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A03",
@@ -1780,7 +1780,7 @@
         "verbatim_text": "средствам измерений",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к средствам измерений.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A03-02",
@@ -1796,7 +1796,7 @@
         "verbatim_text": "измерительного контроля",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к средствам измерительного контроля.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A04",
@@ -1812,7 +1812,7 @@
         "verbatim_text": "метрологическому обеспечению испытаний АС",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к метрологическому обеспечению испытаний АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A05",
@@ -1828,7 +1828,7 @@
         "verbatim_text": "программе метрологического обеспечения АС",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к программе метрологического обеспечения АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A06",
@@ -1844,7 +1844,7 @@
         "verbatim_text": "метрологической совместимости технических средств АС",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к метрологической совместимости технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-6-A-A07",
@@ -1860,7 +1860,7 @@
         "verbatim_text": "проведению метрологической экспертизы технической документации (при необходимости)",
         "normalized_text": "В требованиях к метрологическому обеспечению АС приводят требования к проведению метрологической экспертизы технической документации, при необходимости.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-7-A-A01",
@@ -1908,7 +1908,7 @@
         "verbatim_text": "организации функционирования АС",
         "normalized_text": "Для организационного обеспечения АС приводят требования к организации функционирования АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-7-A-A02-02",
@@ -1940,7 +1940,7 @@
         "verbatim_text": "организации функционирования АС при сбоях, отказах и авариях",
         "normalized_text": "Для организационного обеспечения АС приводят требования к организации функционирования АС при сбоях, отказах и авариях.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-7-A-A04",
@@ -1956,7 +1956,7 @@
         "verbatim_text": "порядку обеспечения нормативными документами, необходимыми для разработки АС",
         "normalized_text": "Для организационного обеспечения АС приводят требования к порядку обеспечения нормативными документами, необходимыми для разработки АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-8-A-A01",
@@ -1972,7 +1972,7 @@
         "verbatim_text": "перечень применяемых при разработке и функционировании АС нормативно-технических документов (стандартов, нормативов, методик, профилей и т. п.)",
         "normalized_text": "Для методического обеспечения АС приводят перечень применяемых при разработке и функционировании АС нормативно-технических документов (стандартов, нормативов, методик, профилей и т. п.).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-8-A-A02",
@@ -1988,7 +1988,7 @@
         "verbatim_text": "порядок и правила обеспечения разработчиков АС нормативно-технической документацией",
         "normalized_text": "Для методического обеспечения АС приводят порядок и правила обеспечения разработчиков АС нормативно-технической документацией.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-3-A",
@@ -2002,7 +2002,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В подразделе «Требования к видам обеспечения АС» приводят требования к математическому, информационному, лингвистическому, программному, техническому, метрологическому, организационному, методическому и другим видам обеспечения АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-1-A-A01",
@@ -2146,7 +2146,7 @@
         "verbatim_text": "радиоэлектронной защите средств АС",
         "normalized_text": "В требованиях к защите от внешних воздействий приводят требования к радиоэлектронной защите средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-10-A-A02",
@@ -2162,7 +2162,7 @@
         "verbatim_text": "стойкости",
         "normalized_text": "В требованиях к защите от внешних воздействий приводят требования к стойкости средств АС к внешним воздействиям (среде применения).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-10-A-A02-02",
@@ -2178,7 +2178,7 @@
         "verbatim_text": "устойчивости",
         "normalized_text": "В требованиях к защите от внешних воздействий приводят требования к устойчивости средств АС к внешним воздействиям (среде применения).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-10-A-A02-03",
@@ -2194,7 +2194,7 @@
         "verbatim_text": "прочности к внешним воздействиям (среде применения)",
         "normalized_text": "В требованиях к защите от внешних воздействий приводят требования к прочности средств АС при внешних воздействиях (среде применения).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-11-A",
@@ -2224,7 +2224,7 @@
         "verbatim_text": "показатели, устанавливающие требуемую степень использования стандартных, унифицированных методов реализации функций (задач) АС, поставляемых программных средств, типовых математических методов и моделей, типовых проектных решений, унифицированных форм документов, общероссийских классификаторов и классификаторов других категорий в соответствии с областью их применения",
         "normalized_text": "В требования к стандартизации и унификации включают показатели, устанавливающие требуемую степень использования стандартных, унифицированных методов реализации функций (задач) АС, поставляемых программных средств, типовых математических методов и моделей, типовых проектных решений, унифицированных форм документов, общероссийских классификаторов и классификаторов других категорий в соответствии с областью их применения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-12-A-A02",
@@ -2256,7 +2256,7 @@
         "verbatim_text": "оснащению АС учебно-тренировочными средствами",
         "normalized_text": "В дополнительные требования включают требования к оснащению АС учебно-тренировочными средствами.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-13-A-A01-02",
@@ -2272,7 +2272,7 @@
         "verbatim_text": "документацией на них",
         "normalized_text": "В дополнительные требования включают требования к документации на учебно-тренировочные средства.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-13-A-A02",
@@ -2288,7 +2288,7 @@
         "verbatim_text": "сервисной аппаратуре",
         "normalized_text": "В дополнительные требования включают требования к сервисной аппаратуре.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-13-A-A02-02",
@@ -2350,7 +2350,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В требованиях к показателям назначения АС приводят значения параметров, характеризующих степень соответствия АС ее назначению (при их наличии).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A01",
@@ -2366,7 +2366,7 @@
         "verbatim_text": "состав",
         "normalized_text": "В требования к надежности включают состав показателей надежности для АС в целом или ее подсистем (составных частей).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A01-02",
@@ -2382,7 +2382,7 @@
         "verbatim_text": "количественные значения показателей надежности для АС в целом или ее подсистем (составных частей)",
         "normalized_text": "В требования к надежности включают количественные значения показателей надежности для АС в целом или ее подсистем (составных частей).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A02",
@@ -2398,7 +2398,7 @@
         "verbatim_text": "перечень аварийных ситуаций, по которым должны быть регламентированы требования к надежности",
         "normalized_text": "В требования к надежности включают перечень аварийных ситуаций, по которым должны быть регламентированы требования к надежности.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A02-02",
@@ -2414,7 +2414,7 @@
         "verbatim_text": "значения соответствующих показателей",
         "normalized_text": "Для указанных аварийных ситуаций приводят значения соответствующих показателей надежности.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A03",
@@ -2430,7 +2430,7 @@
         "verbatim_text": "требования к надежности технических средств",
         "normalized_text": "В требования к надежности включают требования к надежности технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A03-02",
@@ -2446,7 +2446,7 @@
         "verbatim_text": "программного обеспечения",
         "normalized_text": "В требования к надежности включают требования к надежности программного обеспечения АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A04",
@@ -2462,7 +2462,7 @@
         "verbatim_text": "методам оценки",
         "normalized_text": "В требования к надежности включают требования к методам оценки показателей надежности на разных стадиях создания АС в соответствии с действующими НТД.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-3-A-A04-02",
@@ -2478,7 +2478,7 @@
         "verbatim_text": "контроля показателей надежности на разных стадиях создания АС в соответствии с действующими НТД",
         "normalized_text": "В требования к надежности включают требования к методам контроля показателей надежности на разных стадиях создания АС в соответствии с действующими НТД.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A01",
@@ -2494,7 +2494,7 @@
         "verbatim_text": "монтаже",
         "normalized_text": "В требования по безопасности включают требования по обеспечению безопасности при монтаже технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A01-02",
@@ -2510,7 +2510,7 @@
         "verbatim_text": "наладке",
         "normalized_text": "В требования по безопасности включают требования по обеспечению безопасности при наладке технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A01-03",
@@ -2526,7 +2526,7 @@
         "verbatim_text": "эксплуатации",
         "normalized_text": "В требования по безопасности включают требования по обеспечению безопасности при эксплуатации технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A01-04",
@@ -2542,7 +2542,7 @@
         "verbatim_text": "обслуживании",
         "normalized_text": "В требования по безопасности включают требования по обеспечению безопасности при обслуживании технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A01-05",
@@ -2558,7 +2558,7 @@
         "verbatim_text": "ремонте технических средств АС",
         "normalized_text": "В требования по безопасности включают требования по обеспечению безопасности при ремонте технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A02",
@@ -2574,7 +2574,7 @@
         "verbatim_text": "вибрационных",
         "normalized_text": "В требования по безопасности включают требования к допустимым уровням вибрационных нагрузок.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A02-02",
@@ -2590,7 +2590,7 @@
         "verbatim_text": "шумовых нагрузок",
         "normalized_text": "В требования по безопасности включают требования к допустимым уровням шумовых нагрузок.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-4-A-A03",
@@ -2606,7 +2606,7 @@
         "verbatim_text": "обеспечению экологической безопасности",
         "normalized_text": "В требования по безопасности включают требования по обеспечению экологической безопасности.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A01",
@@ -2622,7 +2622,7 @@
         "verbatim_text": "организации",
         "normalized_text": "В требования к эргономике и технической эстетике включают эргономические требования к организации деятельности персонала и пользователей АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A01-02",
@@ -2638,7 +2638,7 @@
         "verbatim_text": "средствам деятельности персонала и пользователей АС, в том числе к средствам отображения информации и организации рабочего места",
         "normalized_text": "В требования к эргономике и технической эстетике включают эргономические требования к средствам деятельности персонала и пользователей АС, в том числе к средствам отображения информации и организации рабочего места.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A02",
@@ -2654,7 +2654,7 @@
         "verbatim_text": "композиционную целостность",
         "normalized_text": "В требования к эргономике и технической эстетике включают требования к технической эстетике, определяющие композиционную целостность.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A02-02",
@@ -2670,7 +2670,7 @@
         "verbatim_text": "информационную выразительность",
         "normalized_text": "В требования к эргономике и технической эстетике включают требования к технической эстетике, определяющие информационную выразительность.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A02-03",
@@ -2686,7 +2686,7 @@
         "verbatim_text": "рациональность формы",
         "normalized_text": "В требования к эргономике и технической эстетике включают требования к технической эстетике, определяющие рациональность формы.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-5-A-A02-04",
@@ -2702,7 +2702,7 @@
         "verbatim_text": "культуру производственного исполнения создаваемого изделия, в том числе реализации человеко-машинного интерфейса",
         "normalized_text": "В требования к эргономике и технической эстетике включают требования к технической эстетике, определяющие культуру производственного исполнения создаваемого изделия, в том числе реализации человеко-машинного интерфейса.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-6-A-A01",
@@ -2718,7 +2718,7 @@
         "verbatim_text": "конструктивные требования, обеспечивающие транспортабельность технических средств АС",
         "normalized_text": "В требования к транспортабельности для подвижных АС включают конструктивные требования, обеспечивающие транспортабельность технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-6-A-A02",
@@ -2734,7 +2734,7 @@
         "verbatim_text": "условия транспортирования",
         "normalized_text": "В требования к транспортабельности для подвижных АС включают требования к условиям транспортирования.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-6-A-A02-02",
@@ -2750,7 +2750,7 @@
         "verbatim_text": "возможность перевозки в готовом к функционированию состоянии",
         "normalized_text": "В требования к транспортабельности для подвижных АС включают возможность перевозки АС в готовом к функционированию состоянии.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-6-A-A02-03",
@@ -2766,7 +2766,7 @@
         "verbatim_text": "необходимость защиты элементов АС от внешних воздействующих факторов при транспортировании",
         "normalized_text": "В требования к транспортабельности для подвижных АС включают необходимость защиты элементов АС от внешних воздействующих факторов при транспортировании.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-6-A-A02-04",
@@ -2782,7 +2782,7 @@
         "verbatim_text": "требования безопасности перевозки",
         "normalized_text": "В требования к транспортабельности для подвижных АС включают требования безопасности перевозки.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A01",
@@ -2910,7 +2910,7 @@
         "verbatim_text": "допустимым площадям для размещения персонала и технических средств АС",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают предварительные требования к допустимым площадям для размещения персонала и технических средств АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A03-02",
@@ -2926,7 +2926,7 @@
         "verbatim_text": "параметрам сетей энергоснабжения",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают предварительные требования к параметрам сетей энергоснабжения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A03-03",
@@ -2942,7 +2942,7 @@
         "verbatim_text": "вентиляции",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают предварительные требования к вентиляции.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A03-04",
@@ -2958,7 +2958,7 @@
         "verbatim_text": "охлаждения",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают предварительные требования к охлаждению.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A04",
@@ -2974,7 +2974,7 @@
         "verbatim_text": "составу",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают требования к составу комплекта запасных частей, инструментов и принадлежностей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A04-02",
@@ -2990,7 +2990,7 @@
         "verbatim_text": "размещению",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают требования к размещению комплекта запасных частей, инструментов и принадлежностей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A04-03",
@@ -3006,7 +3006,7 @@
         "verbatim_text": "условиям хранения комплекта запасных частей, инструментов и принадлежностей",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают требования к условиям хранения комплекта запасных частей, инструментов и принадлежностей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A04-04",
@@ -3022,7 +3022,7 @@
         "verbatim_text": "нормам расхода запасных частей",
         "normalized_text": "В требования к эксплуатации, техническому обслуживанию, ремонту и хранению компонентов АС включают требования к нормам расхода запасных частей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-7-A-A05",
@@ -3066,7 +3066,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В требованиях по сохранности информации приводят перечень событий: аварий, отказов технических средств (в том числе — потеря питания) и т. п., при которых должна быть обеспечена сохранность информации в АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A01",
@@ -3114,7 +3114,7 @@
         "verbatim_text": "показателям назначения",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к показателям назначения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A03",
@@ -3130,7 +3130,7 @@
         "verbatim_text": "надежности",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к надежности.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A04",
@@ -3146,7 +3146,7 @@
         "verbatim_text": "безопасности",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к безопасности.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A05",
@@ -3162,7 +3162,7 @@
         "verbatim_text": "эргономике",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к эргономике.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A05-02",
@@ -3178,7 +3178,7 @@
         "verbatim_text": "технической эстетике",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к технической эстетике.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A06",
@@ -3194,7 +3194,7 @@
         "verbatim_text": "транспортабельности для подвижных АС",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к транспортабельности для подвижных АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A07",
@@ -3210,7 +3210,7 @@
         "verbatim_text": "эксплуатации",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к эксплуатации компонентов АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A07-02",
@@ -3226,7 +3226,7 @@
         "verbatim_text": "техническому обслуживанию",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к техническому обслуживанию компонентов АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A07-03",
@@ -3242,7 +3242,7 @@
         "verbatim_text": "ремонту",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к ремонту компонентов АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A07-04",
@@ -3258,7 +3258,7 @@
         "verbatim_text": "хранению компонентов АС",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к хранению компонентов АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A08",
@@ -3274,7 +3274,7 @@
         "verbatim_text": "защите информации от несанкционированного доступа",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к защите информации от несанкционированного доступа.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A09",
@@ -3290,7 +3290,7 @@
         "verbatim_text": "сохранности информации при авариях",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к сохранности информации при авариях.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A10",
@@ -3306,7 +3306,7 @@
         "verbatim_text": "защите от влияния внешних воздействий",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к защите от влияния внешних воздействий.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A11",
@@ -3354,7 +3354,7 @@
         "verbatim_text": "стандартизации",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к стандартизации.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A12-02",
@@ -3370,7 +3370,7 @@
         "verbatim_text": "унификации",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают требования к унификации.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-4-A-A13",
@@ -3386,7 +3386,7 @@
         "verbatim_text": "дополнительные требования",
         "normalized_text": "В подразделе «Общие технические требования к АС» указывают дополнительные требования.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A01",
@@ -3402,7 +3402,7 @@
         "verbatim_text": "требования к структуре АС в целом",
         "normalized_text": "Раздел «Требования к автоматизированной системе» должен включать подраздел «Требования к структуре АС в целом».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A02",
@@ -3418,7 +3418,7 @@
         "verbatim_text": "требования к функциям (задачам), выполняемым АС",
         "normalized_text": "Раздел «Требования к автоматизированной системе» должен включать подраздел «Требования к функциям (задачам), выполняемым АС».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A03",
@@ -3434,7 +3434,7 @@
         "verbatim_text": "требования к видам обеспечения АС",
         "normalized_text": "Раздел «Требования к автоматизированной системе» должен включать подраздел «Требования к видам обеспечения АС».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A04",
@@ -3450,7 +3450,7 @@
         "verbatim_text": "общие технические требования к АС",
         "normalized_text": "Раздел «Требования к автоматизированной системе» должен включать подраздел «Общие технические требования к АС».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A05",
@@ -3466,7 +3466,7 @@
         "verbatim_text": "Состав требований устанавливают в зависимости от вида, назначения, специфических особенностей и условий функционирования конкретной АС.",
         "normalized_text": "Состав требований устанавливают в зависимости от вида, назначения, специфических особенностей и условий функционирования конкретной АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-6-A-A06",
@@ -3482,7 +3482,7 @@
         "verbatim_text": "В каждом подразделе приводят ссылки на действующие НТД, определяющие требования к АС соответствующего вида.",
         "normalized_text": "В каждом подразделе приводят ссылки на действующие НТД, определяющие требования к АС соответствующего вида.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-7-A-A01",
@@ -3498,7 +3498,7 @@
         "verbatim_text": "перечень этапов работ по созданию АС",
         "normalized_text": "Раздел «Состав и содержание работ по созданию автоматизированной системы» должен содержать перечень этапов работ по созданию АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-7-A-A02",
@@ -3530,7 +3530,7 @@
         "verbatim_text": "порядок организации разработки АС",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят порядок организации разработки АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-8-A-A02",
@@ -3546,7 +3546,7 @@
         "verbatim_text": "перечень документов",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят перечень документов для разработки АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-8-A-A02-02",
@@ -3562,7 +3562,7 @@
         "verbatim_text": "исходных данных для разработки АС",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят перечень исходных данных для разработки АС.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-8-A-A03",
@@ -3578,7 +3578,7 @@
         "verbatim_text": "перечень документов, предъявляемых по окончании соответствующих этапов работ",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят перечень документов, предъявляемых по окончании соответствующих этапов работ.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-8-A-A04",
@@ -3818,7 +3818,7 @@
         "verbatim_text": "порядок разработки, согласования и утверждения программы метрологического обеспечения",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят порядок разработки, согласования и утверждения программы метрологического обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-8-A-A10-02",
@@ -3850,7 +3850,7 @@
         "verbatim_text": "программы эргономического обеспечения",
         "normalized_text": "В разделе «Порядок разработки автоматизированной системы» приводят порядок разработки, согласования и утверждения программы эргономического обеспечения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-9-A-A01",
@@ -3866,7 +3866,7 @@
         "verbatim_text": "виды",
         "normalized_text": "В разделе «Порядок контроля и приемки автоматизированной системы» указывают виды испытаний АС и ее составных частей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-9-A-A01-02",
@@ -3882,7 +3882,7 @@
         "verbatim_text": "состав",
         "normalized_text": "В разделе «Порядок контроля и приемки автоматизированной системы» указывают состав испытаний АС и ее составных частей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-9-A-A01-03",
@@ -3898,7 +3898,7 @@
         "verbatim_text": "методы испытаний АС и ее составных частей",
         "normalized_text": "В разделе «Порядок контроля и приемки автоматизированной системы» указывают методы испытаний АС и ее составных частей.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-9-A-A02",
@@ -3914,7 +3914,7 @@
         "verbatim_text": "общие требования к приемке работ",
         "normalized_text": "В разделе «Порядок контроля и приемки автоматизированной системы» указывают общие требования к приемке работ.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-4-9-A-A03",
@@ -3960,7 +3960,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "Разделы и подразделы ТЗ на АС должны быть размещены в порядке, установленном в разделе 4.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-2-A-A01",
@@ -3976,7 +3976,7 @@
         "verbatim_text": "ТЗ на АС оформляют в виде текстового документа.",
         "normalized_text": "ТЗ на АС оформляют в виде текстового документа.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-2-A-A02",
@@ -3992,7 +3992,7 @@
         "verbatim_text": "Номера листов (страниц) проставляют начиная с первого листа, следующего за титульным листом, в верхней части листа (над текстом, посередине).",
         "normalized_text": "Номера листов (страниц) проставляют начиная с первого листа, следующего за титульным листом, в верхней части листа (над текстом, посередине).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-3-D",
@@ -4006,7 +4006,7 @@
         "modality": "PROHIBITION",
         "verbatim_text": "При этом в текст ТЗ на АС изменений не вносят.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-4-A-A01",
@@ -4070,7 +4070,7 @@
         "verbatim_text": "Титульный лист дополнения к ТЗ на АС оформляют аналогично титульному листу технического задания.",
         "normalized_text": "Титульный лист дополнения к ТЗ на АС оформляют аналогично титульному листу технического задания.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-6-A-A02",
@@ -4086,7 +4086,7 @@
         "verbatim_text": "Вместо наименования «Техническое задание» пишут «Дополнение № ... к ТЗ на АС ...».",
         "normalized_text": "Вместо наименования «Техническое задание» на титульном листе пишут «Дополнение № ... к ТЗ на АС ...».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-7-A-A01",
@@ -4102,7 +4102,7 @@
         "verbatim_text": "основание для изменения",
         "normalized_text": "На последующих листах дополнения к ТЗ на АС помещают основание для изменения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-7-A-A02",
@@ -4118,7 +4118,7 @@
         "verbatim_text": "содержание изменения",
         "normalized_text": "На последующих листах дополнения к ТЗ на АС помещают содержание изменения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-7-A-A03",
@@ -4134,7 +4134,7 @@
         "verbatim_text": "ссылки на документы, в соответствии с которыми вносятся эти изменения (при необходимости)",
         "normalized_text": "На последующих листах дополнения к ТЗ на АС помещают ссылки на документы, в соответствии с которыми вносятся изменения, при необходимости.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-8-A-A01",
@@ -4150,7 +4150,7 @@
         "verbatim_text": "номера соответствующих пунктов, подпунктов, таблиц основного ТЗ на АС и т. п.",
         "normalized_text": "При изложении текста дополнения к ТЗ на АС указывают номера соответствующих пунктов, подпунктов, таблиц основного ТЗ на АС и т. п.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S01-NS-5-8-A-A02",
@@ -4166,7 +4166,7 @@
         "verbatim_text": "применять слова: «заменить», «дополнить», «исключить», «изложить в новой редакции»",
         "normalized_text": "При изложении текста дополнения к ТЗ применяют слова «заменить», «дополнить», «исключить», «изложить в новой редакции».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-1-A-A01",
@@ -4182,7 +4182,7 @@
         "verbatim_text": "в соответствии с ГОСТ 19.106-78",
         "normalized_text": "Техническое задание оформляют в соответствии с ГОСТ 19.106-78.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-1-A-A02",
@@ -4198,7 +4198,7 @@
         "verbatim_text": "на листах формата 11 и 12 по ГОСТ 2.301—68",
         "normalized_text": "Техническое задание оформляют на листах формата 11 и 12 по ГОСТ 2.301—68.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-1-A-A03",
@@ -4214,7 +4214,7 @@
         "verbatim_text": "Номера листов (страниц) проставляют в верхней части листа над текстом.",
         "normalized_text": "Номера листов (страниц) проставляют в верхней части листа над текстом.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-2-A",
@@ -4228,7 +4228,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "Лист утверждения и титульный лист оформляют в соответствии с ГОСТ 19.104—78.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-3-A-A01",
@@ -4244,7 +4244,7 @@
         "verbatim_text": "Для внесения изменений или дополнений в техническое задание на последующих стадиях разработки программы или программного изделия выпускают дополнение к нему.",
         "normalized_text": "Для внесения изменений или дополнений в техническое задание на последующих стадиях разработки программы или программного изделия выпускают дополнение к нему.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-3-A-A02",
@@ -4260,7 +4260,7 @@
         "verbatim_text": "Согласование и утверждение дополнения к техническому заданию проводят в том же порядке, который установлен для технического задания.",
         "normalized_text": "Согласование и утверждение дополнения к техническому заданию проводят в том же порядке, который установлен для технического задания.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A01",
@@ -4276,7 +4276,7 @@
         "verbatim_text": "введение",
         "normalized_text": "Техническое задание должно содержать раздел «введение».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A02",
@@ -4292,7 +4292,7 @@
         "verbatim_text": "основания для разработки",
         "normalized_text": "Техническое задание должно содержать раздел «основания для разработки».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A03",
@@ -4308,7 +4308,7 @@
         "verbatim_text": "назначение разработки",
         "normalized_text": "Техническое задание должно содержать раздел «назначение разработки».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A04",
@@ -4324,7 +4324,7 @@
         "verbatim_text": "требования к программе или программному изделию",
         "normalized_text": "Техническое задание должно содержать раздел «требования к программе или программному изделию».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A05",
@@ -4340,7 +4340,7 @@
         "verbatim_text": "требования к программной документации",
         "normalized_text": "Техническое задание должно содержать раздел «требования к программной документации».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A06",
@@ -4356,7 +4356,7 @@
         "verbatim_text": "технико-экономические показатели",
         "normalized_text": "Техническое задание должно содержать раздел «технико-экономические показатели».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A07",
@@ -4372,7 +4372,7 @@
         "verbatim_text": "стадии и этапы разработки",
         "normalized_text": "Техническое задание должно содержать раздел «стадии и этапы разработки».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-1-4-A-A08",
@@ -4388,7 +4388,7 @@
         "verbatim_text": "порядок контроля и приемки",
         "normalized_text": "Техническое задание должно содержать раздел «порядок контроля и приемки».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-1-A-A01",
@@ -4404,7 +4404,7 @@
         "verbatim_text": "наименование",
         "normalized_text": "В разделе «Введение» указывают наименование программы или программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-1-A-A02",
@@ -4420,7 +4420,7 @@
         "verbatim_text": "краткую характеристику области применения программы или программного изделия",
         "normalized_text": "В разделе «Введение» указывают краткую характеристику области применения программы или программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-1-A-A03",
@@ -4436,7 +4436,7 @@
         "verbatim_text": "объекта, в котором используют программу или программное изделие",
         "normalized_text": "В разделе «Введение» указывают краткую характеристику объекта, в котором используют программу или программное изделие.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-2-A-A01",
@@ -4452,7 +4452,7 @@
         "verbatim_text": "документ (документы), на основании которых ведется разработка",
         "normalized_text": "В разделе «Основания для разработки» указывают документ (документы), на основании которых ведется разработка.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-2-A-A02",
@@ -4468,7 +4468,7 @@
         "verbatim_text": "организация, утвердившая этот документ",
         "normalized_text": "В разделе «Основания для разработки» указывают организацию, утвердившую документ.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-2-A-A02-02",
@@ -4484,7 +4484,7 @@
         "verbatim_text": "дата его утверждения",
         "normalized_text": "В разделе «Основания для разработки» указывают дату утверждения документа.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-2-A-A03",
@@ -4500,7 +4500,7 @@
         "verbatim_text": "наименование и (или) условное обозначение темы разработки",
         "normalized_text": "В разделе «Основания для разработки» указывают наименование и (или) условное обозначение темы разработки.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-3-A",
@@ -4514,7 +4514,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В разделе «Назначение разработки» должно быть указано функциональное и эксплуатационное назначение программы или программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-1-A-A01",
@@ -4530,7 +4530,7 @@
         "verbatim_text": "составу выполняемых функций",
         "normalized_text": "В подразделе «Требования к функциональным характеристикам» указывают требования к составу выполняемых функций.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-1-A-A02",
@@ -4546,7 +4546,7 @@
         "verbatim_text": "организации входных",
         "normalized_text": "В подразделе «Требования к функциональным характеристикам» указывают требования к организации входных данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-1-A-A02-02",
@@ -4562,7 +4562,7 @@
         "verbatim_text": "выходных данных",
         "normalized_text": "В подразделе «Требования к функциональным характеристикам» указывают требования к организации выходных данных.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-1-A-A03",
@@ -4578,7 +4578,7 @@
         "verbatim_text": "временным характеристикам и т. п.",
         "normalized_text": "В подразделе «Требования к функциональным характеристикам» указывают требования к временным характеристикам и т. п.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-2-A",
@@ -4592,7 +4592,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В подразделе «Требования к надежности» должны быть указаны требования к обеспечению надежного функционирования (обеспечение устойчивого функционирования, контроль входной и выходной информации, время восстановления после отказа и т. п.).",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-3-A-A01",
@@ -4608,7 +4608,7 @@
         "verbatim_text": "условия эксплуатации (температура окружающего воздуха, относительная влажность и т. п. для выбранных типов носителей данных), при которых должны обеспечиваться заданные характеристики",
         "normalized_text": "В подразделе «Условия эксплуатации» указывают условия эксплуатации (температура окружающего воздуха, относительная влажность и т. п. для выбранных типов носителей данных), при которых должны обеспечиваться заданные характеристики.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-3-A-A02",
@@ -4624,7 +4624,7 @@
         "verbatim_text": "вид обслуживания",
         "normalized_text": "В подразделе «Условия эксплуатации» указывают вид обслуживания.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-3-A-A03",
@@ -4640,7 +4640,7 @@
         "verbatim_text": "необходимое количество",
         "normalized_text": "В подразделе «Условия эксплуатации» указывают необходимое количество персонала.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-3-A-A03-02",
@@ -4656,7 +4656,7 @@
         "verbatim_text": "квалификация персонала",
         "normalized_text": "В подразделе «Условия эксплуатации» указывают квалификацию персонала.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-4-A",
@@ -4670,7 +4670,7 @@
         "modality": "OBLIGATION",
         "verbatim_text": "В подразделе «Требования к составу и параметрам технических средств» указывают необходимый состав технических средств с указанием их основных технических характеристик.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A01",
@@ -4686,7 +4686,7 @@
         "verbatim_text": "информационным структурам на входе",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к информационным структурам на входе.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A01-02",
@@ -4702,7 +4702,7 @@
         "verbatim_text": "выходе",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к информационным структурам на выходе.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A02",
@@ -4718,7 +4718,7 @@
         "verbatim_text": "методам решения",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к методам решения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A03",
@@ -4734,7 +4734,7 @@
         "verbatim_text": "исходным кодам",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к исходным кодам.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A04",
@@ -4750,7 +4750,7 @@
         "verbatim_text": "языкам программирования",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к языкам программирования.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A05",
@@ -4766,7 +4766,7 @@
         "verbatim_text": "программным средствам, используемым программой",
         "normalized_text": "В подразделе «Требования к информационной и программной совместимости» указывают требования к программным средствам, используемым программой.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A06",
@@ -4782,7 +4782,7 @@
         "verbatim_text": "защита информации",
         "normalized_text": "При необходимости должна обеспечиваться защита информации.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-5-A-A06-02",
@@ -4814,7 +4814,7 @@
         "verbatim_text": "требования к маркировке программного изделия",
         "normalized_text": "В подразделе «Требования к маркировке и упаковке» в общем случае указывают требования к маркировке программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-6-A-A02",
@@ -4830,7 +4830,7 @@
         "verbatim_text": "варианты",
         "normalized_text": "В подразделе «Требования к маркировке и упаковке» в общем случае указывают варианты упаковки программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-6-A-A02-02",
@@ -4846,7 +4846,7 @@
         "verbatim_text": "способы упаковки",
         "normalized_text": "В подразделе «Требования к маркировке и упаковке» в общем случае указывают способы упаковки программного изделия.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-7-A-A01",
@@ -4862,7 +4862,7 @@
         "verbatim_text": "условия транспортирования",
         "normalized_text": "В подразделе «Требования к транспортированию и хранению» должны быть указаны для программного изделия условия транспортирования.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-7-A-A02",
@@ -4878,7 +4878,7 @@
         "verbatim_text": "места хранения",
         "normalized_text": "В подразделе «Требования к транспортированию и хранению» должны быть указаны для программного изделия места хранения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-7-A-A03",
@@ -4894,7 +4894,7 @@
         "verbatim_text": "условия хранения",
         "normalized_text": "В подразделе «Требования к транспортированию и хранению» должны быть указаны для программного изделия условия хранения.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-7-A-A04",
@@ -4910,7 +4910,7 @@
         "verbatim_text": "условия складирования",
         "normalized_text": "В подразделе «Требования к транспортированию и хранению» должны быть указаны для программного изделия условия складирования.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-7-A-A05",
@@ -4926,7 +4926,7 @@
         "verbatim_text": "сроки хранения в различных условиях",
         "normalized_text": "В подразделе «Требования к транспортированию и хранению» должны быть указаны для программного изделия сроки хранения в различных условиях.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A01",
@@ -4942,7 +4942,7 @@
         "verbatim_text": "требования к функциональным характеристикам",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «требования к функциональным характеристикам».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A02",
@@ -4958,7 +4958,7 @@
         "verbatim_text": "требования к надежности",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «требования к надежности».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A03",
@@ -4974,7 +4974,7 @@
         "verbatim_text": "условия эксплуатации",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «условия эксплуатации».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A04",
@@ -4990,7 +4990,7 @@
         "verbatim_text": "требования к составу и параметрам технических средств",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «Требования к составу и параметрам технических средств».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A05",
@@ -5006,7 +5006,7 @@
         "verbatim_text": "требования к информационной и программной совместимости",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «Требования к информационной и программной совместимости».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A06",
@@ -5022,7 +5022,7 @@
         "verbatim_text": "требования к маркировке и упаковке",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «Требования к маркировке и упаковке».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A07",
@@ -5038,7 +5038,7 @@
         "verbatim_text": "требования к транспортированию и хранению",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «Требования к транспортированию и хранению».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-4-A-A08",
@@ -5054,7 +5054,7 @@
         "verbatim_text": "специальные требования",
         "normalized_text": "Раздел «Требования к программе или программному изделию» должен содержать подраздел «специальные требования».",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-5-A-A01",
@@ -5070,7 +5070,7 @@
         "verbatim_text": "ориентировочная экономическая эффективность",
         "normalized_text": "В разделе «Технико-экономические показатели» указывают ориентировочную экономическую эффективность.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-5-A-A02",
@@ -5086,7 +5086,7 @@
         "verbatim_text": "предполагаемая годовая потребность",
         "normalized_text": "В разделе «Технико-экономические показатели» указывают предполагаемую годовую потребность.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-5-A-A03",
@@ -5102,7 +5102,7 @@
         "verbatim_text": "экономические преимущества разработки по сравнению с лучшими отечественными и зарубежными образцами или аналогами",
         "normalized_text": "В разделе «Технико-экономические показатели» должны быть указаны экономические преимущества разработки по сравнению с лучшими отечественными и зарубежными образцами или аналогами.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-5A-A-A01",
@@ -5118,7 +5118,7 @@
         "verbatim_text": "предварительный состав программной документации",
         "normalized_text": "В разделе «Требования к программной документации» указывают предварительный состав программной документации.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-5A-A-A02",
@@ -5150,7 +5150,7 @@
         "verbatim_text": "необходимые стадии разработки",
         "normalized_text": "В разделе «Стадии и этапы разработки» устанавливают необходимые стадии разработки.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-6-A-A01-02",
@@ -5166,7 +5166,7 @@
         "verbatim_text": "этапы",
         "normalized_text": "В разделе «Стадии и этапы разработки» устанавливают этапы разработки.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-6-A-A02",
@@ -5182,7 +5182,7 @@
         "verbatim_text": "перечень программных документов, которые должны быть разработаны, согласованы и утверждены",
         "normalized_text": "В разделе «Стадии и этапы разработки» устанавливают содержание работ, включая перечень программных документов, которые должны быть разработаны, согласованы и утверждены.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-7-A-A01",
@@ -5198,7 +5198,7 @@
         "verbatim_text": "виды испытаний",
         "normalized_text": "В разделе «Порядок контроля и приемки» указывают виды испытаний.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-7-A-A02",
@@ -5214,7 +5214,7 @@
         "verbatim_text": "общие требования к приемке работы",
         "normalized_text": "В разделе «Порядок контроля и приемки» указывают общие требования к приемке работы.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-8-A-A01",
@@ -5246,7 +5246,7 @@
         "verbatim_text": "схемы алгоритмов, таблицы, описания, обоснования, расчеты и другие документы, которые могут быть использованы при разработке",
         "normalized_text": "В приложениях к техническому заданию, при необходимости, приводят схемы алгоритмов, таблицы, описания, обоснования, расчеты и другие документы, которые могут быть использованы при разработке.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       },
       {
         "statement_id": "S02-NS-2-8-A-A03",
@@ -5262,7 +5262,7 @@
         "verbatim_text": "другие источники разработки",
         "normalized_text": "В приложениях к техническому заданию, при необходимости, приводят другие источники разработки.",
         "applicability": "UNRESOLVED",
-        "confirmation": "UNCONFIRMED"
+        "confirmation": "PENDING_CONFIRMATION"
       }
     ]
   },

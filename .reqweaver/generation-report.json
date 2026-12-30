@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "project_id": "yc-storage-finops",
-  "generated_at": "2026-12-30T06:33:22.124591169Z",
-  "input_digest": "2b017598625bebf90431d2d5934d7486800ba6a67e3b86485afb07705e1f2782",
+  "generated_at": "2026-12-30T06:44:48.529491172Z",
+  "input_digest": "264971d729d76f00724d300214152f35b5e806e6cfaf3b0312debc4b02c23a8d",
   "requirements_analysis": {
     "status": "GENERATED",
     "path": "RequirementsAnalysis.xml",
     "sha256": "bccec53f9cc1a5e5b899154f66dab9fba9a205107b74f6bced9b379d2ba27773",
-    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-1043739126/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-1043739126/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
+    "validation_output": "{\n  \"status\": \"VALID\",\n  \"validation_scope\": \"DETERMINISTIC_GRAMMAR\",\n  \"project_files\": [\n    \"/tmp/reqweaver-grace-30204753/RequirementsAnalysis.xml\"\n  ],\n  \"requirements_analysis_files\": [\n    \"/tmp/reqweaver-grace-30204753/RequirementsAnalysis.xml\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"review_items\": 0,\n    \"unspecified\": 0\n  },\n  \"errors\": [],\n  \"review_items\": [],\n  \"unspecified_items\": []\n}"
   },
   "technical_assignment": {
     "status": "GENERATED",
@@ -17,12 +17,12 @@
   "provenance": {
     "status": "GENERATED",
     "path": "docs/technical-assignment/provenance.md",
-    "sha256": "39ed03c756626f384faa4afa187d251a1df8c443d3c9ddb03c9755fcdf59a63f"
+    "sha256": "1d4af284b30491aa5874cbdc4ef40520e2a9cf1efd5936f64b68f5e696b55233"
   },
   "traceability": {
     "status": "GENERATED",
     "path": ".reqweaver/traceability.json",
-    "sha256": "bd2682b65503c962324849e887fab6034af5a213fd012a7fd5d26d897ae12814"
+    "sha256": "ceb35a77869243ee823ee684a228e054eb9b41cb483db6aa31d3191b90198470"
   },
   "document_gaps": {
     "schema_version": "1.0",
