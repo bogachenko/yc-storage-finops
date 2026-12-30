@@ -3,7 +3,7 @@
   "project_id": "yc-storage-finops",
   "session_id": "storage-finops-001",
   "created_at": "2026-12-29T13:32:01.237Z",
-  "updated_at": "2026-12-30T06:33:10.444Z",
+  "updated_at": "2026-12-30T06:44:34.191Z",
   "actor": "bogachenko",
   "answers": [
     {
@@ -2247,6 +2247,3318 @@
         "ANS-039",
         "ANS-040",
         "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-3-1-C",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Наименование и вид работ относятся к создаваемому программному изделию; указывать создание библиотеки, не самостоятельной АС. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-3-2-A",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект ТЗ — библиотека, не система в целом; вызывающие приложения не входят в предмет разработки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-3-5-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила оформления и согласования изменений после утверждения ТЗ совместимы с основным S02 §1.3; текущий черновик ещё не утверждён. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-3-5-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила оформления и согласования изменений после утверждения ТЗ совместимы с основным S02 §1.3; текущий черновик ещё не утверждён. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-3-5-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила оформления и согласования изменений после утверждения ТЗ совместимы с основным S02 §1.3; текущий черновик ещё не утверждён. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A07",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A09",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-1-A-A10",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Раздел содержит необходимую тему объединённого ТЗ: раскрывать её применительно к библиотеке; наличие заголовка не равно полноте содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-10-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Подготовительные действия в границах пакета: интеграция, предоставление конфигурации и учётных данных, доступ к согласованным API; без отдельного развёртывания АС. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-10-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия использования пакета — наличие совместимого Go-окружения и для сетевых функций доступа к API; не обещать доступность внешних сервисов. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-11-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Документация программного изделия относится к S02 и совместимым требованиям S01. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-11-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Документация программного изделия относится к S02 и совместимым требованиям S01. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-11-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Документация программного изделия относится к S02 и совместимым требованиям S01. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-11-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: ЕСКД для конструкторской документации оборудования вне предмета чисто программного изделия; ЕСПД применяется по Q41. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-11-A-A03-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Документация программного изделия относится к S02 и совместимым требованиям S01. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-12-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Перечень и использование источников разработки необходимы: согласованные требования, официальные API и выбранные стандарты. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-12-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Перечень и использование источников разработки необходимы: согласованные требования, официальные API и выбранные стандарты. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-3-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Сведения о наименовании, основаниях, организации и условиях проекта относятся к оформлению ТЗ; неизвестные реквизиты нельзя выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-3-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Сведения о наименовании, основаниях, организации и условиях проекта относятся к оформлению ТЗ; неизвестные реквизиты нельзя выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-3-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Сведения о наименовании, основаниях, организации и условиях проекта относятся к оформлению ТЗ; неизвестные реквизиты нельзя выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Цель должна быть проверяемой по согласованным финансовым результатам; не устанавливать произвольный процент экономии. Требуемые значения и критерии определить для полноты/корректности согласованного результата. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-1-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Цель должна быть проверяемой по согласованным финансовым результатам; не устанавливать произвольный процент экономии. Требуемые значения и критерии определить для полноты/корректности согласованного результата. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Цель должна быть проверяемой по согласованным финансовым результатам; не устанавливать произвольный процент экономии. Требуемые значения и критерии определить для полноты/корректности согласованного результата. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-2-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Автоматизируемая деятельность — получение и расчёт финансовых показателей. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Цель понимания расходов и назначение пакета уже согласованы; раскрыть оба аспекта. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-4-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Цель понимания расходов и назначение пакета уже согласованы; раскрыть оба аспекта. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-5-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Объект применения и условия интеграции пакета описываются в ТЗ; физические свойства хост-системы не задаются библиотекой. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-5-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Объект применения и условия интеграции пакета описываются в ТЗ; физические свойства хост-системы не задаются библиотекой. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-5-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Физическая окружающая среда объекта автоматизации не входит в требования к программной библиотеке; среду исполнения описывать по S02 §2.4.3. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A03-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A03-03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A03-04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-1-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Взаимодействие через программный интерфейс и официальные API, режим по вызову, диагностика через Go error применимы; архитектуру пока не предрешать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-2-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, результаты и характеристики прямо относятся к финансовой библиотеке; Q42 уточняет показатели. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-2-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, результаты и характеристики прямо относятся к финансовой библиотеке; Q42 уточняет показатели. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-2-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, результаты и характеристики прямо относятся к финансовой библиотеке; Q42 уточняет показатели. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Финансовые оценки, преобразования единиц и прогнозирование требуют описания методов, ограничений и применения; конкретные алгоритмы выбираются при проектировании. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-034",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Финансовые оценки, преобразования единиц и прогнозирование требуют описания методов, ограничений и применения; конкретные алгоритмы выбираются при проектировании. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-034",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Финансовые оценки, преобразования единиц и прогнозирование требуют описания методов, ограничений и применения; конкретные алгоритмы выбираются при проектировании. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-034",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A01-03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Используются официальные идентификаторы сервисов/SKU, валют и единиц тарификации; не требуется создание новых классификаторов. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-007",
+        "ANS-030",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Требование к применению СУБД раскрывается явным запретом собственных БД (REQ-012), а не созданием БД. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Граница хранения согласована: накопление истории и кеширование у вызывающего кода (REQ-012/046). См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-039",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07-03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Данные, структуры, обмен, контроль, представление и обновление относятся к финансовому API и его результатам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-2-A-A07-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Пакет не имеет собственного долговременного хранилища, поэтому восстановление сохранённых им данных вне объёма; устойчивость к ошибкам запроса остаётся применимой. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-017",
+        "ANS-039",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-3-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Язык программного взаимодействия — Go; API и форматы данных официальных сервисов документируются без введения собственного языка. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-3-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Интерактивный диалог с пользователем не является функцией пакета; взаимодействие программное. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-4-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав, виды, выбор и требования к ПО непосредственно относятся к Go-пакету и используемым официальным API. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-4-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав, виды, выбор и требования к ПО непосредственно относятся к Go-пакету и используемым официальным API. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-4-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав, виды, выбор и требования к ПО непосредственно относятся к Go-пакету и используемым официальным API. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-4-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав, виды, выбор и требования к ПО непосредственно относятся к Go-пакету и используемым официальным API. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-5-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Конструктивные характеристики физического оборудования не являются характеристиками создаваемого пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A03-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A05",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A06",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-6-A-A07",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Библиотека читает значения официальных API и выполняет финансовые вычисления, не является средством физических измерений. Метрологическое обеспечение измерительного оборудования вне объёма; точность денежных расчётов остаётся обязательной. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-012",
+        "ANS-029",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-7-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Организация работы библиотеки при вызовах, ошибки и нормативные документы относятся к согласованному разделению ответственности. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-7-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Организация работы библиотеки при вызовах, ошибки и нормативные документы относятся к согласованному разделению ответственности. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-7-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Организация работы библиотеки при вызовах, ошибки и нормативные документы относятся к согласованному разделению ответственности. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-8-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Используемые стандарты и документация официальных API являются исходными материалами разработки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-8-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Используемые стандарты и документация официальных API являются исходными материалами разработки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-3-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Подраздел видов обеспечения применим как документирование относящихся к пакету видов; неприменимость физических видов оценивается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-10-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Радиоэлектронная защита, физическая стойкость, устойчивость и прочность технических средств не относятся к программному пакету. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-10-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Радиоэлектронная защита, физическая стойкость, устойчивость и прочность технических средств не относятся к программному пакету. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-10-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Радиоэлектронная защита, физическая стойкость, устойчивость и прочность технических средств не относятся к программному пакету. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-10-A-A02-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Радиоэлектронная защита, физическая стойкость, устойчивость и прочность технических средств не относятся к программному пакету. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-12-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Стандартизация программных методов и использование официальных API применимы; без навязывания новых средств. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011",
+        "ANS-031",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-13-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Учебно-тренировочные средства, их документация и сервисная аппаратура не входят в состав Go-пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-13-A-A01-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Учебно-тренировочные средства, их документация и сервисная аппаратура не входят в состав Go-пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-13-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Учебно-тренировочные средства, их документация и сервисная аппаратура не входят в состав Go-пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-2-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Показатели назначения — согласованные финансовые результаты, их точность и ограничения; не обещать экономию. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Надёжность физических технических средств вне предмета разработки библиотеки; надёжность ПО применима. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A03-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-3-A-A04-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обработка ошибок, отмена, retry, лимиты и конкурентность — требования к надёжности ПО; методы и критерии проверяются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A01-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A01-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A01-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A01-05",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-4-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Монтаж, наладка, ремонт оборудования, шум, вибрация и экологическая безопасность относятся к физическим средствам, которых пакет не создаёт. Защита информации рассматривается отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A01-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A02-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-5-A-A02-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Рабочие места, визуальное отображение и техническая эстетика человеко-машинного интерфейса не входят в программный интерфейс библиотеки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-6-A-A01",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект — Go-пакет, не подвижная АС или перевозимое оборудование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-6-A-A02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект — Go-пакет, не подвижная АС или перевозимое оборудование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-6-A-A02-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект — Go-пакет, не подвижная АС или перевозимое оборудование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-6-A-A02-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект — Go-пакет, не подвижная АС или перевозимое оборудование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-6-A-A02-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Объект — Go-пакет, не подвижная АС или перевозимое оборудование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A03-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A03-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A03-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A04-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A04-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-7-A-A04-04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Требования к площадям, электропитанию, обслуживанию, ремонту, запасным частям и хранению физического оборудования вне состава пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-9-A",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Пакет не хранит накопленные данные или ответы API; их сохранность при аварии находится у вызывающего кода. Не отменяет обработку сетевых отказов. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-017",
+        "ANS-039",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A04",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Относится к физической безопасности, рабочим местам, технической эстетике, перемещению или физическим воздействиям на АС; объект — программный пакет. Защита информации и надёжность оцениваются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A05",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Относится к физической безопасности, рабочим местам, технической эстетике, перемещению или физическим воздействиям на АС; объект — программный пакет. Защита информации и надёжность оцениваются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A05-02",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Относится к физической безопасности, рабочим местам, технической эстетике, перемещению или физическим воздействиям на АС; объект — программный пакет. Защита информации и надёжность оцениваются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A06",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Относится к физической безопасности, рабочим местам, технической эстетике, перемещению или физическим воздействиям на АС; объект — программный пакет. Защита информации и надёжность оцениваются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A07",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A07-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A07-03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A07-04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A08",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A09",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Собственной сохраняемой истории/БД нет; сохранность данных вызывающей системы не контролируется пакетом. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-039",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A10",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Относится к физической безопасности, рабочим местам, технической эстетике, перемещению или физическим воздействиям на АС; объект — программный пакет. Защита информации и надёжность оцениваются отдельно. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A12",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A12-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-4-A-A13",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие технические условия применимы к программному изделию в границах согласованных функций; тематические исключения ниже. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-6-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Общие разделы и подбор требований по специфике изделия применимы в совместном профиле. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-7-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Этапы разработки применимы к программному изделию; S02 §2.6 требует их описания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок разработки, исходные материалы, результаты этапов и контроль документации относятся к созданию пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок разработки, исходные материалы, результаты этапов и контроль документации относятся к созданию пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок разработки, исходные материалы, результаты этапов и контроль документации относятся к созданию пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок разработки, исходные материалы, результаты этапов и контроль документации относятся к созданию пакета. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A10",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Отдельная программа метрологического обеспечения не относится к библиотеке без физических средств измерений. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-029",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-8-A-A10-03",
+      "applicability": "NOT_APPLICABLE",
+      "rationale": "Предложение по Q41: Отдельная программа эргономического обеспечения рабочих мест не относится к библиотеке без пользовательского интерфейса. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Испытания, методы, состав и условия приёмки программного изделия необходимы; критерии подготовлены аудитом. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Испытания, методы, состав и условия приёмки программного изделия необходимы; критерии подготовлены аудитом. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A01-03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Испытания, методы, состав и условия приёмки программного изделия необходимы; критерии подготовлены аудитом. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-4-9-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Испытания, методы, состав и условия приёмки программного изделия необходимы; критерии подготовлены аудитом. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-1-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок разделов учитывается в совместном профиле с разрешённым объединением; конкретное соответствие проверять по итоговому ТЗ. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-2-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Форма текстового ТЗ и правила страниц относятся к итоговому документу, не к рабочему Markdown. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-2-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Форма текстового ТЗ и правила страниц относятся к итоговому документу, не к рабочему Markdown. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-3-D",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Для уточняемых после утверждения показателей сохранять исходный текст и установленный порядок изменений; рабочий проект пока допускает редактирование. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-6-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-6-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-7-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-7-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-7-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-8-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S01-NS-5-8-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Правила дополнений к утверждённому ТЗ совместимы с S02 §1.3; условие фактического выпуска дополнения может ещё не наступить. Не относится к текущему редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Оформление итогового ТЗ программного изделия по основному стандарту; текущий Markdown — рабочий проект, не окончательный печатный документ. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Оформление итогового ТЗ программного изделия по основному стандарту; текущий Markdown — рабочий проект, не окончательный печатный документ. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Оформление итогового ТЗ программного изделия по основному стандарту; текущий Markdown — рабочий проект, не окончательный печатный документ. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-2-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Лист утверждения и титульный лист требуются к итоговому документу; конкретные реквизиты неизвестны. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-3-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок изменений после утверждения ТЗ относится к жизненному циклу программного изделия; не препятствует редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-3-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Порядок изменений после утверждения ТЗ относится к жизненному циклу программного изделия; не препятствует редактированию черновика. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A07",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-1-4-A-A08",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательная тема раздела основного стандарта; допускается объединение разделов, но не потеря требуемого содержания. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Наименование, область использования и объект интеграции относятся к программному изделию. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Наименование, область использования и объект интеграции относятся к программному изделию. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Наименование, область использования и объект интеграции относятся к программному изделию. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-2-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Основания разработки и реквизиты относятся к обязательному содержанию ТЗ; отсутствие фактического реквизита — пробел, а не основание для исключения нормы. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-2-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Основания разработки и реквизиты относятся к обязательному содержанию ТЗ; отсутствие фактического реквизита — пробел, а не основание для исключения нормы. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-2-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Основания разработки и реквизиты относятся к обязательному содержанию ТЗ; отсутствие фактического реквизита — пробел, а не основание для исключения нормы. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-2-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Основания разработки и реквизиты относятся к обязательному содержанию ТЗ; отсутствие фактического реквизита — пробел, а не основание для исключения нормы. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-3-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Функциональное и эксплуатационное назначение определено как финансовая библиотека для вызывающего кода. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-003",
+        "ANS-004",
+        "ANS-009",
+        "ANS-041",
+        "ANS-042"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, входы, выходы и временные ограничения относятся к публичному API пакета и расчётам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-035",
+        "ANS-036",
+        "ANS-041",
+        "ANS-042",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, входы, выходы и временные ограничения относятся к публичному API пакета и расчётам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-035",
+        "ANS-036",
+        "ANS-041",
+        "ANS-042",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, входы, выходы и временные ограничения относятся к публичному API пакета и расчётам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-035",
+        "ANS-036",
+        "ANS-041",
+        "ANS-042",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-1-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Состав функций, входы, выходы и временные ограничения относятся к публичному API пакета и расчётам. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-027",
+        "ANS-035",
+        "ANS-036",
+        "ANS-041",
+        "ANS-042",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-2-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Надёжное функционирование, обработка ошибок, входные/выходные данные и повторные запросы непосредственно относятся к программному изделию. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-025",
+        "ANS-026",
+        "ANS-027",
+        "ANS-028",
+        "ANS-035",
+        "ANS-036",
+        "ANS-037",
+        "ANS-038",
+        "ANS-039",
+        "ANS-040",
+        "ANS-041",
+        "ANS-043"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-3-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия эксплуатации, сопровождение и требования к пользователю должны быть документированы с учётом встраиваемого пакета; физические параметры носителей не следует выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-3-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия эксплуатации, сопровождение и требования к пользователю должны быть документированы с учётом встраиваемого пакета; физические параметры носителей не следует выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-3-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия эксплуатации, сопровождение и требования к пользователю должны быть документированы с учётом встраиваемого пакета; физические параметры носителей не следует выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-3-A-A03-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия эксплуатации, сопровождение и требования к пользователю должны быть документированы с учётом встраиваемого пакета; физические параметры носителей не следует выдумывать. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-4-A",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Описать необходимые технические средства/среду исполнения и отсутствие специальных требований, если подтверждено; не проектировать оборудование ради нормы. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Совместимость входов, выходов, методов, кода, языка и программных средств прямо относится к библиотеке. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-5-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Учётные данные и финансовые результаты требуют защиты; согласованы минимальные права и отсутствие самостоятельного логирования. Конкретные меры должны быть описаны. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-025",
+        "ANS-026",
+        "ANS-040",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Маркировка, варианты и способы упаковки подлежат описанию применительно к цифровому распространению Go-пакета; не подразумевают физическую тару. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Маркировка, варианты и способы упаковки подлежат описанию применительно к цифровому распространению Go-пакета; не подразумевают физическую тару. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-6-A-A02-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Маркировка, варианты и способы упаковки подлежат описанию применительно к цифровому распространению Go-пакета; не подразумевают физическую тару. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия передачи и хранения программного изделия относятся к дистрибутиву/исходникам, а не к истории финансовых данных. Описать цифровую форму и отсутствие физического складирования, если подтверждено. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия передачи и хранения программного изделия относятся к дистрибутиву/исходникам, а не к истории финансовых данных. Описать цифровую форму и отсутствие физического складирования, если подтверждено. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия передачи и хранения программного изделия относятся к дистрибутиву/исходникам, а не к истории финансовых данных. Описать цифровую форму и отсутствие физического складирования, если подтверждено. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия передачи и хранения программного изделия относятся к дистрибутиву/исходникам, а не к истории финансовых данных. Описать цифровую форму и отсутствие физического складирования, если подтверждено. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-7-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Условия передачи и хранения программного изделия относятся к дистрибутиву/исходникам, а не к истории финансовых данных. Описать цифровую форму и отсутствие физического складирования, если подтверждено. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-009",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A04",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A05",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A06",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A07",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-4-A-A08",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Обязательные подразделы основного стандарта; содержимое адаптируется к цифровому Go-пакету, включая явное указание отсутствия специальных требований, где обосновано. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-5-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Технико-экономические показатели являются обязательной темой S02; цель — понимание расходов, отсутствие доказанных оценок следует указать честно, не выдумывать экономию, спрос или преимущества. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-5-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Технико-экономические показатели являются обязательной темой S02; цель — понимание расходов, отсутствие доказанных оценок следует указать честно, не выдумывать экономию, спрос или преимущества. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-5-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Технико-экономические показатели являются обязательной темой S02; цель — понимание расходов, отсутствие доказанных оценок следует указать честно, не выдумывать экономию, спрос или преимущества. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-001",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-5A-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Предварительный состав документации необходим для программного изделия. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-6-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Стадии, этапы и содержание работ, включая документы, обязательны для основного стандарта. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-6-A-A01-02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Стадии, этапы и содержание работ, включая документы, обязательны для основного стандарта. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-6-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Стадии, этапы и содержание работ, включая документы, обязательны для основного стандарта. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-7-A-A01",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Виды испытаний и общие требования к приёмке относятся к программному изделию; подготовленная матрица является предложением. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-7-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Виды испытаний и общие требования к приёмке относятся к программному изделию; подготовленная матрица является предложением. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-8-A-A02",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Согласованные финансовые вычисления и технические критерии нуждаются в документировании алгоритмов/таблиц при необходимости; предлагается использовать приложения для материала, который перегружает основной текст. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-011",
+        "ANS-013",
+        "ANS-019",
+        "ANS-020",
+        "ANS-029",
+        "ANS-030",
+        "ANS-031",
+        "ANS-032",
+        "ANS-034",
+        "ANS-041"
+      ]
+    },
+    {
+      "statement_id": "S02-NS-2-8-A-A03",
+      "applicability": "APPLICABLE",
+      "rationale": "Предложение по Q41: Официальные API и нормативные источники используются в разработке; предложения о вынесении их перечня в приложение не исключают основные ссылки. См. https://github.com/bogachenko/yc-storage-finops/blob/reqweaver/interview/docs/audit/normative-applicability-2026-12-30.md",
+      "at": "2026-12-30T06:44:34.191Z",
+      "actor": "Grilling",
+      "confirmed": false,
+      "evidence_answer_ids": [
+        "ANS-002",
+        "ANS-006",
+        "ANS-009",
+        "ANS-010",
+        "ANS-016",
+        "ANS-017",
+        "ANS-018",
+        "ANS-041",
+        "ANS-042"
       ]
     }
   ],
