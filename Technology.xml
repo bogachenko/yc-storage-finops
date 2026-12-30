@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TECHNOLOGY id="TECH-YCSTORAGEFINOPS" status="DRAFT">
+<TECHNOLOGY id="TECH-YCSTORAGEFINOPS" status="HUMAN_APPROVED">
   <TECHNOLOGY_ITEM id="TECH-GO">
     <NAME>Go</NAME>
     <ROLE>Язык реализации; компилятор; стандартная библиотека</ROLE>
