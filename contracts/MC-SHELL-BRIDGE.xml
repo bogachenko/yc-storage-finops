@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-BRIDGE" status="DRAFT" module_ref="MC-SHELL-BRIDGE">
   <CLASS_CONTRACT id="CC-BRIDGE-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <CLASS>DafnyBridge</CLASS>
+    <CLASS>dafnyBridge</CLASS>
     <INTENT>Безсостоянийный Go-фасад утверждённых входных операций Dafny Core и точных преобразований рациональных величин.</INTENT>
-    <RESPONSIBILITY>Нулевой Go-тип без полей, соединений, часов, кеша или глобального состояния. Предоставляет методы для входных операций пяти утверждённых Core-модулей и преобразование BridgeQuantity. Все остальные поля и структуры передаются как Go-представления типов, сгенерированных Dafny 4.11.0; параллельная копия всего графа Core-типов не вводится. Мост не изменяет типизированные входы и не переопределяет их семантику.</RESPONSIBILITY>
-    <RESPONSIBILITY>Для каждого вызова Core Err преобразуется в стандартную Go-ошибку CoreError с сохранением модуля, операции и точной типизированной причины, включая вложенную причину. Core Ok возвращается как соответствующее Go-представление; Missing внутри успешного значения не становится ошибкой.</RESPONSIBILITY>
+    <RESPONSIBILITY>Нулевой Go-тип без полей, соединений, часов, кеша или глобального состояния. Предоставляет методы для входных операций пяти утверждённых Core-модулей и преобразование bridgeQuantity. Все остальные поля и структуры передаются как Go-представления типов, сгенерированных Dafny 4.11.0; параллельная копия всего графа Core-типов не вводится. Мост не изменяет типизированные входы и не переопределяет их семантику.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для каждого вызова Core Err преобразуется в стандартную Go-ошибку coreError с сохранением модуля, операции и точной типизированной причины, включая вложенную причину. Core Ok возвращается как соответствующее Go-представление; Missing внутри успешного значения не становится ошибкой.</RESPONSIBILITY>
     <RESPONSIBILITY>Для рациональных значений использовать только точные числитель и знаменатель. При входе клонировать *big.Rat через Set, читать Num и Denom как десятичные целые и создавать новые Dafny.Int; при выходе читать Dafny.Real.Num и Denom и создавать новый *big.Rat. Не копировать big.Rat поверхностно и не использовать float32, float64, Float64, SetFloat64 или округление.</RESPONSIBILITY>
     <RESPONSIBILITY>Сохранять без изменения сгенерированные типизированные дескрипторы валют и единиц, варианты наличия, временные границы вместе с timeBasis, происхождение и свидетельства, предположения и порядок последовательностей. Не читать системные часы и не выводить временную семантику из числового значения.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не реализует предметную классификацию, выбор тарифа, правила единиц, суммирование, тарифные вычисления, прогнозирование или распределение стоимости самостоятельно; не выполняет сеть, файловый ввод-вывод, логирование, кеширование, retry или управление транспортом.</NON_RESPONSIBILITY>
@@ -13,7 +13,7 @@
       <FORBIDDEN>Сеть, системные часы, файловый ввод-вывод, логирование, кеширование, глобальная мутация, изменение облачных ресурсов, самостоятельные повторы, получение тарифов или credentials, предметные вычисления и изменение входных значений запрещены.</FORBIDDEN>
     </SIDE_EFFECTS>
     <INVARIANTS>
-      <INVARIANT>Один вызов не разделяет изменяемый *big.Rat с другим вызовом или с результатом другого вызова; BridgeQuantity с Present=true всегда содержит ненулевой указатель, а Present=false всегда содержит nil.</INVARIANT>
+      <INVARIANT>Один вызов не разделяет изменяемый *big.Rat с другим вызовом или с результатом другого вызова; bridgeQuantity с Present=true всегда содержит ненулевой указатель, а Present=false всегда содержит nil.</INVARIANT>
       <INVARIANT>Ноль с Present=true отличен от Missing; отсутствие кодируется только явным вариантом QuantityPresence или полем Present, не нулём и не NilReal.</INVARIANT>
       <INVARIANT>Валюта, единица, временная шкала, происхождение, предположения и порядок исходных последовательностей передаются без переинтерпретации.</INVARIANT>
       <INVARIANT>При Core Err нет успешного или частичного предметного результата; при Core Ok исходные типизированные значения не корректируются.</INVARIANT>
@@ -49,7 +49,7 @@
   </CLASS_CONTRACT>
 
   <CLASS_CONTRACT id="CC-BRIDGE-QUANTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <CLASS>BridgeQuantity</CLASS>
+    <CLASS>bridgeQuantity</CLASS>
     <INTENT>Go-представление Quantity для точного обмена между math/big.Rat и Dafny Core.</INTENT>
     <RESPONSIBILITY>Тип Go с полями Present bool, Value *big.Rat, Measure QuantityMeasure. Measure — сгенерированный Go-тип Core, передаваемый без изменения. При Present=true Value обязателен; при Present=false Value должен быть nil. Ненулевой указатель на рациональный ноль означает Present(0), а не отсутствие.</RESPONSIBILITY>
     <RESPONSIBILITY>Входной Value принадлежит вызывающему коду и рассматривается как read-only на протяжении вызова; Bridge немедленно создаёт независимую копию через new(big.Rat).Set. Выходной Value создаётся заново и передаётся во владение вызывающему коду; он не разделяется с Core, входом или другими результатами.</RESPONSIBILITY>
@@ -81,10 +81,10 @@
     </LINKS>
   </CLASS_CONTRACT>
 
-  <CLASS_CONTRACT id="CC-BRIDGE-ERROR" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <CLASS>CoreError</CLASS>
+  <CLASS_CONTRACT id="CC-BRIDGE-CORE-ERROR" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>coreError</CLASS>
     <INTENT>Сохранить типизированную причину отказа Core в стандартной модели Go error.</INTENT>
-    <RESPONSIBILITY>Тип Go, реализующий error и Unwrap, с полями module, operation, reason и при наличии вложенной cause. reason соответствует конкретному варианту закрытого типа ошибки исходного Core-модуля; вложенная причина TariffFailure сохраняется, а не сворачивается в произвольный текст.</RESPONSIBILITY>
+    <RESPONSIBILITY>Тип Go, реализующий error и Unwrap, с полями module, operation, reason и при наличии вложенной cause. reason сохраняет точный tagged variant QuantityError, UsageError, TariffError, EstimateError или ForecastError; вложенные TariffFailure(reason:TariffError) остаются отдельной coreError-цепочкой и доступны через errors.Unwrap/errors.As, а не сворачиваются в произвольный текст. Неизвестный вариант закрытого Core datatype приводит к bridgeError(InvalidDafnyRepresentation), а не к generic success.</RESPONSIBILITY>
     <RESPONSIBILITY>Не включать в ошибку исходные payload, credentials, секреты или необработанные ответы API. Не преобразовывать Err в успешный ноль, Missing или частичный результат. Для одинаковых Core-ошибок сохранять одинаковые module, operation и reason.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет повторные попытки, логирование, классификацию транспортных ошибок или изменение причин Core.</NON_RESPONSIBILITY>
     <STATE_CHANGES>Неизменяемое значение ошибки; не изменяет исходную причину или входные данные.</STATE_CHANGES>
@@ -111,21 +111,44 @@
     </LINKS>
   </CLASS_CONTRACT>
 
+  <CLASS_CONTRACT id="CC-BRIDGE-LOCAL-ERROR" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>bridgeError</CLASS>
+    <INTENT>Безопасно обозначить ошибку локального преобразования на границе Go/Dafny, не выдавая её за отказ Core.</INTENT>
+    <RESPONSIBILITY>Неизменяемая Go error с закрытым kind: InvalidBridgeInput или InvalidDafnyRepresentation и operation. Не содержит исходных финансовых значений, секретов, произвольного текста parser/runtime или ссылок на изменяемые входы. Используется только для ошибок проверки Go-представления до вызова Core либо нарушения инварианта Core-представления при чтении.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не подменяет и не переклассифицирует QuantityError, UsageError, TariffError, EstimateError или ForecastError; не выполняет retry, логирование или предметную классификацию.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Неизменяемое значение ошибки; не изменяет входы или разделяемое состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены логирование, сеть, файловый ввод-вывод, включение исходных payload/секретов и подавление типизированной причины Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Локальная ошибка Bridge и типизированный отказ Core всегда различимы по типу и происхождению; неизвестный вариант не преобразуется в успех.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нарушение Present/Value, NilReal внутри Present, нулевой знаменатель или непредставимый decimal дают bridgeError; все варианты Core Err дают coreError.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BRIDGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+
   <FUNCTION_CONTRACT id="FC-BRIDGE-MAKE-QUANTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>MakeQuantity</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
-    <INTENT>Создать Dafny Quantity из точного Go BridgeQuantity.</INTENT>
+    <FUNCTION>makeQuantity</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
+    <INTENT>Создать Dafny Quantity из точного Go bridgeQuantity.</INTENT>
     <RESPONSIBILITY>Проверить согласованность Present и Value. Для Present=true клонировать *big.Rat, получить точные Num и Denom, преобразовать их десятичные представления в Dafny.Int и передать Present пары в FC-QUANTITY-MAKE. Для Present=false передать Missing. Measure передать без изменения.</RESPONSIBILITY>
-    <RESPONSIBILITY>Преобразовать QuantityResult.Err в CoreError с точной причиной; при Ok вернуть новое Dafny Quantity. Не реализовывать проверку допустимости Measure или финансовую логику самостоятельно.</RESPONSIBILITY>
+    <RESPONSIBILITY>Преобразовать каждый вариант QuantityResult.Err в coreError с сохранением точного tagged reason; при Ok вернуть новое Dafny Quantity. Не реализовывать проверку допустимости Measure или финансовую логику самостоятельно.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает меру, валюту или единицу, не интерпретирует источник и не округляет рациональное значение.</NON_RESPONSIBILITY>
     <INPUTS>
-      <INPUT name="value" type="BridgeQuantity">Явный признак наличия, точное рациональное значение и исходный дескриптор.</INPUT>
+      <INPUT name="value" type="bridgeQuantity">Явный признак наличия, точное рациональное значение и исходный дескриптор.</INPUT>
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="quantity" type="Quantity">Новое неизменяемое Dafny-значение либо нулевое значение при ошибке.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError с исходной причиной либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError с исходной причиной либо nil.</OUTPUT>
     </OUTPUTS>
-    <STATE_CHANGES>Только локальные копии числителя и знаменателя; входной BridgeQuantity и *big.Rat не изменяются.</STATE_CHANGES>
+    <STATE_CHANGES>Только локальные копии числителя и знаменателя; входной bridgeQuantity и *big.Rat не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
       <FORBIDDEN>Сеть, часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация и float-преобразования запрещены.</FORBIDDEN>
     </SIDE_EFFECTS>
@@ -134,12 +157,12 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>При Core Ok результат сохраняет Measure и признак наличия; Present сохраняет точное рациональное значение, включая ноль и отрицательные значения; Missing остаётся Missing.</CONDITION>
-      <CONDITION>При Core Err возвращается нулевой quantity и CoreError с исходной причиной; частичная величина не публикуется.</CONDITION>
+      <CONDITION>При Core Err возвращается нулевой quantity и coreError с исходной причиной; частичная величина не публикуется.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Нет float64, округления, потери числителя/знаменателя или преобразования Missing в ноль.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Нарушение согласованности Present/Value возвращает Bridge input error. Core Err отображается без изменения варианта и причины; паники и частичные результаты не публикуются.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Нарушение согласованности Present/Value возвращает bridgeError(InvalidBridgeInput). Каждый Core Err отображается в coreError без изменения варианта и причины; паники и частичные результаты не публикуются.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Точные дробные, большие, малые, отрицательные и нулевые значения; Missing и Present(0); недопустимая мера; независимость от последующей мутации входа.</PROPERTY>
     </TEST_PROPERTIES>
@@ -166,17 +189,17 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-READ-QUANTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>ReadQuantity</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>readQuantity</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Преобразовать Dafny Quantity в независимое Go-представление без потери точности или наличия.</INTENT>
-    <RESPONSIBILITY>Скопировать Measure без изменения. Для magnitude=Missing вернуть BridgeQuantity{Present:false, Value:nil}. Для Present(real) проверить, что Real не является Dafny.NilReal, прочитать Num и Denom через String и построить новый *big.Rat из точной дроби. Не использовать Real.String, Float64 или округлённое десятичное представление.</RESPONSIBILITY>
+    <RESPONSIBILITY>Скопировать Measure без изменения. Для magnitude=Missing вернуть bridgeQuantity{Present:false, Value:nil}. Для Present(real) проверить, что Real не является Dafny.NilReal, прочитать Num и Denom через String и построить новый *big.Rat из точной дроби. Не использовать Real.String, Float64 или округлённое десятичное представление.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает единицу или валюту, не округляет и не определяет семантику отсутствия по числовому значению.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="quantity" type="Quantity">Неизменяемое Dafny-значение с явным вариантом magnitude.</INPUT>
     </INPUTS>
     <OUTPUTS>
-      <OUTPUT name="value" type="BridgeQuantity">Новое Go-представление с независимым *big.Rat либо Missing.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError только для непредставимого или некорректного внутреннего значения; иначе nil.</OUTPUT>
+      <OUTPUT name="value" type="bridgeQuantity">Новое Go-представление с независимым *big.Rat либо Missing.</OUTPUT>
+      <OUTPUT name="err" type="error">bridgeError только для нарушения внутреннего инварианта Dafny-представления; coreError не возникает, поскольку Core здесь не вызывается.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Создаёт новый *big.Rat; исходный Dafny Quantity и внутреннее значение не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -192,7 +215,7 @@
     <INVARIANTS>
       <INVARIANT>Отсутствие и ноль различимы; нет поверхностной копии big.Rat или доступа к внутренней мутации Dafny Real.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>NilReal внутри Present и невозможность точного разбора числителя/знаменателя возвращают CoreError; успешное Missing не является ошибкой.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>NilReal внутри Present, нулевой знаменатель либо невозможность точного десятичного разбора числителя/знаменателя возвращают bridgeError; успешное Missing не является ошибкой.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Missing, Present(0), отрицательные, дробные и большие значения; независимость результата; NilReal в Present отклоняется.</PROPERTY>
     </TEST_PROPERTIES>
@@ -214,20 +237,20 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-CONVERT-UNIT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>ConvertUnit</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>convertUnit</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Выполнить утверждённое точное преобразование единицы через Core и вернуть независимые Go-величины.</INTENT>
-    <RESPONSIBILITY>Создать исходную Dafny Quantity через MakeQuantity, затем вызвать FC-QUANTITY-CONVERT с неизменёнными target и rule. После Core Ok преобразовать оба элемента пары через ReadQuantity. При любой ошибке вернуть оба нулевых BridgeQuantity и одну CoreError.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать исходную Dafny Quantity через makeQuantity, затем вызвать FC-QUANTITY-CONVERT с неизменёнными target и rule. После Core Ok преобразовать оба элемента пары через readQuantity. При любой ошибке вернуть оба нулевых bridgeQuantity и одну coreError.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает правило, не проверяет официальный источник, не выводит коэффициент, не преобразует валюту и не реализует арифметику самостоятельно.</NON_RESPONSIBILITY>
     <INPUTS>
-      <INPUT name="source" type="BridgeQuantity">Исходная точная Go-величина и её дескриптор.</INPUT>
+      <INPUT name="source" type="bridgeQuantity">Исходная точная Go-величина и её дескриптор.</INPUT>
       <INPUT name="target" type="QuantityMeasure">Явно запрошенный целевой дескриптор.</INPUT>
       <INPUT name="rule" type="QuantityPresence&lt;UnitConversionRule&gt;">Явно предоставленное правило или Missing.</INPUT>
     </INPUTS>
     <OUTPUTS>
-      <OUTPUT name="original" type="BridgeQuantity">Независимая копия неизменённой исходной величины.</OUTPUT>
-      <OUTPUT name="converted" type="BridgeQuantity">Новая точная величина в целевом дескрипторе.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="original" type="bridgeQuantity">Независимая копия неизменённой исходной величины.</OUTPUT>
+      <OUTPUT name="converted" type="bridgeQuantity">Новая точная величина в целевом дескрипторе.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Только локальные значения и независимые копии рациональных чисел; входы и разделяемое состояние не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -243,7 +266,7 @@
     <INVARIANTS>
       <INVARIANT>Валюта, физическая размерность и наличие не меняются неявно; точность сохраняется; отсутствие обязательного правила не восполняется.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Ошибка MakeQuantity или FC-QUANTITY-CONVERT возвращается как CoreError без частичных значений; причина Core не изменяется.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Ошибка makeQuantity или FC-QUANTITY-CONVERT возвращается как coreError без частичных значений; причина Core не изменяется.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Прямое, обратное и тождественное преобразование; Missing, несовместимая валюта/размерность, отсутствующее и некорректное правило, нулевой знаменатель; исходный указатель не мутируется.</PROPERTY>
     </TEST_PROPERTIES>
@@ -272,10 +295,10 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-INTERPRET-USAGE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>InterpretUsageSnapshot</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>interpretUsageSnapshot</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Передать исходный снимок и явную семантику в CORE-USAGE и вернуть интерпретированный снимок.</INTENT>
-    <RESPONSIBILITY>Передать snapshot и semantics без изменения в FC-USAGE-INTERPRET. Не классифицировать сервис или SKU, не интерпретировать поля самостоятельно, не удалять исходные строки и не объединять представления. Вернуть сгенерированное Go-представление InterpretedUsageSnapshot либо CoreError.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать snapshot и semantics без изменения в FC-USAGE-INTERPRET. Не классифицировать сервис или SKU, не интерпретировать поля самостоятельно, не удалять исходные строки и не объединять представления. Вернуть сгенерированное Go-представление InterpretedUsageSnapshot либо coreError.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не получает данные, не декодирует транспорт, не определяет семантику источника, не доказывает полноту снимка и не вычисляет тариф.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="snapshot" type="UsageSnapshot">Исходные записи, происхождение и свидетельства получения.</INPUT>
@@ -283,7 +306,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="result" type="InterpretedUsageSnapshot">Исходный снимок и результаты локальной интерпретации либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError с исходной причиной либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError с исходной причиной либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет входные Core-значения или разделяемое состояние; результат формируется Core из явных входов.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -294,12 +317,12 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>При Ok сохраняются исходный порядок, количество, raw-значения, provenance, подтверждённые классификации и локальные причины неприменимости; неизвестная семантика не дополняется.</CONDITION>
-      <CONDITION>При Err возвращается CoreError без частичного InterpretedUsageSnapshot.</CONDITION>
+      <CONDITION>При Err возвращается coreError без частичного InterpretedUsageSnapshot.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Никаких выдуманных значений, нулей, сервисов, SKU, единиц или доказательств полноты.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Core Err преобразуется в CoreError без изменения причины; успешный неполный снимок не превращается в полный итог.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Core Err преобразуется в coreError без изменения причины; bridgeError возможен только при нарушении представления входного Go-значения. Успешный неполный снимок не превращается в полный итог.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Неизвестная принадлежность, неизвестная семантика поля, отсутствие необязательного значения, повторные и пересекающиеся строки, сохранение исходного порядка и происхождения.</PROPERTY>
     </TEST_PROPERTIES>
@@ -328,8 +351,8 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-AGGREGATE-USAGE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>AggregateUsageTotal</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>aggregateUsageTotal</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Вызвать подтверждённое агрегирование полного фактического итога CORE-USAGE.</INTENT>
     <RESPONSIBILITY>Передать InterpretedUsageSnapshot, UsageTotalRequest и UsageCoverageEvidence без изменения в FC-USAGE-AGGREGATE. Вернуть UsageTotal только при Core Ok; локальные проверки покрытия, аддитивности, совместимости и точное суммирование принадлежат Core.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирать строки, не строить доказательства покрытия, не суммировать значения в Go, не подменять фактический итог оценкой и не объявлять внешний источник полным.</NON_RESPONSIBILITY>
@@ -340,7 +363,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="total" type="UsageTotal">Точный агрегированный фактический итог с origin Aggregated либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет входные значения или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -356,7 +379,7 @@
     <INVARIANTS>
       <INVARIANT>Ни отсутствие, ни неполное покрытие, ни пересечение не превращаются в ноль или полный итог.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>IncompleteCoverage, Overlap, NonAdditive, IncompatibleMeasure и другие Core Err возвращаются как CoreError без изменения причины.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>IncompleteCoverage, Overlap, NonAdditive, IncompatibleMeasure и другие Core Err возвращаются как coreError без изменения причины.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Полное и неполное покрытие, пересечение, пропуск, несовместимые меры, неаддитивные показатели, разные валюты и отсутствие обязательных данных.</PROPERTY>
     </TEST_PROPERTIES>
@@ -386,8 +409,8 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-DIRECT-USAGE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>ReadDirectUsageTotal</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>readDirectUsageTotal</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Получить подтверждённый прямой фактический итог CORE-USAGE без самостоятельного агрегирования.</INTENT>
     <RESPONSIBILITY>Передать snapshot, request и evidence без изменения в FC-USAGE-DIRECT-TOTAL. Не синтезировать итог и не заменять прямой источник суммой дочерних строк.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает прямое поле, не доказывает его внешнюю полноту и не корректирует исходное значение.</NON_RESPONSIBILITY>
@@ -398,7 +421,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="total" type="UsageTotal">Неизменённый фактический итог с origin Direct либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет входные значения или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -414,7 +437,7 @@
     <INVARIANTS>
       <INVARIANT>Прямое значение не подменяется агрегированным и не выводится из других строк.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Core Err преобразуется в CoreError; отсутствие обязательного подтверждения не восполняется предположением.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Core Err преобразуется в coreError; отсутствие обязательного подтверждения не восполняется предположением.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Прямое значение при достаточном подтверждении; несовпадение периода, меры, валюты, области или происхождения; отсутствие доказательства полноты.</PROPERTY>
     </TEST_PROPERTIES>
@@ -444,8 +467,8 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-RECONCILE-USAGE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>CompareUsageTotals</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>compareUsageTotals</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Сопоставить прямой и независимо агрегированный итоги без выбора или корректировки одного из них.</INTENT>
     <RESPONSIBILITY>Передать direct и aggregated без изменения в FC-USAGE-RECONCILE. Вернуть оба исходных UsageTotal и булев признак равенства; не исправлять расхождение, не выбирать предпочтительный источник и не заменять значения.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не вычисляет альтернативные итоги, не распределяет разницу и не объявляет внешнюю истинность одного источника.</NON_RESPONSIBILITY>
@@ -457,7 +480,7 @@
       <OUTPUT name="directResult" type="UsageTotal">Неизменённый прямой итог.</OUTPUT>
       <OUTPUT name="aggregatedResult" type="UsageTotal">Неизменённый агрегированный итог.</OUTPUT>
       <OUTPUT name="equal" type="bool">Признак точного равенства согласно Core.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет входные значения или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -473,7 +496,7 @@
     <INVARIANTS>
       <INVARIANT>Сравнение не изменяет ни один итог и не выбирает источник автоматически.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Core Err преобразуется в CoreError без изменения причины и без частичного сравнения.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Core Err преобразуется в coreError без изменения причины и без частичного сравнения.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Равные и расходящиеся итоги, несовместимые меры/валюты/контексты, сохранение обоих значений.</PROPERTY>
     </TEST_PROPERTIES>
@@ -499,17 +522,17 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-EVALUATE-TARIFF" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>EvaluateTariff</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>evaluateTariff</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Передать полностью явный TariffRequest в CORE-TARIFF и вернуть точную стоимость либо ошибку.</INTENT>
-    <RESPONSIBILITY>Передать TariffRequest без изменения в FC-TARIFF-EVALUATE. Получить TariffResult; при Ok вернуть неизменённый TariffCost, при Err преобразовать типизированную причину в CoreError. Все выборы версии, разбиение, состояние, общие лимиты, ступени, скидки, округление и точное суммирование остаются в Core.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать TariffRequest без изменения в FC-TARIFF-EVALUATE. Получить TariffResult; при Ok вернуть неизменённый TariffCost, при Err преобразовать типизированную причину в coreError. Все выборы версии, разбиение, состояние, общие лимиты, ступени, скидки, округление и точное суммирование остаются в Core.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает тарифы, не применяет скидки, не округляет, не суммирует потребление, не читает облако и не изменяет исходные финансовые факты.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="request" type="TariffRequest">Полный явный контекст, периоды, потребление, версии, правила накопления, состояние и свидетельства.</INPUT>
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="cost" type="TariffCost">Точная неизменённая стоимость, компоненты, состояния и балансы либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет request или разделяемое состояние; Core возвращает новые неизменяемые значения.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -520,7 +543,7 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>При Ok cost равен результату FC-TARIFF-EVALUATE без модификации валюты, точности, компонентов, начального/конечного состояния или балансов.</CONDITION>
-      <CONDITION>При Err возвращается CoreError и нулевой cost; частичный итог не публикуется.</CONDITION>
+      <CONDITION>При Err возвращается coreError и нулевой cost; частичный итог не публикуется.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Одинаковые входы дают одинаковый результат; никакого скрытого времени, нулевого начального состояния, повторной скидки или внешнего запроса.</INVARIANT>
@@ -554,8 +577,8 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-ALLOCATE-TARIFF" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>AllocateTariffCost</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>allocateTariffCost</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Вызвать отдельное подтверждённое распределение общей стоимости CORE-TARIFF.</INTENT>
     <RESPONSIBILITY>Передать cost и allocation без изменения в FC-TARIFF-ALLOCATE. Вернуть последовательность ResourceShare только при Core Ok; порядок и все точные доли сохраняются. Не строить пропорции и не распределять общую стоимость самостоятельно.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает правило распределения, не выводит доли из хронологии или равенства ресурсов и не меняет общий итог.</NON_RESPONSIBILITY>
@@ -565,7 +588,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="shares" type="[]ResourceShare">Полный упорядоченный список подтверждённых долей либо nil.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет cost, allocation или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -581,7 +604,7 @@
     <INVARIANTS>
       <INVARIANT>Никакой произвольной аллокации, двойного учёта льготы или изменения общей стоимости.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>AllocationUnavailable и другие TariffError возвращаются как CoreError без частичных долей.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>AllocationUnavailable и другие TariffError возвращаются как coreError без частичных долей.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Подтверждённое распределение, отсутствующее правило, неполные доли, несовместимые меры, сохранение общего итога и порядка.</PROPERTY>
     </TEST_PROPERTIES>
@@ -609,17 +632,17 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-EVALUATE-ESTIMATE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>EvaluateEstimate</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>evaluateEstimate</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Передать явный сценарий и тарифный вход в CORE-ESTIMATE.</INTENT>
-    <RESPONSIBILITY>Передать EstimateRequest без изменения в FC-ESTIMATE-EVALUATE. При EstimateOk вернуть EstimateCost; при EstimateErr преобразовать причину в CoreError, сохранив вложенную TariffFailure. Не выполнять собственную тарификацию или повторное применение льгот.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать EstimateRequest без изменения в FC-ESTIMATE-EVALUATE. При EstimateOk вернуть EstimateCost; при EstimateErr преобразовать причину в coreError, сохранив вложенную TariffFailure. Не выполнять собственную тарификацию или повторное применение льгот.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не создаёт сценарий, не проверяет существование ресурса, не выбирает тариф, не вычисляет долю общей стоимости и не обращается к облаку.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="request" type="EstimateRequest">Явный сценарий и полный TariffRequest.</INPUT>
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="estimate" type="EstimateCost">Стоимость именно запрошенной области и периода либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет request или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -630,7 +653,7 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>При успехе estimate сохраняет исходный EstimateRequest и неизменённый TariffCost именно запрошенного сценария.</CONDITION>
-      <CONDITION>При отказе возвращается CoreError с точной причиной, включая вложенную TariffFailure; частичная стоимость не публикуется.</CONDITION>
+      <CONDITION>При отказе возвращается coreError с точной причиной, включая вложенную TariffFailure; частичная стоимость не публикуется.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Никакой подмены стоимости более широкой области, произвольной аллокации, сетевого получения данных или изменения валюты.</INVARIANT>
@@ -664,17 +687,17 @@
   </FUNCTION_CONTRACT>
 
   <FUNCTION_CONTRACT id="FC-BRIDGE-EVALUATE-FORECAST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
-    <FUNCTION>EvaluateForecast</FUNCTION>
-    <RECEIVER>*DafnyBridge</RECEIVER>
+    <FUNCTION>evaluateForecast</FUNCTION>
+    <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Передать полный ForecastRequest с явным временным контекстом в CORE-FORECAST.</INTENT>
-    <RESPONSIBILITY>Передать ForecastRequest без изменения в FC-FORECAST-EVALUATE. Вернуть ForecastCost только при ForecastOk; при ForecastErr преобразовать исходную причину в CoreError с сохранением вложенной TariffFailure. Не читать системные часы, не менять наблюдения, предположения или тарифный запрос.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать ForecastRequest без изменения в FC-FORECAST-EVALUATE. Вернуть ForecastCost только при ForecastOk; при ForecastErr преобразовать исходную причину в coreError с сохранением вложенной TariffFailure. Не читать системные часы, не менять наблюдения, предположения или тарифный запрос.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не строит прогноз, не выбирает модель, не экстраполирует значения и не выполняет тарификацию самостоятельно.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="request" type="ForecastRequest">Наблюдаемое потребление, явные тарифы, полный календарный период, asOf, календарные границы и предположения.</INPUT>
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="forecast" type="ForecastCost">Полный расчётный результат месяца с наблюдениями, синтетическими сегментами, предположениями и TariffCost либо нулевое значение.</OUTPUT>
-      <OUTPUT name="err" type="error">CoreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Не изменяет request, исходные наблюдения, предположения или разделяемое состояние.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -685,7 +708,7 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>При успехе forecast сохраняет наблюдаемые данные, синтетические сегменты, их происхождение, предположения и неизменённый TariffCost всего месяца.</CONDITION>
-      <CONDITION>При отказе возвращается CoreError с точной причиной, включая вложенную TariffFailure; частичный финансовый результат не публикуется.</CONDITION>
+      <CONDITION>При отказе возвращается coreError с точной причиной, включая вложенную TariffFailure; частичный финансовый результат не публикуется.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Время не считывается из часов; наблюдаемые и синтетические значения не смешиваются; деньги не экстраполируются; отсутствующие данные не заменяются нулём.</INVARIANT>
