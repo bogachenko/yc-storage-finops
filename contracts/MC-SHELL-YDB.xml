@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-YDB" status="DRAFT" module_ref="MC-SHELL-YDB">
+  <CLASS_CONTRACT id="CC-YDB-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBRequest</CLASS>
+    <INTENT>Явный запрос получения одной базы по database_id и отдельная локальная временная привязка получения.</INTENT>
+    <RESPONSIBILITY>Тип Go с databaseID string и необязательной retrievalTime *YDBRetrievalTime. databaseID — единственный предметный параметр удалённого GetDatabaseRequest. Значение должно быть непустым и не превышать документированный максимум 50 символов; сохранять его целиком без trim, case folding, извлечения частей, дополнения или иной нормализации. Не принимать folder_id, page_token, имя RPC, endpoint, TargetAPI, QuotaAPI, произвольные protobuf-сообщения или настройки транспорта.</RESPONSIBILITY>
+    <RESPONSIBILITY>retrievalTime — локальная метаинформация, явно предоставленная вызывающим кодом; она не сериализуется в GetDatabaseRequest и не изменяет удалённый запрос. nil означает отсутствие привязки. Не получать время из системных часов и не подменять его Database.created_at.</RESPONSIBILITY>
+    <RESPONSIBILITY>Запрос представляет только DatabaseService.Get. DatabaseService.List остаётся отдельной разрешённой операцией общего GRPCTransport, но не является вариантом YDBRequest, не вызывается адаптером, не используется для discovery и не создаёт пагинацию.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выбирает финансовые правила или режим, не определяет область доступа, не получает credentials, не управляет квотой, не формирует произвольные RPC.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные неизменяемые значения; исходный databaseID и предоставленная временная привязка не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые запросы при построении запроса, изменение облачных ресурсов, автономное получение credentials, логирование, кеширование, глобальная мутация, вызов DatabaseService.List и чтение пользовательского содержимого.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Один YDBRequest задаёт ровно один database_id для одного логического DatabaseService.Get; retrievalTime остаётся отдельной локальной метаинформацией.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой ID, длина 1 и 50 символов, длина более 50, пробелы и регистр без нормализации, составное значение без извлечения частей, nil retrievalTime, явно заданный retrievalTime, отсутствие folder_id и page_token.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-YDB-TIME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-TIME" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBRetrievalTime</CLASS>
+    <INTENT>Отдельная временная привязка получения конфигурации без реконструкции истории.</INTENT>
+    <RESPONSIBILITY>Тип Go с явно предоставленной вызывающим кодом отметкой получения At time.Time. Привязка необязательна на уровне YDBRequest; nil и ненулевой указатель на значение time.Time различаются. Не читать системные часы, не подставлять время по умолчанию, не округлять и не усекать предоставленную точность.</RESPONSIBILITY>
+    <RESPONSIBILITY>At обозначает только временную привязку, переданную вызывающим кодом для данного получения. Она не доказывает измеренное сервером время ответа, время создания базы, время начала действия конфигурации или период фактического потребления. Database.created_at сохраняется отдельно как исходное время создания ресурса с точными seconds/nanos и собственной protobuf presence.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не восстанавливает историю конфигурации, интервалы тарификации, фактическое потребление или причинно-временные отношения между последовательными снимками.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальное неизменяемое значение; исходная отметка не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены чтение системных часов, сетевые обращения, кеширование, логирование, глобальная мутация и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Время получения, время создания ресурса и время действия конфигурации — разные величины и не подменяют друг друга.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отсутствующая привязка, явно предоставленное нулевое значение time.Time, точность до наносекунд, разные часовые пояса, отсутствие подстановки Database.created_at или системного времени.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-IDENTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBDatabaseIdentity</CLASS>
+    <INTENT>Исходная идентичность запрошенной и возвращённой базы без синтеза владельца или области.</INTENT>
+    <RESPONSIBILITY>Тип Go с requestedDatabaseID, returnedDatabaseID, folderID и name. Сохранять запрошенный database_id и возвращённые Database.id, Database.folder_id и Database.name раздельно и без нормализации. Database.id должен быть непустым и точно совпадать с requestedDatabaseID; отсутствие или несовпадение исключает публикацию снимка. folder_id и name не заменяют database_id и не выводятся из запроса, имени, endpoint или других полей.</RESPONSIBILITY>
+    <RESPONSIBILITY>Database.id, folder_id и name являются обычными proto3 scalar string без explicit presence в закреплённой схеме. Сохранять декодированные значения, включая пустую строку, но не утверждать, что можно различить отсутствие поля на wire и явно переданное значение по умолчанию. Для идентичности базы обязательная проверка непустого Database.id и точного совпадения с запросом остаётся отдельной.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выводит cloud_id, folder_id или database_id из других идентификаторов; не считает name самостоятельным идентификатором; не исправляет несовпадающие значения.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные поля и запрос не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены дополнительные RPC для подтверждения идентичности, discovery, сетевые обращения, логирование и кеширование.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Запрошенный ID и возвращённый ID независимы до точной проверки равенства; folder_id и name сохраняются отдельно и не подставляются.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное совпадение ID, пустой возвращённый ID, несовпадение ID, пустой folder_id, пустое name, различие folder_id и database_id, пробелы и регистр без исправления.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-DATABASE-TYPE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBDatabaseType</CLASS>
+    <INTENT>Сохранение исходного Database.database_type oneof и выбранного protobuf-варианта.</INTENT>
+    <RESPONSIBILITY>Локальный закрытый tagged union с точным вариантом исходного Database.DatabaseType: zonal_database, regional_database, dedicated_database или serverless_database. Сохранять только фактически выбранный protobuf oneof branch и его соответствующий типизированный payload: ydb.ZonalDatabase, ydb.RegionalDatabase, ydb.DedicatedDatabase или ydb.ServerlessDatabase. Отсутствие oneof сохранять как отсутствие; не подставлять вариант по умолчанию.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять zonal_database и regional_database, несмотря на deprecated-пометки в официальной схеме. Не удалять, не переименовывать, не объединять и не преобразовывать их в dedicated_database или serverless_database. Не выводить финансовый режим, SKU, тарифную категорию или эквивалентность вариантов из названия, zone_id, region_id, resource_preset_id либо иных полей без отдельного подтверждённого правила.</RESPONSIBILITY>
+    <RESPONSIBILITY>Внутри dedicated_database сохранять исходные resource_preset_id, storage_config, scale_policy, network_id, subnet_ids, security_group_ids и assign_public_ips. Внутри serverless_database сохранять throttling_rcu_limit, storage_size_limit, enable_throttling_rcu_limit, provisioned_rcu_limit и topic_write_quota. В zonal_database сохранять zone_id; в regional_database — region_id. Не переносить поля между вариантами и не заполнять отсутствующие значения из полей верхнего уровня.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не классифицирует финансовый режим и не принимает решений о соответствии oneof-варианта тарифу или типу потребления.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; protobuf response не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые обращения, изменение ресурсов, финансовая классификация, нормализация или подмена oneof, логирование и кеширование.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Выбранный oneof-вариант и его payload сохраняются точно; отсутствующий вариант не становится нулевым или предполагаемым вариантом.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все четыре oneof-варианта, отсутствие oneof, deprecated zonal/regional, пустой payload, точное сохранение каждого вложенного поля, запрет взаимной подмены вариантов и финансовой классификации.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-CONFIGURATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBDatabaseConfiguration</CLASS>
+    <INTENT>Исходная конфигурация и ограничения базы с сохранением структуры, значений и доступной protobuf presence.</INTENT>
+    <RESPONSIBILITY>Сохранять раздельно верхнеуровневые Database.resource_preset_id, Database.storage_config и Database.scale_policy, а также Database.database_type и все относящиеся к нему поля выбранного oneof payload. Верхнеуровневые поля и одноимённые поля DedicatedDatabase не объединять, не перезаписывать и не использовать как fallback друг для друга. Вложенность и исходные пути полей остаются частью результата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для StorageConfig сохранять наличие самого message, storage_options в исходном порядке и каждую пару storage_type_id/group_count без округления, суммирования, дедупликации или нормализации. StorageConfig.storage_size_limit сохранять как исходное ограничение/выделенную конфигурацию, включая ноль; в официальном protobuf это output-only поле storage size limit dedicated database. Не представлять его как занятый или потреблённый объём. Для ServerlessDatabase.storage_size_limit сохранять отдельное поле и исходный путь; не смешивать его с StorageConfig.storage_size_limit.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для ScalePolicy сохранять точный scale_type oneof: fixed_scale либо auto_scale. FixedScale.size сохранять как параметр фиксированной конфигурации, а AutoScale.min_size и max_size — как заданные нижнюю и верхнюю границы. Сохранять вложенный auto_scale_type oneof target_tracking и вложенный target oneof cpu_utilization_percent, включая присутствие выбранного scalar oneof. Не представлять fixed_scale.size, min_size или max_size как фактическое число работающих узлов; cpu_utilization_percent — целевой параметр алгоритма, а не измеренная фактическая загрузка CPU.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для ServerlessDatabase сохранять исходные int64/bool значения throttling_rcu_limit, storage_size_limit, enable_throttling_rcu_limit, provisioned_rcu_limit и topic_write_quota. Лимит throttling, provisioned capacity и write quota являются параметрами конфигурации/ограничениями, а не фактическим потреблением RCU, объёмом записей или занятыми ресурсами. Сохранять каждое поле отдельно, без преобразования единиц и арифметических выводов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Скалярные int64, bool, string и enum в proto3 без explicit presence сохранять как декодированные исходные значения. Для них не вводить искусственный признак wire-presence: ноль, false и пустая строка не позволяют отличить отсутствующее поле от явно переданного default. Presence сохранять через nil/non-nil для message-полей и через конкретный выбранный case для oneof; repeated-поля сохранять в исходном порядке, не утверждая различие absent и empty, которого схема не предоставляет. Не терять неизвестные числовые значения enum и не подменять их STATUS_UNSPECIFIED.</RESPONSIBILITY>
+    <RESPONSIBILITY>Фактическое потребление ресурсов в Database.Get не предоставляется. Не создавать для него нулевые поля и не выводить его из storage_size_limit, storage_options, group_count, fixed_scale.size, auto_scale.min_size/max_size, resource_preset_id, provisioned_rcu_limit, throttling_rcu_limit, topic_write_quota или целевого CPU. Отсутствие показателя потребления остаётся ограничением источника.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не рассчитывает стоимость, фактическую загрузку, занятый объём, число работающих ресурсов или исторические интегралы; не читает пользовательское содержимое и не исполняет YQL.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения и копии; исходное protobuf-сообщение не мутируется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены дополнительные запросы для получения метрик, Monium, YQL, изменение облачных ресурсов, финансовые вычисления, кеширование, логирование и глобальная мутация.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Конфигурация, ограничения и фактическое потребление — разные категории; лимит не является использованием, а параметры масштабирования не являются фактическим количеством работающих ресурсов.</INVARIANT>
+      <INVARIANT>Исходные значения, вложенность, доступная protobuf presence, выбранные oneof cases и порядок repeated-полей сохраняются; отсутствие не заменяется нулём или default.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Absent message и non-nil empty message, scalar zero/false/empty, repeated nil/empty/order/duplicates, unknown enum number, storage_size_limit и used storage не смешиваются, root и dedicated nested поля различаются, fixed_scale и auto_scale, target_tracking и cpu_utilization_percent presence, min/max bounds не становятся actual node count, serverless limits не становятся actual usage.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <DEPENDS_ON ref="CC-YDB-DATABASE-TYPE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-SNAPSHOT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBDatabaseSnapshot</CLASS>
+    <INTENT>Один завершённый ответ Database.Get с идентичностью, конфигурацией и отдельной временной привязкой получения.</INTENT>
+    <RESPONSIBILITY>Тип Go с YDBDatabaseIdentity, исходным Database.created_at, Database.status, YDBDatabaseConfiguration и необязательной YDBRetrievalTime. Создание ресурса хранится отдельно от времени получения. created_at сохраняет google.protobuf.Timestamp с исходными seconds/nanos и message presence; status сохраняет исходное числовое значение enum, включая неизвестное значение. Ни одно из этих полей не становится временем получения или фактическим потреблением.</RESPONSIBILITY>
+    <RESPONSIBILITY>Снимок относится только к одному завершённому Database.Get по одному database_id. Не объединять ответы разных вызовов, не считать их атомарной историей, не восстанавливать конфигурацию на другие даты и не утверждать период действия полученных параметров. Необязательные поля сохраняются согласно реальной семантике закреплённой protobuf-схемы.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не содержит выдуманных значений фактического потребления, исторических данных, тарифа или финансового режима.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальная сборка нового результата; исходный ответ не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены кеширование, логирование, сетевые запросы, объединение снимков, реконструкция истории и финансовые вычисления.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Идентичность, время создания, время получения, конфигурация и фактическое потребление не смешиваются.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Точное совпадение requested/returned ID, created_at absent/present с seconds/nanos, status с неизвестным enum number, retrievalTime absent/present, отсутствие ложного времени действия и потребления.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-YDB-IDENTITY"/>
+      <DEPENDS_ON ref="CC-YDB-TIME"/>
+      <DEPENDS_ON ref="CC-YDB-CONFIGURATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBAdapter</CLASS>
+    <INTENT>Адаптер единственной операции DatabaseService.Get через утверждённый управляемый gRPC-транспорт.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемой ссылкой на *GRPCTransport. Не владеет соединениями, credentials, RequestCoordinator или limiter; не создаёт, не закрывает и не перенастраивает транспорт. Каждый сетевой вызов выполняется исключительно через RunGRPC с закрытой операцией DatabaseGet и официальным запросом *ydb.GetDatabaseRequest. Не вызывает напрямую DatabaseServiceClient.Get, ClientConn.Invoke или иной транспортный API.</RESPONSIBILITY>
+    <RESPONSIBILITY>Использует только уже утверждённый маршрут DatabaseGet: полный метод, unary, endpoint ydb.api.cloud.yandex.net:443, TLS server name, TargetAPI=YDB и QuotaAPI=YDB остаются ответственностью неизменяемого MC-SHELL-GRPC/CFC-SHELL-GRPC. Не передаёт пользовательские адреса, имена методов, grpc.CallOption, credentials, metadata или настройки повтора. Не меняет DatabaseGet/DatabaseList и их транспортные определения.</RESPONSIBILITY>
+    <RESPONSIBILITY>DatabaseService.List остаётся разрешённой операцией общего GRPCTransport, но YDBAdapter не вызывает её ни напрямую, ни через RunGRPC. Не выполняет discovery, автоматический fallback, пагинацию, дополнительные Get, мониторинг или получение пользовательских данных.</RESPONSIBILITY>
+    <RESPONSIBILITY>Безопасные категории ошибок адаптера: InvalidRequest, UnconfirmedSchema, IdentityUnconfirmed, ResponseMismatch, DecodeFailure, Canceled и TransportFailure. Сохранять только утверждённые безопасные ошибки транспорта и стандартные context sentinels; не возвращать raw SDK error, произвольный текст, credentials или цепочки ошибок. Наблюдаемая отмена имеет приоритет. При любой ошибке возвращать нулевой snapshot без частичного результата.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не рассчитывает стоимость, не читает пользовательское содержимое, не исполняет YQL, не управляет транспортом или квотой и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные запрос, ответ, декодирование и результат; разделяемое состояние транспорта не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Один логический разрешённый DatabaseService.Get через RunGRPC; внутренние управляемые попытки и классификация отказов остаются в утверждённом транспорте.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, DatabaseService.List, любые дополнительные RPC, Monium, YQL, автономное получение credentials, управление квотой/соединениями, самостоятельные повторы, кеширование, логирование, глобальная мутация и финансовые вычисления.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обхода GRPCTransport и нет вызовов DatabaseService.List; ровно одна предметная операция Get на запрос адаптера.</INVARIANT>
+      <INVARIANT>Ни один частичный или отменённый результат не публикуется как успешный snapshot.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil transport, неверный request, DatabaseGet через RunGRPC, DatabaseList не вызывается, отсутствие прямого ClientConn/SDK вызова, shared quota не закрывается, отсутствие кеша, отмена, транспортный отказ, безопасные ошибки и отсутствие частичного результата.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="CC-YDB-REQUEST"/>
+      <DEPENDS_ON ref="CC-YDB-SNAPSHOT"/>
+      <DEPENDS_ON ref="EXT-YDB"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-BUILD-GET-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildYDBGetRequest</FUNCTION>
+    <INTENT>Построить только официальный GetDatabaseRequest из явно предоставленного database_id.</INTENT>
+    <RESPONSIBILITY>Проверить YDBRequest и databaseID; отклонить пустое значение и длину более 50 символов согласно официальной документации. Создать *ydb.GetDatabaseRequest с database_id, скопированным точно без trim, case folding, извлечения суффиксов или подстановки folder_id. retrievalTime не включать в protobuf request. Не создавать ListDatabasesRequest и не принимать произвольный тип запроса.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не получает credentials, не выбирает маршрут и не интерпретирует финансовые правила.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="YDBRequest">Явный database_id и необязательная локальная временная привязка.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="grpcRequest" type="*ydb.GetDatabaseRequest">Официальный запрос Get либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка InvalidRequest либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Создание локального protobuf-запроса; входной request не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые обращения, получение credentials, логирование и мутация исходного request.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>request существует; databaseID проверяется до создания запроса.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе grpcRequest содержит ровно исходный database_id; при отказе возвращается nil request и безопасная ошибка.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Remote request содержит только database_id и не включает локальную временную привязку.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest без исходного значения ID в тексте ошибки.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой ID, 50/51 символ, сохранение исходной строки, отсутствие нормализации, retrievalTime не сериализуется, отсутствие List request.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-YDB-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-PRESERVE-DATABASE-TYPE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>preserveYDBDatabaseType</FUNCTION>
+    <INTENT>Сохранить точный выбранный case Database.database_type без предметной переклассификации.</INTENT>
+    <RESPONSIBILITY>Прочитать Database.DatabaseType через проверенный официальный protobuf descriptor/типизированный oneof wrapper и определить только фактически выбранный case. Для каждого известного варианта сохранить соответствующий типизированный payload без преобразования: Database_ZonalDatabase, Database_RegionalDatabase, Database_DedicatedDatabase или Database_ServerlessDatabase. Сохранить отсутствие oneof как отсутствие. Не определять режим или финансовую категорию по имени варианта либо его полям.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить поля payload в исходной вложенности: zone_id; region_id; полный набор полей DedicatedDatabase; полный набор полей ServerlessDatabase. Deprecated варианты не отбрасывать. Если фактический descriptor/тип ответа не соответствует закреплённой схеме, вернуть UnconfirmedSchema до публикации результата; не подменять неизвестный вариант известным.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовую классификацию, не нормализует варианты и не вызывает API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="database" type="*ydb.Database">Полный типизированный ответ Database.Get.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="databaseType" type="*YDBDatabaseType">Точный выбранный oneof case и payload либо nil при отсутствии case.</OUTPUT>
+      <OUTPUT name="err" type="error">UnconfirmedSchema/DecodeFailure либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальная проекция; исходный protobuf не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые обращения, финансовая классификация, изменение ресурсов, логирование и кеширование.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>database не nil; тип и descriptor соответствуют закреплённой схеме go-genproto.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Выбранный oneof case и его payload сохранены точно; отсутствие остаётся отсутствием; никакой финансовый режим не выведен.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Один исходный oneof case не превращается в другой; неизвестное не становится Serverless, Dedicated или default.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>UnconfirmedSchema/DecodeFailure без публикации частичного результата.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Четыре case, отсутствующий case, deprecated case, несовместимый descriptor, неверный payload type, отсутствие финансовой переклассификации.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <DEPENDS_ON ref="CC-YDB-DATABASE-TYPE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-DECODE-CONFIGURATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeYDBDatabaseConfiguration</FUNCTION>
+    <INTENT>Декодировать финансово значимую конфигурацию и ограничения без синтеза фактического потребления.</INTENT>
+    <RESPONSIBILITY>Проверить точный тип *ydb.Database и построить локальную проекцию CC-YDB-CONFIGURATION. Сохранить top-level resource_preset_id, storage_config и scale_policy отдельно от одноимённых полей dedicated_database. Сохранить исходный DatabaseType через preserveYDBDatabaseType. Не выполнять fallback между уровнями и не выводить отсутствующие значения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Скопировать storage_options в исходном порядке с точными storage_type_id и group_count; сохранить storage_config presence. Сохранить storage_size_limit отдельно по каждому исходному пути и не трактовать как использованный объём. Скопировать точный scale_policy case и вложенные oneof target_tracking/cpu_utilization_percent; min_size/max_size и fixed size остаются конфигурацией и границами, не actual node count. Сохранить все поля ServerlessDatabase без округления и преобразования единиц.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не использовать float64 для целочисленных protobuf значений, не суммировать group_count, не вычислять потребление или стоимость. Скалярные proto3 defaults сохранять как значения без искусственной wire-presence; message и oneof presence сохранять по официальной схеме. Неизвестные enum numbers не преобразовывать в STATUS_UNSPECIFIED.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сетевые запросы, финансовые вычисления, мониторинг, YQL или интерпретацию тарифа.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="database" type="*ydb.Database">Полный типизированный ответ Database.Get.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="configuration" type="YDBDatabaseConfiguration">Исходная конфигурация и ограничения.</OUTPUT>
+      <OUTPUT name="err" type="error">UnconfirmedSchema/DecodeFailure либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные копии и новые значения; исходное сообщение не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые запросы, изменение облачных ресурсов, Monium, YQL, финансовые вычисления, кеширование и логирование.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>database не nil; тип и используемая protobuf-схема подтверждены; все читаемые поля относятся к закреплённой схеме.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Исходные значения, доступная presence, вложенность, oneof cases и порядок repeated-полей сохранены; никакой лимит или параметр масштабирования не представлен как фактическое потребление.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Отсутствие не заменяется нулём; proto3 scalar zero не объявляется доказанно присутствующим; конфигурация не превращается в измерение.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>UnconfirmedSchema/DecodeFailure; не возвращать частичную конфигурацию.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Root/nested resource_preset_id, root/nested storage_config и scale_policy, storage options duplicates/order, all oneof variants, scalar zero/false, message absence, unknown enum, exact int64, limits not usage, no actual node count or used storage inference.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <DEPENDS_ON ref="CC-YDB-CONFIGURATION"/>
+      <CALLS ref="FC-YDB-PRESERVE-DATABASE-TYPE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-DECODE-DATABASE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeYDBDatabase</FUNCTION>
+    <INTENT>Проверить идентичность и декодировать завершённый unary ответ в один снимок.</INTENT>
+    <RESPONSIBILITY>Проверить, что GRPCReply содержит ровно unary message подтверждённого типа *ydb.Database. Не принимать другой protobuf type, пустой/типизированный nil или streaming result. Сверить Database.id с request.databaseID: возвращённый ID должен быть непустым и точно совпадать с запрошенным; не исправлять mismatch и не подставлять ID из запроса в ответ.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить returned id, folder_id и name независимо; сохранить created_at отдельно с исходными seconds/nanos и message presence; сохранить status числовым enum значением. Вызвать decodeYDBDatabaseConfiguration и включить в snapshot предоставленный request.retrievalTime без чтения часов. Не подменять retrievalTime значением created_at.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не выдавать полный исходный protobuf вместо типизированной проекции и не синтезировать фактическое потребление. Отсутствующие необязательные поля сохранять согласно protobuf semantics. При любой ошибке не возвращать частичный snapshot.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, финансовую классификацию, дополнительные запросы, историю или кеширование.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="YDBRequest">Исходный database_id и отдельная временная привязка.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный unary ответ утверждённого RunGRPC.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="snapshot" type="YDBDatabaseSnapshot">Проверенная идентичность, конфигурация, исходное время создания и время получения либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">IdentityUnconfirmed/ResponseMismatch/UnconfirmedSchema/DecodeFailure либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальная сборка snapshot; request и reply не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, финансовые вычисления, логирование, кеширование и публикация частичного ответа.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>request валиден; reply завершён успешно через RunGRPC; unary message и protobuf descriptor подтверждены.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только при точном совпадении requested/returned database ID и полном декодировании; snapshot сохраняет раздельные временные поля и исходные конфигурационные значения.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакой snapshot не связывается с другой базой; нет частичного результата или подмены времени.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>IdentityUnconfirmed/ResponseMismatch/UnconfirmedSchema/DecodeFailure; нулевой snapshot при отказе.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Correct unary Database, wrong response type, typed nil, streaming reply, missing/mismatched ID, exact folder/name, created_at nil/present, retrievalTime nil/present, unknown enum, decode failure without partial snapshot.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-YDB-IDENTITY"/>
+      <DEPENDS_ON ref="CC-YDB-SNAPSHOT"/>
+      <CALLS ref="FC-YDB-DECODE-CONFIGURATION"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-GET" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetYDBDatabase</FUNCTION>
+    <RECEIVER>*YDBAdapter</RECEIVER>
+    <INTENT>Получить конфигурацию одной YDB базы по явно предоставленному database_id.</INTENT>
+    <RESPONSIBILITY>Проверить context, receiver и YDBRequest; вызвать buildYDBGetRequest; отправить только GRPCOperation.DatabaseGet через FC-GRPC-RUN с официальным *ydb.GetDatabaseRequest; дождаться полного успешного unary результата; вызвать decodeYDBDatabase; перед публикацией проверить наблюдаемую отмену. Один логический вызов адаптера соответствует одному DatabaseService.Get. Не вызывать DatabaseService.List, не выполнять пагинацию, discovery, fallback, дополнительные Get или иные RPC.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить разделение FLOW-011/FLOW-021/FLOW-022/FLOW-012: принять идентификатор базы, передать транспорту разрешённую операцию и контекст, получить полный ответ либо ошибку, вернуть декодированные исходные данные или безопасный отказ. Использовать только уже утверждённые DatabaseGet route, TargetAPI=YDB и QuotaAPI=YDB; транспортные повторы, одноразовый guard, credentials, TLS и cooldown остаются внутри неизменяемого GRPCTransport.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не публиковать reply до окончательного nil RunGRPC и успешной проверки identity/schema/decode. При отмене, transport failure, несовпадении ID или ошибке декодирования вернуть нулевой snapshot. Не читать системные часы; retrievalTime использовать только если он явно передан в request.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует DatabaseService.List, не читает пользовательские данные, не исполняет YQL, не обращается к Monium, не меняет облачные ресурсы, не вычисляет стоимость и не интерпретирует финансовый режим.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода; отмена и deadline обязательны к соблюдению.</INPUT>
+      <INPUT name="request" type="YDBRequest">Явный database_id и необязательная локальная временная привязка получения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="snapshot" type="YDBDatabaseSnapshot">Полный проверенный снимок конфигурации одной базы либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, один управляемый unary вызов, декодирование и завершение либо отказ; без пагинации и разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый DatabaseService.Get через RunGRPC и локальная проекция protobuf.</ALLOWED>
+      <FORBIDDEN>Запрещены DatabaseService.List, иные RPC, изменение ресурсов, пользовательское содержимое, YQL, Monium, автономное получение credentials, управление квотой/соединениями, самостоятельные повторы, кеширование, логирование, глобальная мутация и финансовые вычисления.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>ctx и receiver не nil; request валиден; database_id непустой и не превышает документированный максимум; транспорт создан и открыт.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после полного unary Database.Get, точного совпадения ID и успешного декодирования; ответ содержит исходную конфигурацию, доступную protobuf presence и отдельную retrievalTime. Отмена приоритетна.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Только DatabaseGet; нет DatabaseList, обхода транспорта, подмены oneof, ложных нулей, фактического потребления из конфигурации или частичного результата.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/IdentityUnconfirmed/ResponseMismatch/DecodeFailure/Canceled/TransportFailure; ошибка без raw SDK текста и нулевой snapshot.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>DatabaseGet единственный вызываемый operation, DatabaseList не вызывается, точный database_id, 50/51 символ, отмена до/во время/после RPC, transport retry только внутри GRPC, response identity mismatch, все oneof варианты, protobuf presence, int64 precision, limits not usage, no actual node count, no cache, no partial snapshot.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <METHOD_OF ref="CC-YDB-ADAPTER"/>
+      <CALLS ref="FC-YDB-BUILD-GET-REQUEST"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <CALLS ref="FC-YDB-DECODE-DATABASE"/>
+      <RECEIVES ref="FLOW-011"/>
+      <EMITS ref="FLOW-021"/>
+      <RECEIVES ref="FLOW-022"/>
+      <EMITS ref="FLOW-012"/>
+      <DEPENDS_ON ref="CC-YDB-ADAPTER"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
