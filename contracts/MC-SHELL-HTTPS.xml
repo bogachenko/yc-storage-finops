@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-HTTPS" status="DRAFT" module_ref="MC-SHELL-HTTPS">
+  <CLASS_CONTRACT id="CC-HTTPS-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>HTTPSOperation</CLASS>
+    <INTENT>Закрытый именованный тип Go с ровно тремя значениями DescribeStream, DescribeStreamSummary, ListStreams</INTENT>
+    <RESPONSIBILITY>Закрытый именованный тип Go с ровно тремя значениями DescribeStream, DescribeStreamSummary, ListStreams. Нулевое и неизвестные значения отклоняются. Только чтение конфигурации и перечня потоков; не читать записи, не менять ресурсы. Не принимать произвольный метод, URL, JSON или заголовки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно три операции; никакого расширения посредством пользовательских параметров.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все три значения, неизвестное значение, GetRecords, PutRecord и прочие неразрешённые методы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-ROUTE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>httpsRoute</CLASS>
+    <INTENT>Закрытое неизменяемое значение с operation HTTPSOperation, endpoint, serverName, method, path, contentType, amzTarget, signingRegion, signingService string, target TargetAPI, quota QuotaAPI, идентичностями типизированной схемы запроса и ответа</INTENT>
+    <RESPONSIBILITY>Закрытое неизменяемое значение с operation HTTPSOperation, endpoint, serverName, method, path, contentType, amzTarget, signingRegion, signingService string, target TargetAPI, quota QuotaAPI, идентичностями типизированной схемы запроса и ответа. Все три операции имеют endpoint https://yds.serverless.yandexcloud.net:443, TLS ServerName yds.serverless.yandexcloud.net, POST, path /, без query/userinfo/fragment, Content-Type application/x-amz-json-1.1, signing region ru-central1, signing service kinesis, TargetAPI Streams, QuotaAPI Streams. X-Amz-Target соответственно Kinesis_20131202.DescribeStream, Kinesis_20131202.DescribeStreamSummary, Kinesis_20131202.ListStreams. Маршрут не конфигурация пользователя; никакого выбора региона из произвольного имени потока.</RESPONSIBILITY>
+    <RESPONSIBILITY>DescribeStream: DescribeStreamParams → DescribeStreamReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/describestream и https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe. ListStreams: ListStreamsParams → ListStreamsReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/liststreams. DescribeStreamSummary: DescribeStreamSummaryParams → DescribeStreamSummaryReply, операция перечислена https://yandex.cloud/en/docs/data-streams/kinesisapi/api-ref; схема-кандидат https://docs.aws.amazon.com/kinesis/latest/APIReference/API_DescribeStreamSummary.html. Общий endpoint/region подтверждаются Yandex AWS CLI quickstart; POST, путь, media type, target и signing service — протокол Kinesis AWS, https://docs.aws.amazon.com/kinesis/latest/APIReference/API_DescribeStream.html и API_ListStreams.html. Документированная совместимость не является доказательством конкретной реализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>До credentials, Consume и сети проверять доверенное подтверждение точной применимости используемого поднабора полей, схемы ответа, параметров подписи и протокола именно Yandex. Для DescribeStreamSummary отдельная Yandex схема не получена, поэтому маршрут блокируется, пока совместимость не подтверждена; AWS схема сама недостаточна. Для остальных двух документированная Yandex схема существует, фактическая интеграционная совместимость не проверена. Не утверждать успешность интеграции и не выполнять пробный сетевой RPC в обход координатора; подтверждения должны быть получены в предусмотренных последующих проверках и закреплены в реализации, не пользовательским флагом. При недостаточности подтверждения — отказ до отправки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Операция, адрес, TLS, target, quota, параметры подписи и схемы неизменяемы; неизвестная совместимость блокирует отправку.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Три маршрута, подмена каждого поля, AWS-only схема, отсутствие подтверждения Yandex, неверный регион, неподтверждённая версия схемы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-OPERATION"/>
+      <DEPENDS_ON ref="EXT-STREAMS"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-TARGET"/>
+      <DEPENDS_ON ref="CC-RC-QUOTA-API"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>HTTPSRequest</CLASS>
+    <INTENT>Закрытое типизированное представление запроса: операция и ровно один соответствующий вариант параметров, без произвольных JSON/headers</INTENT>
+    <RESPONSIBILITY>Закрытое типизированное представление запроса: операция и ровно один соответствующий вариант параметров, без произвольных JSON/headers. DescribeStreamParams содержит StreamName string (обязательное непустое имя Yandex в официальной форме), ExclusiveStartShardID *string, Limit *int (1..10000, официальная верхняя граница возвращаемых shard описаний 100); JSON ключ ExclusiveStartShardId. Документация Yandex приводит строку в JSON и текстовое обозначение Integer для идентификатора; не угадывать числовое преобразование, использовать строковый кандидат и требовать подтверждения совместимости при использовании поля. DescribeStreamSummaryParams содержит StreamName string; StreamARN из AWS не поддерживать без отдельного подтверждения, не принимать произвольный ARN. ListStreamsParams содержит ExclusiveStartStreamName *string и Limit *int (1..10000, максимум 100 результатов по документированному протоколу); неподтверждённый AWS NextToken не вводить как параметр. nil означает отсутствующее необязательное поле, не пустую строку/ноль. Для всех полей проверять официальные ограничения Yandex и подтверждённую семантику, не переносить AWS ограничения на Yandex без проверки. Не подтверждённое поле отклоняется до сети.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сериализовать собственный типизированный объект в JSON, сохраняя идентичность потока и курсора; запрос на страницу — отдельный управляемый вызов. Скопировать входные значения до попыток; вызывающий код не мутирует их конкурентно с копированием. Не включать пользовательский адрес, авторизацию, параметры подписи или произвольные поля.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет произвольного JSON; отсутствующее поле сохраняет отсутствие; запрос согласован с закрытой операцией.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неверный вариант, отсутствующий StreamName, отсутствующий/нулевой Limit, строковый shard id, неподтверждённый ARN/NextToken, пагинация.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-OPERATION"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-REPLY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>HTTPSReply</CLASS>
+    <INTENT>Закрытое представление полного HTTP 200 ответа с проверенным JSON соответствующей операции</INTENT>
+    <RESPONSIBILITY>Закрытое представление полного HTTP 200 ответа с проверенным JSON соответствующей операции. DescribeStreamReply: StreamDescription object; документированная Yandex форма содержит StreamName, StreamARN, StreamStatus string, StreamCreationTimestamp number, RetentionPeriodHours number, HasMoreShards bool, Shards array (ShardId, ParentShardId, AdjacentParentShardId string, HashKeyRange с StartingHashKey/EndingHashKey string, SequenceNumberRange с StartingSequenceNumber/EndingSequenceNumber string), EncryptionType, KeyId string, EnhancedMonitoring array с ShardLevelMetrics []string. ListStreamsReply: HasMoreStreams bool, StreamNames []string согласно Yandex ListStreams. DescribeStreamSummaryReply — кандидат AWS: StreamDescriptionSummary object, StreamName/StreamARN/StreamStatus string, StreamCreationTimestamp number, RetentionPeriodHours/OpenShardCount/ConsumerCount number, EnhancedMonitoring array, EncryptionType/KeyId string, StreamModeDetails object со StreamMode string; дополнительные AWS поля не считать подтверждёнными для Yandex. Ссылки и граница подтверждения в httpsRoute. Не утверждать обязательность каждого перечисленного поля или доступность режима/финансовых параметров без официального подтверждения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Хранить точные исходные JSON байты локально после полного чтения и проверки структуры, типов и обязательных полей подтверждённой схемы; не преобразовывать числа в float64, сохранять присутствие/отсутствие и null по семантике схемы. Не выдавать сырой http.Response, Body, секретные headers или ошибки. Неизвестные дополнительные поля не интерпретировать; если обязательный смысл или совместимость не подтверждены, отказ. Предметное декодирование, пагинация и полнота финансовых показателей остаются в STREAMS. Ответ одной страницы не обещает полноту списка. Частичный ответ не публикуется.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Success только для полного корректного ответа; числа и признаки наличия не подменяются; нет смешивания попыток.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>HTTP 200 с оборванным/некорректным JSON, дубли ключей обязательных полей, неверный тип, отсутствие обязательного поля, ноль против отсутствия, HasMoreStreams, неизвестная схема Summary.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-TRANSPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>HTTPSTransport</CLASS>
+    <INTENT>Закрытые поля: собственный *http.Client и *http.Transport, *RequestCoordinator, *CredentialBoundary, локальный lifecycle Open/Closing/Closed и активные контексты</INTENT>
+    <RESPONSIBILITY>Закрытые поля: собственный *http.Client и *http.Transport, *RequestCoordinator, *CredentialBoundary, локальный lifecycle Open/Closing/Closed и активные контексты. Создать собственный транспорт, не DefaultTransport/DefaultClient, Proxy=nil (не ProxyFromEnvironment), DisableKeepAlives=true, ForceAttemptHTTP2=false, TLSNextProto непустой по признаку инициализации пустой map, TLS min 1.2, InsecureSkipVerify=false, ServerName фиксирован, ALPN только http/1.1; не принимать пользовательский Dial/DialTLS, proxy, TLS config, RoundTripper, Jar, redirect handler, timeout или иные настройки. CheckRedirect возвращает http.ErrUseLastResponse; Jar=nil, DisableCompression=true, не добавлять пользовательские заголовки. Проверить фактический HTTP/1.1; отсутствие подтверждения безопасной конфигурации запрещает отправку.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не использовать SDK Kinesis client с собственными повторами; только утверждённый v4 signer. Клиент и transport не экспортируются. Lifecycle согласуется с CLIENT: запрет новых операций при Closing, отмена активных контекстов, ожидание фактического прекращения использования, затем CloseIdleConnections и освобождение собственных ресурсов; общий limiter и CredentialBoundary не закрываются. Одновременный Close согласован.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Open → Closing → Closed; локальный учёт активных операций.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Только собственная конфигурация, нет proxy/redirect/HTTP2/keep-alive; закрытие не сбрасывает cooldown.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>HTTP_PROXY/HTTPS_PROXY, пользовательский контекст, TLS неверное имя, ALPN, redirect, конкурентный Close, shared limiter.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+      <DEPENDS_ON ref="CC-RC-COORDINATOR"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-BOUNDARY"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-FAILURE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>httpsFailure</CLASS>
+    <INTENT>Закрытый enum локальной причины: None, InvalidOperation, InvalidSchema, InvalidContext, Closed, RecipientRejected, TLSRejected, CredentialsRejected, SigningRejected, PermitRejected, RequestChanged, RedirectRejected, ResponseInvalid, TemporaryConfirmed, PermanentConfirmed, Unknown, Canceled</INTENT>
+    <RESPONSIBILITY>Закрытый enum локальной причины: None, InvalidOperation, InvalidSchema, InvalidContext, Closed, RecipientRejected, TLSRejected, CredentialsRejected, SigningRejected, PermitRejected, RequestChanged, RedirectRejected, ResponseInvalid, TemporaryConfirmed, PermanentConfirmed, Unknown, Canceled. Сохранять первую установленную локальную первопричину в области попытки до преобразования итоговой ошибки net/http. Отказ TLS фиксировать доверенной локальной границей проверки с доказуемой корреляцией, а не по произвольному тексту. Не сохранять raw error, цепочки, URL с секретами, response error message или подписанные заголовки.</RESPONSIBILITY>
+    <RESPONSIBILITY>Наблюдаемая отмена имеет приоритет в исходе. Только доверенное типизированное свидетельство временной причины, официально применимое к конкретной read-only операции, разрешает TemporaryFailure. HTTP 429/500/502/503/504, timeout, EOF, reset сами по себе не доказывают временность; при отсутствии подтверждения UnknownFailure. Локальные TLS, подпись, credentials, permit, адресат, redirect, несовместимость схемы и нарушение неизменности окончательны. Не классифицировать произвольный текст, не переносить raw errors.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Причина не теряется при преобразовании статуса; неизвестное не временное.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Переписанный TLS отказ, HTTP 503 без причины, подтверждённый временный отказ, отмена, redirect, ошибки с секретами.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-RC-OUTCOME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-SIGNED" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>signedHTTPSRequest</CLASS>
+    <INTENT>Внутреннее одноразовое значение: закрытый *http.Request, собственная неизменяемая копия окончательных body bytes, SHA256 hex, route, snapshot метода/URL/Host/ContentLength/подписанных headers и их значений, идентичность текущей попытки</INTENT>
+    <RESPONSIBILITY>Внутреннее одноразовое значение: закрытый *http.Request, собственная неизменяемая копия окончательных body bytes, SHA256 hex, route, snapshot метода/URL/Host/ContentLength/подписанных headers и их значений, идентичность текущей попытки. Не экспортировать и не логировать. До подписи окончательно сериализовать тело, установить POST, HTTPS URL /, правильный Host, Content-Type, X-Amz-Target, точный ContentLength, GetBody=nil, исключить Idempotency-Key и X-Idempotency-Key независимо от регистра и наличия пустого значения. Body — одноразовый reader без внешнего доступа; никакой повторной сериализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Подписывать SignHTTP из TECH-SIGNER v1.49.0 с hex(SHA256(final bytes)), kinesis, ru-central1, свежим UTC signingTime, aws.Credentials из проверенных AWSCredentials (AccessKeyID, SecretAccessKey, SessionToken без изменения). При наличии токена обеспечить X-Amz-Security-Token в подписи согласно signer, не отключать session token, не использовать UNSIGNED-PAYLOAD, presign или альтернативную подпись. После подписи проверить scope/headers и неизменность метода, адресата, тела и подписанных заголовков; разрешены только не меняющие подписанную семантику обязательные framing-переходы net/http, подтверждённые интеграционно. Не допускать автоматического повторного чтения Body или повторной отправки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Подготовлен → подписан → разрешён/отклонён → завершён; повторное использование запрещено.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Одна подпись и одноразовое тело на попытку; hash соответствует точным отправляемым байтам; никакой GetBody или idempotency headers; адресат неизменен.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Фиктивные ключи, SessionToken, точный hash, пустое JSON тело, изменение одного байта/Host/header, GetBody, пустой Idempotency-Key, повторное использование.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-AWS"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-HTTPS-ATTEMPT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>httpsAttempt</CLASS>
+    <INTENT>Локальное состояние одной управляемой попытки с route, context, *AttemptPermit, signedHTTPSRequest, безопасной первопричиной, локальным ответом и признаком фактического завершения</INTENT>
+    <RESPONSIBILITY>Локальное состояние одной управляемой попытки с route, context, *AttemptPermit, signedHTTPSRequest, безопасной первопричиной, локальным ответом и признаком фактического завершения. Управляемый callback, DNS/TCP/TLS, внутренний переход net/http, успешный Consume, фактическая HTTP-отправка и завершённый ответ — разные события. Максимум одна фактическая отправка на callback. Каждый повтор создаёт новый запрос, получает credentials через CredentialBoundary.AWS заново, заново подписывает и использует новый permit; ключи могут совпасть по значению, но не переиспользуется результат прежней выдачи.</RESPONSIBILITY>
+    <RESPONSIBILITY>После наблюдаемой отмены не начинать отправку; отказ до отправки допустим до/после Consume. Success требует однократного успешного Consume текущего допуска и фактической разрешённой отправки, полного корректного чтения и закрытия ответа, прекращения использования ресурсов. После возврата callback никакой продолжающейся отправки или использования допуска; поздний provider не разрешает отправку. Cooldown принадлежит координатору, в том числе при отказе до отправки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>fresh → preparing → signed → consumed → завершён либо отказ; фактические события отдельно.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет повторной отправки, частичного успеха, преждевременного возврата или смешивания ответов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отказ до/после Consume, TLS, разрыв, отмена, поздний provider, полный ответ, повтор с новым запросом.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+      <DEPENDS_ON ref="CC-HTTPS-SIGNED"/>
+      <DEPENDS_ON ref="CC-HTTPS-FAILURE"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+      <DEPENDS_ON ref="CC-RC-PERMIT"/>
+      <DEPENDS_ON ref="CC-RC-OPERATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-RESOLVE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>resolveHTTPSOperation</FUNCTION>
+    <INTENT>Проверить закрытую операцию, соответствующий вариант параметров, ограничения, доверенную подтверждённость схемы и параметров Yandex</INTENT>
+    <RESPONSIBILITY>Проверить закрытую операцию, соответствующий вариант параметров, ограничения, доверенную подтверждённость схемы и параметров Yandex. Не использовать AWS совместимость как достаточное доказательство. Вернуть фиксированный маршрут и локальную копию параметров; при неподтверждённости отказ до credentials/Consume/сети.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="HTTPSRequest">Кандидат типизированного запроса.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="route" type="httpsRoute">Проверенный маршрут либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; неизвестные варианты проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при подтверждённой схеме и точном соответствии операции; иначе никаких сетевых эффектов.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Ровно три операции; неизвестная схема не разрешается.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidOperation/InvalidSchema/RecipientRejected без raw error.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все операции, неверный вариант, AWS-only Summary, неподтверждённое поле, неизвестный регион.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-OPERATION"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewHTTPSTransport</FUNCTION>
+    <INTENT>Проверить ненулевые зависимости, создать собственный клиент/transport с точной конфигурацией CC-HTTPS-TRANSPORT, без сетевых запросов или получения credentials</INTENT>
+    <RESPONSIBILITY>Проверить ненулевые зависимости, создать собственный клиент/transport с точной конфигурацией CC-HTTPS-TRANSPORT, без сетевых запросов или получения credentials. Проверить отсутствие пользовательских настроек и proxy; не использовать SDK retry.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="coordinator" type="*RequestCoordinator">Утверждённый координатор.</INPUT>
+      <INPUT name="boundary" type="*CredentialBoundary">Утверждённая граница credentials.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="transport" type="*HTTPSTransport">Новый экземпляр либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Создание локального экземпляра.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Нулевые зависимости отклоняются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех создаёт независимый Open экземпляр с закрытой конфигурацией; не открывает сеть.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет proxy, redirect, HTTP2, keep-alive или cookie jar; общий limiter не принадлежит транспорту.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Фиксированная ошибка конфигурации.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нулевые зависимости, HTTP_PROXY, проверка всех настроек, отсутствие сетевых эффектов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-TRANSPORT"/>
+      <RECEIVES ref="FLOW-039"/>
+      <EMITS ref="FLOW-040"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-CONTEXT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>isolateHTTPSContext</FUNCTION>
+    <INTENT>Создать доверенный контекст без пользовательских Value/metadata, перенести только Deadline, Done, Err и связь отмены; не передавать context.Cause</INTENT>
+    <RESPONSIBILITY>Создать доверенный контекст без пользовательских Value/metadata, перенести только Deadline, Done, Err и связь отмены; не передавать context.Cause. Сохранять deadline без продления, проверять исходную отмену непосредственно перед критическими переходами. Связать отмену с lifecycle экземпляра; release идемпотентно прекращает связь без утечки goroutine.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Исходный контекст.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="isolated" type="context.Context">Изолированный контекст.</OUTPUT>
+      <OUTPUT name="release" type="func()">Освобождение связи.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальная связь контекстов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Создание/освобождение связи.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевой контекст проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Семантика отмены/deadline сохранена; пользовательские значения не влияют на авторизацию; после наблюдаемой отмены отправка не начинается.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет канала подмены настроек через context.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidContext или Canceled без произвольной причины.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отмена до/во время операции, deadline, пользовательские values, release.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: пользовательский контекст не изменяет адресат и авторизацию; после наблюдаемой отмены новая отправка запрещена.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-BUILD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildHTTPSRequest</FUNCTION>
+    <INTENT>Для текущей попытки заново сериализовать подтверждённые типизированные параметры; сформировать окончательные неизменяемые байты JSON и точный SHA-256</INTENT>
+    <RESPONSIBILITY>Для текущей попытки заново сериализовать подтверждённые типизированные параметры; сформировать окончательные неизменяемые байты JSON и точный SHA-256. Создать закрытый POST request с изолированным ctx, фиксированным URL/Host, Content-Type/X-Amz-Target, ContentLength и одноразовым Body; GetBody=nil даже если NewRequest создал его автоматически. Не допускать Idempotency-Key/X-Idempotency-Key в любом регистре, произвольные headers, userinfo, query, fragment, redirect, пользовательские cookie или иной адрес. Не подписывать и не отправлять в этой функции.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст текущей попытки.</INPUT>
+      <INPUT name="route" type="httpsRoute">Проверенный маршрут.</INPUT>
+      <INPUT name="request" type="HTTPSRequest">Копия типизированных параметров.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="prepared" type="signedHTTPSRequest">Подготовленное неподписанное локальное значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальное создание request.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Маршрут проверен, совместимость подтверждена; отмена и недопустимые параметры проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех создаёт новый request и точные окончательные байты; GetBody nil, оба idempotency headers отсутствуют, адресат и метод фиксированы; сеть не выполняется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакой повторной сериализации после подписи и replayable body.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidSchema/InvalidOperation/RecipientRejected/Canceled.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>SHA256 фактических bytes, GetBody, пустые idempotency headers, неверный Host/path, повторное создание.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+      <DEPENDS_ON ref="CC-HTTPS-ROUTE"/>
+      <DEPENDS_ON ref="CC-HTTPS-SIGNED"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-SIGN" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>signHTTPSRequest</FUNCTION>
+    <INTENT>Проверить route, окончательные bytes, отсутствие отмены и принадлежность попытке</INTENT>
+    <RESPONSIBILITY>Проверить route, окончательные bytes, отсутствие отмены и принадлежность попытке. Получить AWSCredentials только через CredentialBoundary.AWS(ctx, Streams) для текущего callback, не использовать предыдущий результат. Проверить Target и обязательные ключи; поздний результат после отмены отбросить. Вызвать утверждённый v4.Signer.SignHTTP с точным hex SHA256, service kinesis, region ru-central1, свежим UTC time.Now в Shell, aws.Credentials с SessionToken без изменения; не использовать presign/UNSIGNED-PAYLOAD и не отключать session token. После подписи проверить scope, адресат, обязательные headers, session token при наличии, hash и отсутствие replay headers; сохранить локальный snapshot и запретить дальнейшую мутацию. Не выдавать секреты наружу.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст попытки.</INPUT>
+      <INPUT name="boundary" type="*CredentialBoundary">Утверждённая граница.</INPUT>
+      <INPUT name="prepared" type="signedHTTPSRequest">Неподписанный запрос текущей попытки.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="signedHTTPSRequest">Подписанное одноразовое значение либо нулевое.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальная подпись и snapshot.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Вызов поставщика через CredentialBoundary, чтение часов для подписи.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Только текущий подготовленный request; отмена, неверный target и подпись проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только при предназначенных credentials, точном hash, подтверждённых параметрах и неизменном адресате; при отказе нет подписанного результата. Не вызывает Consume и не выполняет RPC.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Каждый callback получает credentials заново; секреты не в ошибках; SessionToken сохраняется.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>CredentialsRejected/SigningRejected/RecipientRejected/RequestChanged/Canceled; фиксированные категории.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Фиктивный ключ, SessionToken, поздний provider, неверный Target, SHA256, scope и mutation, повтор с новой подписью.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: подпись только для предназначенного адресата и текущей попытки; поздние credentials после отмены не разрешают отправку.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при возврате provider подпись либо отказ завершается; принудительное завершение игнорирующего отмену callback не обещано.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-HTTPS-SIGNED"/>
+      <CALLS ref="FC-CREDENTIALS-GET-AWS"/>
+      <EMITS ref="FLOW-029"/>
+      <RECEIVES ref="FLOW-030"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-READ" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>readHTTPSResponse</FUNCTION>
+    <INTENT>Внутренне принять ответ Do и полностью прочитать Body с учётом контекста до корректного EOF, проверить полноту framing/ContentLength при наличии, HTTP/1.1, статус и подтверждённую схему</INTENT>
+    <RESPONSIBILITY>Внутренне принять ответ Do и полностью прочитать Body с учётом контекста до корректного EOF, проверить полноту framing/ContentLength при наличии, HTTP/1.1, статус и подтверждённую схему. Закрыть Body на всех путях, включая ненулевой ответ при ошибке Do, если ещё принадлежит транспорту. Не следовать Location; любой 3xx окончательный redirect отказ, не читать/публиковать его как успех. Для не-200 безопасно получить только доверенный типизированный признак причины при наличии, не переносить тело ошибки. Для 200 проверить ровно один полный JSON объект, типы/обязательные поля, дубли и отсутствие недопустимого хвоста; не терять точность чисел, сохранять presence. Ошибка чтения/закрытия или некорректный ответ исключает Success. При отмене прекратить чтение и дождаться прекращения использования; частичные bytes отбросить.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст попытки.</INPUT>
+      <INPUT name="route" type="httpsRoute">Подтверждённая схема.</INPUT>
+      <INPUT name="response" type="*http.Response">Внутренний ответ либо nil.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="HTTPSReply">Полный проверенный ответ либо нулевой.</OUTPUT>
+      <OUTPUT name="reason" type="httpsFailure">Безопасная категория.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальное чтение и закрытие ответа.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Чтение/закрытие собственного HTTP Body.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ответ принадлежит текущей попытке; nil/неполный ответ проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только при полном корректном HTTP 200 и JSON, закрытом Body и прекращении использования; redirect и частичные данные не публикуются.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакого живого Body наружу; ресурсы закрываются только после прекращения чтения.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>RedirectRejected/ResponseInvalid/Unknown/Canceled или подтверждённая безопасная причина.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>3xx, non-200, EOF, ContentLength mismatch, ошибка Close, отмена, некорректный JSON, точные числа.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: частичный ответ никогда не публикуется; redirect не инициирует отправку; освобождение после прекращения использования.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при завершении чтения или поддерживаемой отмене Body закрывается и возвращается исход.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+      <DEPENDS_ON ref="CC-HTTPS-FAILURE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-CLASSIFY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>classifyHTTPSOutcome</FUNCTION>
+    <INTENT>Проверить исходную и текущую наблюдаемую отмену первой; далее сохранённую типизированную первопричину, не итоговый текст net/http</INTENT>
+    <RESPONSIBILITY>Проверить исходную и текущую наблюдаемую отмену первой; далее сохранённую типизированную первопричину, не итоговый текст net/http. TemporaryFailure только при доверенном конкретном подтверждении временной причины применительно к разрешённому read-only запросу; неизвестный HTTP статус/429/5xx, timeout/reset/EOF без подтверждения не повторяются. Локальные ошибки TLS, credentials, подписи, адресата, допуска, изменения запроса, redirect и схемы окончательны. Не переносить error/message/chain; фиксированный безопасный Err. Success только при успешном Consume и фактическом полном корректном транспортном завершении; факт Consume сам недостаточен.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст попытки.</INPUT>
+      <INPUT name="attempt" type="*httpsAttempt">Безопасные локальные факты завершения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="outcome" type="AttemptOutcome">Безопасный исход координатора.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Транспорт фактически завершился.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Canceled при наблюдаемой отмене; TemporaryFailure только при подтверждении; Success только при полном завершении и Consume, иначе окончательный безопасный отказ.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет retry по одному коду; причина не теряется.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Несогласованный/неизвестный исход — окончательный отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>503 без причины, подтверждённая временность, TLS под net/http error, отмена, отсутствие Consume.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <DEPENDS_ON ref="CC-HTTPS-ATTEMPT"/>
+      <DEPENDS_ON ref="CC-HTTPS-FAILURE"/>
+      <DEPENDS_ON ref="CC-RC-OUTCOME"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-ATTEMPT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>executeHTTPSAttempt</FUNCTION>
+    <RECEIVER>*HTTPSTransport</RECEIVER>
+    <INTENT>Внутри callback с новым permit создать отдельное локальное состояние, проверить route/ctx, заново buildHTTPSRequest и signHTTPSRequest</INTENT>
+    <RESPONSIBILITY>Внутри callback с новым permit создать отдельное локальное состояние, проверить route/ctx, заново buildHTTPSRequest и signHTTPSRequest. Проверить snapshot подписанного метода, URL/Host, body bytes/hash, подписанных headers, ContentLength, отсутствие GetBody и обоих idempotency headers, закрытую конфигурацию transport, принадлежность текущей попытке и отмену. Вызвать Consume ровно один раз непосредственно перед разрешением Do; повторно проверить отмену и адресата после Consume. Единственный client.Do текущего request, без повторного вызова, redirect или replay. При отказе до Do закрыть собственное неиспользованное Body; после Do дождаться окончания использования request body и ответа, включая внутреннее закрытие request body net/http (может быть асинхронным), прежде чем возвратить callback. Не считать возврат Do сам по себе окончанием всех ресурсов. Контролировать прекращение body через локальное владение/подтверждение закрытия; не освобождать ресурс пока используется.</RESPONSIBILITY>
+    <RESPONSIBILITY>Применить readHTTPSResponse, классифицировать исход; при ошибке Do с ответом обработать освобождение без публикации. Проверять TLS до передачи HTTP authorization; типизированный TLS отказ сохраняется до преобразования, если доступно доверенное свидетельство, иначе Unknown. Никакого автоматического replay через GetBody/idempotency, reuse, redirect, proxy или HTTP2. Отдельно проверять фактические wire HTTP-запросы при сбоях; отсутствие повторной фактической отправки не выводить только из числа Do. При отмене после Consume отказ без отправки допустим. При любом исходе callback возвращается после фактического прекращения использования ресурсов, не сбрасывая cooldown.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст callback.</INPUT>
+      <INPUT name="route" type="httpsRoute">Проверенный маршрут.</INPUT>
+      <INPUT name="request" type="HTTPSRequest">Копия параметров.</INPUT>
+      <INPUT name="permit" type="*AttemptPermit">Свежий допуск координатора.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="HTTPSReply">Локальный полный результат либо нулевой.</OUTPUT>
+      <OUTPUT name="outcome" type="AttemptOutcome">Безопасный исход.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Подготовка, подпись, Consume, Do, полное завершение/отказ.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый HTTPS RPC, TLS, чтение/закрытие ресурсов.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель корректно создан, операция зарегистрирована; permit принадлежит текущему callback; отсутствие/отказ допуска проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Максимум одна фактическая отправка; Success требует успешного однократного Consume, разрешённой фактической отправки, полного корректного чтения и закрытия ответа и прекращения использования ресурсов. Err не публикует частичный ответ; после возврата нет продолжающейся отправки/использования допуска. Каждый повтор — новый request, credentials, подпись, permit.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Отдельны внутренние переходы, фактическая отправка и успех; после наблюдаемой отмены не начинать отправку; подписанные данные не изменяются.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная классификация, отсутствие автоматического повтора; отказ до/после Consume не Success.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>TLS, proxy, redirect 301/307/308, GET/POST исследовательские probes на уровне транспортной настройки без разрешения новых production операций, POST разрыв, GetBody, idempotency headers, отмена после Consume, поздний provider, полное/частичное чтение, фактические отправки и асинхронное закрытие body.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: managed callback, внутренние transport transitions, Consume, wire send и завершение — отдельные события; каждый wire send требует свежего Consume и неизменной предназначенной подписи, максимум один на callback; redirect/replay запрещены; после наблюдаемой отмены новая отправка не начинается.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: Success только при фактическом полном успешном завершении и однократном Consume; используемые ресурсы не освобождаются преждевременно; отказ до отправки допустим.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном возврате provider/transport и поддерживаемой отмене попытка заканчивает использование ресурсов и сообщает исход; без возврата активного callback безусловная живость не гарантируется.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <METHOD_OF ref="CC-HTTPS-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-HTTPS-ATTEMPT"/>
+      <CALLS ref="FC-HTTPS-BUILD"/>
+      <CALLS ref="FC-HTTPS-SIGN"/>
+      <CALLS ref="FC-HTTPS-READ"/>
+      <CALLS ref="FC-HTTPS-CLASSIFY"/>
+      <CALLS ref="FC-RC-CONSUME-PERMIT"/>
+      <EMITS ref="FLOW-047"/>
+      <RECEIVES ref="FLOW-048"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-RUN" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>RunHTTPS</FUNCTION>
+    <RECEIVER>*HTTPSTransport</RECEIVER>
+    <INTENT>Зарегистрировать активную операцию только в Open, проверить закрытый маршрут до credentials/сети, изолировать ctx, скопировать параметры; вызвать RequestCoordinator.Run(ctx, Streams, callback) с executeHTTPSAttempt</INTENT>
+    <RESPONSIBILITY>Зарегистрировать активную операцию только в Open, проверить закрытый маршрут до credentials/сети, изолировать ctx, скопировать параметры; вызвать RequestCoordinator.Run(ctx, Streams, callback) с executeHTTPSAttempt. В каждом callback новый локальный результат; не публиковать до окончательного nil Run и проверки отмены. При повторе отбросить предыдущие данные; не повторять самостоятельно и не закрывать общий limiter. При завершении снять регистрацию и освободить контекст. Передать только безопасную окончательную ошибку координатора; пагинация в STREAMS.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст операции.</INPUT>
+      <INPUT name="request" type="HTTPSRequest">Типизированная операция.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="HTTPSReply">Полный результат либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная окончательная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Регистрация и локальные попытки; окончательная публикация.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Управляемые HTTPS операции через координатор.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель корректно создан; входы проверяются; нет конкурентной мутации параметров при копировании.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Каждая фактическая отправка через координатор, новый допуск и предназначенную подпись; результат только после nil Run и полного транспортного успеха; отмена приоритетна; частичных результатов нет.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не обходить квоту, не повторять самостоятельно, не сбрасывать cooldown.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный окончательный отказ; Closed при Closing/Closed.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неизвестная схема, неизвестная квота, нулевые retries, подтверждённая временность, отмена, повтор с новым телом/подписью, закрытие.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: каждый повтор новый callback/permit/credentials/request/signature; фактическая отправка не повторяется без нового допуска; нет частичного ответа и сброса cooldown.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном завершении транспорта/provider и условиях координатора операция завершается; отменённое ожидание завершается.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <METHOD_OF ref="CC-HTTPS-TRANSPORT"/>
+      <CALLS ref="FC-HTTPS-RESOLVE"/>
+      <CALLS ref="FC-HTTPS-CONTEXT"/>
+      <CALLS ref="FC-HTTPS-ATTEMPT"/>
+      <CALLS ref="FC-RC-RUN"/>
+      <RECEIVES ref="FLOW-019"/>
+      <EMITS ref="FLOW-020"/>
+      <EMITS ref="FLOW-027"/>
+      <RECEIVES ref="FLOW-028"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-HTTPS-CLOSE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>Close</FUNCTION>
+    <RECEIVER>*HTTPSTransport</RECEIVER>
+    <INTENT>Атомарно начать Closing, запретить новые регистрации, отменить собственные активные контексты, ждать фактического завершения операций, provider и использования body</INTENT>
+    <RESPONSIBILITY>Атомарно начать Closing, запретить новые регистрации, отменить собственные активные контексты, ждать фактического завершения операций, provider и использования body. Затем CloseIdleConnections и освободить собственные ресурсы, установить Closed и сохранённый безопасный результат; конкурентные Close ожидают его. Не закрывать общий limiter или CredentialBoundary, не сбрасывать cooldown. Если callback не возвращается, не освобождать используемые ресурсы принудительно.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
+    <OUTPUTS>
+      <OUTPUT name="err" type="error">Безопасный результат закрытия.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Open → Closing → Closed.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Отмена, ожидание, освобождение собственных соединений.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Корректно созданный получатель; повторный Close допустим.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При конечном завершении активных операций собственные ресурсы освобождены один раз, Closed; общий limiter неизменён.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет преждевременного освобождения и новых операций после Closing.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Фиксированная ошибка закрытия; зависший callback не считается завершённым.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Параллельный Close, отмена ожидания/активного provider/чтения, поздний возврат, shared cooldown.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: закрытие только после прекращения использования, запрет новых операций, общий limiter не сбрасывается.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном прекращении активных операций Close завершается.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-HTTPS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <METHOD_OF ref="CC-HTTPS-TRANSPORT"/>
+      <RECEIVES ref="FLOW-039"/>
+      <EMITS ref="FLOW-040"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
