@@ -2,7 +2,7 @@
 <CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-BRIDGE" status="DRAFT" module_ref="MC-SHELL-BRIDGE">
   <CLASS_CONTRACT id="CC-BRIDGE-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>DafnyBridge</CLASS>
-    <INTENT>Статeless Go-фасад утверждённых входных операций Dafny Core и точных преобразований рациональных величин.</INTENT>
+    <INTENT>Безсостоянийный Go-фасад утверждённых входных операций Dafny Core и точных преобразований рациональных величин.</INTENT>
     <RESPONSIBILITY>Нулевой Go-тип без полей, соединений, часов, кеша или глобального состояния. Предоставляет методы для входных операций пяти утверждённых Core-модулей и преобразование BridgeQuantity. Все остальные поля и структуры передаются как Go-представления типов, сгенерированных Dafny 4.11.0; параллельная копия всего графа Core-типов не вводится. Мост не изменяет типизированные входы и не переопределяет их семантику.</RESPONSIBILITY>
     <RESPONSIBILITY>Для каждого вызова Core Err преобразуется в стандартную Go-ошибку CoreError с сохранением модуля, операции и точной типизированной причины, включая вложенную причину. Core Ok возвращается как соответствующее Go-представление; Missing внутри успешного значения не становится ошибкой.</RESPONSIBILITY>
     <RESPONSIBILITY>Для рациональных значений использовать только точные числитель и знаменатель. При входе клонировать *big.Rat через Set, читать Num и Denom как десятичные целые и создавать новые Dafny.Int; при выходе читать Dafny.Real.Num и Denom и создавать новый *big.Rat. Не копировать big.Rat поверхностно и не использовать float32, float64, Float64, SetFloat64 или округление.</RESPONSIBILITY>
@@ -24,9 +24,6 @@
       <PROPERTY>Missing, Present(0), Present(ненулевое), nil в Present, ненулевой указатель при Missing и NilReal различимы и обрабатываются по контракту.</PROPERTY>
       <PROPERTY>Валюты, единицы, временные границы, timeBasis, происхождение, свидетельства и предположения сохраняются; нет сети, часов, логирования или предметной классификации.</PROPERTY>
     </TEST_PROPERTIES>
-    <TLA_ANALYSIS applicability="NOT_REQUIRED">
-      <RATIONALE>Мост не имеет разделяемого состояния или конкурентного протокола; изоляция достигается локальными копиями рациональных значений и неизменяемыми значениями Core.</RATIONALE>
-    </TLA_ANALYSIS>
     <LINKS>
       <REFINES ref="MC-SHELL-BRIDGE"/>
       <CONSTRAINED_BY ref="CONSTRAINT-008"/>
@@ -38,13 +35,16 @@
       <CONSTRAINED_BY ref="CONSTRAINT-032"/>
       <CONSTRAINED_BY ref="CONSTRAINT-037"/>
       <JUSTIFIED_BY ref="CRITERION-002"/>
-      <DEPENDS_ON ref="MC-CORE-QUANTITY"/>
-      <DEPENDS_ON ref="MC-CORE-USAGE"/>
-      <DEPENDS_ON ref="MC-CORE-TARIFF"/>
-      <DEPENDS_ON ref="MC-CORE-ESTIMATE"/>
-      <DEPENDS_ON ref="MC-CORE-FORECAST"/>
-      <DEPENDS_ON ref="TECH-DAFNY-RUNTIME"/>
-      <DEPENDS_ON ref="TECH-RAT"/>
+      <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+      <DEPENDS_ON ref="CC-QUANTITY-RESULT"/>
+      <DEPENDS_ON ref="CC-USAGE-SNAPSHOT"/>
+      <DEPENDS_ON ref="CC-USAGE-RESULT"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-REQUEST"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-RESULT"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-RESULT"/>
     </LINKS>
   </CLASS_CONTRACT>
 
@@ -176,7 +176,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="value" type="BridgeQuantity">Новое Go-представление с независимым *big.Rat либо Missing.</OUTPUT>
-      <OUTPUT name="err" type="error">BridgeError только для непредставимого или некорректного внутреннего значения; иначе nil.</OUTPUT>
+      <OUTPUT name="err" type="error">CoreError только для непредставимого или некорректного внутреннего значения; иначе nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Создаёт новый *big.Rat; исходный Dafny Quantity и внутреннее значение не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
