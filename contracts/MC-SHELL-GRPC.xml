@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-GRPC" status="HUMAN_APPROVED" module_ref="MC-SHELL-GRPC">
+  <CLASS_CONTRACT id="CC-GRPC-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>GRPCOperation</CLASS>
+    <INTENT>Закрытая идентичность разрешённого RPC.</INTENT>
+    <RESPONSIBILITY>Именованный тип Go с отдельным значением для каждого разрешённого метода. Закрытый перечень: BillingAccountUsage, CloudUsage, FolderUsage, ServiceUsage, SKUUsage, ResourceUsage, UsageMetadata, CloudMetadata, ResourceMetadata, SKUGet, SKUList, BucketGet, BucketGetStats, BucketList, DatabaseGet, DatabaseList. Нулевое и любые другие значения отклоняются. Перечень ограничен утверждёнными финансовыми операциями чтения; методы управления ресурсами, доступа к пользовательским данным, IAM, discovery/reflection и health-check не разрешены.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для каждого значения единственный внутренний дескриптор полного protobuf-метода, запроса/ответа, вида RPC, endpoint, TLS server name, TargetAPI, QuotaAPI. Никаких передаваемых пользователем имён методов, callback над ClientConn или grpc.CallOption. Определения типов сообщений и вида RPC берутся из официального protobuf-дескриптора конкретного метода, проверенного при реализации; если подтверждение отсутствует, операция не исполняется. Нельзя заменить неизвестную схему другой схемой.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Только закрытый набор и однозначное соответствие официальному RPC; совпадение адреса не означает совпадение API.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все перечисленные операции и неизвестное значение; отказ для метода записи, иного API, неверного типа сообщения и вида RPC.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-ROUTE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>grpcRoute</CLASS>
+    <INTENT>Неизменяемая привязка операции к доверенному транспорту.</INTENT>
+    <RESPONSIBILITY>Закрытый тип Go с полями operation GRPCOperation, method string, endpoint string, serverName string, target TargetAPI, quota QuotaAPI, kind grpcRPCKind, requestType и responseType protoreflect.FullName; kind только Unary или ServerStreaming. Дескрипторы хранятся как закрытые значения, не изменяемая глобальная карта; вызывающий код не предоставляет адрес, имя TLS, authority, вид RPC или дескриптор потока.</RESPONSIBILITY>
+    <RESPONSIBILITY>Закрытый перечень содержит ровно 16 строк ниже. Все документированные сигнатуры имеют вид rpc Method(Request) returns (Response), без stream в обоих направлениях; kind = Unary для каждой строки. Для Billing Usage документация подтверждает короткие имена сообщений; пакет сервиса подтверждён официальными примерами https://yandex.cloud/en/docs/billing/operations/get-charges-via-api. Полные имена типов сообщений Billing Usage, сформированные с этим пакетом, являются ожидаемыми кандидатами, а не подтверждёнными protobuf FullName; проверка фактического дескриптора обязательна. Для остальных семи RPC пакет и имена подтверждены также исходными объявлениями proto официального cloudapi; проверка фактического дескриптора используемой реализации пока не выполнена.</RESPONSIBILITY>
+    <RESPONSIBILITY>BillingAccountUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetBillingAccountUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.BillingAccountUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getBillingAccountUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>CloudUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetCloudUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.CloudUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getCloudUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>FolderUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetFolderUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.FolderUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getFolderUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>ServiceUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetServiceUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.ServiceUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getServiceUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>SKUUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetSKUUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.SKUUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getSKUUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>ResourceUsage: method=/yandex.cloud.billing.usage_records.v1.ConsumptionCoreService/GetResourceUsageReport; requestType=yandex.cloud.billing.usage_records.v1.UsageReportRequest; responseType=yandex.cloud.billing.usage_records.v1.ResourceUsageReportResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingConsumption. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getResourceUsageReport. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>UsageMetadata: method=/yandex.cloud.billing.usage_records.v1.MetadataService/GetUsage; requestType=yandex.cloud.billing.usage_records.v1.GetUsageRequest; responseType=yandex.cloud.billing.usage_records.v1.GetUsageResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingMetadata. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/Metadata/getUsage. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>CloudMetadata: method=/yandex.cloud.billing.usage_records.v1.MetadataService/GetCloud; requestType=yandex.cloud.billing.usage_records.v1.GetCloudRequest; responseType=yandex.cloud.billing.usage_records.v1.GetCloudResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingMetadata. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/Metadata/getCloud. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>ResourceMetadata: method=/yandex.cloud.billing.usage_records.v1.MetadataService/GetResources; requestType=yandex.cloud.billing.usage_records.v1.GetResourcesRequest; responseType=yandex.cloud.billing.usage_records.v1.GetResourcesResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingUsage; QuotaAPI=BillingMetadata. Документированная сигнатура: https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/Metadata/getResources. Полные имена типов — ожидаемые кандидаты; исходный proto и фактический дескриптор не проверены.</RESPONSIBILITY>
+    <RESPONSIBILITY>SKUGet: method=/yandex.cloud.billing.v1.SkuService/Get; requestType=yandex.cloud.billing.v1.GetSkuRequest; responseType=yandex.cloud.billing.v1.Sku; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingSKU; QuotaAPI=BillingSKU. Документированная сигнатура: https://yandex.cloud/en/docs/billing/api-ref/grpc/Sku/get. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/billing/v1/sku_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>SKUList: method=/yandex.cloud.billing.v1.SkuService/List; requestType=yandex.cloud.billing.v1.ListSkusRequest; responseType=yandex.cloud.billing.v1.ListSkusResponse; kind=Unary; endpoint=billing.api.cloud.yandex.net:443; serverName=billing.api.cloud.yandex.net; TargetAPI=BillingSKU; QuotaAPI=BillingSKU. Документированная сигнатура: https://yandex.cloud/en/docs/billing/api-ref/grpc/Sku/list. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/billing/v1/sku_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>BucketGet: method=/yandex.cloud.storage.v1.BucketService/Get; requestType=yandex.cloud.storage.v1.GetBucketRequest; responseType=yandex.cloud.storage.v1.Bucket; kind=Unary; endpoint=storage.api.cloud.yandex.net:443; serverName=storage.api.cloud.yandex.net; TargetAPI=Storage; QuotaAPI=Storage. Документированная сигнатура: https://yandex.cloud/en/docs/storage/api-ref/grpc/Bucket/get. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/storage/v1/bucket_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>BucketGetStats: method=/yandex.cloud.storage.v1.BucketService/GetStats; requestType=yandex.cloud.storage.v1.GetBucketStatsRequest; responseType=yandex.cloud.storage.v1.BucketStats; kind=Unary; endpoint=storage.api.cloud.yandex.net:443; serverName=storage.api.cloud.yandex.net; TargetAPI=Storage; QuotaAPI=Storage. Документированная сигнатура: https://yandex.cloud/en/docs/storage/api-ref/grpc/Bucket/getStats. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/storage/v1/bucket_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>BucketList: method=/yandex.cloud.storage.v1.BucketService/List; requestType=yandex.cloud.storage.v1.ListBucketsRequest; responseType=yandex.cloud.storage.v1.ListBucketsResponse; kind=Unary; endpoint=storage.api.cloud.yandex.net:443; serverName=storage.api.cloud.yandex.net; TargetAPI=Storage; QuotaAPI=Storage. Документированная сигнатура: https://yandex.cloud/en/docs/storage/api-ref/grpc/Bucket/list. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/storage/v1/bucket_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>DatabaseGet: method=/yandex.cloud.ydb.v1.DatabaseService/Get; requestType=yandex.cloud.ydb.v1.GetDatabaseRequest; responseType=yandex.cloud.ydb.v1.Database; kind=Unary; endpoint=ydb.api.cloud.yandex.net:443; serverName=ydb.api.cloud.yandex.net; TargetAPI=YDB; QuotaAPI=YDB. Документированная сигнатура: https://yandex.cloud/en/docs/ydb/api-ref/grpc/Database/get. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/ydb/v1/database_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>DatabaseList: method=/yandex.cloud.ydb.v1.DatabaseService/List; requestType=yandex.cloud.ydb.v1.ListDatabasesRequest; responseType=yandex.cloud.ydb.v1.ListDatabasesResponse; kind=Unary; endpoint=ydb.api.cloud.yandex.net:443; serverName=ydb.api.cloud.yandex.net; TargetAPI=YDB; QuotaAPI=YDB. Документированная сигнатура: https://yandex.cloud/en/docs/ydb/api-ref/grpc/Database/list. Исходное объявление: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/ydb/v1/database_service.proto; фактический дескриптор не проверен.</RESPONSIBILITY>
+    <RESPONSIBILITY>Состояния подтверждения различны: документированная сигнатура не доказывает совместимость wire-схемы. До получения credentials, Consume и отправки проверять по доверенному фактическому protobuf-дескриптору реализации полный метод, полные имена входного и выходного сообщений, отсутствие client/server streaming, совместимость схемы сообщений с официальной схемой, включая номера и типы полей, cardinality, oneof и вложенные типы. Если официальная схема либо фактический дескриптор недоступны, полные имена или совместимость не подтверждены, вернуть безопасный отказ до сети. Не получать дескрипторы посредством дополнительного RPC/reflection и не доверять пользовательскому дескриптору. Никакой из 16 методов не разрешён как streaming; существующий защитный streaming-контракт и TLA+ обязательства сохраняются, но не расширяют перечень. ConsumptionCore и Metadata остаются в одной области квоты.</RESPONSIBILITY>
+
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Связка метода, адреса, TLS-идентичности, target, quota, kind и типов не изменяется; адрес и метод проверяются независимо.</INVARIANT>
+      <INVARIANT>Ровно 16 документированных unary маршрутов; документированность не равна подтверждённой совместимости фактической схемы. Неизвестная совместимость исключает отправку.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Сверка полного имени и схемы с официальными API, подмена каждого элемента, общий адрес BillingUsage/SKU, несовпадающая схема.</PROPERTY>
+      <PROPERTY>Табличная проверка всех 16 маршрутов по официальным сигнатурам; для каждого отдельно проверять полный метод, вход/выход, unary, endpoint, TLS-идентичность, TargetAPI и QuotaAPI; отсутствие доверенного фактического дескриптора, несовместимость wire-схемы или streaming-флаг запрещают получение credentials и отправку. Документированная сигнатура сама по себе не разрешает RPC.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-TARGET"/>
+      <DEPENDS_ON ref="CC-RC-QUOTA-API"/>
+      <DEPENDS_ON ref="EXT-BILLING-USAGE"/>
+      <DEPENDS_ON ref="EXT-BILLING-SKU"/>
+      <DEPENDS_ON ref="EXT-STORAGE"/>
+      <DEPENDS_ON ref="EXT-YDB"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-TRANSPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>GRPCTransport</CLASS>
+    <INTENT>Собственные переиспользуемые соединения экземпляра.</INTENT>
+    <RESPONSIBILITY>Закрытые поля: coordinator *RequestCoordinator, credentials *CredentialBoundary, собственные соединения по доверенному endpoint/ TLS identity, локальная синхронизация жизненного цикла, состояние Open/Closing/Closed, счётчик активных операций. Соединения не экспортируются; только управляемый вызов по GRPCOperation. Создание/закрытие согласовано с CLIENT; не закрывать общий limiter и CredentialBoundary.</RESPONSIBILITY>
+    <RESPONSIBILITY>Открывать только grpc.NewClient с закреплённой конфигурацией TECH-GRPC, TLS с проверкой цепочки и имени, WithDisableRetry(), без пользовательского resolver, dialer, authority, service config, интерцепторов, credentials или настроек повторов. Отключить получение/применение внешней service config; не использовать connection-level PerRPCCredentials. TLS min 1.2; системное доверие и проверенное официальное имя; не отключать проверку. Подключение может быть ленивым; каждый фактический RPC только через Run.</RESPONSIBILITY>
+    <RESPONSIBILITY>При Closing запретить новые операции, отменить собственные активные контексты, ждать фактического прекращения использования, затем закрыть соединения ровно один раз. Не освобождать активные ресурсы по одному сигналу отмены. Одновременные Close согласованы; конечный безопасный результат закрытия одинаков для ожидающих.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Open → Closing → Closed; локальное владение соединениями и активными вызовами.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обхода координатора; соединения принадлежат экземпляру; закрытие не сбрасывает общий cooldown.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Параллельные вызовы, повторное использование соединения, создание при Close, конкурентный Close, отсутствие публикации raw соединения, сохранение общего limiter.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="CC-RC-COORDINATOR"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-BOUNDARY"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-FAILURE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>grpcFailure</CLASS>
+    <INTENT>Безопасная типизированная первопричина локального отказа.</INTENT>
+    <RESPONSIBILITY>Закрытый локальный enum: None, InvalidOperation, InvalidContext, Closed, TLSRejected, CredentialsRejected, PermitRejected, RecipientRejected, MetadataRejected, ReplayBlocked, Canceled, ResponseInvalid, TemporaryConfirmed, PermanentConfirmed, Unknown. Сохранять первую первичную причину конкретной попытки синхронно до возврата ошибки из соответствующей локальной проверки; отдельные события блокировки replay не затирают первопричину. TLSRejected фиксируется на собственной доверенной границе TLS handshake до преобразования ошибки gRPC, когда установлен именно отказ безопасности TLS; неизвестный транспортный отказ не выдавать за TLSRejected. Не сохранять исходный error, текст, цепочку, произвольный status detail или токен.</RESPONSIBILITY>
+    <RESPONSIBILITY>Наблюдаемая отмена имеет приоритет в итоговом решении, но не стирает локальную причину. Локальные TLS/credentials/permit/recipient/metadata/replay отказы не являются подтверждённо временными независимо от итогового кода. Блокировка прозрачной попытки не разрешает повтор сама по себе; если первопричина предыдущей отправки не подтверждена отдельно, итог не повторяется.</RESPONSIBILITY>
+    <RESPONSIBILITY>TemporaryConfirmed допустим только при доверенном типизированном свидетельстве конкретного временного отказа, явно применимом к разрешённой операции чтения, например подтверждённому REFUSED_STREAM/GOAWAY до обработки при достоверно доступном событии либо официально документированному временному ограничению с проверяемым структурированным признаком. Если закреплённый публичный интерфейс не предоставляет достаточного признака, причина Unknown; не извлекать его из текста ошибки. UNAVAILABLE, RESOURCE_EXHAUSTED, DEADLINE_EXCEEDED сами по себе недостаточны.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Безопасная причина независима от итогового кода; неизвестная причина не разрешает retry.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>TLS/credentials/permit отказ, переписанный в UNAVAILABLE/INTERNAL; неизвестный код; подтверждённый временный отказ; отмена; отсутствие доступного структурированного признака.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-RC-OUTCOME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-ATTEMPT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>grpcAttempt</CLASS>
+    <INTENT>Локальное состояние одной управляемой попытки.</INTENT>
+    <RESPONSIBILITY>Поля: route grpcRoute, permit *AttemptPermit, context context.Context, синхронизированное состояние guard, первичная безопасная причина grpcFailure, локальный результат. Одна управляемая попытка может содержать несколько внутренних попыток gRPC, включая попытки до формирования заголовков; максимум одна фактическая RPC-отправка. Внутренняя попытка, создание соединения, TLS handshake, вызов GetRequestMetadata, Consume и отправка — разные события.</RESPONSIBILITY>
+    <RESPONSIBILITY>Успех возможен только после одного успешного Consume текущего допуска и полного успешного транспортного завершения. После отказа или отмены локальный результат уничтожается/не публикуется; новый callback получает новый guard, permit и пустой буфер. Завершение только после прекращения использования ресурсов и невозможности поздней выдачи credentials; не считать отмену фактическим завершением.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Локальные переходы fresh → active → completed; guard и результат принадлежат одной попытке.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Не более одной выдачи авторизации и одной фактической отправки; никакой переход не возобновляет использованный допуск; нет частичного успеха.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Внутренний retry до metadata, REFUSED_STREAM, GOAWAY, отмена до/после Consume, полный успех, поздняя выдача, частичный поток.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="CC-GRPC-FAILURE"/>
+      <DEPENDS_ON ref="CC-RC-PERMIT"/>
+      <DEPENDS_ON ref="CC-RC-OPERATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-GUARD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>oneShotRPCCredentials</CLASS>
+    <INTENT>Одноразовый per-call механизм выдачи IAM metadata.</INTENT>
+    <RESPONSIBILITY>Закрытый тип, реализующий credentials.PerRPCCredentials, создаётся только для конкретной grpcAttempt. Связан с неизменяемым route, текущим permit и CredentialBoundary; не принимает произвольный токен, метод, audience или настройки от пользователя. RequireTransportSecurity всегда true. Состояние fresh → claimed → issued/denied → invalid; атомарно занять единственное право проверки до вызова поставщика. Не разрешать повтор даже после неуспешного первого вызова GetRequestMetadata.</RESPONSIBILITY>
+    <RESPONSIBILITY>GetRequestMetadata проверяет credentials.RequestInfoFromContext(ctx) по TECH-GRPC v1.71.0: ok=true, Method точно равен route.method, AuthInfo подтверждает TLS с PrivacyAndIntegrity, проверенную цепочку и имя route.serverName; audience дополнительно соответствует официальному endpoint и сервису, не заменяет проверку Method. Проверить также принадлежность текущей попытке, контекст, целевой API. При отсутствии RequestInfo или несовпадении вернуть фиксированный безопасный отказ без metadata и без вызова Consume. После получения IAM повторно проверить отмену, метод/адресат и защищённость, затем вызвать Consume непосредственно перед разрешением выдачи единственной authorization metadata; последняя проверка отмены перед возвратом. Не выдавать credentials после наблюдаемой отмены даже при использованном допуске.</RESPONSIBILITY>
+    <RESPONSIBILITY>Поздний возврат поставщика не разрешает отправку; повторный вызов guard блокируется без нового обращения к поставщику и без выдачи metadata. Фактическое прекращение guard и связанных вызовов учитывается до возврата callback. RequestInfo — экспериментальный API закреплённой версии, изменение версии требует отдельного подтверждения поведения. Не обещать гарантию сетевой отправки только на основании успешного Consume.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Атомарное локальное владение единственной выдачей; закрытие guard после завершения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Максимум одна успешная выдача metadata на guard; RequestInfo обязателен; секрет выдаётся только для ожидаемого метода, API и проверенного TLS.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нет RequestInfo, неверный Method при верном audience, неверный AuthInfo, подмена адресата, конкурентный повтор, поздний provider, отмена после Consume, отсутствие секрета в ошибке.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-BOUNDARY"/>
+      <DEPENDS_ON ref="CC-RC-PERMIT"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-GRPC-REPLY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>GRPCReply</CLASS>
+    <INTENT>Завершённый транспортный результат.</INTENT>
+    <RESPONSIBILITY>Закрытый тип с unary proto.Message либо полной последовательностью server-streaming сообщений []proto.Message, строго соответствующей дескриптору ответа; не выдавать живой поток, исходящие/входящие metadata, секреты и SDK errors. Временный буфер создаётся заново на попытку. Unary успех требует корректного завершения Invoke; streaming успех требует корректной отправки единственного запроса, CloseSend, всех RecvMsg до нормального io.EOF и завершения статуса/использования ресурсов. Ошибка EOF до предусмотренного корректного завершения не считается успехом.</RESPONSIBILITY>
+    <RESPONSIBILITY>Транспорт проверяет форму и тип ответа; предметная полнота отчёта, пагинация и смысл полей остаются ответственностью соответствующего адаптера. Передать результат только после окончательного nil Run и последней проверки наблюдаемой отмены. При отказе не возвращать частичные данные и не объединять потоки разных попыток.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Никакой частичный поток не выдаётся как полный; результаты разных попыток не смешиваются.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Unary корректный/некорректный ответ, streaming EOF/ошибка после сообщений, новый retry с пустым буфером, отмена после ответа.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-RESOLVE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>resolveGRPCOperation</FUNCTION>
+    <INTENT>Выбрать закрытый маршрут и проверить типы.</INTENT>
+    <RESPONSIBILITY>По GRPCOperation выбрать единственный доверенный grpcRoute; проверить фактический тип запроса по официальному дескриптору, вид RPC и допустимость метода. Проверить типизированный nil. Не принимать строку метода, адрес или настройки вызова. При отсутствии проверенной схемы отказ до сети.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="operation" type="GRPCOperation">Закрытая операция.</INPUT>
+      <INPUT name="request" type="proto.Message">Кандидат запроса.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="route" type="grpcRoute">Проверенный маршрут либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет внешнее состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированные входы; неверные значения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil ошибки только при точном соответствии закрытой операции, схемы, вида и типа запроса; иначе никакая сеть и credentials не используются.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакой пользовательской подмены маршрута.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Фиксированный InvalidOperation без исходного текста.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неизвестный метод, неверный тип, nil, совпадающий endpoint разных API.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-CONTEXT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>isolateGRPCContext</FUNCTION>
+    <INTENT>Изолировать пользовательские context values и metadata.</INTENT>
+    <RESPONSIBILITY>Создать внутренний контекст на доверенной пустой основе, передать только семантику Deadline, Done и Err исходного контекста; не наследовать Value, исходящие metadata, custom cause, authority или произвольные параметры. Использовать локальный механизм связи отмены, обеспечивающий исходную семантику deadline и отсутствие утечки goroutine; проверять исходный контекст при критических переходах, не только асинхронно доставленную отмену. Не передавать произвольную причину отмены. При закрытии экземпляра связанный контекст отменяется.</RESPONSIBILITY>
+    <RESPONSIBILITY>Контекст поставщика credentials и RPC не содержит пользовательских исходящих metadata и не позволяет подменить RequestInfo. gRPC добавляет доверенный RequestInfo самостоятельно. Не принимать metadata из пользовательского контекста даже при совпадении имени ключа. Сохранить исходную отмену/deadline, не продлевать их.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Исходный ненулевой контекст.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="isolated" type="context.Context">Внутренний изолированный контекст.</OUTPUT>
+      <OUTPUT name="release" type="func()">Идемпотентное прекращение связи контекстов.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальная связь отмены.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Создание и освобождение локального контекста.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевой контекст проверяется; отменённый вход допустим как отказ.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Внутренний контекст не наследует Value/metadata, сохраняет deadline и отмену; release освобождает связь. После наблюдаемой исходной отмены запрещено начинать отправку.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет пользовательского канала авторизации или продления deadline.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidContext или безопасная ошибка отмены; не переносить context.Cause.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Outgoing metadata authorization, псевдозаголовки, пользовательские values, deadline, отмена до/во время создания, release без утечек.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: пользовательские metadata/values не влияют на метод, адресат или авторизацию; отмена и deadline сохраняются, после наблюдаемой отмены нет выдачи или начала отправки.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewGRPCTransport</FUNCTION>
+    <INTENT>Создать закрытый экземпляр транспорта.</INTENT>
+    <RESPONSIBILITY>Проверить ненулевые утверждённые coordinator и CredentialBoundary, инициализировать закрытые маршруты и состояние Open; не получать credentials и не выполнять RPC при создании. Не принимать произвольные grpc.DialOption/CallOption. Соединения создаются лениво в пределах владения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="coordinator" type="*RequestCoordinator">Утверждённый координатор.</INPUT>
+      <INPUT name="boundary" type="*CredentialBoundary">Утверждённая граница credentials.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="transport" type="*GRPCTransport">Новый экземпляр либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Создание локального состояния.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Входы типизированы; nil отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех создаёт независимый Open экземпляр без сетевых RPC и без доступа к raw соединениям извне.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Общий limiter не принадлежит транспорту.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный InvalidOperation/InvalidContext при некорректной конфигурации.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нулевые зависимости, независимые экземпляры, отсутствие сетевого запроса при создании.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-CONNECTION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>connectionFor</FUNCTION>
+    <RECEIVER>*GRPCTransport</RECEIVER>
+    <INTENT>Получить собственное соединение только для доверенного маршрута.</INTENT>
+    <RESPONSIBILITY>Под владением активной операции проверить Open/Closing и допустимость route; создать либо переиспользовать соединение по endpoint и serverName. grpc.NewClient с WithDisableRetry, отключённой внешней service config, фиксированными TLS credentials и без connection-level per-RPC auth; доверенная TLS-обёртка фиксирует типизированный отказ проверки безопасности до преобразования статуса. Использовать привязку конкретного отказа к затронутой попытке только при доказуемой корреляции; общий handshake может обслуживать несколько RPC, нельзя приписывать чужую ошибку. Если корреляция отсутствует, не считать отказ временным; сохранить безопасный установленный отказ соединения в его локальном состоянии.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не переопределять authority, resolver, dialer, TLS или service config по пользовательскому контексту. Не экспортировать соединение. Созданное соединение при гонке закрытия либо принадлежит зарегистрированной активной операции до её прекращения, либо закрывается без RPC; не оставлять бесхозное соединение.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="route" type="grpcRoute">Проверенный маршрут.</INPUT>
+      <INPUT name="attempt" type="*grpcAttempt">Текущая локальная попытка.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="conn" type="*grpc.ClientConn">Только внутреннее соединение либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Создание/переиспользование собственного соединения.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>TLS-соединение и освобождение неиспользованного ресурса.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель корректно создан; попытка зарегистрирована, route совпадает.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Соединение принадлежит экземпляру, имеет только доверенную конфигурацию; при отказе не разрешает отправку. Ошибка TLS не переопределяется временным статусом.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>TLS проверяется, raw соединение не выходит за границу; закрытие не освобождает используемое соединение.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Фиксированные Closed, TLSRejected, RecipientRejected или Unknown без raw error.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неверный сертификат/hostname, совпадение Billing endpoint, одновременное создание, Close, отсутствие автоматической настройки retry.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: соединение имеет фиксированный проверенный адресат, TLS и отключённые настроенные повторы; не освобождается до прекращения использования.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+      <METHOD_OF ref="CC-GRPC-TRANSPORT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-REQUIRE-TLS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>RequireTransportSecurity</FUNCTION>
+    <RECEIVER>*oneShotRPCCredentials</RECEIVER>
+    <INTENT>Обязательное требование защищённого транспорта.</INTENT>
+    <RESPONSIBILITY>Всегда вернуть true; никакой конфигурации для отключения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <OUTPUTS>
+      <OUTPUT name="required" type="bool">Всегда true.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель — внутренний одноразовый guard.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат true при любых допустимых входах.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет insecure fallback.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Предметный отказ отсутствует.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Всегда true, включая закрытый guard.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <METHOD_OF ref="CC-GRPC-GUARD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-METADATA" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetRequestMetadata</FUNCTION>
+    <RECEIVER>*oneShotRPCCredentials</RECEIVER>
+    <INTENT>Выдать IAM metadata только для проверенного полного метода и свежего допуска.</INTENT>
+    <RESPONSIBILITY>Атомарно занять fresh guard до любых обращений к provider; повторный/поздний вызов фиксирует ReplayBlocked либо PermitRejected, не выдаёт metadata. Проверить ctx и исходную отмену, credentials.RequestInfoFromContext(ctx) с обязательным ok, точным Method, AuthInfo типа доверенного TLSInfo, PrivacyAndIntegrity, проверенной цепочкой и соответствием сертификата официальному имени; проверить ожидаемый audience (официальная схема HTTPS, host/port и сервис согласно createAudience v1.71.0), route, принадлежность текущей попытке, целевой API. Не доверять audience вместо полного метода. Отсутствие RequestInfo или несовпадение Method — RecipientRejected без выдачи metadata.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вызвать только CredentialBoundary.IAM(ctx, route.target), проверить совпадение Target и допустимость возвращённого значения по утверждённому контракту. При ошибке фиксировать CredentialsRejected без raw error, при наблюдаемой отмене отказ. После возврата повторить проверки контекста, RequestInfo, Method, AuthInfo, адресата и действительности guard; непосредственно перед разрешением выдачи вызвать permit.Consume() один раз. При ошибке Consume фиксировать PermitRejected. После Consume выполнить последнюю проверку наблюдаемой отмены/адресата; только затем вернуть новую карту с единственным authorization: Bearer + проверенный токен. При любом отказе nil metadata; не сохранять результат поставщика для следующей попытки.</RESPONSIBILITY>
+    <RESPONSIBILITY>Синхронизировать завершение попытки с незавершённым guard/provider; после возврата callback поздняя выдача невозможна. Не использовать raw error, сообщения gRPC или context.Cause в возвращаемом отказе. Успешная выдача metadata не равна фактической отправке или успешному ответу.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст gRPC с RequestInfo.</INPUT>
+      <INPUT name="uri" type="...string">Audience, предоставленный закреплённым транспортом.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="metadata" type="map[string]string">Только единственная authorization metadata либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Фиксированный безопасный отказ либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>fresh → claimed → issued/denied; локальная причина, Consume.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Вызов утверждённой границы credentials и одноразовая выдача metadata предназначенному gRPC транспорту.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Guard создан только для активной управляемой попытки; отсутствующий/неверный RequestInfo и повторный вызов проверяются как отказ.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только при точном Method, доверенном TLS и адресате, предназначенных IAMCredentials, одном успешном Consume и отсутствии наблюдаемой отмены при последней проверке. Любой отказ выдаёт nil metadata; повторная выдача невозможна даже после отказа. Первопричина сохранена локально независимо от переписанного статуса gRPC.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не более одной успешной выдачи; после наблюдаемой отмены или завершения выдача запрещена; секреты не раскрываются в ошибках.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>RecipientRejected, TLSRejected, CredentialsRejected, PermitRejected, ReplayBlocked или Canceled; только фиксированная безопасная ошибка.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>RequestInfo отсутствует, полный Method неверен при совпадающем сервисе, TLS AuthInfo отсутствует/неверен, audience неверен, provider возвращает чужую цель, конкурентный повтор, отмена при provider/после Consume, поздний вызов после завершения.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: фактическая выдача авторизации требует RequestInfo с точным Method и проверенным AuthInfo, предназначенного API, свежего Consume и отсутствия наблюдаемой отмены; не более одной выдачи на управляемую попытку; поздний provider не разрешает отправку.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном возврате provider и транспорта guard завершает выдачу либо отказ; отмена не принудительно завершает игнорирующий её provider.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <METHOD_OF ref="CC-GRPC-GUARD"/>
+      <DEPENDS_ON ref="CC-GRPC-FAILURE"/>
+      <CALLS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CALLS ref="FC-RC-CONSUME-PERMIT"/>
+      <EMITS ref="FLOW-025"/>
+      <RECEIVES ref="FLOW-026"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-CLASSIFY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>classifyGRPCOutcome</FUNCTION>
+    <INTENT>Классифицировать только подтверждённо временные отказы.</INTENT>
+    <RESPONSIBILITY>Сначала проверить наблюдаемую отмену текущего и исходного контекстов; Canceled имеет приоритет. Затем учитывать сохранённую безопасную первопричину локального отказа независимо от итогового кода. TLSRejected, CredentialsRejected, PermitRejected, RecipientRejected, MetadataRejected, ReplayBlocked, InvalidOperation, Closed и ResponseInvalid окончательны; неизвестный отказ — UnknownFailure. Локальный отказ не превращается в TemporaryFailure из-за UNAVAILABLE.</RESPONSIBILITY>
+    <RESPONSIBILITY>TemporaryFailure только для разрешённого read-only RPC и конкретного доверенного типизированного свидетельства временного отказа, проверенного по официальному правилу; отсутствие постоянной причины недостаточно. UNAVAILABLE, RESOURCE_EXHAUSTED и DEADLINE_EXCEEDED без подтверждения не повторяются; CANCELLED не повторяется, даже при неотменённом внешнем контексте. UNAUTHENTICATED, PERMISSION_DENIED, INVALID_ARGUMENT и подтверждённые постоянные причины не повторяются; INTERNAL/UNKNOWN и неклассифицированные коды без подтверждения — UnknownFailure. Не извлекать временность из текста, не вызывать Error/Format или произвольные Unwrap у недоверенных объектов; использовать только доверенные типизированные факты и безопасную категорию.</RESPONSIBILITY>
+    <RESPONSIBILITY>Success только если транспорт подтверждает полное успешное завершение и однократный успешный Consume; отсутствие подтверждения — окончательная ошибка. Передать AttemptOutcome с безопасным фиксированным Err; не передавать SDK error или цепочку.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Изолированный контекст с проверкой исходной отмены.</INPUT>
+      <INPUT name="attempt" type="*grpcAttempt">Безопасная причина и подтверждения завершения.</INPUT>
+      <INPUT name="code" type="codes.Code">Безопасно извлечённый код либо Unknown.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="outcome" type="AttemptOutcome">Исход для координатора.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет внешнее состояние.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Вызов после фактического завершения транспорта; код может быть неизвестен.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Canceled при наблюдаемой отмене; Success только при полном успехе и Consume; TemporaryFailure только при подтверждённой временной причине; остальные исходы окончательны, Err безопасен.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакой retry по одному коду; локальная первопричина не теряется.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Неклассифицированный или несогласованный исход превращается в UnknownFailure/окончательный отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>UNAVAILABLE без причины, подтверждённый временный отказ, TLS/credentials/permit под кодом UNAVAILABLE, отмена, неизвестный код, Success без Consume.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <DEPENDS_ON ref="CC-GRPC-FAILURE"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+      <DEPENDS_ON ref="CC-RC-OUTCOME"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-UNARY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>invokeUnary</FUNCTION>
+    <INTENT>Исполнить одну разрешённую unary попытку.</INTENT>
+    <RESPONSIBILITY>Проверить route.kind Unary и тип запроса, получить внутреннее соединение, создать свежий oneShotRPCCredentials, вызвать grpc.ClientConn.Invoke ровно один раз с фиксированным полным методом, локальным типизированным ответом и единственным grpc.PerRPCCredentials(guard). Не принимать дополнительные call options или пользовательские metadata. Проверять отмену и маршрут до Invoke; guard повторно проверяет RequestInfo перед выдачей. Не инициировать самостоятельный retry.</RESPONSIBILITY>
+    <RESPONSIBILITY>После фактического возврата Invoke и завершения guard проверить статус, тип и корректное транспортное завершение. Нормальный успех требует одного Consume и предусмотренной фактической операции; при отказе отбросить локальный ответ. Не считать grpc internal attempt или получение metadata сетевой отправкой.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="attempt" type="*grpcAttempt">Текущая попытка.</INPUT>
+      <INPUT name="request" type="proto.Message">Проверенный запрос.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="GRPCReply">Локальный полный ответ либо нулевой.</OUTPUT>
+      <OUTPUT name="outcome" type="AttemptOutcome">Безопасный исход.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный ответ, guard, завершение попытки.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Один разрешённый unary RPC через проверенный TLS.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Активная зарегистрированная попытка; route и тип проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Не более одной фактической RPC-отправки на permit; Success только после Consume и корректного полного ответа; при отказе нет ответа. Callback не возвращается до прекращения использования ресурсов.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Внутренние попытки gRPC отличны от фактических отправок; повторная metadata запрещена.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Классифицировать через classifyGRPCOutcome; неизвестный отказ не повторяется.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Успех, REFUSED_STREAM, GOAWAY, отказ до/после Consume, неверный Method/RequestInfo, отмена, TLS, счёт фактических HEADERS отдельно от внутренних попыток.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: каждая фактическая отправка имеет свежий успешный Consume и единственную авторизацию; внутренние попытки без отправки допустимы, повтор фактической отправки с тем же допуском запрещён. Success требует завершения транспорта.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном возврате Invoke/guard или поддерживаемой отмене попытка завершает использование ресурсов и сообщает исход; не обещать безусловное завершение зависшего provider.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <DEPENDS_ON ref="CC-GRPC-GUARD"/>
+      <CALLS ref="FC-GRPC-CONNECTION"/>
+      <CALLS ref="FC-GRPC-CLASSIFY"/>
+      <RECEIVES ref="FLOW-042"/>
+      <EMITS ref="FLOW-041"/>
+      <RECEIVES ref="FLOW-044"/>
+      <EMITS ref="FLOW-043"/>
+      <RECEIVES ref="FLOW-046"/>
+      <EMITS ref="FLOW-045"/>
+      <RECEIVES ref="FLOW-050"/>
+      <EMITS ref="FLOW-049"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-STREAM" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>invokeServerStream</FUNCTION>
+    <INTENT>Исполнить одну разрешённую server-streaming попытку.</INTENT>
+    <RESPONSIBILITY>Только если route.kind ServerStreaming подтверждён официальной схемой конкретного разрешённого RPC; неизвестная схема или unary маршрут отклоняются без сети. Создать новый поток с фиксированным StreamDesc, методом, типами и единственным grpc.PerRPCCredentials(guard); NewStream ровно один раз, SendMsg одного запроса, CloseSend, RecvMsg в новый локальный буфер до нормального io.EOF и завершения статуса. Не предоставлять поток вызывающему коду и не выполнять bidi/client-streaming.</RESPONSIBILITY>
+    <RESPONSIBILITY>При отказе любой стадии, отмене, неполном ответе или некорректном завершении отбросить весь буфер, прекратить поток через принадлежащий попытке контекст и дождаться фактического прекращения его использования и guard. Не начинать новую попытку самостоятельно. Каждый повтор координатора использует новый поток, permit, guard и пустой буфер; не возобновлять старый stream и не объединять сообщения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="attempt" type="*grpcAttempt">Текущая попытка.</INPUT>
+      <INPUT name="request" type="proto.Message">Проверенный запрос.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="GRPCReply">Полный локальный поток либо нулевой результат.</OUTPUT>
+      <OUTPUT name="outcome" type="AttemptOutcome">Безопасный исход.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный поток и буфер; завершение/отбрасывание.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Один разрешённый server-streaming RPC через проверенный TLS.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Активная попытка; вид и схема проверяются, неизвестный вид — отказ.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Success только после единственного Consume, фактической разрешённой отправки, полного корректного завершения stream и прекращения использования ресурсов. При ошибке нет частичных результатов; повтор возможен только через координатор.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не более одной фактической RPC-отправки; отдельные внутренние попытки не дают нового допуска; буфер принадлежит только одной попытке.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная классификация; неполный поток не выдаётся за полный.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Ошибка SendMsg/CloseSend/RecvMsg, EOF, частичные сообщения, REFUSED_STREAM/GOAWAY, отмена, новый retry без объединения, подсчёт wire HEADERS.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: одна фактическая RPC-отправка на свежий permit, неполный поток не публикуется, новый retry не наследует данные предыдущего.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном завершении потока/provider или поддерживаемой отмене прекращается использование ресурсов и передаётся исход; зависший callback не освобождается преждевременно.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <DEPENDS_ON ref="CC-GRPC-ATTEMPT"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <DEPENDS_ON ref="CC-GRPC-GUARD"/>
+      <CALLS ref="FC-GRPC-CONNECTION"/>
+      <CALLS ref="FC-GRPC-CLASSIFY"/>
+      <RECEIVES ref="FLOW-042"/>
+      <EMITS ref="FLOW-041"/>
+      <RECEIVES ref="FLOW-044"/>
+      <EMITS ref="FLOW-043"/>
+      <RECEIVES ref="FLOW-046"/>
+      <EMITS ref="FLOW-045"/>
+      <RECEIVES ref="FLOW-050"/>
+      <EMITS ref="FLOW-049"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-RUN" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>RunGRPC</FUNCTION>
+    <RECEIVER>*GRPCTransport</RECEIVER>
+    <INTENT>Единственная управляемая точка вызова разрешённого RPC.</INTENT>
+    <RESPONSIBILITY>Зарегистрировать активную операцию только в Open, выбрать маршрут resolveGRPCOperation, изолировать контекст, сохранить неизменяемый запрос на время вызова (копия protobuf либо исключение конкурентной мутации по контракту). Вызвать RequestCoordinator.Run с route.quota и закрытым callback. В каждом callback создать новый grpcAttempt, guard, контекст попытки и локальный ответ; выполнить только соответствующий invokeUnary/invokeServerStream. После фактического завершения аннулировать локальный guard, прекратить использование ресурсов, передать безопасный AttemptOutcome. Не публиковать ответ callback наружу до nil Run.</RESPONSIBILITY>
+    <RESPONSIBILITY>При новой управляемой попытке отбросить результаты предыдущей; отмена имеет приоритет; перед окончательной публикацией проверить наблюдаемую отмену. При окончательном отказе вернуть безопасную ошибку координатора без частичного результата. Сохранить типизированную локальную первопричину для решения классификации до преобразования статуса; итоговая ошибка координатора остаётся утверждённой безопасной категорией, не менять его контракт. После завершения снять регистрацию и освободить связь контекстов; не закрывать общий limiter. Пагинация принадлежит адаптеру, каждая страница — отдельный управляемый вызов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст операции.</INPUT>
+      <INPUT name="operation" type="GRPCOperation">Закрытая операция.</INPUT>
+      <INPUT name="request" type="proto.Message">Запрос официального типа.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="reply" type="GRPCReply">Полный результат либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный окончательный отказ либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Регистрация, управляемые попытки, локальный ответ, прекращение использования.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённые RPC через координатор и локальная координация.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель корректно создан; ctx и request проверяются; вызывающий код не мутирует запрос конкурентно с копированием.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Каждый фактический RPC проходит через Run, соответствующий TargetAPI/QuotaAPI и одноразовый guard; успех только после окончательного nil Run и полного транспортного результата. Отказ не публикует данные. После наблюдаемой отмены новая попытка/выдача/отправка не начинается; cooldown сохраняется координатором.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет самостоятельных повторов, обхода квоты, пользовательской авторизации, смешивания потоков или закрытия limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный окончательный Go error без SDK текста, секретов и цепочек; Closed при новых операциях после начала закрытия.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все адаптеры, неверная операция, неизвестная квота, нулевая политика, подтверждённый временный отказ, отмена, частичный streaming retry, разные Billing API на общем адресе, конкурентный Close.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: внутренние попытки gRPC и фактические отправки различны; каждая фактическая отправка имеет свежий успешный Consume, повторная отправка с использованным допуском невозможна; credentials только предназначенному методу/API по проверенному TLS; после наблюдаемой отмены нет новой отправки/выдачи; частичный поток не публикуется; общий cooldown не сбрасывается.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном возврате транспорта/provider и условиях координатора попытка завершает использование ресурсов и сообщает исход; отменённое ожидание завершается; не гарантировать безусловную живость при игнорировании отмены.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-016"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-029"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-031"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-039"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <METHOD_OF ref="CC-GRPC-TRANSPORT"/>
+      <CALLS ref="FC-GRPC-RESOLVE"/>
+      <CALLS ref="FC-GRPC-CONTEXT"/>
+      <CALLS ref="FC-GRPC-UNARY"/>
+      <CALLS ref="FC-GRPC-STREAM"/>
+      <CALLS ref="FC-RC-RUN"/>
+      <DEPENDS_ON ref="CC-RC-OPERATION"/>
+      <RECEIVES ref="FLOW-013"/>
+      <RECEIVES ref="FLOW-015"/>
+      <RECEIVES ref="FLOW-017"/>
+      <RECEIVES ref="FLOW-021"/>
+      <RECEIVES ref="FLOW-024"/>
+      <EMITS ref="FLOW-014"/>
+      <EMITS ref="FLOW-016"/>
+      <EMITS ref="FLOW-018"/>
+      <EMITS ref="FLOW-022"/>
+      <EMITS ref="FLOW-023"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-GRPC-CLOSE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>Close</FUNCTION>
+    <RECEIVER>*GRPCTransport</RECEIVER>
+    <INTENT>Закрыть собственные соединения после прекращения использования.</INTENT>
+    <RESPONSIBILITY>Атомарно начать Closing, запретить новые регистрации, отменить все собственные активные контексты. Дождаться фактического прекращения активных операций и guard/provider; только затем закрыть собственные grpc.ClientConn ровно один раз, освободить локальные ресурсы, зафиксировать Closed и безопасный результат. Одновременные вызовы ожидают тот же результат. Не закрывать общий limiter или границу credentials; не сбрасывать cooldown.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не считать сигнал отмены завершением операции. Если provider или транспорт не возвращается, Close может ожидать; не освобождать используемые ресурсы принудительно. Не переносить исходные ошибки закрытия.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не принимает финансовых решений, не расширяет разрешённые API, не выполняет самостоятельных повторов.</NON_RESPONSIBILITY>
+    <OUTPUTS>
+      <OUTPUT name="err" type="error">nil либо фиксированная безопасная ошибка закрытия.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Open → Closing → Closed; отмена и освобождение собственных ресурсов.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Отмена локальных контекстов, ожидание и закрытие собственных соединений.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, пользовательские операции с содержимым, автономное получение/обновление credentials, самостоятельные повторы RPC, логирование секретов или данных, кеширование финансовых данных, глобальное изменяемое состояние и закрытие общего ограничителя. Не выдавать наружу raw ClientConn, stream, guard, SDK error или произвольные настройки транспорта.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Получатель корректно создан; повторный и конкурентный Close допустимы.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При конечном возврате активных операций все собственные соединения освобождены один раз, состояние Closed, новые операции запрещены; повторный Close возвращает сохранённый безопасный исход. Общий limiter и его состояние не изменены.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никакого преждевременного освобождения, новых операций после Closing, повторного закрытия или сброса общего состояния.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Фиксированная ошибка закрытия; зависшая операция не превращается в успешный Close.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Close без вызовов, во время ожидания/активного RPC/provider, конкурентный Close, поздний возврат, общий limiter сохраняет cooldown.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: ресурсы освобождаются только после фактического прекращения использования; Closing запрещает новые операции; общий limiter не закрывается/не сбрасывается.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Liveness: при конечном прекращении активных операций Close завершается; без возврата игнорирующего отмену callback безусловная живость не гарантируется.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-GRPC"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-035"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-038"/>
+      <METHOD_OF ref="CC-GRPC-TRANSPORT"/>
+      <RECEIVES ref="FLOW-037"/>
+      <EMITS ref="FLOW-038"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>

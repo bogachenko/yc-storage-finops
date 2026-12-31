@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-STORAGE" status="HUMAN_APPROVED" module_ref="MC-SHELL-STORAGE">
+  <CLASS_CONTRACT id="CC-STORAGE-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StorageRequest</CLASS>
+    <INTENT>Закрытый запрос статистики или минимальной конфигурации.</INTENT>
+    <RESPONSIBILITY>Тип Go с operation StorageOperation (GetBucket, GetBucketStats, ListBuckets), bucketName string, folderID string, pageSize int64, retrievalTime *StorageRetrievalTime. Варианты взаимоисключающие: GetBucket/GetBucketStats требуют непустое точное имя бакета, не принимают folderID как фильтр или замену имени, параметры пагинации отсутствуют; ListBuckets требует непустой folderID длиной не более 50 согласно схеме, без bucketName, pageSize неотрицателен, 0 означает default поля без утверждения конкретного размера страницы. Дополнительные ограничения проверяются только по подтверждённой схеме. Не преобразовывать идентификаторы, не угадывать имя по resource_id. Не принимать произвольный view, URL, RPC, protobuf или page_token от вызывающего кода.</RESPONSIBILITY>
+    <RESPONSIBILITY>Официальные запросы: GetBucketRequest{name,view=VIEW_BASIC(1)}, GetBucketStatsRequest{name}, ListBucketsRequest{folder_id,page_size,page_token}. Только утверждённые BucketGet/BucketGetStats/BucketList, unary, TargetAPI Storage и QuotaAPI Storage по CC-GRPC-ROUTE. VIEW_ACL, VIEW_FULL, VIEW_UNSPECIFIED не отправляются. Для List токен только из текущего обхода, пустой для первой страницы. Для Get/GetStats токен запрещён. Источники: https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/storage/v1/bucket_service.proto и bucket.proto; https://yandex.cloud/en/docs/storage/api-ref/grpc/Bucket/get, getStats, list. Исходные объявления не доказывают совместимость фактического дескриптора; проверка обязательна до отправки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Закрытая операция и точный идентификатор; минимальный VIEW_BASIC; нет подмены имени resource_id или расширения области.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Get/GetStats/List, пустой идентификатор, folder_id &gt;50, отрицательный pageSize, чужие параметры варианта, попытка VIEW_FULL/ACL, внешний токен, неподтверждённая схема.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="EXT-STORAGE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StorageField</CLASS>
+    <INTENT>Точное локальное представление исходного поля.</INTENT>
+    <RESPONSIBILITY>Локальные типизированные поля Go сохраняют исходный тип protobuf, путь и позицию, точные int64 без float, исходные строки/enum и единицу, доступную семантику presence. Для int64/string/enum с implicit presence сохранять доступное значение, но не утверждать различимость отсутствия и default; для google.protobuf.Int64Value и StringValue сохранять nil отдельно от присутствующего wrapper с нулём/пустой строкой. Для message (включая Counters и Timestamp) сохранять отсутствие отдельно от присутствующего сообщения, не создавать пустой message; для repeated сохранять элементы и порядок, не утверждать различимость отсутствующего и пустого списка. Не вводить универсальную систему статусов; признак наличия относится к конкретному полю. Getter default и EmitUnpopulated не доказывают присутствие.</RESPONSIBILITY>
+    <RESPONSIBILITY>Все исходные счётчики и размеры сохраняются в int64, без сужения, суммирования, преобразования единиц или округления. Размеры в байтах, счётчики в исходных категориях объектов, частей или загрузок; неизвестный класс не преобразовывать в известный. Не трактовать отрицательные или неподтверждённые исходные значения как достоверное физическое потребление; сохранить доступное представление и ограничение, при невозможности декодировать обязательное поле вернуть ошибку. Timestamp сохранять как seconds/nanos и проверять protobuf диапазоны; отсутствие не epoch. Необязательное отсутствующее поле не равно нулю.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет потери точности или ложного presence; исходная категория и единица неизменны.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>MaxInt64, ноль implicit, отсутствующий wrapper и wrapper zero, StringValue nil/empty, absent Counters, repeated empty, unknown enum/class, nanos, invalid timestamp.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-TIME" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StorageRetrievalTime</CLASS>
+    <INTENT>Раздельная временная привязка источника и получения.</INTENT>
+    <RESPONSIBILITY>Тип Go с явно предоставленной вызывающим кодом временной отметкой или интервалом получения, исходной шкалой и происхождением; необязательное отсутствие сохраняется. Это заявленная привязка получения, не измерение статистики и не подтверждение времени фактического ответа; не читать системные часы и не генерировать timestamp самостоятельно. Если задан интервал, проверять однозначность шкалы и порядок границ. Для каждой операции и страницы сохранять только относящуюся к ней явно предоставленную привязку; общая привязка обхода не объявляется временем каждого ответа.</RESPONSIBILITY>
+    <RESPONSIBILITY>created_at и updated_at — отдельные исходные поля с seconds/nanos, семантика соответственно создания и последнего обновления бакета. updated_at не является гарантированным временем измерения статистики, created_at не доказывает историческую конфигурацию. Отсутствующие timestamps не восполняются временем получения. Get и GetStats, даже последовательные и с одинаковым name, не атомарный снимок; не утверждать совпадение поколения ресурса или области без внешнего подтверждения. Не восстанавливать состояние за прошлый период.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Время получения, создания, обновления и фактического измерения не отождествляются; нет скрытого исторического факта.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Отсутствующее время, epoch с presence, наносекунды, неправильные границы, разные Get/GetStats timestamps, общий интервал List, повторное использование имени.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-STORAGE-FIELD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-CONFIG" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BucketConfig</CLASS>
+    <INTENT>Минимальная финансово релевантная конфигурация Bucket.</INTENT>
+    <RESPONSIBILITY>Тип Go с независимыми исходными полями id, name, resource_id, folder_id, default_storage_class, versioning, max_size, created_at, привязкой получения и происхождением операции/страницы. Bucket.id документирован как равный name, приоритет name; сохранять оба отдельно, не заменять resource_id ни одним из них. Проверять обязательный name и точное соответствие запросу Get, folder_id — точное соответствие List; при несовпадении предоставленного id и name фиксировать противоречие и отклонять обязательную идентичность, не исправлять данные. Отсутствующий resource_id не синтезировать. Поля конфигурации сохранять с семантикой CC-STORAGE-FIELD; max_size — ограничение в байтах, не использованный объём; default_storage_class не распределение фактических объектов. Версионирование сохранять исходным enum, неизвестный вариант не интерпретировать.</RESPONSIBILITY>
+    <RESPONSIBILITY>Использовать VIEW_BASIC для Get, но не полагаться на него как на гарантию исключения лишних полей. Закрытый перечень сохраняемых полей выше ограничен согласованной финансовой аналитикой. Не сохранять или выдавать policy, ACL, anonymous_access_flags, CORS, website_settings, lifecycle_rules, tags, object_lock, encryption, allowed_private_endpoints, disabled_statickey_auth, logging и иные избыточные поля; не запрашивать дополнительные представления или права. List также проецируется на этот перечень и не дополняется автоматическими Get. Не предоставлять исходный полный protobuf Bucket наружу.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Раздельная идентичность, минимальная конфигурация; не утверждать наличие поля, исключённого представлением.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Get VIEW_BASIC с лишним policy, resource_id отличен от name, id/name mismatch, отсутствующий resource_id, чужой folder_id, неизвестный versioning, max_size zero implicit.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-FIELD"/>
+      <DEPENDS_ON ref="CC-STORAGE-TIME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-STATS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BucketStatistics</CLASS>
+    <INTENT>Исходная иерархия финансово релевантных BucketStats.</INTENT>
+    <RESPONSIBILITY>Тип Go с name, max_size (Int64Value), used_size (int64), storage_class_max_sizes []StorageOptionalSizeByClass, storage_class_used_sizes []StorageSizeByClass, storage_class_counters []StorageCountersByClass, default_storage_class (StringValue), created_at, updated_at, retrievalTime и provenance. Не сохранять anonymous_access_flags как избыточную конфигурацию. BucketStats содержит name, но не id, folder_id, resource_id: эти идентификаторы не добавлять из запроса или соседнего Get; статистика подтверждает только имя в данном ответе. Не утверждать принадлежность каталогу или облачной сущности, даже если name совпал с другим снимком.</RESPONSIBILITY>
+    <RESPONSIBILITY>StorageOptionalSizeByClass сохраняет исходный storage_class и class_size Int64Value (доступный объём по классу); StorageSizeByClass сохраняет storage_class и class_size int64 (использованный объём по классу); StorageCountersByClass сохраняет storage_class и необязательный Counters message. Counters содержит семь независимых int64: simple_object_size (байты), simple_object_count (объекты), objects_parts_size (байты незавершённых частей), objects_parts_count (части), multipart_objects_size (байты завершённых multipart-объектов), multipart_objects_count (объекты), active_multipart_count (незавершённые загрузки). Сохранять исходные позиции, уровни, категории и единицы; absent Counters не превращать в нулевую структуру.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не объединять или дедуплицировать классы, включая STANDARD, COLD, STANDARD_IA, NEARLINE, ICE, ice, GLACIER и неизвестные обозначения; не менять регистр и не выводить ноль для отсутствующего класса. Сохранять used_size отдельно от всех class_size и counters; не пересчитывать итог, не складывать количество объектов с частями/загрузками, не выводить тарифицируемый объём, операции, трафик или исторический интеграл. Сохранять исходную семантику max_size и доступного объёма, не считать их фактическим потреблением. Предметная агрегация только вне адаптера по подтверждённым правилам, без новых зависимостей.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Все исходные категории и иерархия сохранены независимо; отсутствующий класс или Counters не ноль; статистика не историческое потребление.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все семь счётчиков, absent Counters, wrapper zero, implicit zero, синонимы и повторные классы, несовпадающий used_size и суммы, незавершённые части, неизвестный класс, name mismatch, отсутствие folder_id/resource_id.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-FIELD"/>
+      <DEPENDS_ON ref="CC-STORAGE-TIME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BucketListing</CLASS>
+    <INTENT>Полностью полученный локальный список конфигураций.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемым исходным запросом ListBuckets, entries []BucketConfig в исходном порядке, локальными сведениями о страницах, точных токенах и завершении, ограничениями источника и временной привязкой обхода. Каждая запись проверяется на точное соответствие folder_id, сохраняет собственную идентичность; не подставлять запрошенный folder_id при отсутствующем поле. Не дедуплицировать повторные записи и не представлять последовательные страницы атомарным снимком. Не добавлять автоматические Get/GetStats.</RESPONSIBILITY>
+    <RESPONSIBILITY>Каждая страница отдельный управляемый вызов, неизменные folder_id/page_size, исходный page_token без преобразования. Пустой начальный токен, документированное терминальное пустое значение; повтор/цикл обнаруживается до повторной отправки. Пустая страница с непустым токеном не завершает обход. Не вводить произвольный предел страниц как успешное завершение. Успех подтверждает завершение предусмотренного обхода, не неизменность каталога или полноту исторических ресурсов. Не логировать токены.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Полная пагинация без расширения области; нет частичного результата или ложной атомарности.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой список, пустая страница с токеном, A→B→A, чужой folder_id, ошибка последней страницы, повторная запись, изменение ресурсов между страницами.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-STORAGE-CONFIG"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STORAGE-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StorageAdapter</CLASS>
+    <INTENT>Адаптер трёх разрешённых управляемых RPC.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемой ссылкой на *GRPCTransport; не владеет соединениями, credentials, координатором или limiter, не закрывает их. Локальные копии параметров и буферы, context.Context для каждого сетевого вызова, никаких самостоятельных повторов, кеширования или расширения разрешённых RPC. Не читать пользовательское содержимое, не изменять ресурсы, не обращаться к Monium.</RESPONSIBILITY>
+    <RESPONSIBILITY>Безопасные Go errors фиксированных категорий InvalidRequest, UnconfirmedSchema, ResponseMismatch, DecodeFailure, PaginationCycle, IncompleteResponse, Canceled, TransportFailure. Допустимы утверждённые безопасные ошибки транспорта и стандартные context sentinels, не возвращать raw SDK error, токены, credentials или произвольные тексты. Наблюдаемая отмена приоритетна; при отказе нулевой результат без частичного снимка. Не требовать административных прав или дополнительных представлений.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обхода GRPC, управления квотой или закрытия чужих ресурсов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil transport, независимые вызовы, отмена, транспортный отказ, shared quota, отсутствие кеша, минимальные права чтения.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-STORAGE-CONFIG"/>
+      <DEPENDS_ON ref="CC-STORAGE-STATS"/>
+      <DEPENDS_ON ref="CC-STORAGE-LIST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewStorageAdapter</FUNCTION>
+    <INTENT>Создать адаптер без сети.</INTENT>
+    <RESPONSIBILITY>Проверить ненулевой корректно созданный GRPCTransport; сохранить ссылку без владения. Не создавать соединения или менять конфигурацию транспорта.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="transport" type="*GRPCTransport">Утверждённый транспорт.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="adapter" type="*StorageAdapter">Адаптер либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; nil отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех без сетевых эффектов и изменения транспорта.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет собственного limiter, credentials или кеша.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil, два адаптера, отсутствие сетевого вызова.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-BUILD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildStorageRequest</FUNCTION>
+    <INTENT>Проверить и сформировать сообщение конкретной операции.</INTENT>
+    <RESPONSIBILITY>Проверить закрытый вариант, точные идентификаторы, взаимоисключающие параметры, явную временную привязку и подтверждённый фактический protobuf descriptor. GetBucket: только GetBucketRequest name, view=VIEW_BASIC; GetBucketStats: только GetBucketStatsRequest name. Для обоих не принимать непустой внутренний pageToken или параметры List. ListBuckets: только ListBucketsRequest folder_id, page_size, page_token; токен из текущего обхода, параметры кроме токена неизменны. Не выдавать произвольные сообщения, view или новые маршруты. Копировать вход до вызова, запрещать конкурентную мутацию при копировании.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StorageRequest">Кандидат закрытого запроса.</INPUT>
+      <INPUT name="pageToken" type="string">Локальный токен либо пустая строка.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="operation" type="GRPCOperation">BucketGet/BucketGetStats/BucketList.</OUTPUT>
+      <OUTPUT name="message" type="proto.Message">Доверенное сообщение либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; нарушения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при подтверждённой схеме и соответствии конкретной операции: Get использует VIEW_BASIC без пагинации, GetStats только name, List точный folder_id/page_size и исходный page_token. Сеть не выполняется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет VIEW_ACL/FULL, произвольного RPC или неявного расширения области.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все три варианта, пустой name/folder_id, Get с токеном, GetStats с пагинацией, List с исходным токеном, VIEW_BASIC, неверный descriptor.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-DECODE-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeStorageField</FUNCTION>
+    <INTENT>Сохранить точное исходное поле и различимую presence.</INTENT>
+    <RESPONSIBILITY>По подтверждённому дескриптору и закрытому пути сохранить исходный тип, int64/string/enum, единицу и семантику presence. Для wrapper различать nil и present zero/empty, для message сохранять nil, repeated — исходный порядок без ложного различия absent/empty, implicit scalar — доступный default без доказательства wire presence. Timestamp проверять и сохранять seconds/nanos. Не преобразовывать числа через float или синтезировать отсутствующий Counters. При недекодируемом обязательном поле отказ, необязательное отсутствие сохраняется.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="message" type="proto.Message">Проверенное исходное сообщение.</INPUT>
+      <INPUT name="fieldPath" type="string">Внутренний путь поля.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="field" type="StorageField">Исходное поле либо нулевое.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Тип и путь подтверждены; обязательность по конкретной схеме.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет точность, исходную единицу и только различимую presence.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет округления, подстановки нуля или синтетического message.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Int64Value nil/zero, StringValue nil/empty, int64 default, absent Counters, repeated empty, nanos, invalid timestamp.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-STORAGE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-DECODE-CONFIG" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBucketConfig</FUNCTION>
+    <INTENT>Проецировать Bucket на минимальную финансовую конфигурацию.</INTENT>
+    <RESPONSIBILITY>Проверить подтверждённый тип Bucket и обязательную идентичность name. Для Get проверить точное name, для List точный folder_id; сохранять id, name, resource_id независимо, при конфликте документированного id/name отказ. Не подставлять отсутствующий folder_id или resource_id. Декодировать только поля CC-STORAGE-CONFIG через decodeStorageField, сохранять provenance и явно предоставленную привязку получения. Избыточные поля не сохранять и не выдавать даже если VIEW_BASIC или List вернули их. Не выдавать полный protobuf или исторические утверждения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StorageRequest">Проверенный Get либо List.</INPUT>
+      <INPUT name="message" type="proto.Message">Подтверждённое Bucket.</INPUT>
+      <INPUT name="pageIndex" type="int">Локальная позиция страницы.</INPUT>
+      <INPUT name="entryIndex" type="int">Локальная позиция записи.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="config" type="BucketConfig">Минимальная конфигурация.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Подтверждённый тип; позиции неотрицательны.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет только разрешённые поля и точную идентичность, без избыточной конфигурации или выдуманной принадлежности.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет ACL/policy/lifecycle и полного protobuf наружу.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>ResponseMismatch/DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Get name mismatch, id/name mismatch, resource_id отличен, List folder mismatch, absent folder_id, VIEW_BASIC с policy, неизвестный enum.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-CONFIG"/>
+      <CALLS ref="FC-STORAGE-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-DECODE-STATS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBucketStatistics</FUNCTION>
+    <INTENT>Сохранить исходную иерархию BucketStats.</INTENT>
+    <RESPONSIBILITY>Проверить полный подтверждённый unary BucketStats и точное name; не добавлять id, folder_id или resource_id. Декодировать max_size, used_size, три отдельные repeated структуры по классам, default_storage_class, created_at, updated_at через decodeStorageField. В CountersByClass сохранить отсутствие Counters либо все семь исходных int64 с отдельными единицами, не создавать синтетические счётчики. Сохранять порядок, позиции, повторения и точные исходные class labels, не объединять синонимы. Избыточный anonymous_access_flags не сохранять. Сохранять исходную семантику времени и отдельно привязку получения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не пересчитывать used_size, не суммировать разнородные счётчики, не подставлять отсутствующий класс, не преобразовывать единицы, не выводить тарифицируемое потребление, операции, трафик или историческую статистику. Не требовать наличия необязательных показателей для успешного исходного снимка; недекодируемое обязательное поле исключает успех.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StorageRequest">Проверенный GetBucketStats.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный ответ транспорта.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="stats" type="BucketStatistics">Исходная статистика.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Подтверждённая схема и операция BucketGetStats.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет все исходные финансовые категории и уровни, точный name и время без ложной принадлежности; при ошибке нет частичного результата.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Absent Counters не нулевой набор; used_size неизменен; синонимы не объединены.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>ResponseMismatch/DecodeFailure/IncompleteResponse/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все категории, отсутствующий wrapper/Counters, int64 default, повторные классы, used_size не равен сумме, multipart parts, name mismatch, nanos, неизвестное время измерения.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STORAGE-STATS"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <CALLS ref="FC-STORAGE-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-DECODE-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBucketListPage</FUNCTION>
+    <INTENT>Декодировать одну полную страницу ListBuckets.</INTENT>
+    <RESPONSIBILITY>Проверить полный unary ListBucketsResponse, пройти buckets в исходном порядке через decodeBucketConfig, проверяя точный folder_id каждой записи. Сохранить исходный next_page_token без преобразования, документированное пустое значение означает завершение; не заявлять различимость implicit presence. При ошибке любой записи не публиковать частичную страницу. Пустая страница с непустым токеном допустима.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StorageRequest">Проверенный List.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный ответ страницы.</INPUT>
+      <INPUT name="pageIndex" type="int">Локальная позиция страницы.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="entries" type="[]BucketConfig">Исходный порядок конфигураций.</OUTPUT>
+      <OUTPUT name="nextToken" type="string">Исходный токен.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Подтверждённая схема и операция BucketList.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при полном декодировании страницы и точной проверке folder_id всех записей; токен сохранён.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не отбрасывать молча чужие записи, не подставлять folder_id.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>ResponseMismatch/DecodeFailure/IncompleteResponse/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустая страница с токеном, terminal empty, чужой folder_id, отсутствующий folder_id, повторные записи, неверный response type.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-STORAGE-LIST"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <CALLS ref="FC-STORAGE-DECODE-CONFIG"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-GET" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetStorageBucket</FUNCTION>
+    <INTENT>Получить минимальную конфигурацию одного бакета.</INTENT>
+    <RESPONSIBILITY>Проверить context и операцию GetBucket; buildStorageRequest с пустым токеном, единственный логический RunGRPC BucketGet (повторы только транспортом), проверить unary тип, decodeBucketConfig, перед публикацией проверить наблюдаемую отмену. Не запрашивать VIEW_ACL/FULL, GetStats или иные RPC автоматически. Не выдавать полный исходный protobuf и не связывать снимок с историей.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*StorageAdapter">Корректный адаптер.</INPUT>
+      <INPUT name="request" type="StorageRequest">Запрос GetBucket.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="config" type="BucketConfig">Минимальная конфигурация либо нулевая.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение и декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый Bucket.Get через управляемый GRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter; операция и параметры проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех после полного управляемого ответа, точного имени и минимальной проекции; отмена приоритетна. Нет частичной выдачи.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Только VIEW_BASIC и утверждённый маршрут.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный отказ запроса/транспорта/декодирования/отмены.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>VIEW_BASIC, избыточные поля, wrong name, absent optional, отмена, отсутствие admin permissions, нет автоматического GetStats.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <CALLS ref="FC-STORAGE-BUILD"/>
+      <CALLS ref="FC-STORAGE-DECODE-CONFIG"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-007"/>
+      <EMITS ref="FLOW-008"/>
+      <EMITS ref="FLOW-017"/>
+      <RECEIVES ref="FLOW-018"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-STATS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetStorageBucketStats</FUNCTION>
+    <INTENT>Получить исходную статистику одного бакета.</INTENT>
+    <RESPONSIBILITY>Проверить context и GetBucketStats; buildStorageRequest с пустым токеном, один логический RunGRPC BucketGetStats, decodeBucketStatistics, перед публикацией проверить наблюдаемую отмену. Не инициировать Get или List для неподтверждённого дополнения folder_id/resource_id, не считать последовательные вызовы атомарным снимком. Не читать часы, не выводить время измерения из updated_at или привязки получения. Отказ любой обязательной части исключает выдачу.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*StorageAdapter">Корректный адаптер.</INPUT>
+      <INPUT name="request" type="StorageRequest">Запрос GetBucketStats.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="stats" type="BucketStatistics">Исходная статистика либо нулевая.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение и декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый Bucket.GetStats через управляемый GRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter; операция и параметры проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех после полного управляемого ответа и точного name; исходные категории, presence и время сохранены, принадлежность каталогу/ресурсу не выдумана. Отмена приоритетна.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет самостоятельных повторов, финансового расчёта, чтения содержимого или исторической реконструкции.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный отказ запроса/транспорта/декодирования/отмены.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все классы/категории, отсутствующий Counters, точность, несовпадение имени, отмена, отсутствие timestamp измерения, отсутствие автоматического Get.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <CALLS ref="FC-STORAGE-BUILD"/>
+      <CALLS ref="FC-STORAGE-DECODE-STATS"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-007"/>
+      <EMITS ref="FLOW-008"/>
+      <EMITS ref="FLOW-017"/>
+      <RECEIVES ref="FLOW-018"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STORAGE-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListStorageBuckets</FUNCTION>
+    <INTENT>Получить полный предусмотренный обход каталога.</INTENT>
+    <RESPONSIBILITY>Проверить context и ListBuckets; сохранить неизменяемую копию запроса, начать с пустого токена. Для каждой страницы buildStorageRequest, отдельный RunGRPC BucketList, decodeBucketListPage. Сохранять порядок записей и страниц, точные исходные токены; проверять точный folder_id каждой записи. Локальный набор токенов обнаруживает повтор/цикл до повторной отправки. Пустая страница с непустым токеном требует продолжения, завершение только при документированном terminal empty. Не менять folder_id/page_size, не ограничивать произвольно число страниц как успех, не выполнять самостоятельных retry.</RESPONSIBILITY>
+    <RESPONSIBILITY>При любой ошибке/отмене/цикле отбросить частичный результат. Перед публикацией проверить наблюдаемую отмену, сохранить локальное свидетельство завершения и ограничения источника. Не объявлять обход атомарным или исторически полным. Не инициировать Get/GetStats, не сохранять лишние поля Bucket.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает пользовательское содержимое, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*StorageAdapter">Корректный адаптер.</INPUT>
+      <INPUT name="request" type="StorageRequest">Запрос ListBuckets.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="listing" type="BucketListing">Полностью полученный список либо нулевой.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение и декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённые Bucket.List через управляемый GRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение содержимого объектов, перечисление объектов через S3, Monium, автономное получение credentials, управление квотой и соединениями, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления, реконструкция истории и запросы вне утверждённого GRPC.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter; операция и параметры проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после всех страниц и точной проверки folder_id; параметры неизменны, токены исходные, порядок сохранён. Отказ не публикует частичный список.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет самостоятельного retry, расширения области, кеша или ложной атомарности.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>PaginationCycle/IncompleteResponse/ResponseMismatch/DecodeFailure/TransportFailure/Canceled либо другой безопасный отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Две страницы, пустая страница с токеном, A→B→A, чужой folder_id, ошибка последней страницы, отмена, неизменные параметры, отсутствие лишних RPC.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STORAGE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <DEPENDS_ON ref="CC-STORAGE-LIST"/>
+      <CALLS ref="FC-STORAGE-BUILD"/>
+      <CALLS ref="FC-STORAGE-DECODE-LIST"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-007"/>
+      <EMITS ref="FLOW-008"/>
+      <EMITS ref="FLOW-017"/>
+      <RECEIVES ref="FLOW-018"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>

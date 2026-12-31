@@ -1,0 +1,1450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-CLIENT" status="HUMAN_APPROVED" module_ref="MC-SHELL-CLIENT">
+  <CLASS_CONTRACT id="CC-CLIENT-CONFIG" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>ClientConfig</CLASS>
+    <INTENT>Явная конфигурация создания одного независимого экземпляра публичного Go Client.</INTENT>
+    <RESPONSIBILITY>Экспортируемый тип с полями Credentials CredentialConfig, QuotaConfig QuotaConfig, SharedLimiter *ManagedLimiter и RetryPolicy RetryPolicy. Другие настройки транспорта, произвольные endpoint, billing account и глобальные настройки в конфигурацию не входят.</RESPONSIBILITY>
+    <RESPONSIBILITY>Credentials допускает частичную конфигурацию: отсутствие источника для неиспользуемого API не блокирует создание клиента. NewCredentialBoundary проверяет готовые значения и копирует карты; callback сохраняется как предоставленный источник и не вызывается при создании.</RESPONSIBILITY>
+    <RESPONSIBILITY>Если SharedLimiter не nil, он передаётся по исходной идентичности, а QuotaConfig должен быть пустым. Если SharedLimiter nil, RequestCoordinator создаёт ограничитель экземпляра из QuotaConfig. Нулевой RetryPolicy отключает повторы; политика проверяется RequestCoordinator.</RESPONSIBILITY>
+    <RESPONSIBILITY>Конфигурация передаётся явно вызывающим кодом. Клиент не дополняет её окружением, файлами, CLI или неявными значениями по умолчанию.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает credentials, не выполняет запросы, не создаёт transport и не управляет жизненным циклом Client.</NON_RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не копирует и не закрывает предоставленный SharedLimiter; не назначает billing account и не выбирает endpoint.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Не изменяет конфигурацию или внешнее состояние; независимые снимки полей создаются конструкторами соответствующих зависимостей.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены чтение окружения, файлов конфигурации и CLI, сетевые операции, логирование, кеширование, глобальное изменяемое состояние и изменение предоставленного общего ограничителя.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Все четыре поля являются явными входами; отсутствующие credentials не подменяются автоматически.</INVARIANT>
+      <INVARIANT>SharedLimiter и QuotaConfig подчиняются взаимоисключающему правилу RequestCoordinator; предоставленный общий ограничитель не принадлежит экземпляру Client.</INVARIANT>
+      <INVARIANT>ClientConfig не содержит transport handles, скрытых endpoint или billing account.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Частичная CredentialConfig принимается, если отсутствующие API не запрашиваются при создании.</PROPERTY>
+      <PROPERTY>Изменение исходных credential maps после создания границы не меняет снимок конфигурации.</PROPERTY>
+      <PROPERTY>SharedLimiter вместе с непустой QuotaConfig отклоняется; SharedLimiter сохраняет идентичность и состояние.</PROPERTY>
+      <PROPERTY>Нулевой RetryPolicy отключает дополнительные попытки; неявная конфигурация из окружения отсутствует.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-019"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-040"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-042"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-043"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-CONFIG"/>
+      <DEPENDS_ON ref="CC-RC-QUOTA-CONFIG"/>
+      <DEPENDS_ON ref="CC-RC-LIMITER"/>
+      <DEPENDS_ON ref="CC-RC-RETRY"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+
+  <CLASS_CONTRACT id="CC-CLIENT-INSTANCE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>Client</CLASS>
+    <INTENT>Публичный экземпляр Go, координирующий утверждённые адаптеры, Bridge и жизненный цикл собственных транспортных ресурсов.</INTENT>
+    <RESPONSIBILITY>Владеет одним GRPCTransport и одним HTTPSTransport экземпляра. BillingAdapter, PricingAdapter, StorageAdapter и YDBAdapter используют общий GRPCTransport; StreamsAdapter использует HTTPSTransport. Все транспорты одного экземпляра получают одну CredentialBoundary и один RequestCoordinator.</RESPONSIBILITY>
+    <RESPONSIBILITY>Содержит dafnyBridge и предоставляет типизированные отдельные операции Bridge. Типы Core, используемые сигнатурами Bridge, передаются как непрозрачные типизированные значения; Client не вызывает Core напрямую, не интерпретирует его представление и не создаёт параллельную копию графа Core-типов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Безопасен для конкурентного использования. Сетевые операции регистрируются под mutex до вызова адаптера, получают дочерний context с отменой и учитываются в active map и WaitGroup. Регистрация и переход в Closing сериализованы одним mutex.</RESPONSIBILITY>
+    <RESPONSIBILITY>Жизненный цикл строго Open, Closing, Closed. Closing запрещает новые сетевые операции, отменяет зарегистрированные активные и ожидающие операции и ожидает их фактического завершения до закрытия собственных транспортов. Closed устанавливается после возврата Close обоих транспортов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Повторные и конкурентные вызовы Close ожидают единственное завершение и получают один сохранённый безопасный результат. Закрытие одного экземпляра не закрывает предоставленный общий ManagedLimiter, transport или операции другого Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Операции расчёта через Bridge не выполняют сеть, не регистрируются как сетевые операции и остаются доступными после закрытия транспортов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Транспортные адаптеры выполняют локальные проверки OBS-01–08 по своим схемам, полям, идентичностям и пагинации; Client требует успешного результата соответствующего адаптера, сохраняет его evidence и ограничения и передаёт предметную проверку Core через Bridge.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления самостоятельно, не дублирует и не ослабляет локальные проверки OBS-01–08 адаптеров и не выводит полноту потребления из успешного получения, календарной границы или завершения суток.</NON_RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не хранит историю, кеш ответов, результаты callback или глобальное состояние; не логирует и не читает окружение, конфигурационные файлы или CLI.</NON_RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые SDK/RPC/HTTP вызовы в обход адаптеров; не изменяет облачные ресурсы и не закрывает общий ограничитель.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Изменяет только локальное состояние жизненного цикла и набор зарегистрированных сетевых операций; бизнес-данные, аргументы и внешнее состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Создание и освобождение собственных транспортных ресурсов; координация разрешённых запросов через утверждённые адаптеры; отмена дочерних контекстов сетевых операций.</ALLOWED>
+      <FORBIDDEN>Запрещены история, кеширование ответов, логирование, чтение окружения/файлов/CLI, прямые сетевые вызовы, изменение облачных ресурсов, глобальное изменяемое состояние, закрытие SharedLimiter и воздействие на ресурсы других клиентов.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Состояние меняется только Open → Closing → Closed; обратные переходы запрещены.</INVARIANT>
+      <INVARIANT>После линеаризации перехода в Closing новые сетевые операции не регистрируются. Операции, зарегистрированные ранее, остаются активными до фактического возврата адаптера; их дочерние context отменяются, и транспорт не начинает новую отправку после наблюдения отмены.</INVARIANT>
+      <INVARIANT>Каждая зарегистрированная операция имеет ровно один ненулевой идентификатор, уникальный среди активных операций, и одну пару завершения; WaitGroup отражает все незавершённые операции.</INVARIANT>
+      <INVARIANT>Положительный WaitGroup.Add выполняется под тем же mutex, который защищает переход Open → Closing; после перехода WaitGroup.Wait не может столкнуться с новой регистрацией.</INVARIANT>
+      <INVARIANT>Все активные дочерние контексты отменяются до ожидания; собственные транспорты закрываются только после завершения всех зарегистрированных сетевых операций.</INVARIANT>
+      <INVARIANT>Каждый собственный транспорт закрывается ровно один раз; все конкурентные и повторные Close возвращают сохранённый результат.</INVARIANT>
+      <INVARIANT>Client закрывает только принадлежащие ему транспорты; SharedLimiter и операции других экземпляров не изменяются.</INVARIANT>
+      <INVARIANT>Сетевые операции запрещены после Closing; чистые операции Bridge не зависят от состояния жизненного цикла Client.</INVARIANT>
+      <INVARIANT>Client не копируется с момента создания; после NewClient используется только через возвращённый *Client. Копирование значения недопустимо, поскольку копия разделяла бы транспортные ресурсы и состояние жизненного цикла.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Одновременные сетевые вызовы безопасны; два Client с разными конфигурациями не разделяют transport или credentials.</PROPERTY>
+      <PROPERTY>Два Client с одним SharedLimiter используют общий cooldown; Close одного экземпляра не сбрасывает cooldown и не отменяет операции второго.</PROPERTY>
+      <PROPERTY>Close во время активного или ожидающего запроса отменяет его и ждёт фактического возврата метода.</PROPERTY>
+      <PROPERTY>Запрос, зарегистрированный до Closing, но ещё не дошедший до адаптера или транспорта, при последующем вызове получает отменённый дочерний context и не начинает отправку после наблюдения отмены.</PROPERTY>
+      <PROPERTY>Поздний возврат credential provider после отмены не приводит к отправке запроса.</PROPERTY>
+      <PROPERTY>Если внешний provider не возвращает управление, Client остаётся Closing и Close не сообщает ложный успех.</PROPERTY>
+      <PROPERTY>После Closed все сетевые методы отклоняются; операции Bridge с полностью заданными входами продолжают работать без сети.</PROPERTY>
+      <PROPERTY>Повторные и конкурентные Close не закрывают transport повторно и возвращают одинаковый сохранённый результат.</PROPERTY>
+      <PROPERTY>Вызовы не создают кеш, историю, логи, чтение окружения или прямой обход адаптеров.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-003"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-004"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-019"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-040"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-042"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-043"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+      <DEPENDS_ON ref="CC-YDB-ADAPTER"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-HTTPS-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-BOUNDARY"/>
+      <DEPENDS_ON ref="CC-RC-COORDINATOR"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-CLIENT-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewClient</FUNCTION>
+    <INTENT>Создать полностью инициализированный независимый экземпляр Client из явной конфигурации.</INTENT>
+    <RESPONSIBILITY>Создать одну CredentialBoundary через NewCredentialBoundary и один RequestCoordinator через NewRequestCoordinator. При SharedLimiter использовать предоставленный экземпляр без сброса; при nil создать ограничитель экземпляра из QuotaConfig.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать ровно один GRPCTransport и один HTTPSTransport, передав им один и тот же RequestCoordinator и одну и ту же CredentialBoundary. Не создавать отдельные координаторы или credential boundaries для разных адаптеров.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать BillingAdapter, PricingAdapter и StorageAdapter на общем GRPCTransport; StreamsAdapter на HTTPSTransport; YDBAdapter с указателем на тот же GRPCTransport; создать stateless dafnyBridge нулевым значением.</RESPONSIBILITY>
+    <RESPONSIBILITY>Инициализировать Client в Open с пустым набором активных операций, mutex, WaitGroup и каналом завершения Close. Создание не выполняет сетевых запросов и не вызывает CredentialProvider.</RESPONSIBILITY>
+    <RESPONSIBILITY>При ошибке любого конструктора вернуть nil Client и безопасную ошибку; все уже созданные собственные транспорты закрыть. Частично инициализированный Client не выдаётся.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выбирает произвольные endpoint, не читает внешнюю конфигурацию, не выполняет пробные запросы и не вычисляет финансовые показатели.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="config" type="ClientConfig">Явные credentials, quota configuration, необязательный общий limiter и retry policy.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="client" type="*Client">Полностью инициализированный экземпляр в Open либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка конфигурации или конструктора либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Создаёт независимое локальное состояние Client и собственные транспортные ресурсы; общий limiter при передаче не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Создание собственных transport и adapter объектов; проверка и копирование явно предоставленной конфигурации; освобождение уже созданных собственных транспортов при ошибке инициализации.</ALLOWED>
+      <FORBIDDEN>Запрещены сетевые запросы, вызов CredentialProvider при создании, чтение окружения/файлов/CLI, логирование, кеширование, глобальное состояние, закрытие SharedLimiter и создание дополнительных зависимостей.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>config типизирована; вызывающий код не мутирует её отображения и срезы конкурентно с созданием.</CONDITION>
+      <CONDITION>Если SharedLimiter не nil, QuotaConfig пустая; допустимость retry и конфигурации проверяется соответствующими конструкторами.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе Client полностью инициализирован и находится в Open; оба транспорта используют один coordinator и одну credential boundary.</CONDITION>
+      <CONDITION>При успехе готовые credential maps скопированы границей, callback не вызван; SharedLimiter сохраняет идентичность и состояние.</CONDITION>
+      <CONDITION>При отказе возвращается nil Client; все уже созданные собственные transport resources освобождаются; частичное состояние недоступно вызывающему коду.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Создаётся ровно один RequestCoordinator, один GRPCTransport и один HTTPSTransport на экземпляр.</INVARIANT>
+      <INVARIANT>NewClient не инициирует сеть и не получает credentials заранее.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Невалидная конфигурация или ошибка конструктора возвращается безопасно без частичного Client. При ошибке после создания транспорта выполняется его Close; ошибка очистки не скрывает исходную категорию отказа. Общий limiter не закрывается и не сбрасывается.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Создание с частичной CredentialConfig не вызывает provider.</PROPERTY>
+      <PROPERTY>Один coordinator и одна credential boundary передаются обоим transport.</PROPERTY>
+      <PROPERTY>Ошибка конструктора не возвращает частичный Client и закрывает уже созданные собственные transport.</PROPERTY>
+      <PROPERTY>Переданный SharedLimiter не изменяется; конфликт с непустой QuotaConfig отклоняется.</PROPERTY>
+      <PROPERTY>Конструктор не выполняет сетевых запросов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: успешное создание устанавливает ровно одну CredentialBoundary и один RequestCoordinator; оба transport используют те же идентичности, а начальное состояние Client равно Open при active = {}. Переданный SharedLimiter сохраняет идентичность и состояние, новый cooldown не сбрасывается, сетевой запрос и provider callback при создании не запускаются.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <DEPENDS_ON ref="CC-CLIENT-CONFIG"/>
+      <DEPENDS_ON ref="CC-CLIENT-INSTANCE"/>
+      <DEPENDS_ON ref="CC-CREDENTIALS-BOUNDARY"/>
+      <DEPENDS_ON ref="CC-RC-COORDINATOR"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-HTTPS-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-YDB-ADAPTER"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <CALLS ref="FC-CREDENTIALS-NEW"/>
+      <CALLS ref="FC-RC-NEW-COORDINATOR"/>
+      <CALLS ref="FC-GRPC-NEW"/>
+      <CALLS ref="FC-HTTPS-NEW"/>
+      <CALLS ref="FC-BILLING-NEW"/>
+      <CALLS ref="FC-PRICING-NEW"/>
+      <CALLS ref="FC-STORAGE-NEW"/>
+      <CALLS ref="FC-STREAMS-NEW"/>
+      <CALLS ref="FC-GRPC-CLOSE"/>
+      <CALLS ref="FC-HTTPS-CLOSE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-003"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-019"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-040"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-042"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-043"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-031"/>
+      <RECEIVES ref="FLOW-032"/>
+      <EMITS ref="FLOW-035"/>
+      <RECEIVES ref="FLOW-036"/>
+      <EMITS ref="FLOW-037"/>
+      <EMITS ref="FLOW-039"/>
+      <RECEIVES ref="FLOW-040"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-BEGIN-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>beginNetworkOperation</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Атомарно зарегистрировать сетевую операцию и создать её отменяемый контекст до передачи адаптеру.</INTENT>
+    <RESPONSIBILITY>Проверить receiver и ненулевой context. Под mutex проверить состояние Client и повторно проверить ctx.Err() непосредственно перед регистрацией; регистрация допустима только в Open и при ctx.Err() == nil.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать дочерний context через context.WithCancel от caller context, присвоить уникальный локальный operationID, сохранить cancel в active map и увеличить WaitGroup до снятия того же mutex.</RESPONSIBILITY>
+    <RESPONSIBILITY>Переход Close в Closing и регистрация операции сериализованы одним mutex. После Closing невозможны новые регистрации и положительный WaitGroup.Add. Операция, зарегистрированная до Closing, остаётся учтённой; если Close наступил до её передачи адаптеру, адаптер получает уже отменённый дочерний context.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать дочерний context и operationID вызывающему методу; context сохраняет deadline, cancellation и request-scoped values исходного контекста.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сетевой вызов, не запускает goroutine и не управляет retry или quota самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода; nil и уже отменённый контекст отклоняются.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="operationCtx" type="context.Context">Дочерний контекст операции либо nil при отказе.</OUTPUT>
+      <OUTPUT name="operationID" type="uint64">Идентификатор зарегистрированной операции либо ноль при отказе.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка отмены, nil receiver или закрытого Client либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>При успехе добавляет один cancel и один активный счётчик; при отказе состояние Client не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Локальная синхронизация mutex, создание дочернего context и регистрация активной операции.</ALLOWED>
+      <FORBIDDEN>Запрещены вызов адаптера до регистрации, изменение caller context, сеть, логирование и изменение shared limiter.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil. Если отмена caller context наблюдаема в точке линеаризации регистрации под mutex, регистрация не производится.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех возможен только если состояние Open и ctx.Err() == nil в критической секции; operationID ненулевой, присутствует в active map и уникален среди активных регистраций, WaitGroup увеличен ровно один раз.</CONDITION>
+      <CONDITION>Если Close уже линеаризовал Closing, возвращается ошибка без регистрации и без вызова адаптера.</CONDITION>
+      <CONDITION>Положительный WaitGroup.Add завершён до того, как Close может начать Wait.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Одна регистрация соответствует одной записи active map и одному счётчику WaitGroup.</INVARIANT>
+      <INVARIANT>Ни одна операция не регистрируется после перехода в Closing.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>При nil receiver/context, отмене caller context, наблюдаемой в точке регистрации, или состоянии Closing/Closed возвращается безопасная ошибка, operationCtx nil и operationID 0; частичной регистрации нет. Отмена после регистрации распространяется на дочерний context; зависимые адаптеры и transport не начинают отправку после наблюдения отмены.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Соревнование beginNetworkOperation и Close не допускает Add после начала Wait.</PROPERTY>
+      <PROPERTY>Отмена caller context распространяется на дочерний контекст.</PROPERTY>
+      <PROPERTY>Отмена caller context во время ожидания mutex повторно проверяется под mutex; операция не регистрируется и адаптер не вызывается.</PROPERTY>
+      <PROPERTY>Вызов после Closing/Closed отклоняется до адаптера.</PROPERTY>
+      <PROPERTY>Все успешные регистрации получают ненулевой идентификатор, уникальный среди активных операций; ноль используется только как признак отказа.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: Begin линеаризуется только при state = Open и ctx.Err() == nil в критической секции; переход в Closing исключает все последующие регистрации. Каждый успешный Begin получает ненулевой ID, уникальный среди активных регистраций. Регистрация active и увеличение счётчика атомарны относительно CloseBegin, поэтому Wait не пересекается с новым положительным Add при нулевом счётчике. Отмена caller context или Close после регистрации распространяется на дочерний context; уже зарегистрированная операция может дойти до адаптера только с отменённым context, а транспорт не начинает отправку после наблюдения отмены.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <RECEIVES ref="FLOW-001"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-FINISH-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>finishNetworkOperation</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Завершить регистрацию сетевой операции после фактического возврата адаптера.</INTENT>
+    <RESPONSIBILITY>Найти зарегистрированный operationID, удалить его cancel из active map, вызвать cancel для освобождения ресурсов дочернего context и уменьшить WaitGroup ровно один раз.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вызывается отложенной очисткой публичного сетевого метода только после возврата соответствующего adapter function. Не сигнализирует завершение раньше фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Повторное завершение уже удалённого operationID является безопасным no-op и не уменьшает WaitGroup повторно.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не отменяет другие операции, не закрывает transport и не меняет состояние Client.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="operationID" type="uint64">Идентификатор ранее зарегистрированной операции.</INPUT>
+    </INPUTS>
+    <STATE_CHANGES>Удаляет ровно одну локальную регистрацию, вызывает её cancel и уменьшает активный счётчик.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Локальная синхронизация mutex, отмена дочернего context и WaitGroup.Done.</ALLOWED>
+      <FORBIDDEN>Запрещены преждевременное завершение до возврата адаптера, уменьшение счётчика для неизвестного ID, сеть, логирование и воздействие на другие Client.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; operationID получен успешным beginNetworkOperation.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Для активного ID запись удалена, cancel вызван и WaitGroup уменьшен ровно один раз.</CONDITION>
+      <CONDITION>Для уже завершённого ID состояние и WaitGroup не меняются.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>WaitGroup.Done соответствует только ранее зарегистрированному и ещё не завершённому ID.</INVARIANT>
+      <INVARIANT>Close не может увидеть нулевой счётчик до завершения очистки регистрации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Неизвестный или уже завершённый ID не вызывает panic и не уменьшает WaitGroup; нормальный вызов не возвращает ошибку.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Завершение каждого зарегистрированного ID уменьшает счётчик один раз.</PROPERTY>
+      <PROPERTY>Двойное завершение не приводит к отрицательному счётчику.</PROPERTY>
+      <PROPERTY>Close ожидает finish после фактического возврата adapter function.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: Finish удаляет только существующую активную операцию и выполняет единственный Done; активная операция не считается завершённой до возврата адаптера и удаления регистрации.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-BILLING-REPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetBillingReport</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить фактический биллинговый отчёт за явно заданный период и область.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть фактические начисления и BillingRetrievalEvidence только после успешных локальных проверок адаптера; сохранить раздельные компоненты и доступные официальные метрики. Количество API-запросов возвращается только при наличии официальной метрики.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="BillingRequest">Исходный account, период, область и операция.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="report" type="BillingReport">Фактический отчёт с доступной детализацией и BillingRetrievalEvidence.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-BILLING-REPORT"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+      <DEPENDS_ON ref="CC-BILLING-REPORT"/>
+      <DEPENDS_ON ref="CC-BILLING-RETRIEVAL"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-003"/>
+      <RECEIVES ref="FLOW-004"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-BILLING-METADATA" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetBillingMetadata</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить доступную официальную детализацию биллинга без самостоятельной интерпретации полноты.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить различие исходных компонентов начисления, скидок и итоговых значений в пределах официального ответа.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="BillingRequest">Явный запрос детализации, период и область.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="metadata" type="BillingMetadata">Доступные метаданные и детализация биллинга с ограничениями источника.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-BILLING-METADATA"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+      <DEPENDS_ON ref="CC-BILLING-METADATA"/>
+      <DEPENDS_ON ref="CC-BILLING-RETRIEVAL"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-003"/>
+      <RECEIVES ref="FLOW-004"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-PRICING-SKU" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetPricingSKU</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить одну официальную тарифную запись по явному запросу.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать точную официальную версию цены и исходный retrieval evidence без применения тарифных правил в Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="PricingRequest">Проверенный запрос SKU и контекста тарификации.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="catalog" type="PricingCatalog">Официальная тарифная запись и retrieval evidence.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-PRICING-GET"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+      <DEPENDS_ON ref="CC-PRICING-CATALOG"/>
+      <DEPENDS_ON ref="CC-PRICING-RETRIEVAL"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <IMPLEMENTS ref="UC-010"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-005"/>
+      <RECEIVES ref="FLOW-006"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-LIST-PRICING-SKUS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListPricingSKUs</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить официальный список тарифных записей по явному запросу.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать точные официальные версии цен и ограничения получения; не синтезировать отсутствующие SKU.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="PricingRequest">Проверенный запрос списка SKU и контекста тарификации.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="catalog" type="PricingCatalog">Официальный список тарифных записей и retrieval evidence.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-PRICING-LIST"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+      <DEPENDS_ON ref="CC-PRICING-CATALOG"/>
+      <DEPENDS_ON ref="CC-PRICING-RETRIEVAL"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <IMPLEMENTS ref="UC-010"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-005"/>
+      <RECEIVES ref="FLOW-006"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-STORAGE-BUCKET" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetStorageBucket</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить конфигурацию одного Object Storage bucket.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть конфигурацию bucket; не читать содержимое объектов и не изменять ресурс.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="StorageRequest">Явный запрос bucket и разрешённых полей конфигурации.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="config" type="BucketConfig">Декодированная конфигурация bucket и retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-STORAGE-GET"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-STORAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-STORAGE-CONFIG"/>
+      <DEPENDS_ON ref="CC-STORAGE-TIME"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-007"/>
+      <RECEIVES ref="FLOW-008"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-STORAGE-BUCKET-STATS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetStorageBucketStats</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить официальную статистику Object Storage bucket.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать отдельные официальные показатели статистики без их суммирования или интерпретации как фактических расходов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="StorageRequest">Явный запрос bucket и разрешённых полей статистики.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="stats" type="BucketStatistics">Статистика простых объектов, multipart-объектов и незавершённых multipart-загрузок с retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-STORAGE-STATS"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-STORAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-STORAGE-STATS"/>
+      <DEPENDS_ON ref="CC-STORAGE-TIME"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-007"/>
+      <RECEIVES ref="FLOW-008"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-LIST-STORAGE-BUCKETS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListStorageBuckets</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить официальный список Object Storage buckets.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать список без чтения пользовательского содержимого и без вывода исторического состояния из текущего снимка.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="StorageRequest">Явный запрос списка buckets и разрешённых полей.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="listing" type="BucketListing">Декодированный список buckets и retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-STORAGE-LIST"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-STORAGE-REQUEST"/>
+      <DEPENDS_ON ref="CC-STORAGE-LIST"/>
+      <DEPENDS_ON ref="CC-STORAGE-TIME"/>
+      <DEPENDS_ON ref="CC-STORAGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-007"/>
+      <RECEIVES ref="FLOW-008"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-DESCRIBE-DATA-STREAM" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>DescribeDataStream</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить описание конфигурации одного Data Stream.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть только конфигурационные сведения; не читать сообщения потока и не изменять stream.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="StreamsRequest">Явный запрос stream и разрешённых полей описания.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="description" type="StreamDescription">Декодированное описание Data Stream и retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-STREAMS-DESCRIBE"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+      <DEPENDS_ON ref="CC-STREAMS-DESCRIPTION"/>
+      <DEPENDS_ON ref="CC-STREAMS-TIME"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-009"/>
+      <RECEIVES ref="FLOW-010"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-LIST-DATA-STREAMS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListDataStreams</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить официальный список Data Streams.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть список конфигурационных сущностей без чтения содержимого сообщений и без изменения ресурсов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="StreamsRequest">Явный запрос списка streams и разрешённых полей.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="listing" type="StreamsListing">Декодированный список Data Streams и retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-STREAMS-LIST"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+      <DEPENDS_ON ref="CC-STREAMS-LIST"/>
+      <DEPENDS_ON ref="CC-STREAMS-TIME"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-009"/>
+      <RECEIVES ref="FLOW-010"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-GET-YDB-DATABASE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetYDBDatabase</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить официальную конфигурацию и метаданные Managed Service for YDB database.</INTENT>
+    <RESPONSIBILITY>Вызвать beginNetworkOperation до передачи запроса адаптеру, передать ему дочерний context и гарантированно вызвать finishNetworkOperation после фактического возврата.</RESPONSIBILITY>
+    <RESPONSIBILITY>Получить только разрешённые метаданные и конфигурацию; не выполнять запросы к пользовательской базе и не изменять database.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть результат утверждённого адаптера без дополнительного преобразования, синтетического значения или предположения о полноте; транспорт, credentials, quota и конечные повторы принадлежат зависимым модулям.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет прямые сетевые вызовы, не повторяет запрос самостоятельно, не кеширует и не логирует результат.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Ненулевой контекст вызывающего кода; deadline и отмена передаются адаптеру.</INPUT>
+      <INPUT name="request" type="YDBRequest">Явный запрос database и разрешённых полей конфигурации.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="snapshot" type="YDBDatabaseSnapshot">Декодированный снимок конфигурации database и retrieval time.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка адаптера или lifecycle либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только кратковременная регистрация и завершение сетевой операции; бизнес-данные и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Одна разрешённая операция через соответствующий адаптер с контекстом и политикой RequestCoordinator.</ALLOWED>
+      <FORBIDDEN>Запрещены прямые SDK/RPC/HTTP вызовы в обход соответствующего адаптера, самостоятельные повторы, кеширование, история, логирование, чтение окружения/файлов/CLI, изменение облачных ресурсов, изменение аргументов и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; ctx не nil; Client находится в Open на момент регистрации.</CONDITION>
+      <CONDITION>Запрос типизирован; его семантическая валидация принадлежит соответствующему адаптеру.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>При успехе возвращается точный типизированный результат адаптера; при ошибке возвращается нулевой результат и безопасная ошибка.</CONDITION>
+      <CONDITION>Операция зарегистрирована до adapter call и снята после его возврата; при Closing её дочерний context отменяется.</CONDITION>
+      <CONDITION>Семантика пагинации, retrieval evidence, OBS и неизвестной полноты не расширяется Client.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Все сетевые методы используют один экземплярный transport и общий RequestCoordinator.</INVARIANT>
+      <INVARIANT>Отмена и закрытие не приводят к самостоятельному повтору или обходу общего limiter.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если Client не Open, ctx nil/отменён или адаптер возвращает ошибку, вернуть нулевой результат и безопасную ошибку. Частичный результат как полный не выдаётся; ошибка адаптера передаётся без небезопасного форматирования.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Невалидный или отменённый context не инициирует новую сетевую операцию.</PROPERTY>
+      <PROPERTY>Close во время вызова отменяет операцию и ждёт её возврата.</PROPERTY>
+      <PROPERTY>Успешный результат и retrieval evidence передаются без потери; отсутствие официальной метрики остаётся отсутствием, не нулём.</PROPERTY>
+      <PROPERTY>Никаких самостоятельных retries, кешей или логов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CALLS ref="FC-YDB-GET"/>
+      <CALLS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <DEPENDS_ON ref="CC-YDB-REQUEST"/>
+      <DEPENDS_ON ref="CC-YDB-SNAPSHOT"/>
+      <DEPENDS_ON ref="CC-YDB-ADAPTER"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-011"/>
+      <RECEIVES ref="FLOW-012"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>InterpretUsageSnapshot</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Выполнить явную типизированную интерпретацию снимка потребления через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не выводить семантику SKU, единиц или полноту из транспортного успеха; передать Core явные свидетельства и ограничения без подмены.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="UsageSnapshot">Исходные записи, provenance и свидетельства получения.</INPUT>
+      <INPUT name="semantics" type="UsageSemantics">Явные подтверждения service, SKU и семантики полей.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="InterpretedUsageSnapshot">Исходный снимок и результаты интерпретации либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Сохранённая безопасная причина Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-AGGREGATE-USAGE-TOTAL" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>AggregateUsageTotal</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Вычислить подтверждённый агрегированный итог потребления через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core evidence без ослабления OBS-01–08; неизвестная полнота и необработанные пересечения остаются причиной отказа.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Исходные и интерпретированные факты.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Один показатель, мера, область и период.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Явные свидетельства покрытия и ссылки на исходные поля.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="total" type="UsageTotal">Точный агрегированный факт с origin Aggregated либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-AGGREGATE-USAGE"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-READ-DIRECT-USAGE-TOTAL" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ReadDirectUsageTotal</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Получить типизированный прямой фактический итог через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не синтезировать прямой итог из агрегированных записей и не подменять отсутствующее значение нулём.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="snapshot" type="InterpretedUsageSnapshot">Исходные и интерпретированные факты.</INPUT>
+      <INPUT name="request" type="UsageTotalRequest">Один показатель, мера, область и период.</INPUT>
+      <INPUT name="evidence" type="UsageCoverageEvidence">Явное подтверждение прямого итога и его соответствия области.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="total" type="UsageTotal">Неизменённый прямой факт с origin Direct либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-DIRECT-USAGE"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-COMPARE-USAGE-TOTALS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>CompareUsageTotals</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Сопоставить независимый прямой и агрегированный фактические итоги через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не исправлять, не выбирать и не подменять расходящиеся исходные значения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="direct" type="UsageTotal">Прямой фактический итог.</INPUT>
+      <INPUT name="aggregated" type="UsageTotal">Независимый агрегированный итог.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="directResult" type="UsageTotal">Неизменённый прямой итог.</OUTPUT>
+      <OUTPUT name="aggregatedResult" type="UsageTotal">Неизменённый агрегированный итог.</OUTPUT>
+      <OUTPUT name="equal" type="bool">Признак точного равенства согласно Core.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-RECONCILE-USAGE"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-EVALUATE-TARIFF" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>EvaluateTariff</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Оценить тариф и бесплатные лимиты по полностью заданному TariffRequest через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не получает тарифы и не дополняет отсутствующие начальные состояния или общий бесплатный лимит.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="TariffRequest">Полный явный контекст, периоды, потребление, версии, правила накопления, состояние и свидетельства.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="cost" type="TariffCost">Точная стоимость, компоненты, состояния и балансы либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-ALLOCATE-TARIFF-COST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>AllocateTariffCost</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Распределить общую тарифную стоимость только по явному подтверждённому правилу через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не изобретать правило распределения и не распределять стоимость при недостаточности подтверждений.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="cost" type="TariffCost">Успешная общая стоимость.</INPUT>
+      <INPUT name="allocation" type="TariffAllocation">Явное подтверждённое правило и свидетельства распределения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="shares" type="[]ResourceShare">Полный упорядоченный список подтверждённых долей либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-ALLOCATE-TARIFF"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-011"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-EVALUATE-ESTIMATE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>EvaluateEstimate</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Оценить стоимость явно заданного сценария независимо от существования облачных ресурсов.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не выполняет сетевой запрос, не использует фактическую историю и не дополняет сценарий неявными предположениями.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="EstimateRequest">Явный сценарий и полный TariffRequest.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="estimate" type="EstimateCost">Стоимость именно запрошенной области и периода либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; все обязательные входы типизированы и явно предоставлены вызывающим кодом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-013"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-EVALUATE-FORECAST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>EvaluateForecast</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Рассчитать прогноз до конца явно заданного календарного периода через Bridge.</INTENT>
+    <RESPONSIBILITY>Вызвать соответствующую операцию dafnyBridge с типизированными входами без их преобразования в параллельные структуры Client.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не читает системные часы, не выводит OBS-09 из завершения дня и не считает успешную загрузку доказательством внешней полноты.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать Core-generated Go types только через Bridge API; Client не импортирует и не вызывает Core функции, не читает внутреннее представление и не создаёт собственную копию Core model graph.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, не использует context, transport, системные часы, retrieval API или внешнее состояние.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Наблюдаемое потребление, явные тарифы, полный календарный период, asOf, календарные границы и принятые предположения.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="forecast" type="ForecastCost">Полный результат месяца с наблюдениями, синтетическими сегментами, предположениями и TariffCost либо нулевое значение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка Core либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Не изменяет входы, Client lifecycle или внешнее/разделяемое состояние; возвращает новое типизированное значение Bridge.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Детерминированный вызов утверждённой операции Bridge с полностью явными входами.</ALLOWED>
+      <FORBIDDEN>Запрещены сеть, transport, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, изменение входных значений и самостоятельное применение правил, не принадлежащих Core.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil; request содержит явный asOf, календарные границы и предположения OBS-09; все значения передаются без дополнения.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Результат и error соответствуют Bridge/Core контракту; при ошибке частичный или синтетический итог не возвращается.</CONDITION>
+      <CONDITION>Операция не регистрируется в active map и не зависит от Open/Closing/Closed.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Полностью заданный расчёт не инициирует сеть и не читает время; неизвестные значения и предположения не заполняются Client.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка Bridge/Core возвращается без потери исходной типизированной причины; при ошибке результат имеет нулевое значение либо nil согласно Bridge contract.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Вызов с полностью заданными входами не выполняет сеть и доступен после Close.</PROPERTY>
+      <PROPERTY>Отсутствующие или противоречивые данные не превращаются в ноль или успешный результат.</PROPERTY>
+      <PROPERTY>Входные Core values передаются через Bridge без изменения и без параллельной копии типов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-BRIDGE-EVALUATE-FORECAST"/>
+      <DEPENDS_ON ref="CC-BRIDGE-ADAPTER"/>
+      <IMPLEMENTS ref="UC-012"/>
+      <RECEIVES ref="FLOW-001"/>
+      <EMITS ref="FLOW-051"/>
+      <RECEIVES ref="FLOW-052"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+
+  <FUNCTION_CONTRACT id="FC-CLIENT-CLOSE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>Close</FUNCTION>
+    <RECEIVER>*Client</RECEIVER>
+    <INTENT>Атомарно прекратить сетевую активность экземпляра и освободить только его собственные transport resources.</INTENT>
+    <RESPONSIBILITY>Первый вызов под mutex переводит Open в Closing и фиксирует единственного владельца закрытия; последующие конкурентные вызовы в Closing ожидают closeDone, а вызовы после Closed возвращают сохранённый closeErr.</RESPONSIBILITY>
+    <RESPONSIBILITY>Скопировать cancel всех зарегистрированных активных операций, освободить mutex, вызвать cancel для каждой операции и дождаться WaitGroup.Wait. Нельзя удерживать mutex во время ожидания.</RESPONSIBILITY>
+    <RESPONSIBILITY>Только после фактического завершения всех зарегистрированных сетевых методов вызвать GRPCTransport.Close и HTTPSTransport.Close ровно по одному разу; вызвать оба даже если первый вернул безопасную ошибку.</RESPONSIBILITY>
+    <RESPONSIBILITY>После возврата обоих transport Close сохранить стабильный безопасный результат, перевести Client в Closed и закрыть closeDone. Если transport Close вернули ошибки, вернуть их детерминированное объединение, но не повторять освобождение.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не закрывать CredentialBoundary отдельно, RequestCoordinator, предоставленный SharedLimiter или ресурсы других Client. Не ждать и не отменять чистые операции Bridge.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не переоткрывает Client, не выполняет сетевые запросы, не меняет общий limiter и не предоставляет таймаут, позволяющий сообщить об успешном закрытии до освобождения ресурсов.</NON_RESPONSIBILITY>
+    <OUTPUTS>
+      <OUTPUT name="err" type="error">Сохранённый безопасный результат освобождения собственных транспортов; одинаков для всех повторных и конкурентных вызовов.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Однократно переводит Open → Closing → Closed; активные операции отменяются и завершаются; собственные транспорты закрываются после Wait.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Отмена дочерних context, ожидание завершения зарегистрированных операций и однократное закрытие собственных GRPC/HTTPS transport.</ALLOWED>
+      <FORBIDDEN>Запрещены закрытие SharedLimiter, RequestCoordinator или ресурсов других клиентов; отмена чужих операций; ранний возврат до завершения активных операций; повторное закрытие transport; сеть, кеширование, логирование и глобальное состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Client не nil. Close не принимает context, который мог бы прервать ожидание и позволить вернуть ложный успех.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>После конечного возврата обоих transport Close состояние Closed; все собственные transport resources освобождены согласно их контрактам.</CONDITION>
+      <CONDITION>Каждая активная операция была отменена и фактически завершена до закрытия transport.</CONDITION>
+      <CONDITION>Все конкурентные и повторные вызовы возвращают один сохранённый результат; shared limiter и другие Client не изменены.</CONDITION>
+      <CONDITION>Чистые операции Bridge не входят в ожидание Close и остаются доступными.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Переход в Closing и запрет новых регистраций линеаризованы одним mutex.</INVARIANT>
+      <INVARIANT>Close не вызывает Wait до завершения критической секции регистрации; после Closing положительный Add невозможен.</INVARIANT>
+      <INVARIANT>Закрытие собственных транспортов выполняется один раз после нулевого числа активных операций.</INVARIANT>
+      <INVARIANT>Если provider или внешняя операция не возвращает управление, состояние остаётся Closing и Close не возвращает успешный результат.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Если активная операция или внешний CredentialProvider не возвращает управление, Close остаётся заблокированным в Closing; это не маскируется таймаутом и не считается успехом. После возврата обоих transport Close Client переходит в Closed и возвращает детерминированное объединение безопасных ошибок, если они были.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Close во время активного и ожидающего запроса отменяет их и ждёт фактического возврата.</PROPERTY>
+      <PROPERTY>Late provider result после отмены не инициирует отправку.</PROPERTY>
+      <PROPERTY>Два одновременных Close закрывают каждый transport один раз и получают одинаковый результат.</PROPERTY>
+      <PROPERTY>Ошибка GRPC Close не пропускает HTTPS Close.</PROPERTY>
+      <PROPERTY>Закрытие одного Client не закрывает SharedLimiter и не отменяет операции другого Client.</PROPERTY>
+      <PROPERTY>Невозвращающий provider оставляет Client в Closing без ложного успеха.</PROPERTY>
+      <PROPERTY>Чистые Bridge operations не блокируются и не отменяются Close.</PROPERTY>
+    </TEST_PROPERTIES>
+    <TLA_OBLIGATION>Safety: Open → Closing запрещает новые Begin; все зарегистрированные операции получают cancel; поздний возврат CredentialProvider после отмены не разрешает wire send согласно зависимым CREDENTIALS/GRPC/HTTPS контрактам; transport Close разрешён только после завершения active = {}; собственные transport закрываются ровно один раз; SharedLimiter и операции других Client неизменны; Closed означает освобождение обоих собственных transport. Liveness: при условии, что все активные операции и provider callbacks после отмены возвращают управление, а оба transport Close завершаются, Client в итоге достигает Closed. Если внешняя зависимость не возвращается, liveness не обещается и Closing может сохраняться неограниченно.</TLA_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-SHELL-CLIENT"/>
+      <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-020"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-030"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-032"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-034"/>
+      <CALLS ref="FC-GRPC-CLOSE"/>
+      <CALLS ref="FC-HTTPS-CLOSE"/>
+      <EMITS ref="FLOW-037"/>
+      <RECEIVES ref="FLOW-038"/>
+      <RECEIVES ref="FLOW-040"/>
+      <EMITS ref="FLOW-002"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>

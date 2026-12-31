@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-BILLING" status="HUMAN_APPROVED" module_ref="MC-SHELL-BILLING">
+  <CLASS_CONTRACT id="CC-BILLING-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingOperation</CLASS>
+    <INTENT>Закрытый выбор официального отчёта или справочного запроса.</INTENT>
+    <RESPONSIBILITY>Именованный тип с девятью вариантами, однозначно соответствующими утверждённому GRPCOperation: BillingAccountUsage, CloudUsage, FolderUsage, ServiceUsage, SKUUsage, ResourceUsage, UsageMetadata, CloudMetadata, ResourceMetadata. Первые шесть — ConsumptionCore, последние три — Metadata. Все unary; никаких новых RPC, arbitrary method, адресов, call options или raw ClientConn. Фактические дескрипторы проверяются согласно CC-GRPC-ROUTE до отправки.</RESPONSIBILITY>
+    <RESPONSIBILITY>Разрешённая финансовая область — только Object Storage, Cloud Postbox, Data Streams, Managed Service for YDB. Метаданные могут иметь более широкую область лишь при необходимой идентификации этих сервисов или отсутствии подходящего фильтра; не использовать их как финансовый отчёт или основание расширения мониторинга.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно девять операций; более широкий справочный запрос не разрешает более широкий финансовый запрос.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все девять маршрутов, неизвестный вариант, неподдерживаемый RPC, широкая справка и запрещённый широкий финансовый запрос.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="EXT-BILLING-USAGE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-PERIOD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingPeriod</CLASS>
+    <INTENT>Календарные границы запроса и фактическая гранулярность.</INTENT>
+    <RESPONSIBILITY>Тип Go с исходными start/end time.Time, подтверждённой календарной шкалой, включительными датами API и эффективными полуоткрытыми границами. ConsumptionCore документирует UTC и игнорирование времени суток; для Core [S,E), где S и E — полуночи UTC и S&lt;E, передать start_date=S, end_date=предыдущая календарная дата перед E (полночь UTC); однодневный запрос имеет одинаковые даты API. Обратное отображение включительных дат [a,b] даёт [начало a, начало следующего дня после b). Проверять допустимость protobuf Timestamp, переполнение и порядок дат. Не вычитать произвольную секунду/наносекунду для получения дня.</RESPONSIBILITY>
+    <RESPONSIBILITY>Metadata также документирует включительные даты и игнорирование времени суток; использовать UTC-календарь только при подтверждённом соответствии семантике конкретного метода. Не утверждать часовой пояс, которого документация метода не устанавливает; при неподтверждённом соответствии границ требовать подтверждение либо отказ. Для внутрисуточных запросов не выдавать целый день за точный запрошенный интервал: отклонять непредставимые границы, если точное соответствие обязательно. Не расширять период молча. Сохранять исходные timestamps, эффективные даты, гранулярность и источник семантики отдельно. Периодический timestamp идентифицирует документированный срез, не доказывает точный момент события или физическое распределение.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет скрытого расширения периода, выдуманной точности или чтения часов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Один день, конец месяца/года, високосный день, неполуночная граница, переполнение, несовместимая календарная шкала, игнорируемое время timestamp.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-SCOPE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingScope</CLASS>
+    <INTENT>Подтверждённая область поддерживаемого сервиса.</INTENT>
+    <RESPONSIBILITY>Тип Go с accountID string, requestedService закрытого набора четырёх сервисов, serviceIDs []string, skuIDs []string, cloudIDs/folderIDs/resourceIDs/serviceInstanceIDs []string, labels map[string][]string, labelOrLogic bool, и подтверждениями идентичности/области. Списки и map копируются на входе; идентификаторы непустые, точное соответствие, не название/подстрока. Не считать пустой список идентификаторов подтверждённым отсутствием данных. Не принимать wildcard или произвольные имена RPC.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для финансового запроса обязательно непустое множество подтверждённых service_ids, относящихся только к запрошенному поддерживаемому сервису (либо явно запрошенному набору из четырёх, если результат сохраняет отдельные области); sku_ids при наличии подтверждены и совместимы. Пустой service_ids не передавать даже если sku_ids задан: безопасный отказ либо необходимая справочная идентификация. Не удалять ограничивающий фильтр при ошибке/пустом результате. Сохранять точную область аккаунта, включая документированную возможность подаккаунтов, не объявлять все данные аккаунта без подтверждения. Для Metadata использовать все применимые подтверждённые фильтры; более широкий набор разрешён только с явной локальной причиной DiscoveryRequired или FilterUnavailable и ограниченной целью. Не получать широкие финансовые данные для discovery.</RESPONSIBILITY>
+    <RESPONSIBILITY>После ответа проверять точное совпадение идентификаторов и родительских связей, особенно для substring-фильтров GetCloud/GetResources; не использовать совпадение имени или части ID как доказательство. Неподтверждённые финансовые записи, если возвращены несмотря на фильтр, сохранять в исходной иерархии как неклассифицированные, не включать в итог сервиса и не гарантировать полноту; явно чужие справочные записи не использовать для финансового мониторинга.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Финансовый запрос никогда не становится запросом всех сервисов из-за пустого фильтра; metadata не доказательство полноты.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой service_ids, неизвестный SKU, ложное substring совпадение, чужой аккаунт, discovery без фильтра, подтверждённые service_ids/sku_ids, пустой результат.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <DEPENDS_ON ref="CC-BILLING-OPERATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingRequest</CLASS>
+    <INTENT>Типизированный запрос конкретной операции.</INTENT>
+    <RESPONSIBILITY>Тип Go с operation BillingOperation, scope BillingScope, period BillingPeriod, aggregation BillingAggregation, pageSize int64 для предусмотренной пагинации. BillingAggregation — закрытый набор документированных значений TimeGrouping; точные enum numbers и допустимость проверяются по подтверждённому protobuf-дескриптору, неизвестное значение не отправляется. Не использовать пользовательские protobuf-сообщения или произвольную карту полей.</RESPONSIBILITY>
+    <RESPONSIBILITY>ConsumptionCore UsageReportRequest: billing_account_id, start_date, end_date, cloud_ids, folder_ids, service_ids, sku_ids, labels (LabelList), labels_or_filter_logic, resource_ids, aggregation_period, service_instance_ids. GetUsageRequest: billing_account_id, start_date, end_date, cloud_ids, label_keys, service_ids, sku_ids; отдельно типизированные labelKeys []string. GetCloudRequest: billing_account_id, start_date, end_date, cloud_ids, folder_ids, page_size, page_token. GetResourcesRequest: billing_account_id, start_date, end_date, service_instances_ids (именно это написание), resource_ids, page_size, page_token. Не переносить несуществующий фильтр в другой метод; если обязательная область финансового запроса не может быть выражена, отказ, для справки допустим только явно обоснованный широкий запрос. Токены страниц создаёт исключительно текущий локальный обход, не вызывающий код.</RESPONSIBILITY>
+    <RESPONSIBILITY>Схемы подтверждены документированными сигнатурами https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/ConsumptionCore/getSKUUsageReport и https://yandex.cloud/en/docs/billing/usage/api-ref/grpc/Metadata/getUsage, getCloud, getResources в том же разделе. Это не проверка фактического wire-дескриптора. До отправки обязательны подтверждение полного метода, полей, enum, presence, типов и совместимости согласно GRPC. Не использовать неподтверждённую схему.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Параметры типизированы, фильтры не теряются, page token не произвольный пользовательский ввод.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все девять типов запросов, неверное поле, неизвестный enum, service_instances_ids, попытка внешнего page token, неподтверждённый descriptor.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-SCOPE"/>
+      <DEPENDS_ON ref="CC-BILLING-PERIOD"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingField</CLASS>
+    <INTENT>Точное исходное поле и его представимость.</INTENT>
+    <RESPONSIBILITY>Локальный тип Go с fieldPath string, исходным protobuf типом/семантикой, исходным значением (копия точного представления), локальным признаком presence только когда он различим по дескриптору, и подтверждением семантики. Для StringDecimal сохранять исходную десятичную строку и точное рациональное значение как независимую пару целых числитель/знаменатель (например math/big.Int с глубоким копированием); проверять документированный формат, знак, масштаб и знаменатель, не использовать float32/float64, не округлять. Отсутствующее message или optional поле не равно явному нулю. Для implicit-presence scalar нулевое значение не позволяет отличить отсутствие на wire от явного нуля: сохранять доступное значение и ограничение различимости, не объявлять его доказанно присутствующим или отсутствующим. Для repeated/map отсутствие и пустое значение не различать, если схема не различает; не вводить универсальный статус доступности.</RESPONSIBILITY>
+    <RESPONSIBILITY>Некорректное обязательное поле — безопасная ошибка; необязательное отсутствующее или семантически неподтверждённое поле сохраняет доступное исходное представление и ограничение, не синтезирует число, валюту или единицу. Не использовать protobuf JSON с EmitUnpopulated как доказательство наличия. Не выводить presence из Get-метода, который возвращает default. Исходный enum/идентификатор не нормализовать без подтверждения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Сохраняется доступная точность, исходный знак и presence только в пределах схемы; неизвестное не ноль.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Большая десятичная величина, отрицательный кредит, trailing zeros, явный ноль optional, implicit scalar default, absent message, repeated empty, некорректный обязательный decimal.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-REPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingReport</CLASS>
+    <INTENT>Исходная иерархия финансового отчёта.</INTENT>
+    <RESPONSIBILITY>Тип Go с request BillingRequest, reportTotals, entities в исходном порядке, provenance и retrieval evidence. Каждый узел хранит путь/позицию и тип источника, идентичность сущности, исходные измерения и период, поля BillingField и вложенные periodic элементы. Отдельные уровни: общий итог ответа, итог сущности, периодические элементы; не объединять, не дедуплицировать, не пересчитывать и не считать независимыми слагаемыми. Сохранять конкретную структуру каждого из шести response types, только поля фактически предоставленные подтверждённой схемой. Не переносить поля SKU в другие виды отчётов автоматически.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять cost, expense, credit_details (все предоставленные категории, включая free_credit и знаки), исходную currency, pricing_quantity и pricing_unit только на предоставленном уровне, исходные даты и идентификаторы. Противоречивое описание expense=cost-credit и expense=cost+credit в официальном справочнике не разрешает корректировку: все значения независимы. Не вычислять expense из cost/credit, не выводить скидку из разности, не конвертировать валюту или единицы. pricing_quantity не распределять по periodic, если нет подтверждённого исходного физического поля; не выводить физические единицы из цены. Не считать денежный free_credit или платные письма полным потреблением Postbox (GL-01). GL-03: отсутствие физической детализации сохраняется; не обещать неподдерживаемые показатели.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять исходные записи с неподтверждённой принадлежностью сервису отдельно от утверждённой классификации; исключение из сервисной области не доказывает её полноту. Предметная классификация/агрегирование передаются через BRIDGE в CORE-USAGE, но BILLING не вызывает эти модули и не вводит зависимости.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Иерархия и значения не изменены; нет синтетического финансового или физического итога.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Различие прямого итога и суммы строк, отрицательные кредиты, нулевой expense, pricing_quantity только на SKU, periodic без количества, неизвестный SKU, повторные строки.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-FIELD"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-METADATA" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingMetadata</CLASS>
+    <INTENT>Справочная идентичность и связи без финансовых выводов.</INTENT>
+    <RESPONSIBILITY>Тип Go с request, исходными полученными страницами/порядком, точными идентификаторами и родительскими связями, локальным набором подтверждённых совпадений и сведениями о непроверенных соответствиях. GetUsage — облака, сервисы, SKU, ключи labels, аккаунты и предоставленные границы; GetCloud — иерархия cloud/folder; GetResources — service instance/resource. Сохранять доступные поля и presence по конкретной схеме, не выдумывать ID из отображаемых имён. GetUsage отражает сущности с использованием в периоде, не полный каталог всех возможных SKU или ресурсов.</RESPONSIBILITY>
+    <RESPONSIBILITY>При substring-фильтрах проверять точные идентификаторы и связи после получения всех страниц; совпадение подстроки/регистра не является точной идентичностью. Не терять необходимые страницы из-за пустой отфильтрованной страницы с next_page_token. Справочные записи вне поддерживаемой области не используются для финансовых запросов; минимально необходимое исходное представление остаётся локальным, не кешируется. Не подтверждать принадлежность SKU без однозначного официального соответствия.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Справка не финансовый результат и не гарантия полноты потребления; точные связи не подменяются именами.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>GetUsage с фильтрами, discovery, два похожих ID, пустая страница с токеном, неоднозначная связь SKU, отсутствующий cloud_id.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+      <DEPENDS_ON ref="CC-BILLING-FIELD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-RETRIEVAL" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingRetrievalEvidence</CLASS>
+    <INTENT>Локальные объективные сведения о получении, не доказательство полноты источника.</INTENT>
+    <RESPONSIBILITY>Тип Go с operation, исходным запросом и эффективными границами, гранулярностью, последовательностью ожидаемых/полученных частей, идентичностями страниц и исходными токенами в пределах локального обхода, признаками завершения предусмотренного протокола, подтверждениями схемы/семантики, ограничениями источника. Для unary без pagination ожидается один полный ответ. Для GetCloud/GetResources набор страниц раскрывается динамически по next_page_token; завершение только при документированном терминальном значении и полном получении всех предыдущих страниц. Не считать число страниц известным заранее; сохранять исходные токены без преобразования, не логировать и не выдавать их как секретную диагностику.</RESPONSIBILITY>
+    <RESPONSIBILITY>OBS-01–08: фиксировать проверенные положительные и однозначные границы, соответствие заявленной семантике источника, получение предусмотренных частей, обязательные поля, идентичности SKU/единиц/области, обнаруженные пересечения/пропуски и принадлежность значений интервалам в пределах реально проверяемых данных. Не заявлять полное наблюдение при неизвестных условиях; структурные пересечения между уровнями отчёта не суммировать и не устранять автоматически. GL-02: успешный unary, завершённая пагинация, календарная граница или завершение суток не доказывают полноту реального потребления, задержку или отсутствие поздних начислений. OBS-09 остаётся явным решением вызывающего кода/Core; адаптер не принимает его за пользователя.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сведения о проверках имеют конкретную область и причину, не универсальный статус доступности. При транспортном/обязательном структурном отказе не возвращать частичный отчёт как полный; при успешном получении сохранять ограничения предметной полноты для последующих расчётов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Получение всех частей не равно полноте фактов; нет ложного подтверждения OBS.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Цикл токенов, ошибка последней страницы, пустая страница с продолжением, поздние данные, неизвестная гранулярность, overlapping totals, отсутствующие физические поля.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-BILLING-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>BillingAdapter</CLASS>
+    <INTENT>Закрытый адаптер через утверждённый GRPC.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемой ссылкой на *GRPCTransport; не владеет соединениями, limiter или credentials, не закрывает их. Вызовы используют context.Context, локальные копии параметров, локальные буферы страниц и evidence; никакого разделяемого изменяемого состояния, кеша или самостоятельного retry. Каждая страница отдельный RunGRPC, TargetAPI BillingUsage и соответствующая QuotaAPI согласно маршруту; общая область ConsumptionCore/Metadata сохраняется транспортом.</RESPONSIBILITY>
+    <RESPONSIBILITY>Безопасные Go errors фиксированных локальных категорий InvalidRequest, UnsupportedScope, UnconfirmedSchema, InvalidPeriod, DecodeFailure, PaginationCycle, IncompleteResponse, Canceled, TransportFailure. Не сохранять raw SDK ошибки, токены/секреты или произвольные сообщения; допускаются утверждённые безопасные ошибки транспорта и стандартные context sentinels, отмена имеет приоритет. При неуспехе нулевой результат без частичного отчёта. Не требовать административных прав.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обхода транспорта, повторов, кеша и закрытия чужих ресурсов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Параллельные независимые вызовы, отмена, ошибка транспорта, отсутствие admin permissions, shared quota, отсутствие кеша.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-BILLING-RETRIEVAL"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewBillingAdapter</FUNCTION>
+    <INTENT>Создать адаптер без сети.</INTENT>
+    <RESPONSIBILITY>Проверить ненулевой корректно созданный GRPCTransport; сохранить ссылку без владения и без настройки credentials/лимитов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="transport" type="*GRPCTransport">Утверждённый транспорт.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="adapter" type="*BillingAdapter">Новый адаптер либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; nil отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех не выполняет сеть, не создаёт соединение и не меняет транспорт.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет глобального состояния или кеша.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil, независимые адаптеры, отсутствие сетевого эффекта.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-PERIOD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>normalizeBillingPeriod</FUNCTION>
+    <INTENT>Согласовать включительные даты API и полуоткрытый период.</INTENT>
+    <RESPONSIBILITY>Проверить явный календарный контекст и границы CC-BILLING-PERIOD. Для ConsumptionCore использовать UTC полуночи, E exclusive → предыдущая календарная дата; обратное отображение сохраняет [S,E). Для Metadata применять подтверждённую семантику конкретного метода; не угадывать timezone. Отклонять непредставимые точные внутрисуточные границы и переполнение. Сохранять исходные и эффективные границы и гранулярность; не выводить точное время из игнорируемых часов/минут/секунд.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="operation" type="BillingOperation">Закрытый метод.</INPUT>
+      <INPUT name="period" type="BillingPeriod">Кандидат календарного периода.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="normalized" type="BillingPeriod">Проверенные даты и границы.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Границы предоставлены явно.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при точном подтверждённом соответствии границ; однодневный запрос допустим, start_date=end_date. Нет молчаливого расширения.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет выдуманной временной детализации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidPeriod/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Однодневный запрос, конец месяца, leap day, UTC offset, внутрисуточный интервал, неизвестный timezone Metadata.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <DEPENDS_ON ref="CC-BILLING-PERIOD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-SCOPE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>validateBillingScope</FUNCTION>
+    <INTENT>Проверить область и исключить неявный широкий финансовый запрос.</INTENT>
+    <RESPONSIBILITY>Проверить аккаунт, точную идентичность подтверждённых service_ids/sku_ids, применимость остальных фильтров и их непустые значения. Для ConsumptionCore непустой подтверждённый service_ids обязателен; при отсутствии идентификации вернуть UnsupportedScope либо использовать явно запрошенную справочную операцию отдельно, не отправлять широкий отчёт. Для Metadata использовать доступные подтверждённые фильтры, включая GetUsage service_ids/sku_ids; широкий справочный запрос только с явной необходимостью идентификации или отсутствием подходящего фильтра. Не заменять точное совпадение substring, не ослаблять фильтр после отказа.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="BillingRequest">Типизированный кандидат.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="scope" type="BillingScope">Проверенная копия.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Кандидат может содержать неизвестные ID.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil означает ограниченную финансовую область или явно обоснованную справочную область; ни один финансовый запрос не имеет пустого service_ids.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет неявного мониторинга всех сервисов.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>UnsupportedScope/InvalidRequest/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой service_ids, только sku_ids, чужой SKU, GetUsage с подтверждёнными фильтрами, discovery, отсутствующий фильтр, substring.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <DEPENDS_ON ref="CC-BILLING-SCOPE"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-BUILD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildBillingRequest</FUNCTION>
+    <INTENT>Сформировать доверенное protobuf-сообщение конкретного метода.</INTENT>
+    <RESPONSIBILITY>Проверить подтверждённый descriptor, нормализованный период и область; создать точный официальный тип сообщения для девяти закрытых операций. Сопоставить поля строго по CC-BILLING-REQUEST; проверить enum TimeGrouping, labels, page_size и применимость фильтров. Для GetCloud/GetResources первый токен пуст, последующий — только исходный токен из текущего обхода. Для unary без pagination токен запрещён. Все параметры кроме page_token неизменны на всём обходе. Не передавать произвольное сообщение, настройки транспорта или credentials.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="BillingRequest">Проверенный запрос.</INPUT>
+      <INPUT name="pageToken" type="string">Локальный исходный токен текущей страницы.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="operation" type="GRPCOperation">Разрешённая операция.</OUTPUT>
+      <OUTPUT name="message" type="proto.Message">Доверенное сообщение либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Период и область проверены; неподтверждённая схема отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при соответствии подтверждённому типу, полям, фильтрам и операции; параметры не расширены.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Никаких новых маршрутов и неподтверждённых protobuf-полей.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/UnsupportedScope.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все девять операций, неизвестный enum, неверный page token, неизменность параметров, пустой финансовый фильтр.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-BILLING-REQUEST"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-DECODE-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBillingField</FUNCTION>
+    <INTENT>Сохранить точное значение и семантику presence.</INTENT>
+    <RESPONSIBILITY>По подтверждённому дескриптору и конкретной семантике поля декодировать исходное значение без пересчёта. Для StringDecimal использовать точный разбор десятичной строки в пару целых, сохранить исходную строку, знак и масштаб. Для message/optional/oneof учитывать реальное presence; для implicit scalar не утверждать различимость отсутствия и default; repeated/map аналогично по схеме. Не считать getter default фактическим нулём при неизвестном присутствии. Не применять универсальный статус. Необязательные недоступные поля сохранять в доступной форме; некорректное обязательное поле отклонять.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="message" type="proto.Message">Проверенное сообщение.</INPUT>
+      <INPUT name="fieldPath" type="string">Закрытый путь конкретного поля.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="field" type="BillingField">Исходное значение и подтверждения.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Тип и путь подтверждены; обязательность определяется конкретной схемой.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет точное исходное представление и только доказуемую семантику presence; отсутствующее не превращается в ноль.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет float64, округления, валютного пересчёта или догадки о presence.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Большой decimal, отрицательное значение, optional zero, implicit default, absent message, empty repeated, malformed decimal.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <DEPENDS_ON ref="CC-BILLING-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-DECODE-REPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBillingReport</FUNCTION>
+    <INTENT>Декодировать исходную иерархию ConsumptionCore.</INTENT>
+    <RESPONSIBILITY>Проверить ответ конкретного из шести unary методов, тип, обязательную структуру и поля. Обойти report totals, entity totals и periodic в исходном порядке, сохранить родительские связи, позиции, идентификаторы, валюты, даты, гранулярность; использовать decodeBillingField. Сохранить cost, expense, credit_details, категории/знаки, pricing_quantity/pricing_unit на фактически предоставленном уровне. Не вычислять новые суммы, не распределять количество по периодам, не дедуплицировать повторные строки. Сохранить неклассифицированные записи и ограничения области; не утверждать сервисную полноту. Проверить принадлежность интервалам только согласно подтверждённой семантике. Не превращать отсутствующие или неподтверждённые значения в факты.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="BillingRequest">Проверенный финансовый запрос.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный транспортный ответ.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="report" type="BillingReport">Исходная иерархия либо нулевая.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Операция ConsumptionCore; схема подтверждена.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет все исходные финансовые уровни и доступные физические поля без изменения; обязательная ошибка исключает публикацию.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>GL-01/03, нет пересчёта expense или выдуманной детализации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema/IncompleteResponse.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Все шесть response types, противоречивый credit, несовпадающие totals, periodic без количества, неизвестный SKU, отсутствующий optional, неверное обязательное поле.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-REPORT"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <CALLS ref="FC-BILLING-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-DECODE-METADATA" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeBillingMetadata</FUNCTION>
+    <INTENT>Сохранить справочные связи и проверить точные совпадения.</INTENT>
+    <RESPONSIBILITY>Проверить тип и обязательную структуру ответа GetUsage/GetCloud/GetResources, декодировать идентификаторы, связи и доступные поля; сохранить исходную последовательность. Проверить точное соответствие запрошенным ID и родительским связям, отдельно от substring-фильтрации. Не использовать название как доказательство, не объявлять отсутствующий SKU несуществующим. Для пагинируемых методов вернуть документированный next_page_token без изменения независимо от числа совпадений страницы; для GetUsage не придумывать пагинацию. Не подтверждать финансовую полноту.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="BillingRequest">Проверенный справочный запрос.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный ответ одной страницы.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="metadata" type="BillingMetadata">Локальная справочная часть.</OUTPUT>
+      <OUTPUT name="nextToken" type="string">Исходный токен или документированное завершение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Одна из трёх Metadata операций; подтверждённая схема.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет точные исходные ID, связи и токен; ложные substring совпадения не становятся подтверждёнными.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не смешивать справку с финансовыми отчётами.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema/IncompleteResponse.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>GetUsage service_ids/sku_ids, похожие cloud/resource ID, пустая страница с токеном, неизвестная родительская связь, отсутствие next token.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-BILLING-METADATA"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <CALLS ref="FC-BILLING-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-EVIDENCE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildBillingRetrievalEvidence</FUNCTION>
+    <INTENT>Зафиксировать объективные условия получения и ограничения.</INTENT>
+    <RESPONSIBILITY>Проверить соответствие исходного запроса, ожидаемых и фактически полученных частей, периодов, schema evidence и терминального состояния. Зафиксировать OBS-01–08 в проверяемой части согласно CC-BILLING-RETRIEVAL, включая неизвестные условия и обнаруженные пропуски/пересечения. Не объявлять завершение протокола доказательством полноты фактов; GL-02 сохраняется, OBS-09 не принимается адаптером. Ошибка обязательной структуры/незавершённого протокола исключает успешную выдачу, неизвестная предметная полнота сохраняется как ограничение исходного снимка.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="BillingRequest">Исходный проверенный запрос.</INPUT>
+      <INPUT name="parts" type="[]BillingRetrievalEvidence">Локальные сведения о полученных частях.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="evidence" type="BillingRetrievalEvidence">Объективные сведения и ограничения.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Все части принадлежат одному обходу.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех подтверждает только проверенные условия получения; не утверждает полноту реального потребления.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет синтетического подтверждения OBS или отсутствующих значений.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>IncompleteResponse/DecodeFailure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Полный unary, незавершённая пагинация, поздний отчёт, overlap, неизвестный SKU/единица, отсутствие физической детализации.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <DEPENDS_ON ref="CC-BILLING-RETRIEVAL"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-REPORT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetBillingReport</FUNCTION>
+    <INTENT>Получить один разрешённый финансовый отчёт.</INTENT>
+    <RESPONSIBILITY>Проверить context и операцию, нормализовать период, подтвердить scope, сформировать запрос. Вызвать только GRPCTransport.RunGRPC с соответствующим GRPCOperation; не повторять самостоятельно. Для всех шести документированных методов один unary ответ, не инициировать stream или несуществующую пагинацию. Перед публикацией проверить наблюдаемую отмену, декодировать исходную иерархию и сформировать evidence. Если обязательный шаг неуспешен, вернуть безопасную ошибку без частичного результата. Не вызывать Metadata с широким финансовым фильтром автоматически; необходимая справка отдельна.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*BillingAdapter">Корректно созданный адаптер.</INPUT>
+      <INPUT name="request" type="BillingRequest">Финансовый запрос.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="report" type="BillingReport">Полный полученный отчёт либо нулевой.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение/декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый отчёт Billing Usage через управляемый gRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевой контекст, типизированный запрос; недостаточность проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после управляемого завершения полного unary и обязательного декодирования; исходные значения и ограничения сохранены. Отмена приоритетна. Никакого широкого финансового запроса.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет самостоятельных повторов, кеша, финансовых вычислений.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка запроса/транспорта/декодирования/отмены.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Шесть методов, пустой service_ids, неподтверждённый descriptor, отмена, неполный ответ, точные исходные значения, общая квота.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-001"/>
+      <IMPLEMENTS ref="UC-002"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <IMPLEMENTS ref="UC-004"/>
+      <IMPLEMENTS ref="UC-005"/>
+      <IMPLEMENTS ref="UC-006"/>
+      <IMPLEMENTS ref="UC-007"/>
+      <IMPLEMENTS ref="UC-008"/>
+      <IMPLEMENTS ref="UC-009"/>
+      <JUSTIFIED_BY ref="CRITERION-001"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+      <CALLS ref="FC-BILLING-PERIOD"/>
+      <CALLS ref="FC-BILLING-SCOPE"/>
+      <CALLS ref="FC-BILLING-BUILD"/>
+      <CALLS ref="FC-BILLING-DECODE-REPORT"/>
+      <CALLS ref="FC-BILLING-EVIDENCE"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-003"/>
+      <EMITS ref="FLOW-004"/>
+      <EMITS ref="FLOW-013"/>
+      <RECEIVES ref="FLOW-014"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-BILLING-METADATA" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetBillingMetadata</FUNCTION>
+    <INTENT>Получить необходимую справку с полным предусмотренным обходом.</INTENT>
+    <RESPONSIBILITY>Проверить контекст, операцию Metadata, период и scope; использовать доступные подтверждённые фильтры. Для GetUsage один unary. Для GetCloud/GetResources начать с пустого page_token, сохранять неизменную копию параметров, page_size и фильтров; каждый новый токен передавать точно без decode/encode/trim, новый отдельный RunGRPC для каждой страницы. Локальный набор уже использованных/полученных токенов обнаруживает повтор и цикл до повторной отправки; пустая отфильтрованная страница не останавливает обход при непустом токене. Не считать ограничение количества страниц успешным завершением; отмена/ошибка/цикл/неподтверждённый терминальный признак — безопасный отказ без частичной справки. Не вводить собственные повторы или менять фильтры.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять страницы и исходные связи, проверять точные идентификаторы после получения независимо от substring-поиска; не дедуплицировать неоднозначные связи как подтверждение. Проверить завершение предусмотренной пагинации и evidence, затем наблюдаемую отмену; только тогда публиковать результат. Более широкая справка исключительно для утверждённой необходимости, не инициирует финансовый запрос по всем сервисам. Завершение обхода не доказывает полноту потребления.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет финансовые вычисления, не расширяет утверждённые источники, не управляет транспортом самостоятельно.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*BillingAdapter">Корректно созданный адаптер.</INPUT>
+      <INPUT name="request" type="BillingRequest">Справочный запрос.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="metadata" type="BillingMetadata">Полностью полученная справка либо нулевая.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение/декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённые справочные запросы через управляемый gRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательского содержимого, Monium, повышение полномочий, самостоятельные повторы, автономное получение credentials, кеширование, логирование, финансовые вычисления, корректировка начислений и глобальное изменяемое состояние.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевой контекст, одна из трёх Metadata операций.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после всех предусмотренных страниц и точной проверки идентификаторов; параметры неизменны, каждый вызов управляемый, ограничения полноты сохранены. При отказе нет частичного результата.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет циклического обхода, самостоятельного retry, расширения финансовой области или кеширования.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>PaginationCycle/IncompleteResponse/UnsupportedScope/DecodeFailure/TransportFailure/Canceled; без исходных токенов и секретов.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>GetUsage filters, GetCloud/GetResources pagination, A→B→A, повтор токена, пустая страница с токеном, отмена, ошибка последней страницы, substring, общий limiter.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-BILLING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-025"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-BILLING-ADAPTER"/>
+      <CALLS ref="FC-BILLING-PERIOD"/>
+      <CALLS ref="FC-BILLING-SCOPE"/>
+      <CALLS ref="FC-BILLING-BUILD"/>
+      <CALLS ref="FC-BILLING-DECODE-METADATA"/>
+      <CALLS ref="FC-BILLING-EVIDENCE"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-003"/>
+      <EMITS ref="FLOW-004"/>
+      <EMITS ref="FLOW-013"/>
+      <RECEIVES ref="FLOW-014"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
