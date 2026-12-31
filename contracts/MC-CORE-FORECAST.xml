@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-FORECAST" status="DRAFT" module_ref="MC-CORE-FORECAST">
+  <CLASS_CONTRACT id="CC-FORECAST-TIME" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastTime</CLASS>
+    <INTENT>Явный календарный контекст полного месячного прогноза.</INTENT>
+    <RESPONSIBILITY>Datatype с month:TariffPeriod, asOf:int, calendarEvidence:string, dayBoundaries:seq&lt;int&gt;, acceptedBounds:seq&lt;TariffPeriod&gt;, completenessAssumption:bool, assumptionEvidence:string. month — полный текущий календарный месяц относительно явно предоставленного asOf и календарной шкалы; start ≤ asOf ≤ end, end допускается как момент завершения прогнозируемого месяца при явном подтверждении контекста. Границы полуоткрыты, шкала и единица длительности подтверждены, календарные сутки не предполагаются равными 86400 секундам. dayBoundaries перечисляет подтверждённые календарные границы в порядке возрастания, включая начало/конец месяца; asOf не вычисляется по системным часам.</RESPONSIBILITY>
+    <RESPONSIBILITY>OBS-09: вызывающий код явно задаёт допустимые интервалы наблюдения и принимает внешнее непроверяемое предположение полноты; интервалы ограничены month и asOf, отсутствие принятия не превращается в полноту. Наблюдения вне принятых границ не используются как факты прогноза. Прошедшие непринятые и будущие интервалы относятся к ненаблюдаемым; окончание суток само по себе не доказывает полноту. При отсутствии обязательного календарного контекста/принятия вернуть ошибку.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Явные совместимые календарные границы, положительные длительности, наблюдаемое время не позже asOf; нет неявного текущего времени.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Февраль, високосный год, сутки неодинаковой длительности, asOf на границе, отсутствующее принятие OBS-09, непринятый прошедший интервал.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-METRIC" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastMetric</CLASS>
+    <INTENT>Идентичность обязательного физического показателя и модель A1–A4.</INTENT>
+    <RESPONSIBILITY>Datatype с id:string, context:TariffContext, measure:QuantityMeasure, model:ForecastModel, semanticEvidence:string, source:ForecastSource, discrete:bool, durationRule:ForecastDurationRule. ForecastModel = A1 | A2 | A3 | A4; ForecastSource различает BillingUsage и иной явно подтверждённый источник. ForecastDurationRule фиксирует точное соответствие временной шкалы, меры состояния/мощности и меры интеграла, положительные коэффициенты официальных единиц, подтверждение применимости; не является исполняемым выражением. QuantityMeasure используется только в утверждённом смысле через зависимость CORE-TARIFF; прямой архитектурной зависимости от QUANTITY не вводится.</RESPONSIBILITY>
+    <RESPONSIBILITY>Модель определяется отдельно по подтверждённой семантике, SKU, единице и области, а не по сервису, названию или единице в отдельности. id различает независимые физические потоки, не создаёт новую область общего лимита. Состав обязательных показателей для запрошенного полного результата задаётся явно с подтверждением полноты; неизвестная классификация или пересечение семантик исключают расчёт. Не объединять разные SKU, меры, области, смысл или источник без подтверждённого соответствия. GL-01: полный объём Postbox не выводится из платных писем/денег; GL-03: требуются достаточные физические сведения и правила SKU.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Один показатель — одна подтверждённая модель; деньги не физическое потребление; независимая достаточность по каждому обязательному показателю.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Один ресурс с A1/A2/A4, одинаковая единица с различной семантикой, неизвестный SKU, несовместимая область, платный Postbox, дискретная величина.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONTEXT"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-OBSERVATION" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastObservation</CLASS>
+    <INTENT>Исходное наблюдение с доказательствами достаточности.</INTENT>
+    <RESPONSIBILITY>Datatype с metricId:string, period:TariffPeriod, consumption:seq&lt;TariffConsumption&gt;, evidence:ObservationEvidence. ObservationEvidence — явные сведения о границах и семантике источника, ожидаемых и полученных частях, обязательных полях, идентификации SKU/меры/области, покрытии интервалов и принадлежности значений. Для A2/A3 отдельно предоставляется подтверждённое состояние/конфигурация с timestamp, точной мерой, компонентами и областью (не наблюдаемый интеграл); для A4 — события с исходной временной привязкой. Состояние, конфигурация, событие и интеграл не взаимозаменяемы.</RESPONSIBILITY>
+    <RESPONSIBILITY>Наблюдаемое потребление сохраняется неизменным в исходном порядке и с исходными id, периодом, количеством, мерой, смыслом и происхождением. Если требуется разбиение наблюдения по тарифным границам, передаются только подтверждённые исходные детали; FORECAST не создаёт их из средней интенсивности. Для неполного/непринятого интервала наблюдение не становится фактом прогноза; сохранить исходный вход отдельно, не включать повторно в принятый набор. Если агрегат пересекает границу принятого наблюдения и его нельзя отделить подтверждённо, не использовать произвольную часть; при недостаточности обязательных данных вернуть ошибку.</RESPONSIBILITY>
+    <RESPONSIBILITY>GL-02: признаки полноты источника и временная семантика проверяются по представленным данным и внешней интеграционной проверке; Core не доказывает реальную полноту Billing API. Отсутствующая запись не означает ноль. Подтверждённое нулевое наблюдение является фактом только при явном наличии и достаточности.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходное наблюдение неизменно; нет превращения неполученной записи в ноль; состояние не выдаётся за интеграл.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Полная/неполная страница, отсутствующий физический показатель, явный ноль, неверная временная привязка, неподтверждённая детализация, поздний источник.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-METRIC"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-EXISTENCE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastExistence</CLASS>
+    <INTENT>Явная область существования ресурса или агрегированного показателя.</INTENT>
+    <RESPONSIBILITY>Datatype с metricId:string, scope:TariffContext, intervals:seq&lt;ExistenceInterval&gt;, evidence:string. ExistenceInterval содержит period:TariffPeriod и kind: ConfirmedPresent | ConfirmedAbsent | AssumedContinued | Unknown. Подтверждённые интервалы не пересекаются и согласованы с идентичностью показателя; AssumedContinued используется только для ненаблюдаемой части по утверждённой модели при явно заданном предположении продолжения, не для достоверной длительности A1/A2. Для агрегата применима подтверждённая область существования/покрытия всей метрики, не произвольный ресурс.</RESPONSIBILITY>
+    <RESPONSIBILITY>Подтверждённые начало и прекращение существования сохраняются, после прекращения не создавать прогноз потребления этого ресурса. Подтверждённое отсутствие не является пропуском наблюдения и не входит в знаменатель интенсивности. Unknown не подменяется отсутствием или существованием; если влияет на обязательный прогноз, отказ. Не предполагать создание нового ресурса или масштабирование A3.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Подтверждённое отсутствие не считается наблюдаемой длительностью потребления; после подтверждённого прекращения нет прогнозных сегментов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Создание в середине дня, удаление, повторное появление с иной идентичностью, неизвестная область, явное продолжение, агрегированная область.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-METRIC"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-INPUT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastRequest</CLASS>
+    <INTENT>Полный явно заданный вход месячного прогноза.</INTENT>
+    <RESPONSIBILITY>Datatype с time:ForecastTime, metrics:seq&lt;ForecastMetric&gt;, observations:seq&lt;ForecastObservation&gt;, existence:seq&lt;ForecastExistence&gt;, tariffInput:TariffRequest, coverageEvidence:string. tariffInput содержит контекст, весь month, исторические/будущие версии, правила общих накопителей, начальное состояние на границе расчёта, официальные подтверждения разбиения/покрытия/расписания; consumption в этом шаблоне не является независимым источником второго набора месячных объёмов. Требовать пустой consumption шаблона либо точное совпадение с явно представленным принятым наблюдаемым набором; при неоднозначности отказ. При сборке заменяется единственным совокупным набором наблюдаемого и прогнозного потребления, без добавления дубликатов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Все обязательные физические показатели перечислены с доказательством полноты запрошенной области; достаточность проверяется отдельно. Явные данные о потреблении вне месяца, если необходимы для общей области накопления, представлены только в предусмотренном CORE-TARIFF контексте начального состояния/подтверждений; не добавлять их в стоимость месяца. Не использовать состояние после наблюдаемой части как начальное при повторной тарификации всего месяца. Если официальный общий контекст не представим действующим TariffRequest, отказ; не изменять его контракт.</RESPONSIBILITY>
+    <RESPONSIBILITY>Фактические денежные начисления не являются входом алгоритмов A1–A4 и не корректируются; результат — полностью расчётная стоимость месяца. Если фактические начисления доступны вызывающему коду, они остаются отдельным неизменённым результатом, не складываются с прогнозной стоимостью.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Полный месяц, единый тарифный вход, независимая достаточность показателей; нет повторного списания наблюдаемой части.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой/дублирующий tariffInput.consumption, неизвестный обязательный SKU, начальное состояние на середине месяца, общий лимит, несовместимый период.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-TIME"/>
+      <DEPENDS_ON ref="CC-FORECAST-METRIC"/>
+      <DEPENDS_ON ref="CC-FORECAST-OBSERVATION"/>
+      <DEPENDS_ON ref="CC-FORECAST-EXISTENCE"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-COVERAGE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastCoverage</CLASS>
+    <INTENT>Проверенное разбиение области одного показателя.</INTENT>
+    <RESPONSIBILITY>Datatype с metric:ForecastMetric, accepted:seq&lt;TariffConsumption&gt;, observedIntervals:seq&lt;TariffPeriod&gt;, unobservedIntervals:seq&lt;TariffPeriod&gt;, absentIntervals:seq&lt;TariffPeriod&gt;, observedDuration:int, evidence:ObservationEvidence, assumptions:seq&lt;string&gt;. Интервалы относятся к одной шкале/мере длительности и области; непересекающееся покрытие полного месяца по показателю. observedDuration — точная сумма длительностей принятых достоверных интервалов в ConfirmedPresent, без двойного учёта. Не считать несколько измерений или SKU дополнительным временем. Подтверждённое отсутствие выделяется отдельно, не создаёт синтетический факт потребления.</RESPONSIBILITY>
+    <RESPONSIBILITY>Ненаблюдаемое включает прошлые непринятые интервалы и будущее в применимой области; Unknown не разрешает произвольное заполнение. Полное наблюдение означает отсутствие ненаблюдаемой области потребления, включая корректно учтённое подтверждённое отсутствие; тогда прогнозных сегментов нет. Для A4 покрытие и полнота реестра событий устанавливаются отдельно от длительности; отсутствие событий не выводится из пустого непроверенного списка.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Принятый набор неизменён; наблюдаемое, ненаблюдаемое и подтверждённо отсутствующее не пересекаются; длительность точна.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Полный месяц, нулевое наблюдаемое время, дырка в прошлом, неполный день, подтверждённое отсутствие, несколько записей одного интервала.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-METRIC"/>
+      <DEPENDS_ON ref="CC-FORECAST-OBSERVATION"/>
+      <DEPENDS_ON ref="CC-FORECAST-EXISTENCE"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-SEGMENT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastSegment</CLASS>
+    <INTENT>Синтетический физический сегмент с явным происхождением модели.</INTENT>
+    <RESPONSIBILITY>Datatype с metricId:string, period:TariffPeriod, consumption:TariffConsumption, origin:ForecastOrigin. ForecastOrigin содержит model:ForecastModel, идентичности исходных наблюдений или подтверждённого состояния/конфигурации, точную длительность и основание интенсивности/состояния, предположение продолжения существования и сведения о применимых границах. Все сегменты имеют отличные от наблюдаемых идентичности, положительные интервалы и точные физические величины; origin явно обозначает предположение, а не факт. Для A4 отсутствие новых событий фиксируется отдельным предположением покрытия, не создаёт фиктивных событий или наблюдаемого нуля.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сегменты создаются непосредственно в FORECAST по каждому ненаблюдаемому интервалу после разбиения по всем применимым границам тарифных версий, официальных периодов накопления, бесплатных лимитов, скидок/округления, подтверждённого существования и требуемых правилами областей. Количество вычисляется точно по модели A1–A3, не делением наблюдаемого агрегата. Для дискретных величин не округлять произвольно; дробное математическое ожидание допустимо как оценка только если подтверждённая тарифная семантика допускает такой вход, иначе требуется официальное правило либо ошибка. Не синтезировать времена индивидуальных событий из дробного ожидания; неизвестное соответствие оплачиваемых частей ступеням сохраняет отказ CORE-TARIFF.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Сегмент только в ненаблюдаемой применимой области; точное происхождение и мера; нет фактического события, произвольного округления или перераспределения наблюдения.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Граница цены внутри прогноза, граница лимита/накопления, дробный прогноз запросов, прекращение существования, A4 без новых событий.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-METRIC"/>
+      <DEPENDS_ON ref="CC-FORECAST-COVERAGE"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-PLAN" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastPlan</CLASS>
+    <INTENT>Единый набор физического потребления месяца.</INTENT>
+    <RESPONSIBILITY>Datatype с request:ForecastRequest, coverages:seq&lt;ForecastCoverage&gt;, observed:seq&lt;TariffConsumption&gt;, predicted:seq&lt;ForecastSegment&gt;, assumptions:seq&lt;string&gt;, tariffRequest:TariffRequest. observed — принятый неизменённый набор всех обязательных показателей, predicted — только синтетические сегменты с происхождением. tariffRequest.consumption содержит ровно эти принятые наблюдения и consumption каждого прогнозного сегмента по одному разу; порядок соответствует официальной семантике, неопределённый влияющий на цену порядок отклоняется. Дополнительные исходные наблюдения, не принятые как факты, остаются только в request.</RESPONSIBILITY>
+    <RESPONSIBILITY>Покрытие/разбиение прогноза подтверждено моделью, не внешним фактом. Не заменять существующие официальные подтверждения splitEvidence/coverageEvidence/scheduleEvidence предположением прогноза; формировать явное свидетельство синтетического разбиения и сохранять официальные предпосылки. Начальное состояние относится к началу расчёта всего месяца, а не к моменту asOf. Если общая область включает иные обязательные показатели/ресурсы, требовать достаточности всей применимой области; общая стоимость не требует произвольной ресурсной аллокации.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Наблюдаемое и прогнозное не дублируются; один совокупный TariffRequest полного месяца; официальные правила/состояние не изменены.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Два SKU с общим лимитом, разные модели, полный месяц без predicted, дубликат id, неизвестный порядок, отсутствие необходимой общей области.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-COVERAGE"/>
+      <DEPENDS_ON ref="CC-FORECAST-SEGMENT"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-FORECAST-RESULT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>ForecastResult</CLASS>
+    <INTENT>Полная оценка месяца либо типизированный отказ.</INTENT>
+    <RESPONSIBILITY>Datatype ForecastResult&lt;T&gt; = ForecastOk(value:T) | ForecastErr(reason:ForecastError). ForecastError закрыт: InvalidTime, InvalidMetric, InvalidObservation, MissingObservation, MissingCompletenessAssumption, UnknownExistence, IncompatibleMeasure, AmbiguousModel, InsufficientDuration, IncompleteCoverage, InvalidForecastBoundary, UnsupportedDiscreteForecast, TariffFailure(reason:TariffError). ForecastCost содержит plan:ForecastPlan и cost:TariffCost. Ошибка тарификации сохраняет исходную типизированную причину. При отказе нет частичной суммы или нового состояния как успешного результата; порядок ошибок фиксирован функциями и порядком исходных последовательностей.</RESPONSIBILITY>
+    <RESPONSIBILITY>Успешный результат — полностью расчётная стоимость всего месяца, а не фактический Billing API и не сумма фактических денег с прогнозом. TariffCost сохраняет точность, валюту, исходные меры в происхождении, общие балансы и неизменяемые состояния. Предположения A1–A4 явно доступны; статистическая точность и окончательные начисления не гарантируются.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Детерминированный исход; нет частичного успеха, денежной экстраполяции или подмены факта.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Тарифная ошибка, недостающий показатель, неизвестная модель, несовместимые валюты, независимые повторные вызовы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-PLAN"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-VALIDATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ValidateForecastRequest</FUNCTION>
+    <INTENT>Проверить явные границы и состав обязательных показателей.</INTENT>
+    <RESPONSIBILITY>Проверить ForecastTime, календарную шкалу, границы месяца/суток/asOf, принятые интервалы OBS-09 и явное принятие предположения полноты. Проверить совпадение month и тарифного периода, уникальность идентичностей показателей/наблюдений, явную полноту обязательного состава, подтверждённую модель по SKU, единице, семантике и области, согласованность existence и отсутствие неподтверждённых источников физических объёмов. Не считать достаточность одного показателя достаточностью остальных.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверить структурную совместимость шаблона TariffRequest, отсутствие повторного consumption и начального состояния после уже включённых наблюдений; финансовую достаточность правил оставить EvaluateTariff. Не вычислять границы по часам, не вводить новые правила. OBS-09 и истинность внешних подтверждений — предпосылки, не вывод Core.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Явный кандидат прогноза.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;bool&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; недостаточность проверяется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>ForecastOk(true) только при структурно допустимом явном контексте и однозначном составе показателей; иначе типизированная ошибка. Не гарантирует дальнейшую достаточность наблюдений/тарифа.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет неизвестного календаря, модели или области; нет внешних эффектов.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>В порядке время, OBS-09, состав/идентичности, семантика/модель, существование, структурный тарифный контекст; первый отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Високосный месяц, неверная шкала, отсутствующее принятие, разные модели одного SKU в разных областях, дубликаты, начальное состояние на asOf.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать детерминизм структурной проверки и отсутствие скрытого времени, подтверждённую идентичность каждой модели и отказ при неизвестном обязательном контексте.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-RESULT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-COVERAGE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>BuildForecastCoverage</FUNCTION>
+    <INTENT>Проверить OBS и определить наблюдаемую и ненаблюдаемую области одного показателя.</INTENT>
+    <RESPONSIBILITY>Проверить OBS-01–OBS-08 по представленным сведениям: однозначность/положительность интервалов, соответствие источнику, завершённость всех предусмотренных частей, обязательные данные, SKU/меру/область, отсутствие необработанных пересечений и пропусков внутри заявленного наблюдения, принадлежность значений интервалам. Проверить также OBS-09: только принятые границы и принятая предпосылка полноты. Не исправлять пропуски внутри заявленного достоверного наблюдения; либо интервал явно не принят и отнесён к ненаблюдаемому, либо отказ при несогласованной заявке. Разбивать область по подтверждённым границам существования, не обрезать исходные объёмы без подтверждённой детализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Построить точные непересекающиеся области observed, unobserved, absent для metric; объединять интервалы времени без повторного счёта длительности, не суммировать несовместимые физические объёмы. observedDuration только в ConfirmedPresent. Для A1 BillingUsage при наличии ненаблюдаемой области требовать не менее одного целого подтверждённого календарного дня достоверного наблюдения в области существования и положительную длительность; сутки не равны произвольным 24 часам. Для A2 среднее требует полного интеграла и положительной соответствующей длительности; для A3 последняя подтверждённая конфигурация, для A4 полнота принятого реестра событий. При полностью наблюдаемом месяце не требовать данных исключительно для экстраполяции, но все обязательные фактические сведения и полнота всё равно необходимы.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не считать прошлые непринятые интервалы наблюдением, не учитывать будущие сведения как факты, не считать отсутствие ресурса дыркой. Если подтверждённое отсутствие всего месяца позволяет официально определить нулевое потребление, сохранить именно подтверждение отсутствия, не создавать фиктивный факт. GL-01–GL-03 проверяются в пределах входных данных; внешний источник не доказывается.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Проверенный явный вход.</INPUT>
+      <INPUT name="metric" type="ForecastMetric">Один обязательный показатель.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;ForecastCoverage&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Запрос структурно проверен; наблюдения могут быть недостаточны.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok покрывает month непересекающимися областями, сохраняет принятые наблюдения неизменными, вычисляет точную достоверную длительность. При требуемой экстраполяции подтверждены достаточные данные соответствующей модели; отсутствие ненаблюдаемой области исключает экстраполяцию.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет смешивания областей, неизвестного нуля, двойного времени или выведения полноты из завершения суток.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidObservation, MissingObservation, IncompatibleMeasure, UnknownExistence, IncompleteCoverage, InsufficientDuration, MissingCompletenessAssumption по порядку проверок и исходных наблюдений.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>OBS-01–09 отдельно, один полный достоверный день, неполный день при создании, нулевая длительность, неизвестный период, поздний отчёт, полное наблюдение, подтверждённое отсутствие.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать проверяемые условия OBS-01–OBS-08, соблюдение явного OBS-09, непересечение/покрытие интервалов, точность длительности и неизменность наблюдений; истинность источника остаётся внешней предпосылкой.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-COVERAGE"/>
+      <DEPENDS_ON ref="CC-FORECAST-RESULT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-BOUNDARIES" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>SplitForecastIntervals</FUNCTION>
+    <INTENT>Разделить исключительно ненаблюдаемую область по применимым границам.</INTENT>
+    <RESPONSIBILITY>Для metric и coverage собрать границы ненаблюдаемых интервалов, начала/конца месяца, всех применимых версий тарифов, официальных периодов накопления, бесплатных лимитов, областей скидок/округления и подтверждённого существования ресурса. Учитывать только границы в совместимой шкале; сортировать и удалять совпадающие точки, образовать положительные полуоткрытые интервалы. Не создавать сегменты в ConfirmedAbsent или наблюдаемом времени; Unknown, влияющий на расчёт, отклонять. Не выбирать цену или сбрасывать накопитель самостоятельно.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для наблюдаемых агрегатов не применять это разбиение; их исходное представление сохраняется, только CORE-TARIFF может использовать подтверждённую детализацию по своему контракту. Если необходимая граница или её применимость неизвестна, отказ. Для полного наблюдения вернуть пустую последовательность без экстраполяции.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Явные тарифные и временные границы.</INPUT>
+      <INPUT name="coverage" type="ForecastCoverage">Проверенная область одного показателя.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;seq&lt;TariffPeriod&gt;&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Проверенная область; обязательные границы могут быть неизвестны.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит точное непересекающееся разбиение применимой ненаблюдаемой области по всем необходимым границам, положительные интервалы; сумма длительностей сохранена. Исходные наблюдения неизменны.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Не разрезать факт модельным предположением; нет сегментов после подтверждённого прекращения.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidForecastBoundary, UnknownExistence, IncompleteCoverage, IncompatibleMeasure.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Две версии, отдельная граница free tier, отдельная граница накопления, совпадение границ, удаление, несовместимая шкала, полный месяц.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точное покрытие и непересечение синтетических интервалов, положительность длительностей, отсутствие наблюдаемых/отсутствующих областей и сохранение исходных данных.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-COVERAGE"/>
+      <DEPENDS_ON ref="CC-TARIFF-PERIOD"/>
+      <DEPENDS_ON ref="CC-TARIFF-VERSION"/>
+      <DEPENDS_ON ref="CC-TARIFF-COUNTER"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-MODEL" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>ProjectForecastMetric</FUNCTION>
+    <INTENT>Сформировать точные синтетические сегменты одного показателя по A1–A4.</INTENT>
+    <RESPONSIBILITY>Если ненаблюдаемая область пуста, вернуть пустую последовательность сегментов и не вычислять интенсивность/среднее. Иначе A1: суммировать только совместимые непересекающиеся подтверждённые полные аддитивные физические величины q_i принятых наблюдений; D — точная достоверная длительность в ConfirmedPresent из coverage, D&gt;0; интенсивность r=(sum q_i)/D, для каждого синтетического интервала J количество q_J=r*duration(J). Минимум одного полного достоверного дня BillingUsage проверен независимо для metric. Не использовать денежные суммы, платные объёмы вместо полных, отсутствующие записи или подтверждённо отсутствующий ресурс в знаменателе.</RESPONSIBILITY>
+    <RESPONSIBILITY>A2: выбрать последнее подтверждённое состояние по явной временной привязке, не позже asOf, применимое той же области и мере; при неоднозначности равных временных отметок, влияющей на результат, отказ. Если состояние недоступно, использовать только полный принятый наблюдаемый интеграл I и соответствующую ему достоверную положительную длительность D_I; s=I/D_I, не простое среднее измерений. Не заменять наблюдаемый интеграл. Для каждого J синтетический интеграл s*duration(J) в подтверждённой мере; если официальная тарификация требует иной смысл, представить поддерживаемый TariffConsumption только при точном подтверждённом соответствии. A3: последнее подтверждённое состояние выделенной конфигурации с отметкой времени и всеми обязательными компонентами, без предположения масштабирования; вычислить вклад каждой метрики по длительности J и официальному точному соответствию меры. Не подменять конфигурацию фактическим потреблением.</RESPONSIBILITY>
+    <RESPONSIBILITY>A4: сохранить принятые разовые события без изменений; новых событий не создавать, в ненаблюдаемой области фиксировать предположение отсутствия новых событий, не факт и не фиктивная нулевая запись. Для A1–A3 точные рациональные вычисления в Dafny; применять только подтверждённые единицы и коэффициенты. Не вводить произвольное округление дискретных объёмов, не выдумывать индивидуальные timestamps; если дробное ожидаемое количество не допускается тарифной семантикой, UnsupportedDiscreteForecast. Для каждого J создать новый TariffConsumption с исходной подтверждённой идентичностью context, мерой и применимым meaning, отличным id, provenance ForecastOrigin с model, исходными наблюдениями/состоянием, длительностью и предположениями. Не объявлять прогнозное распределение официальным фактом. Не применять льготы/ступени/цену.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="coverage" type="ForecastCoverage">Достаточная область одного показателя.</INPUT>
+      <INPUT name="intervals" type="seq&lt;TariffPeriod&gt;">Точное разбиение ненаблюдаемой области.</INPUT>
+      <INPUT name="observations" type="seq&lt;ForecastObservation&gt;">Исходные наблюдения и подтверждённые состояния/конфигурации.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;(seq&lt;ForecastSegment&gt;,seq&lt;string&gt;)&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Coverage проверена; интервалы получены SplitForecastIntervals; необходимые данные могут быть недостаточны.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>A1–A3: Ok даёт точные количества по модели на каждом применимом J, с происхождением предположения, без изменения наблюдаемых значений. A4: нет новых событий, явное предположение покрытия. При полном наблюдении нет синтетических сегментов. Непредставимая семантика/дискретность даёт Err.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет деления на ноль, среднего отдельных измерений для A2, экстраполяции денег, масштабирования A3, повторения A4 или произвольного округления.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InsufficientDuration, MissingObservation, AmbiguousModel, IncompatibleMeasure, UnsupportedDiscreteForecast, IncompleteCoverage; первая применимая ошибка.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>A1 q=30,D=3,J=2 → 20; не включать дни подтверждённого отсутствия. A2 интеграл 90 за 3 единицы времени → 30, независимо от количества отдельных измерений; последнее состояние имеет приоритет. A3 неизменная конфигурация, A4 только наблюдаемые события, нулевая длительность, дробный прогноз, полный месяц.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать точность рациональных формул, размерностную корректность, отсутствие деления на ноль, сохранение наблюдаемого интеграла, отсутствие двойного учёта, эквивалентность A1–A4 явным предположениям и отказ при неподдерживаемой дискретности; не доказывать статистическую точность.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-COVERAGE"/>
+      <DEPENDS_ON ref="CC-FORECAST-OBSERVATION"/>
+      <DEPENDS_ON ref="CC-FORECAST-SEGMENT"/>
+      <DEPENDS_ON ref="CC-TARIFF-CONSUMPTION"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-PREPARE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>PrepareForecastPlan</FUNCTION>
+    <INTENT>Собрать единый TariffRequest полного месяца без повторного учёта.</INTENT>
+    <RESPONSIBILITY>Вызвать ValidateForecastRequest; для каждого обязательного metric в исходном порядке вызвать BuildForecastCoverage, SplitForecastIntervals, ProjectForecastMetric, при первой ошибке вернуть отказ. Не пропускать недостаточный показатель и не публиковать частичный финансовый итог. Собрать принятые наблюдения неизменными, синтетические сегменты отдельно, проверить идентичности, непересечение в пределах каждой физической метрики, отсутствие семантического двойного учёта и полноту запрошенной общей области. Разные физические показатели могут совпадать по времени, это не основание для их объединения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сформировать TariffRequest с исходным context, полным month, неизменёнными versions/counterRules/initialization/allocation и официальными правилами. consumption — один совокупный набор observed и predicted.consumption; не добавлять шаблонный набор вторично. Сохранить официальные подтверждения, дополнить свидетельством синтетического разбиения/покрытия и явно обозначенными предположениями, не объявлять их фактом или официальным правилом. Проверить представимость в утверждённом TariffRequest и однозначность порядка, если он влияет на стоимость; неизвестное соответствие Free/TierPrice не устранять предположением. Если общая стоимость зависит от отсутствующего общего контекста, отказ; необязательная детализация не требуется. Не вычислять денежные суммы, не расходовать лимиты, не создавать состояние asOf из уже включённого наблюдения.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Полный явный вход.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;ForecastPlan&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный запрос; недостаточные данные проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok содержит все обязательные метрики и полный месяц, принятые наблюдения неизменны, прогнозные сегменты отдельно маркированы, в tariffRequest каждый физический фрагмент учтён ровно один раз по применимой семантике. При полном наблюдении predicted пуст. Никаких частичных результатов при отказе.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Один совокупный тарифный запрос, без дублирования общих лимитов, без модификации факта или финансовых правил.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Первая ошибка Validate/coverage/split/model по исходному порядку; затем IncompleteCoverage/InvalidForecastBoundary/IncompatibleMeasure при сборке.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Несколько моделей одного ресурса, общий лимит между SKU, неполная метрика, совпадающие интервалы разных физических показателей, дубликат consumption, полный месяц, раздельные прогнозные границы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать композиционное сохранение наблюдений, точное покрытие каждой метрики, отсутствие семантического двойного учёта, неизменность официальных входов и соответствие единого TariffRequest полному месяцу.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-PLAN"/>
+      <CALLS ref="FC-FORECAST-VALIDATE"/>
+      <CALLS ref="FC-FORECAST-COVERAGE"/>
+      <CALLS ref="FC-FORECAST-BOUNDARIES"/>
+      <CALLS ref="FC-FORECAST-MODEL"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-FORECAST-EVALUATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>EvaluateForecast</FUNCTION>
+    <INTENT>Получить полностью расчётную стоимость всего календарного месяца.</INTENT>
+    <RESPONSIBILITY>Вызвать PrepareForecastPlan, при отказе вернуть его без частичной суммы. Для допустимого плана вызвать EvaluateTariff ровно один раз с совокупным TariffRequest всего месяца; общие лимиты, исторические версии, ступени, скидки, округления, раздельные full/payable/tierIncrement и сохранение накопления принадлежат CORE-TARIFF. Не оценивать наблюдаемое и прогнозное потребление раздельно, не складывать фактические денежные начисления с расчётной частью, не переносить начальное состояние asOf поверх наблюдаемого потребления.</RESPONSIBILITY>
+    <RESPONSIBILITY>При TariffResult.Err вернуть ForecastErr(TariffFailure(reason)) без изменения причины. При Ok вернуть ForecastCost с неизменённым TariffCost и plan, включая исходные наблюдения, отдельно синтетические сегменты и предположения. При полном наблюдении месяца выполнять только тарификацию фактического физического набора, без экстраполяции. Общая цена не требует необоснованного распределения общих лимитов; недостаточность обязательной области/правил исключает успех. Сохранить точность, исходную валюту, происхождение и состояния. Не обещать статистическую точность или окончательную сумму Billing API.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не получает облачные сведения, не доказывает истинность внешних данных или статистическую точность, не восстанавливает неизвестные факты и не дублирует CORE-TARIFF.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="ForecastRequest">Потребление с начала месяца, тарифы и явный временной контекст.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="ForecastResult&lt;ForecastCost&gt;">Типизированный результат либо ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет новые неизменяемые значения исключительно по явным входам; исходные значения, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, фоновые вычисления, получение статистики/тарифов, экстраполяция денежных начислений, валютная конвертация и самостоятельное применение финансовых правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; все обязательные недостаточности проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>ForecastOk тогда и только тогда, когда полный план успешно построен и EvaluateTariff вернул Ok; cost равен неизменённому TariffCost всего месяца. При ошибке нет частичной стоимости или нового состояния как успешного результата. Одинаковые входы дают одинаковый результат.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет экстраполяции денег, повторного расходования лимитов, изменения фактических начислений или скрытого времени.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Сначала отказ построения плана, затем типизированная тарифная ошибка; никакого неполного финансового результата.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Полный месяц, переход тарифа, общий free tier, накопительные ступени, неизвестная скидка, совместные Free/TierPrice, несовместимые валюты, GL-01–03, повторный независимый прогноз.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать детерминизм, неизменность наблюдаемого физического набора, соответствие результата единому EvaluateTariff полного месяца, корректное распространение ошибок, отсутствие двойного учёта/денежной экстраполяции и внешних эффектов; статистическая точность и истинность источника вне доказательства.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-FORECAST"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-012"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
+      <DEPENDS_ON ref="CC-FORECAST-RESULT"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+      <CALLS ref="FC-FORECAST-PREPARE"/>
+      <CALLS ref="FC-TARIFF-EVALUATE"/>
+      <RECEIVES ref="FLOW-061"/>
+      <EMITS ref="FLOW-062"/>
+      <EMITS ref="FLOW-069"/>
+      <RECEIVES ref="FLOW-070"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
