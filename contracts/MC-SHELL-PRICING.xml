@@ -254,14 +254,14 @@
       <CONDITION>Request проверен; неподтверждённая схема или фильтр отклоняются.</CONDITION>
     </PRECONDITIONS>
     <POSTCONDITIONS>
-      <CONDITION>nil только при точном соответствии запросу, утверждённой схеме и маршруту; фильтр не пуст, токен не изменён. Сеть не выполняется.</CONDITION>
+      <CONDITION>nil только при точном соответствии запросу, утверждённой схеме и маршруту. Для SKUGet сформирован GetSkuRequest с id, currency и billing_account_id при наличии; фильтр и параметры пагинации не предусмотрены, непустой pageToken отклоняется. Для SKUList сформирован ListSkusRequest с непустым фильтром из проверенного типизированного варианта, неизменными параметрами обхода и исходным page_token без преобразования (пустым для первой страницы). Сеть не выполняется.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Нет произвольного protobuf или расширения области.</INVARIANT>
     </INVARIANTS>
     <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/UnsupportedScope.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
-      <PROPERTY>Get, BySKU, ByService, точный синтаксис, filter injection, длинный токен, неизменность параметров, несовместимый descriptor.</PROPERTY>
+      <PROPERTY>SKUGet: точное сообщение GetSkuRequest без фильтра и параметров пагинации, пустой внутренний pageToken допустим, непустой отклоняется. SKUList: BySKU и ByService, обязательный непустой типизированный фильтр, точный синтаксис, отклонение filter injection, пустой токен первой страницы, исходный токен следующей страницы без преобразования, отклонение длинного токена, неизменность остальных параметров. Для обеих операций: несовместимый descriptor исключает успех.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-PRICING"/>
