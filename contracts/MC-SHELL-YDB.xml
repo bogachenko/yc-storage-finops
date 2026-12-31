@@ -104,6 +104,11 @@
     <RESPONSIBILITY>Для StorageConfig сохранять наличие самого message, storage_options в исходном порядке и каждую пару storage_type_id/group_count без округления, суммирования, дедупликации или нормализации. StorageConfig.storage_size_limit сохранять как исходное ограничение/выделенную конфигурацию, включая ноль; в официальном protobuf это output-only поле storage size limit dedicated database. Не представлять его как занятый или потреблённый объём. Для ServerlessDatabase.storage_size_limit сохранять отдельное поле и исходный путь; не смешивать его с StorageConfig.storage_size_limit.</RESPONSIBILITY>
     <RESPONSIBILITY>Для ScalePolicy сохранять точный scale_type oneof: fixed_scale либо auto_scale. FixedScale.size сохранять как параметр фиксированной конфигурации, а AutoScale.min_size и max_size — как заданные нижнюю и верхнюю границы. Сохранять вложенный auto_scale_type oneof target_tracking и вложенный target oneof cpu_utilization_percent, включая присутствие выбранного scalar oneof. Не представлять fixed_scale.size, min_size или max_size как фактическое число работающих узлов; cpu_utilization_percent — целевой параметр алгоритма, а не измеренная фактическая загрузка CPU.</RESPONSIBILITY>
     <RESPONSIBILITY>Для ServerlessDatabase сохранять исходные int64/bool значения throttling_rcu_limit, storage_size_limit, enable_throttling_rcu_limit, provisioned_rcu_limit и topic_write_quota. Лимит throttling, provisioned capacity и write quota являются параметрами конфигурации/ограничениями, а не фактическим потреблением RCU, объёмом записей или занятыми ресурсами. Сохранять каждое поле отдельно, без преобразования единиц и арифметических выводов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять верхнеуровневые Database.assign_public_ips и Database.location_id отдельно от одноимённых полей DedicatedDatabase. assign_public_ips — только исходный bool параметр назначения публичных IP, не фактическое количество назначенных адресов и не начисление. location_id — исходный идентификатор географической привязки ресурса, сохраняемый как непрозрачная строка; не преобразовывать его в zone_id/region_id, не определять географию по endpoint и не выбирать тариф/цену без отдельного подтверждённого справочника. Для location_id действует обычная proto3 scalar semantics: сохраняется декодированная строка, но не создаётся искусственная wire-presence.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять Database.backup_config отдельно от storage_config и как YDBBackupConfiguration. Сохранять presence BackupConfig, backup_settings в исходном порядке и каждую BackupSettings со всеми полями name, description, backup_schedule, backup_time_to_live, source_paths, source_paths_to_exclude, type и storage_class. В backup_schedule сохранять исходный policy oneof daily_backup_schedule, weekly_backup_schedule или recurring_backup_schedule, его payload, next_execute_time и всю вложенную структуру TimeOfDay, Timestamp, days_of_week и DayOfWeek. Сохранять repeated-поля в исходном порядке, message presence, oneof cases, точные Duration.seconds/int64 и Duration.nanos/int32, Timestamp.seconds/int64 и Timestamp.nanos/int32, TimeOfDay.hours/minutes/seconds/nanos и исходные int32 числовые значения enum, включая неизвестные. Не преобразовывать Duration в time.Duration, не нормализовать расписание, не пересчитывать TTL и не превращать next_execute_time в доказательство фактического создания резервной копии.</RESPONSIBILITY>
+    <RESPONSIBILITY>BackupConfig и BackupSettings описывают конфигурацию резервирования, а не экземпляры Backup. Database.Get не предоставляет фактические backup objects, их количество, размер, фактическое время создания/завершения, объём хранения резервных копий, потребление или начисления. Не вычислять и не синтезировать эти показатели из backup_schedule, backup_time_to_live, source_paths, type, storage_class или next_execute_time. Значения type и storage_class сохранять как числовые enum без тарифной интерпретации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверенный перечень общих полей Database: включить id, folder_id и name в YDBDatabaseIdentity; created_at и status — в YDBDatabaseSnapshot; database_type, resource_preset_id, storage_config, scale_policy, assign_public_ips, location_id и backup_config — в соответствующие части YDBDatabaseConfiguration/YDBDatabaseType/YDBBackupConfiguration. Исключить из финансовой проекции description (описательный текст), endpoint и document_api_endpoint/kinesis_api_endpoint/kafka_api_endpoint (адреса доступа, не метрики или конфигурация тарифа), верхнеуровневые network_id/subnet_ids/security_group_ids (сетевые идентификаторы без данных о сетевом потреблении/начислениях), labels (произвольные пользовательские метаданные), monitoring_config (конфигурация оповещений, не измерения мониторинга) и deletion_protection (операционный защитный флаг). Одноимённые network_id/subnet_ids/security_group_ids/assign_public_ips внутри dedicated_database сохраняются как часть исходного oneof payload, независимо от исключения общих полей. Исключение общего поля не означает, что оно отсутствует в исходном protobuf; оно означает, что поле не входит в текущую финансовую проекцию. Не выполнять дополнительные RPC для восстановления исключённых полей.</RESPONSIBILITY>
+    <RESPONSIBILITY>Скалярные int64, bool, string и enum в proto3 без explicit presence сохранять как декодированные исходные значения.
     <RESPONSIBILITY>Скалярные int64, bool, string и enum в proto3 без explicit presence сохранять как декодированные исходные значения. Для них не вводить искусственный признак wire-presence: ноль, false и пустая строка не позволяют отличить отсутствующее поле от явно переданного default. Presence сохранять через nil/non-nil для message-полей и через конкретный выбранный case для oneof; repeated-поля сохранять в исходном порядке, не утверждая различие absent и empty, которого схема не предоставляет. Не терять неизвестные числовые значения enum и не подменять их STATUS_UNSPECIFIED.</RESPONSIBILITY>
     <RESPONSIBILITY>Фактическое потребление ресурсов в Database.Get не предоставляется. Не создавать для него нулевые поля и не выводить его из storage_size_limit, storage_options, group_count, fixed_scale.size, auto_scale.min_size/max_size, resource_preset_id, provisioned_rcu_limit, throttling_rcu_limit, topic_write_quota или целевого CPU. Отсутствие показателя потребления остаётся ограничением источника.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не рассчитывает стоимость, фактическую загрузку, занятый объём, число работающих ресурсов или исторические интегралы; не читает пользовательское содержимое и не исполняет YQL.</NON_RESPONSIBILITY>
@@ -114,9 +119,14 @@
     <INVARIANTS>
       <INVARIANT>Конфигурация, ограничения и фактическое потребление — разные категории; лимит не является использованием, а параметры масштабирования не являются фактическим количеством работающих ресурсов.</INVARIANT>
       <INVARIANT>Исходные значения, вложенность, доступная protobuf presence, выбранные oneof cases и порядок repeated-полей сохраняются; отсутствие не заменяется нулём или default.</INVARIANT>
+      <INVARIANT>BackupConfig является самостоятельной конфигурацией резервирования; он не смешивается со StorageConfig, фактическим объёмом хранения, экземплярами резервных копий, фактическим потреблением или начислениями.</INVARIANT>
+      <INVARIANT>location_id и assign_public_ips сохраняются только как исходные параметры конфигурации; их наличие не доказывает географическую тарифную категорию или фактическое число публичных IP.</INVARIANT>
+      <INVARIANT>Перечень общих полей Database ограничивает финансовую проекцию; исключённые поля не восстанавливаются дополнительными RPC и не считаются отсутствующими в исходном protobuf.</INVARIANT>
     </INVARIANTS>
     <TEST_PROPERTIES>
       <PROPERTY>Absent message и non-nil empty message, scalar zero/false/empty, repeated nil/empty/order/duplicates, unknown enum number, storage_size_limit и used storage не смешиваются, root и dedicated nested поля различаются, fixed_scale и auto_scale, target_tracking и cpu_utilization_percent presence, min/max bounds не становятся actual node count, serverless limits не становятся actual usage.</PROPERTY>
+      <PROPERTY>BackupConfig nil/non-nil empty; backup_settings order/duplicates; BackupSchedule nil/non-nil empty; daily/weekly/recurring policy oneof; next_execute_time presence; Duration exact seconds/nanos; source_paths and source_paths_to_exclude order/duplicates; unknown BackupSettings.Type, StorageClass and DayOfWeek numeric values; weekly days_of_week order; TimeOfDay seconds/nanos; backup configuration never becomes backup count/size/usage/cost.</PROPERTY>
+      <PROPERTY>Database.location_id exact string and scalar default semantics; top-level assign_public_ips differs from DedicatedDatabase.assign_public_ips; excluded common fields are not copied into financial projection; nested DedicatedDatabase network fields remain part of original oneof payload.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-YDB"/>
@@ -125,6 +135,38 @@
       <CONSTRAINED_BY ref="CONSTRAINT-008"/>
       <CONSTRAINED_BY ref="CONSTRAINT-010"/>
       <DEPENDS_ON ref="CC-YDB-DATABASE-TYPE"/>
+      <DEPENDS_ON ref="CC-YDB-BACKUP-CONFIGURATION"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-YDB-BACKUP-CONFIGURATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>YDBBackupConfiguration</CLASS>
+    <INTENT>Отдельная типизированная проекция Database.backup_config, сохраняющая конфигурацию резервирования без утверждений о фактических резервных копиях или потреблении.</INTENT>
+    <RESPONSIBILITY>Представлять Database.backup_config как необязательный *YDBBackupConfiguration: nil означает отсутствие BackupConfig message; non-nil пустая модель означает присутствующий пустой message. Сохранять BackupConfig.backup_settings как последовательность YDBBackupSettings в исходном порядке без сортировки, дедупликации, слияния или отбрасывания элементов. Для repeated-поля не заявлять различие absent и empty, которого protobuf wire semantics не предоставляет.</RESPONSIBILITY>
+    <RESPONSIBILITY>Каждый YDBBackupSettings сохраняет name и description как исходные строки; backup_schedule как необязательный YDBBackupSchedule с message presence; backup_time_to_live как необязательный protobuf Duration с точными signed int64 seconds и int32 nanos; source_paths и source_paths_to_exclude как упорядоченные последовательности исходных строк; type и storage_class как исходные числовые enum int32. Не переводить Duration в time.Duration или строковый формат; не округлять, не нормализовать и не преобразовывать значения. Нулевые scalar и enum values сохранять как декодированные значения без искусственного wire-presence. Неизвестные числовые значения enum сохранять без замены на TYPE_UNSPECIFIED или STORAGE_CLASS_UNSPECIFIED.</RESPONSIBILITY>
+    <RESPONSIBILITY>YDBBackupSchedule сохраняет выбранный BackupSchedule.policy oneof точно: daily_backup_schedule, weekly_backup_schedule, recurring_backup_schedule либо отсутствие выбранного case. Сохранять next_execute_time как отдельный необязательный google.protobuf.Timestamp с исходными seconds/nanos и message presence; это output-only время следующего планового запуска, а не подтверждение выполнения или создания backup.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для daily_backup_schedule сохранять необязательный execute_time google.type.TimeOfDay с точными hours, minutes, seconds и nanos. Для weekly_backup_schedule сохранять days_of_week в исходном порядке; каждый элемент сохраняет days как упорядоченные числовые значения google.type.DayOfWeek (включая неизвестные int32) и execute_time с message presence и точными компонентами TimeOfDay. Для recurring_backup_schedule сохранять start_time как необязательный Timestamp с точными seconds/nanos и recurrence как исходную строку RRULE без разбора, нормализации или пересчёта. Отсутствие schedule policy остаётся отсутствием; не выбирать расписание по умолчанию.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранять BackupConfig, BackupSettings, BackupSchedule, все выбранные вложенные schedule messages, backup_time_to_live, next_execute_time, start_time и execute_time по фактической protobuf presence. Для скалярных строк/enum и вложенных полей TimeOfDay/DayOfWeek применять реальные правила proto3: не выдумывать scalar wire-presence там, где explicit presence отсутствует. Все исходные числовые enum values сохранять как числа, а не как String() enum name, чтобы неизвестные значения оставались различимыми.</RESPONSIBILITY>
+    <RESPONSIBILITY>Эта модель описывает только план и параметры резервирования. Не создавать Backup resource из BackupSettings, не трактовать backup_schedule или next_execute_time как число созданных копий, не вычислять размер копий, занятое backup storage, фактическую длительность хранения, фактические операции резервирования, стоимость или начисления. Database.Get не возвращает Backup.size или фактические Backup instances; BackupService.Get/List и DatabaseService.List не вызываются этим адаптером.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет резервное копирование, не изменяет конфигурацию, не получает фактические backup objects, не рассчитывает стоимость/объём, не обращается к BackupService, DatabaseService.List, YQL, Monium или иным API.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальная проекция исходных protobuf messages; исходный Database и вложенные сообщения не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые обращения, BackupService RPC, DatabaseService.List, изменение облачных ресурсов, нормализация расписания/Duration, вычисление фактических копий/объёма/стоимости, кеширование, логирование и глобальная мутация.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>BackupConfig и BackupSettings остаются конфигурацией резервирования; они не становятся экземплярами Backup или фактическим потреблением.</INVARIANT>
+      <INVARIANT>Message presence, schedule policy oneof, точные Duration/Timestamp/TimeOfDay values, исходные числовые enum values и порядок repeated-полей сохраняются.</INVARIANT>
+      <INVARIANT>Ни один лимит, TTL, storage class, schedule или next_execute_time не используется для вывода фактического backup size/count/usage/cost.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>BackupConfig nil/present-empty/present-populated; backup_settings order/duplicates; BackupSettings scalar zero/empty and message presence; backup_schedule nil/present-empty; policy oneof daily/weekly/recurring/absent; Duration exact seconds/nanos including negative/zero/boundary values; Timestamp seconds/nanos; TimeOfDay hours/minutes/seconds/nanos; weekly days_of_week and DayOfWeek order/unknown numeric values; unknown BackupSettings.Type/StorageClass numbers; no time.Duration conversion, schedule normalization, BackupService RPC, backup count/size/usage/cost inference.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
     </LINKS>
   </CLASS_CONTRACT>
   <CLASS_CONTRACT id="CC-YDB-SNAPSHOT" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
@@ -152,6 +194,7 @@
       <DEPENDS_ON ref="CC-YDB-IDENTITY"/>
       <DEPENDS_ON ref="CC-YDB-TIME"/>
       <DEPENDS_ON ref="CC-YDB-CONFIGURATION"/>
+      <DEPENDS_ON ref="CC-YDB-BACKUP-CONFIGURATION"/>
     </LINKS>
   </CLASS_CONTRACT>
   <CLASS_CONTRACT id="CC-YDB-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
@@ -273,7 +316,9 @@
     <INTENT>Декодировать финансово значимую конфигурацию и ограничения без синтеза фактического потребления.</INTENT>
     <RESPONSIBILITY>Проверить точный тип *ydb.Database и построить локальную проекцию CC-YDB-CONFIGURATION. Сохранить top-level resource_preset_id, storage_config и scale_policy отдельно от одноимённых полей dedicated_database. Сохранить исходный DatabaseType через preserveYDBDatabaseType. Не выполнять fallback между уровнями и не выводить отсутствующие значения.</RESPONSIBILITY>
     <RESPONSIBILITY>Скопировать storage_options в исходном порядке с точными storage_type_id и group_count; сохранить storage_config presence. Сохранить storage_size_limit отдельно по каждому исходному пути и не трактовать как использованный объём. Скопировать точный scale_policy case и вложенные oneof target_tracking/cpu_utilization_percent; min_size/max_size и fixed size остаются конфигурацией и границами, не actual node count. Сохранить все поля ServerlessDatabase без округления и преобразования единиц.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить Database.assign_public_ips и location_id как исходные scalar значения; не определять количество публичных IP, зону/регион или тариф. Если Database.backup_config присутствует, вызвать decodeYDBBackupConfiguration и включить её отдельную модель в конфигурацию; nil и non-nil empty BackupConfig различать.</RESPONSIBILITY>
     <RESPONSIBILITY>Не использовать float64 для целочисленных protobuf значений, не суммировать group_count, не вычислять потребление или стоимость. Скалярные proto3 defaults сохранять как значения без искусственной wire-presence; message и oneof presence сохранять по официальной схеме. Неизвестные enum numbers не преобразовывать в STATUS_UNSPECIFIED.</RESPONSIBILITY>
+    <RESPONSIBILITY>Общая финансовая проекция ограничена перечнем включённых и исключённых полей Database в CC-YDB-CONFIGURATION; не копировать автоматически description, endpoints, network identifiers, labels, monitoring_config или deletion_protection. Вложенные поля DedicatedDatabase сохраняются только как часть исходного oneof payload.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет сетевые запросы, финансовые вычисления, мониторинг, YQL или интерпретацию тарифа.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="database" type="*ydb.Database">Полный типизированный ответ Database.Get.</INPUT>
@@ -297,7 +342,7 @@
     </INVARIANTS>
     <FAILURE_BEHAVIOR>UnconfirmedSchema/DecodeFailure; не возвращать частичную конфигурацию.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
-      <PROPERTY>Root/nested resource_preset_id, root/nested storage_config и scale_policy, storage options duplicates/order, all oneof variants, scalar zero/false, message absence, unknown enum, exact int64, limits not usage, no actual node count or used storage inference.</PROPERTY>
+      <PROPERTY>Root/nested resource_preset_id, root/nested storage_config и scale_policy, storage options duplicates/order, all oneof variants, scalar zero/false, message absence, unknown enum, exact int64, limits not usage, no actual node count or used storage inference; assign_public_ips and location_id preserved as raw values; BackupConfig and all nested BackupSettings/BackupSchedule fields preserved by FC-YDB-DECODE-BACKUP-CONFIGURATION; excluded common fields not projected.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-YDB"/>
@@ -306,7 +351,52 @@
       <CONSTRAINED_BY ref="CONSTRAINT-008"/>
       <CONSTRAINED_BY ref="CONSTRAINT-010"/>
       <DEPENDS_ON ref="CC-YDB-CONFIGURATION"/>
+      <DEPENDS_ON ref="CC-YDB-BACKUP-CONFIGURATION"/>
       <CALLS ref="FC-YDB-PRESERVE-DATABASE-TYPE"/>
+      <CALLS ref="FC-YDB-DECODE-BACKUP-CONFIGURATION"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-YDB-DECODE-BACKUP-CONFIGURATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeYDBBackupConfiguration</FUNCTION>
+    <INTENT>Создать отдельную lossless-проекцию Database.backup_config в YDBBackupConfiguration.</INTENT>
+    <RESPONSIBILITY>При nil *ydb.BackupConfig вернуть nil без ошибки; при non-nil пустом сообщении вернуть non-nil пустую YDBBackupConfiguration. Для каждого BackupSettings в backup_settings создать соответствующий элемент в исходном порядке. Сохранить name, description, type и storage_class как исходные значения; type/storage_class записывать численно (int32), не использовать enum String() как единственный источник значения и сохранять неизвестные enum numbers.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить backup_schedule nil/non-nil и точный policy oneof daily_backup_schedule/weekly_backup_schedule/recurring_backup_schedule/absent. Скопировать next_execute_time как Timestamp seconds/nanos с message presence. Скопировать daily execute_time; weekly days_of_week в исходном порядке, вложенные days в исходном порядке как числовые DayOfWeek и execute_time; recurring start_time seconds/nanos и recurrence исходной строкой. Сохранять TimeOfDay hours/minutes/seconds/nanos без форматирования или нормализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить backup_time_to_live nil/non-nil и точные Duration.seconds (int64) и Duration.nanos (int32), включая отрицательные и нулевые значения, без преобразования в time.Duration. Скопировать source_paths и source_paths_to_exclude в исходном порядке, включая дубликаты. Скалярные значения по умолчанию сохранять как значения без искусственного protobuf wire-presence; message presence и oneof cases сохранять по исходным указателям/wrapper cases.</RESPONSIBILITY>
+    <RESPONSIBILITY>Не интерпретировать backup schedule как факт выполнения; next_execute_time не является created_at/completed_at backup. Не вычислять backup count, backup size, занятое хранилище, фактическое потребление, стоимость или начисления. Не вызывать BackupService, DatabaseService.List или любые другие RPC.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет сеть, финансовые вычисления, резервное копирование, нормализацию Duration/расписания, дедупликацию путей или интерпретацию тарифов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="backupConfig" type="*ydb.BackupConfig">Исходная конфигурация резервирования из Database.backup_config.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="backupConfiguration" type="*YDBBackupConfiguration">nil при отсутствующем BackupConfig; non-nil проекция при присутствующем сообщении.</OUTPUT>
+      <OUTPUT name="err" type="error">DecodeFailure/UnconfirmedSchema либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальная проекция и копии; исходный protobuf не изменяется.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сетевые запросы, BackupService/DatabaseService.List RPC, изменение ресурсов, логирование, кеширование и финансовые вычисления.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Тип *ydb.BackupConfig и вложенные descriptors принадлежат закреплённой версии go-genproto.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Все BackupSettings и вложенные schedule messages представлены в исходном порядке; protobuf presence, oneof cases, точные Duration/Timestamp/TimeOfDay значения и числовые enum values сохранены; отсутствующий message остаётся отсутствующим.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>BackupConfig — только конфигурация; не создаются Backup objects и не синтезируются фактические показатели.</INVARIANT>
+      <INVARIANT>Ни один Duration, enum, repeated элемент или schedule oneof не нормализуется, не округляется и не заменяется значением по умолчанию.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema без частичной проекции.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil/empty/populated BackupConfig; ordered BackupSettings; message presence; schedule policy cases; exact Duration seconds/nanos; exact Timestamp and TimeOfDay components; ordered source paths and weekly days; unknown Type/StorageClass/DayOfWeek numbers; zero enum/scalars; no time.Duration conversion; no backup count/size/usage/cost inference.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-YDB"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-YDB-BACKUP-CONFIGURATION"/>
     </LINKS>
   </FUNCTION_CONTRACT>
   <FUNCTION_CONTRACT id="FC-YDB-DECODE-DATABASE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
@@ -339,7 +429,7 @@
     </INVARIANTS>
     <FAILURE_BEHAVIOR>IdentityUnconfirmed/ResponseMismatch/UnconfirmedSchema/DecodeFailure; нулевой snapshot при отказе.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
-      <PROPERTY>Correct unary Database, wrong response type, typed nil, streaming reply, missing/mismatched ID, exact folder/name, created_at nil/present, retrievalTime nil/present, unknown enum, decode failure without partial snapshot.</PROPERTY>
+      <PROPERTY>Correct unary Database, wrong response type, typed nil, streaming reply, missing/mismatched ID, exact folder/name, created_at nil/present, retrievalTime nil/present, unknown enum, BackupConfig nil/present and full backup settings/schedule fidelity, decode failure without partial snapshot.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-YDB"/>
@@ -383,7 +473,7 @@
     </INVARIANTS>
     <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/IdentityUnconfirmed/ResponseMismatch/DecodeFailure/Canceled/TransportFailure; ошибка без raw SDK текста и нулевой snapshot.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
-      <PROPERTY>DatabaseGet единственный вызываемый operation, DatabaseList не вызывается, точный database_id, 50/51 символ, отмена до/во время/после RPC, transport retry только внутри GRPC, response identity mismatch, все oneof варианты, protobuf presence, int64 precision, limits not usage, no actual node count, no cache, no partial snapshot.</PROPERTY>
+      <PROPERTY>DatabaseGet единственный вызываемый operation, DatabaseList и BackupService не вызываются, точный database_id, 50/51 символ, отмена до/во время/после RPC, transport retry только внутри GRPC, response identity mismatch, все oneof варианты, protobuf presence, backup settings/schedule/duration/enum fidelity, int64 precision, limits not usage, no actual node count, backup count/size/usage/cost inference, no cache, no partial snapshot.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-YDB"/>
