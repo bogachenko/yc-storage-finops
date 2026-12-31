@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-STREAMS" status="DRAFT" module_ref="MC-SHELL-STREAMS">
+  <CLASS_CONTRACT id="CC-STREAMS-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamsRequest</CLASS>
+    <INTENT>Закрытый запрос исходного описания или явно запрошенного списка.</INTENT>
+    <RESPONSIBILITY>Тип Go с operation StreamsOperation (Describe или List), streamIdentifier string, limit *int, retrievalTime *StreamsRetrievalTime, требованиями к результату StreamsRequirements и явными подтверждениями идентичности/семантики. Для Describe обязательный непустой идентификатор в подтверждённой официальной форме Yandex; сохранять его целиком без trim, case folding, извлечения суффикса, дополнения ARN или преобразования в AWS имя. Для List streamIdentifier отсутствует; List допускается только как явно запрошенный список доступной авторизованной области, не как скрытый discovery для Describe. Не принимать неподтверждённые фильтры cloud/folder/database, произвольные JSON/headers, URL, токены или параметры подписи.</RESPONSIBILITY>
+    <RESPONSIBILITY>StreamsRequirements задаёт локально требования к полной идентичности, полному списку описаний шардов и конкретным необходимым параметрам конфигурации (режим, выделенная пропускная способность, лимит хранения, количество выделенных активных шардов); исходное описание без этих требований допустимо, но не объявляется финансово достаточным. Не вводить универсальную систему статусов. Для List требования к конфигурации не применяются; результат всегда полный предусмотренный обход. Подтверждения относятся к конкретному запросу и полученному полю, не позволяют подменить отсутствующий параметр новым числом. Не вводить новые источники данных.</RESPONSIBILITY>
+    <RESPONSIBILITY>Только HTTPSRequest DescribeStreamParams{StreamName,Limit} или ListStreamsParams{Limit,ExclusiveStartStreamName}; limit nil сохраняет отсутствие, при наличии 1..10000 согласно утверждённому HTTPS, документированный максимум возвращаемых описаний/имён 100 не заменяет лимит запроса. ExclusiveStartShardId заблокирован до отдельного подтверждения wire-семантики в пределах утверждённого HTTPS; текущий контракт не разрешает его отправку. DescribeStreamSummary запрещён. List cursor только из предыдущей страницы текущего обхода, начальный отсутствует. Не вводить AWS NextToken. Источники: https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/describestream, https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/liststreams, https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe; совместимость wire проверяется согласно CC-HTTPS-REQUEST/REPLY, пример CLI не доказывает её.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Ровно две операции, нет скрытого расширения области, неподтверждённого курсора шардов или пользовательской авторизации.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Describe с составным идентификатором, явный List, пустой идентификатор, limit nil/0/1/10000/10001, запрещённый Summary, ExclusiveStartShardId, NextToken, ложный folder filter.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-HTTPS-OPERATION"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+      <DEPENDS_ON ref="EXT-STREAMS"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamsField</CLASS>
+    <INTENT>Точное исходное JSON-поле и его доступная семантика.</INTENT>
+    <RESPONSIBILITY>Локальный тип Go с путём/позицией, отдельным признаком наличия ключа и точным исходным JSON token (копия json.RawMessage при наличии), JSON-типом и доступным точным значением. Различать отсутствующий ключ, null, пустую строку, пустой массив, пустой объект, false, числовой ноль и другие значения. Числа сохранять исходной лексемой, при подтверждённой числовой семантике точное целое либо рациональная пара целых произвольной точности; не использовать float64 или неявное преобразование строки в число. Для строк сохранять точное декодированное значение и исходный token; JSON escapes не разрешают нормализацию идентификатора. Массивы сохранять в исходном порядке с позициями; не дедуплицировать. Не утверждать семантику неизвестного дополнительного поля; сохранять доступный исходный token в локальном описании без интерпретации. Некорректный обязательный тип или неоднозначность ключа исключают успех; не принимать дубли ключей как правило last-wins.</RESPONSIBILITY>
+    <RESPONSIBILITY>StreamCreationTimestamp сохранять числом в точной исходной форме либо подтверждённым вариантом пустой строки как недоступного времени; не выводить epoch, единицу или точность временной шкалы без подтверждения. StreamARN допускает отсутствие/null, строковое значение только при подтверждённой совместимости схемы; не использовать как самостоятельное доказательство полной идентичности. EnhancedMonitoring null не пустой массив. HasMoreShards различает отсутствие, true, false; null или неподтверждённый тип сохраняется только если допустим утверждённым транспортом, не является терминальным признаком. HasMoreStreams обязателен как bool для полного обхода. Не расширять допустимую схему HTTPSReply.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходные тип, значение и presence не изменены; неизвестное не ноль и не false.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Absent/null/empty string/empty array/false/0, большое целое, точная дробь/exponent, escaped string, дубли ключей, пустой timestamp, null monitoring/ARN, отсутствующий HasMoreShards, обязательный HasMoreStreams.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-IDENTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamIdentity</CLASS>
+    <INTENT>Исходный запрос, имя ответа и отдельные подтверждения связи.</INTENT>
+    <RESPONSIBILITY>Тип Go с requestedIdentifier string, returnedName StreamsField, returnedARN StreamsField, identityEvidence (явные подтверждения связи конкретного запроса и полученного ресурса, их происхождение и ограничения), retrieval context. Не извлекать идентичность ресурса из совпадения короткого имени, последнего компонента пути, неподтверждённого ARN или самого успешного ответа. Не приписывать cloud_id, folder_id, database_id из составного имени или авторизации без подтверждённой семантики и связи; не считать короткое имя глобально уникальным. Сохранять несовпадающие исходные значения без исправления. Официальный пример CLI https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe содержит запрос с последним компонентом default и возвращённое StreamName aws_stream; несовпадение не разрешает ни автоматическую привязку, ни автоматическое исправление имени. Пример не устанавливает отношение между этими идентификаторами и не доказывает raw wire.</RESPONSIBILITY>
+    <RESPONSIBILITY>Подтверждение полной идентичности требует явного применимого подтверждения связи именно запрошенного идентификатора с полученным описанием, а не только совпадения имени. Если подтверждение отсутствует/неоднозначно, исходное описание может быть выдано только как ответ на запрос с неподтверждённой связью, не как конфигурация доказанно конкретного ресурса. При требовании полной идентичности или использовании результата как конфигурации конкретного ресурса отсутствие подтверждения — IdentityUnconfirmed; противоречащее подтверждение не использовать. Не осуществлять дополнительные запросы для догадки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Запрошенный и возвращённый идентификаторы независимы; нет неподтверждённого владельца или области.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>default/ aws_stream, совпадающий суффикс без evidence, одинаковые короткие имена в разных областях, ARN null, неподтверждённый ARN, явная подтверждённая связь, противоречие evidence.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-TIME" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamsRetrievalTime</CLASS>
+    <INTENT>Явная временная привязка получения без реконструкции истории.</INTENT>
+    <RESPONSIBILITY>Тип Go с явно предоставленной вызывающим кодом отметкой или интервалом получения, шкалой и происхождением; отсутствие допустимо и сохраняется. Проверять однозначность/порядок границ, не читать системные часы. Не утверждать, что предоставленная привязка является измеренным временем HTTP ответа или временем действия выделенной конфигурации. Для List общая привязка обхода не считается временем каждой страницы; сохранять только относящиеся к конкретной части подтверждения.</RESPONSIBILITY>
+    <RESPONSIBILITY>StreamCreationTimestamp сохраняется отдельно по CC-STREAMS-FIELD; отсутствие, null (если подтверждено схемой) и пустая строка не означают начало эпохи. Не использовать время создания как начало неизменности режима, пропускной способности, retention или числа шардов. Последовательные Describe/List не образуют атомарный снимок. Не выводить историческую конфигурацию или интеграл из текущего описания.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Получение, создание, фактическое измерение и период действия конфигурации различны.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Нет привязки, пустой timestamp, число 0, несовместимая шкала, обратный интервал, несколько страниц, изменение конфигурации между вызовами.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-STREAMS-FIELD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-DESCRIPTION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamDescription</CLASS>
+    <INTENT>Исходное описание и границы подтверждённой конфигурации.</INTENT>
+    <RESPONSIBILITY>Тип Go с request StreamsRequest, identity StreamIdentity, полями исходного StreamDescription: StreamName, StreamStatus, StreamARN, StreamCreationTimestamp, RetentionPeriodHours, EncryptionType, KeyId, EnhancedMonitoring, HasMoreShards, Shards и локально сохранёнными дополнительными токенами неизвестной семантики; каждое поле сохраняется по CC-STREAMS-FIELD. Shards сохраняет исходную иерархию, порядок, ShardId, ParentShardId, AdjacentParentShardId, HashKeyRange (StartingHashKey,EndingHashKey), SequenceNumberRange (StartingSequenceNumber,EndingSequenceNumber); диапазоны-строки не превращать в числа без подтверждения. Не запрашивать мониторинг или пользовательское содержимое; возвращаемые дополнительные сведения не используются для расширения финансовой аналитики. Хранить только ответ текущего вызова, не кешировать.</RESPONSIBILITY>
+    <RESPONSIBILITY>Отдельно сохранять доступные подтверждённые поля режима Provisioned/On-demand, выделенной пропускной способности, лимита хранения и числа выделенных активных шардов, если конкретная схема и смысл действительно подтверждены; документированный DescribeStream их явно не предоставляет. Не выдумывать JSON имена для этих показателей. Не синтезировать режим из Shards/RetentionPeriodHours/StreamStatus, не подставлять defaults, не выводить лимит хранения из retention, не выводить выделенную мощность или активные тарифицируемые шарды из длины Shards, диапазонов либо отсутствия признака завершения шарда. Не выводить тарифицируемые единицы сообщений из агрегированных байтов; не читать сообщения, не вычислять стоимость или правила SKU.</RESPONSIBILITY>
+    <RESPONSIBILITY>HasMoreShards=false при корректном подтверждённом Shards array означает завершение описаний согласно ответу, не количество активных тарифицируемых шардов, не неизменность конфигурации. true означает необходимость продолжения для полного списка; отсутствие не доказывает завершённость. ExclusiveStartShardId заблокирован, поэтому при требовании полного списка и true/absence/неподтверждённом терминальном признаке вернуть IncompleteShardDescriptions, не повторять первый запрос или придумывать курсор. Если false, но обязательный массив отсутствует/невалиден, полноту не подтверждать. Для исходного описания без требования полноты сохранять полученные Shards и ограничение, не выдавать их за полный список. Отдельно сохранить retrievalTime, identity evidence и ограничения достаточности.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходный ответ не равен финансово достаточной конфигурации; нет синтетических параметров или тарифицируемого числа шардов.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>CLI вариант null/empty/absent, HasMoreShards true/false/absent, false без Shards, пустой подтверждённый массив, &gt;100 шардов, закрытый shard, отсутствующие параметры, неизвестный режим, Provisioned/On-demand только при подтверждении, bytes не message units.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+      <DEPENDS_ON ref="CC-STREAMS-FIELD"/>
+      <DEPENDS_ON ref="CC-STREAMS-IDENTITY"/>
+      <DEPENDS_ON ref="CC-STREAMS-TIME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamsListing</CLASS>
+    <INTENT>Полный предусмотренный список доступной авторизованной области.</INTENT>
+    <RESPONSIBILITY>Тип Go с исходным неизменяемым List запросом, pages []StreamsListPage в исходном порядке, entries (исходные StreamNames с позициями страниц), локальными подтверждениями завершения, retrievalTime и ограничениями области. StreamsListPage содержит HasMoreStreams StreamsField, StreamNames с исходными JSON токенами/типами, использованный cursor и подтверждение допустимости следующего cursor. Список не утверждает принадлежность конкретному cloud/folder/database, не является списком всех существующих потоков или финансовых ресурсов; только доступная авторизованная область данного обхода. Не выводить полную идентичность из коротких имён. Не инициировать Describe для каждой записи автоматически.</RESPONSIBILITY>
+    <RESPONSIBILITY>Начальная страница без ExclusiveStartStreamName. При HasMoreStreams=true следующий cursor — последнее исходное декодированное имя из StreamNames без trim, case folding, дополнения пути, изменения или переупорядочивания, только при подтверждённой допустимости его использования как ExclusiveStartStreamName по утверждённому протоколу Yandex/HTTPS. Не использовать имя из предыдущей страницы, если текущий список пуст, не выдумывать cursor. Повтор или цикл cursor обнаруживается до повторной отправки; сохранять исходные повторяющиеся записи, не дедуплицировать их как подтверждение полноты. Не считать повтор записи сам по себе доказательством завершения. Отсутствующий/не bool HasMoreStreams, недопустимый cursor, ошибка страницы или отмена исключают успешный полный обход. HasMoreStreams=false с подтверждённым массивом — терминальный ответ, не гарантия атомарности или неизменности области.</RESPONSIBILITY>
+    <RESPONSIBILITY>Каждая страница отдельный RunHTTPS, параметры кроме cursor неизменны; нет NextToken, искусственного ограничения страниц как успеха, расширения области или скрытых повторов. Сохранять локальное свидетельство завершения, не логировать курсоры и не выдавать их в ошибках.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Успех только после подтверждённого терминального ответа всех страниц; точный cursor, нет ложной принадлежности или полноты вне авторизованной области.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>true с допустимым последним именем, true с пустым списком/недопустимым именем, false с пустым массивом, отсутствующий HasMoreStreams, A→B→A, повтор курсора, повтор имени между страницами, ошибка последней страницы, отмена.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+      <DEPENDS_ON ref="CC-STREAMS-FIELD"/>
+      <DEPENDS_ON ref="CC-STREAMS-TIME"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-STREAMS-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>StreamsAdapter</CLASS>
+    <INTENT>Адаптер двух утверждённых HTTPS операций.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемой ссылкой на *HTTPSTransport; не владеет соединениями, credentials, координатором или limiter, не закрывает их. Каждый сетевой вызов через RunHTTPS с context.Context, TargetAPI Streams и QuotaAPI Streams согласно утверждённому маршруту. Локальные копии запросов/ответов, не принимать конкурентную мутацию при копировании, нет самостоятельных повторов, кеша, фоновых вычислений или новых API.</RESPONSIBILITY>
+    <RESPONSIBILITY>Безопасные Go errors фиксированных локальных категорий InvalidRequest, UnconfirmedSchema, IdentityUnconfirmed, MissingRequiredConfiguration, IncompleteShardDescriptions, InvalidCursor, PaginationCycle, IncompleteResponse, DecodeFailure, Canceled, TransportFailure. Сохранять утверждённые безопасные ошибки транспорта и стандартные context sentinels, не раскрывать raw SDK/HTTP ошибки, подписи, секреты, токены или произвольный текст. Наблюдаемая отмена приоритетна. При отказе не публиковать частичный результат как успешный; исходное корректное описание без требования достаточности не является отказом, но ограничения остаются явными. Не требовать административных прав.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет обхода управляемого транспорта, самостоятельных повторов или финансовых вычислений.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil transport, независимые вызовы, отмена, транспортный отказ, неизвестная квота, отсутствие кеша, отказ обязательного параметра, корректное исходное описание с ограничениями.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-HTTPS-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-STREAMS-DESCRIPTION"/>
+      <DEPENDS_ON ref="CC-STREAMS-LIST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewStreamsAdapter</FUNCTION>
+    <INTENT>Создать адаптер без сети.</INTENT>
+    <RESPONSIBILITY>Проверить ненулевой корректно созданный HTTPSTransport; сохранить неизменяемую ссылку без владения, не создавать транспорт, не получать credentials или менять квоты.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="transport" type="*HTTPSTransport">Утверждённый HTTPS транспорт.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="adapter" type="*StreamsAdapter">Адаптер либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; nil отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех без сети и изменения транспорта.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет собственного limiter, credentials или кеша.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil, два адаптера, отсутствие сети.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-BUILD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildStreamsRequest</FUNCTION>
+    <INTENT>Сформировать закрытый HTTPSRequest.</INTENT>
+    <RESPONSIBILITY>Проверить operation, явную область, точный streamIdentifier, limit, требования и временную привязку. Для Describe сформировать DescribeStreamParams со StreamName исходного запроса и Limit при наличии, ExclusiveStartShardID всегда nil; непустой внутренний list cursor отклоняется. Для List сформировать ListStreamsParams с Limit и ExclusiveStartStreamName только при наличии внутреннего подтверждённого курсора текущего обхода; первая страница nil. Не допускать пользовательские курсоры, неподтверждённый NextToken, DescribeStreamSummary, произвольные JSON/headers или scope filter. Проверить совместимость полей по утверждённому HTTPS; неподтверждённая форма отклоняется до сети. Скопировать входные значения; параметры кроме list cursor неизменны.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StreamsRequest">Кандидат закрытого запроса.</INPUT>
+      <INPUT name="cursor" type="*string">Внутренний подтверждённый курсор List либо nil.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="message" type="HTTPSRequest">Доверенный типизированный запрос.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; нарушения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только для Describe без курсора шардов/списка либо явно запрошенного List с отсутствующим начальным или подтверждённым исходным курсором. Идентификаторы и limit сохранены. Сеть не выполняется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет неподтверждённых полей, произвольной операции или расширения области.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/InvalidCursor.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Describe default path, List initial nil, допустимый cursor, Describe с cursor, limit nil/0/10001, Summary, blocked ExclusiveStartShardId, unsupported NextToken.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-DECODE-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeStreamsField</FUNCTION>
+    <INTENT>Сохранить исходный JSON token, тип и наличие.</INTENT>
+    <RESPONSIBILITY>По подтверждённой схеме и закрытому пути извлечь исходный token без преобразования через float64, сохранить отсутствие отдельно от null и всех явных значений; массивы и вложенные поля с позициями. При подтверждённой числовой семантике сохранять точное целое/рациональное значение, не угадывать единицу timestamp или диапазона. Не нормализовать строки идентификаторов. Не интерпретировать неизвестные дополнительные токены, не подменять пустой timestamp epoch или null monitoring пустым массивом. Не расширять допустимые wire-варианты HTTPSReply. При неоднозначности обязательного ключа/типа или недекодируемом обязательном поле безопасный отказ.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="reply" type="HTTPSReply">Полный проверенный ответ.</INPUT>
+      <INPUT name="fieldPath" type="string">Внутренний путь поля.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="field" type="StreamsField">Точный исходный token и семантика.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ответ прошёл утверждённую транспортную проверку; путь относится к конкретной схеме.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет исходное значение, тип, presence и порядок; отсутствие не заменяется default.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет округления, ложного false/0, guessed timestamp или интерпретации неизвестного поля.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Absent/null/empty string/empty array/false/0, precision, duplicate key, escaped name, empty timestamp, null ARN/monitoring.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-STREAMS-FIELD"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-IDENTITY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>resolveStreamIdentity</FUNCTION>
+    <INTENT>Сохранить и проверить подтверждения идентичности без догадок.</INTENT>
+    <RESPONSIBILITY>Сохранить requestedIdentifier, returned StreamName и StreamARN как независимые значения с provenance. Проверить явные подтверждения связи именно этих значений с запрошенным ресурсом, не считать совпадение короткого имени, суффикса, ARN без подтверждения, успешный HTTP или составной путь доказательством. Не выводить folder/cloud/database ID. Сохранить несовпадение default/aws_stream как возможную наблюдаемую форму согласно примеру CLI, не исправлять ни запрос, ни ответ. При неоднозначной/отсутствующей связи вернуть исходную identity с ограничением; при запросе подтверждённой полной идентичности отказ IdentityUnconfirmed. Не выполнять дополнительные RPC.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StreamsRequest">Исходный запрос и подтверждения.</INPUT>
+      <INPUT name="returnedName" type="StreamsField">Исходное имя ответа.</INPUT>
+      <INPUT name="returnedARN" type="StreamsField">Исходный ARN ответа либо отсутствие.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="identity" type="StreamIdentity">Идентичность и отдельные ограничения.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Запрос и поля полученного ответа проверены структурно; подтверждения связи могут отсутствовать.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет исходные идентификаторы и подтверждения; неподтверждённая связь не объявляется полной идентичностью.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет вывода идентичности из совпадения строки или авторизации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>IdentityUnconfirmed/InvalidRequest.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>default/aws_stream, совпадающий suffix без evidence, null ARN, одинаковое имя разных ресурсов, подтверждённая связь, противоречие.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <DEPENDS_ON ref="CC-STREAMS-IDENTITY"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-DECODE-DESCRIPTION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeStreamDescription</FUNCTION>
+    <INTENT>Декодировать исходное описание без синтеза конфигурации.</INTENT>
+    <RESPONSIBILITY>Проверить полный DescribeStream HTTPSReply и StreamDescription object, декодировать поля и вложенные Shards в исходном порядке через decodeStreamsField; сохранить исходные JSON типы, значения, presence, позиции и дополнительные неизвестные токены без интерпретации. Вызвать resolveStreamIdentity с исходным запросом и полями ответа. Сохранить отдельно временную привязку получения и StreamCreationTimestamp. Не считать CLI пример подтверждённой raw схемой. Не выводить параметры режима, throughput, storage limit или active allocated shards из иных полей; сохранять только действительно предоставленные и подтверждённые показатели, иначе ограничение. Не читать сообщения и не выводить тарифицируемые единицы из bytes.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сохранить HasMoreShards как отдельное поле; false вместе с корректным Shards array подтверждает только завершение описаний согласно ответу, true — неполное получение, отсутствие — неизвестное завершение. Не считать длину массива количеством активных тарифицируемых шардов. Не отправлять ExclusiveStartShardId и не повторять Describe для догадки о полноте. Необязательное отсутствие не мешает выдаче исходного описания; обязательная структурная ошибка исключает успех. Проверка запрошенной достаточности отдельной функцией.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="StreamsRequest">Проверенный Describe.</INPUT>
+      <INPUT name="reply" type="HTTPSReply">Полный транспортный ответ.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="description" type="StreamDescription">Исходное описание либо нулевое.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Утверждённый ответ DescribeStream; совместимость схемы подтверждена транспортом.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет исходные данные, связь идентичности и ограничения без синтетических параметров; не утверждает финансовую достаточность.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет ложной полноты шардов, выдуманного режима или времени.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema/IdentityUnconfirmed/IncompleteResponse.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>CLI default/aws_stream, null ARN/monitoring, empty timestamp, HasMoreShards true/false/absent, false без массива, unknown fields, отсутствие throughput/mode, exact JSON.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-DESCRIPTION"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+      <CALLS ref="FC-STREAMS-DECODE-FIELD"/>
+      <CALLS ref="FC-STREAMS-IDENTITY"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-REQUIREMENTS" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>validateStreamRequirements</FUNCTION>
+    <INTENT>Проверить только запрошенную доступность конфигурации.</INTENT>
+    <RESPONSIBILITY>Проверить требования StreamsRequirements: полная идентичность — только подтверждённая связь; полный список описаний шардов — только подтверждённый HasMoreShards=false и корректный полный Shards array; true/absence/неподтверждённая форма при блокированном ExclusiveStartShardId исключают успех полного списка. Не считать полное описание шардов доказательством числа выделенных активных шардов. Для каждого явно необходимого параметра режима, throughput, storage limit, active allocated shards требовать предоставленное и подтверждённое исходное значение с единицей/семантикой; не подставлять defaults или вычислять его из других полей. Не проверять финансовую применимость цены, не формировать TariffPlan, не интерпретировать тарифные правила. Исходный запрос без этих требований может успешно вернуть описание с ограничениями.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="description" type="StreamDescription">Декодированный ответ.</INPUT>
+      <INPUT name="requirements" type="StreamsRequirements">Локальные требования к данным.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="err" type="error">Безопасная ошибка либо nil.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Описание структурно корректно; требуемые сведения могут отсутствовать.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil означает только выполнение явных требований к исходным данным, не достаточность всех финансовых правил. При недостающем требуемом параметре отказ без синтетического значения.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет финансовых вычислений и подмены полного списка числом тарифицируемых шардов.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>IdentityUnconfirmed/IncompleteShardDescriptions/MissingRequiredConfiguration.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Исходное описание без требований, требуемая identity без evidence, HasMoreShards false/true/absent, false без Shards, требуемый режим/throughput/limit/active shards отсутствуют, полный список без подтверждения active count.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-STREAMS-DESCRIPTION"/>
+      <DEPENDS_ON ref="CC-STREAMS-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-DECODE-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodeStreamsListPage</FUNCTION>
+    <INTENT>Декодировать полную страницу ListStreams.</INTENT>
+    <RESPONSIBILITY>Проверить полный ListStreams HTTPSReply, обязательные HasMoreStreams bool и StreamNames array строк согласно подтверждённой схеме. Сохранить точные JSON tokens, типы, порядок и исходные декодированные имена; отсутствие HasMoreStreams, null, неверный тип или отсутствующая обязательная структура исключают успешную страницу. Не выводить folder/database или полную идентичность из имени; не дедуплицировать записи и не сортировать. При false завершение согласно ответу, при true требуется подтверждённый следующий cursor отдельной функцией. Не вводить NextToken.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="reply" type="HTTPSReply">Полный ответ одной страницы.</INPUT>
+      <INPUT name="pageIndex" type="int">Локальная позиция страницы.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="page" type="StreamsListPage">Исходная страница.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Подтверждённый ListStreams ответ; позиция неотрицательна.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет исходные имена и однозначный bool; не утверждает завершение всего обхода при true.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет ложного false, синтетического имени или scope.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/IncompleteResponse/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>true/false, отсутствующий/null HasMoreStreams, пустой массив, неверный тип имени, duplicate names, exact escaped string.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <DEPENDS_ON ref="CC-STREAMS-LIST"/>
+      <DEPENDS_ON ref="CC-HTTPS-REPLY"/>
+      <CALLS ref="FC-STREAMS-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-CURSOR" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>nextStreamsCursor</FUNCTION>
+    <INTENT>Определить допустимое продолжение только из текущей страницы.</INTENT>
+    <RESPONSIBILITY>При подтверждённом HasMoreStreams=false вернуть nil cursor (завершение); при true требовать непустой StreamNames и допустимость последнего исходного декодированного имени как ExclusiveStartStreamName по подтверждённому протоколу Yandex/HTTPS. Не преобразовывать имя, не использовать предыдущее имя, не придумывать токен/ARN. Сопоставить с локальным множеством ранее использованных или выданных курсоров текущего обхода по точному значению; повтор/цикл отклоняется до следующего сетевого вызова. Отсутствие или неподтверждённость HasMoreStreams — отказ. Не считать пустую страницу с true терминальной.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="page" type="StreamsListPage">Проверенная текущая страница.</INPUT>
+      <INPUT name="seen" type="map[string]struct{}">Локальный набор уже использованных/выданных курсоров.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="cursor" type="*string">Исходное имя или nil только при false.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Страница текущего обхода; набор относится только к нему.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil err и nil cursor только при подтверждённом false; иначе точный допустимый новый cursor из последнего имени. При повторе/недопустимости отказ.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет нормализации, циклической отправки или неподтверждённого курсора.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidCursor/PaginationCycle/IncompleteResponse.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>false, true с допустимым последним именем, true empty, invalid name, неподтверждённая допустимость, A→B→A, повтор, отсутствующий HasMoreStreams.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-STREAMS-LIST"/>
+      <DEPENDS_ON ref="CC-HTTPS-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-DESCRIBE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>DescribeDataStream</FUNCTION>
+    <INTENT>Получить исходное описание и проверить запрошенную достаточность.</INTENT>
+    <RESPONSIBILITY>Проверить context и Describe, buildStreamsRequest с nil cursor, один логический RunHTTPS DescribeStream (повторы только транспортом), decodeStreamDescription, validateStreamRequirements. При наблюдаемой отмене до публикации вернуть безопасный отказ. Не вызывать ListStreams или другие RPC автоматически, не отправлять ExclusiveStartShardId и не использовать DescribeStreamSummary. При требуемой, но неподтверждённой полной идентичности, неполных описаниях шардов или недоступной конфигурации вернуть ошибку без частичного результата как успешного. При явно запрошенном исходном описании сохранить ограничения и не обозначать результат как подтверждённую конфигурацию конкретного ресурса без evidence.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*StreamsAdapter">Корректно созданный адаптер.</INPUT>
+      <INPUT name="request" type="StreamsRequest">Describe и явные требования.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="description" type="StreamDescription">Исходное описание либо нулевое.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение и декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый DescribeStream через управляемый HTTPS.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter; операция и входы проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех после полного управляемого ответа, декодирования и выполнения явных требований; не обещает финансовую достаточность или полную идентичность без подтверждения. Отмена приоритетна.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет чтения сообщений, новых API, самостоятельных повторов или ложной финансовой конфигурации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасный отказ запроса/транспорта/декодирования/достаточности/отмены.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Корректный исходный ответ с ограничениями, требуемая identity, отсутствующий mode, true/absent HasMoreShards, полный список без active count, отмена, запрет Summary/ExclusiveStartShardId.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+      <CALLS ref="FC-STREAMS-BUILD"/>
+      <CALLS ref="FC-STREAMS-DECODE-DESCRIPTION"/>
+      <CALLS ref="FC-STREAMS-REQUIREMENTS"/>
+      <CALLS ref="FC-HTTPS-RUN"/>
+      <RECEIVES ref="FLOW-009"/>
+      <EMITS ref="FLOW-010"/>
+      <EMITS ref="FLOW-019"/>
+      <RECEIVES ref="FLOW-020"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-STREAMS-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListDataStreams</FUNCTION>
+    <INTENT>Получить полный предусмотренный список доступной авторизованной области.</INTENT>
+    <RESPONSIBILITY>Только явный List запрос без неподтверждённых scope filters. Проверить context, сохранить неизменяемую копию, первая страница cursor nil. Для каждой страницы buildStreamsRequest, отдельный RunHTTPS ListStreams, decodeStreamsListPage, nextStreamsCursor; сохранить все исходные страницы и имена в порядке. При true использовать только подтверждённый последний исходный cursor, добавить его в локальный набор перед следующей отправкой; параметры кроме cursor неизменны. При false завершить обход. Не преобразовывать курсор, не вводить NextToken, не повторять самостоятельно, не ограничивать число страниц как успешное завершение.</RESPONSIBILITY>
+    <RESPONSIBILITY>При отсутствующем HasMoreStreams, недопустимом cursor, повторе, цикле, ошибке страницы или отмене отбросить частичный результат. Перед публикацией проверить наблюдаемую отмену, сохранить происхождение и ограничения области; не утверждать конкретный folder/database или полную идентичность из списка, неизменность ресурсов между страницами или полноту финансового мониторинга. Не инициировать Describe для записей автоматически.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не интерпретирует финансовые правила, не читает сообщения, не управляет транспортом самостоятельно и не восстанавливает историю.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*StreamsAdapter">Корректный адаптер.</INPUT>
+      <INPUT name="request" type="StreamsRequest">Явный List.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="listing" type="StreamsListing">Полностью полученный список либо нулевой.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение и декодирование частей, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённые ListStreams через управляемый HTTPS.</ALLOWED>
+      <FORBIDDEN>Запрещены изменение облачных ресурсов, чтение сообщений, Monium, произвольные HTTPS-запросы, автономное получение credentials, управление квотой и транспортом, самостоятельные повторы, кеширование, логирование, глобальная изменяемая мутация, финансовые вычисления и реконструкция истории.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter; явно запрошенная операция List.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после всех предусмотренных страниц и подтверждённого HasMoreStreams=false; точные исходные имена и курсоры, неизменные параметры, область ограничена авторизованным ответом. При отказе нет частичного списка.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет расширения области, скрытых RPC, самостоятельного retry или ложной принадлежности.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidCursor/PaginationCycle/IncompleteResponse/DecodeFailure/TransportFailure/Canceled либо другой безопасный отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Две страницы, true с допустимым последним именем, true empty, absent HasMoreStreams, A→B→A, ошибка последней страницы, отмена, unchanged limit, повторные имена, отсутствие folder/database attribution.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-STREAMS"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-005"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-007"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-010"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-017"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-003"/>
+      <DEPENDS_ON ref="CC-STREAMS-ADAPTER"/>
+      <DEPENDS_ON ref="CC-STREAMS-LIST"/>
+      <CALLS ref="FC-STREAMS-BUILD"/>
+      <CALLS ref="FC-STREAMS-DECODE-LIST"/>
+      <CALLS ref="FC-STREAMS-CURSOR"/>
+      <CALLS ref="FC-HTTPS-RUN"/>
+      <RECEIVES ref="FLOW-009"/>
+      <EMITS ref="FLOW-010"/>
+      <EMITS ref="FLOW-019"/>
+      <RECEIVES ref="FLOW-020"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
