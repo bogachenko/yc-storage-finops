@@ -2,18 +2,18 @@
 <CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-HTTPS" status="DRAFT" module_ref="MC-SHELL-HTTPS">
   <CLASS_CONTRACT id="CC-HTTPS-OPERATION" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>HTTPSOperation</CLASS>
-    <INTENT>Закрытый именованный тип Go с ровно тремя значениями DescribeStream, DescribeStreamSummary, ListStreams</INTENT>
-    <RESPONSIBILITY>Закрытый именованный тип Go с ровно тремя значениями DescribeStream, DescribeStreamSummary, ListStreams. Нулевое и неизвестные значения отклоняются. Только чтение конфигурации и перечня потоков; не читать записи, не менять ресурсы. Не принимать произвольный метод, URL, JSON или заголовки.</RESPONSIBILITY>
+    <INTENT>Закрытый именованный тип Go с ровно двумя значениями DescribeStream и ListStreams</INTENT>
+    <RESPONSIBILITY>Закрытый именованный тип Go с ровно двумя значениями DescribeStream и ListStreams. Нулевое и неизвестные значения отклоняются. Только чтение конфигурации и перечня потоков; не читать записи, не менять ресурсы. Не принимать произвольный метод, URL, JSON или заголовки.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
     <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
     <SIDE_EFFECTS>
       <FORBIDDEN>Запрещены изменения облачных ресурсов, чтение пользовательских сообщений, самостоятельные повторные отправки, redirect, передача секретов другим адресатам, автономное получение/обновление credentials, логирование, кеширование финансовых данных, глобальное изменяемое состояние, произвольные HTTP-запросы и закрытие общего limiter.</FORBIDDEN>
     </SIDE_EFFECTS>
     <INVARIANTS>
-      <INVARIANT>Ровно три операции; никакого расширения посредством пользовательских параметров.</INVARIANT>
+      <INVARIANT>Ровно две операции; никакого расширения посредством пользовательских параметров.</INVARIANT>
     </INVARIANTS>
     <TEST_PROPERTIES>
-      <PROPERTY>Все три значения, неизвестное значение, GetRecords, PutRecord и прочие неразрешённые методы.</PROPERTY>
+      <PROPERTY>Оба допустимых значения, неизвестное значение, неподдерживаемый DescribeStreamSummary, GetRecords, PutRecord и прочие неразрешённые методы.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -24,9 +24,9 @@
   <CLASS_CONTRACT id="CC-HTTPS-ROUTE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>httpsRoute</CLASS>
     <INTENT>Закрытое неизменяемое значение с operation HTTPSOperation, endpoint, serverName, method, path, contentType, amzTarget, signingRegion, signingService string, target TargetAPI, quota QuotaAPI, идентичностями типизированной схемы запроса и ответа</INTENT>
-    <RESPONSIBILITY>Закрытое неизменяемое значение с operation HTTPSOperation, endpoint, serverName, method, path, contentType, amzTarget, signingRegion, signingService string, target TargetAPI, quota QuotaAPI, идентичностями типизированной схемы запроса и ответа. Все три операции имеют endpoint https://yds.serverless.yandexcloud.net:443, TLS ServerName yds.serverless.yandexcloud.net, POST, path /, без query/userinfo/fragment, Content-Type application/x-amz-json-1.1, signing region ru-central1, signing service kinesis, TargetAPI Streams, QuotaAPI Streams. X-Amz-Target соответственно Kinesis_20131202.DescribeStream, Kinesis_20131202.DescribeStreamSummary, Kinesis_20131202.ListStreams. Маршрут не конфигурация пользователя; никакого выбора региона из произвольного имени потока.</RESPONSIBILITY>
-    <RESPONSIBILITY>DescribeStream: DescribeStreamParams → DescribeStreamReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/describestream и https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe. ListStreams: ListStreamsParams → ListStreamsReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/liststreams. DescribeStreamSummary: DescribeStreamSummaryParams → DescribeStreamSummaryReply, операция перечислена https://yandex.cloud/en/docs/data-streams/kinesisapi/api-ref; схема-кандидат https://docs.aws.amazon.com/kinesis/latest/APIReference/API_DescribeStreamSummary.html. Общий endpoint/region подтверждаются Yandex AWS CLI quickstart; POST, путь, media type, target и signing service — протокол Kinesis AWS, https://docs.aws.amazon.com/kinesis/latest/APIReference/API_DescribeStream.html и API_ListStreams.html. Документированная совместимость не является доказательством конкретной реализации.</RESPONSIBILITY>
-    <RESPONSIBILITY>До credentials, Consume и сети проверять доверенное подтверждение точной применимости используемого поднабора полей, схемы ответа, параметров подписи и протокола именно Yandex. Для DescribeStreamSummary отдельная Yandex схема не получена, поэтому маршрут блокируется, пока совместимость не подтверждена; AWS схема сама недостаточна. Для остальных двух документированная Yandex схема существует, фактическая интеграционная совместимость не проверена. Не утверждать успешность интеграции и не выполнять пробный сетевой RPC в обход координатора; подтверждения должны быть получены в предусмотренных последующих проверках и закреплены в реализации, не пользовательским флагом. При недостаточности подтверждения — отказ до отправки.</RESPONSIBILITY>
+    <RESPONSIBILITY>Закрытое неизменяемое значение с operation HTTPSOperation, endpoint, serverName, method, path, contentType, amzTarget, signingRegion, signingService string, target TargetAPI, quota QuotaAPI, идентичностями типизированной схемы запроса и ответа. Обе операции имеют endpoint https://yds.serverless.yandexcloud.net:443, TLS ServerName yds.serverless.yandexcloud.net, POST, path /, без query/userinfo/fragment, Content-Type application/x-amz-json-1.1, signing region ru-central1, signing service kinesis, TargetAPI Streams, QuotaAPI Streams. X-Amz-Target соответственно Kinesis_20131202.DescribeStream и Kinesis_20131202.ListStreams. Маршрут не конфигурация пользователя; никакого выбора региона из произвольного имени потока.</RESPONSIBILITY>
+    <RESPONSIBILITY>DescribeStream: DescribeStreamParams → DescribeStreamReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/describestream и https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe. ListStreams: ListStreamsParams → ListStreamsReply, Yandex https://yandex.cloud/en/docs/data-streams/kinesisapi/methods/liststreams. Официальная таблица https://yandex.cloud/ru/docs/data-streams/kinesisapi/api-ref прямо указывает, что DescribeStreamSummary не поддерживается; для него нет маршрута, схемы-кандидата или механизма включения. Общий endpoint/region подтверждаются Yandex AWS CLI quickstart; POST, путь, media type, target и signing service — протокол Kinesis AWS, https://docs.aws.amazon.com/kinesis/latest/APIReference/API_DescribeStream.html и API_ListStreams.html. Документированная совместимость не является доказательством конкретной реализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>До credentials, Consume и сети проверять доверенное подтверждение точной применимости используемого поднабора полей, схемы ответа, параметров подписи и протокола именно Yandex. Для обеих операций документированная Yandex схема существует, фактическая интеграционная совместимость не проверена. Для DescribeStream сопоставлять формальное описание API с официальным примером вывода AWS CLI; последний подтверждает документированную форму результата CLI, но не доказывает побайтовую форму сырого HTTP-ответа. Различия null, отсутствия и пустой строки отражены в CC-HTTPS-REPLY; не переносить обязательность или семантику полей AWS на Yandex без подтверждения. Не утверждать успешность интеграции и не выполнять пробный сетевой RPC в обход координатора; подтверждения должны быть получены в предусмотренных последующих проверках и закреплены в реализации, не пользовательским флагом. При недостаточности подтверждения — отказ до отправки.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
     <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -34,9 +34,10 @@
     </SIDE_EFFECTS>
     <INVARIANTS>
       <INVARIANT>Операция, адрес, TLS, target, quota, параметры подписи и схемы неизменяемы; неизвестная совместимость блокирует отправку.</INVARIANT>
+      <INVARIANT>Ровно два маршрута; DescribeStreamSummary не может быть разрешён даже при наличии AWS схемы. Документированный вывод CLI не равен доказанной wire-схеме.</INVARIANT>
     </INVARIANTS>
     <TEST_PROPERTIES>
-      <PROPERTY>Три маршрута, подмена каждого поля, AWS-only схема, отсутствие подтверждения Yandex, неверный регион, неподтверждённая версия схемы.</PROPERTY>
+      <PROPERTY>Два маршрута, отказ для DescribeStreamSummary до credentials/Consume/сети, подмена каждого поля, AWS-only схема, отсутствие подтверждения Yandex, неверный регион, неподтверждённая версия схемы.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -58,7 +59,7 @@
   <CLASS_CONTRACT id="CC-HTTPS-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>HTTPSRequest</CLASS>
     <INTENT>Закрытое типизированное представление запроса: операция и ровно один соответствующий вариант параметров, без произвольных JSON/headers</INTENT>
-    <RESPONSIBILITY>Закрытое типизированное представление запроса: операция и ровно один соответствующий вариант параметров, без произвольных JSON/headers. DescribeStreamParams содержит StreamName string (обязательное непустое имя Yandex в официальной форме), ExclusiveStartShardID *string, Limit *int (1..10000, официальная верхняя граница возвращаемых shard описаний 100); JSON ключ ExclusiveStartShardId. Документация Yandex приводит строку в JSON и текстовое обозначение Integer для идентификатора; не угадывать числовое преобразование, использовать строковый кандидат и требовать подтверждения совместимости при использовании поля. DescribeStreamSummaryParams содержит StreamName string; StreamARN из AWS не поддерживать без отдельного подтверждения, не принимать произвольный ARN. ListStreamsParams содержит ExclusiveStartStreamName *string и Limit *int (1..10000, максимум 100 результатов по документированному протоколу); неподтверждённый AWS NextToken не вводить как параметр. nil означает отсутствующее необязательное поле, не пустую строку/ноль. Для всех полей проверять официальные ограничения Yandex и подтверждённую семантику, не переносить AWS ограничения на Yandex без проверки. Не подтверждённое поле отклоняется до сети.</RESPONSIBILITY>
+    <RESPONSIBILITY>Закрытое типизированное представление запроса: операция и ровно один соответствующий вариант параметров, без произвольных JSON/headers. DescribeStreamParams содержит StreamName string (обязательное непустое имя Yandex в официальной форме), ExclusiveStartShardID *string, Limit *int (1..10000, официальная верхняя граница возвращаемых shard описаний 100); JSON ключ ExclusiveStartShardId. Документация Yandex приводит строку в JSON и текстовое обозначение Integer для идентификатора; не угадывать числовое преобразование, использовать строковый кандидат и требовать подтверждения совместимости при использовании поля. ListStreamsParams содержит ExclusiveStartStreamName *string и Limit *int (1..10000, максимум 100 результатов по документированному протоколу); неподтверждённый AWS NextToken не вводить как параметр. nil означает отсутствующее необязательное поле, не пустую строку/ноль. Для всех полей проверять официальные ограничения Yandex и подтверждённую семантику, не переносить AWS ограничения на Yandex без проверки. Не подтверждённое поле отклоняется до сети.</RESPONSIBILITY>
     <RESPONSIBILITY>Сериализовать собственный типизированный объект в JSON, сохраняя идентичность потока и курсора; запрос на страницу — отдельный управляемый вызов. Скопировать входные значения до попыток; вызывающий код не мутирует их конкурентно с копированием. Не включать пользовательский адрес, авторизацию, параметры подписи или произвольные поля.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
     <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
@@ -69,7 +70,7 @@
       <INVARIANT>Нет произвольного JSON; отсутствующее поле сохраняет отсутствие; запрос согласован с закрытой операцией.</INVARIANT>
     </INVARIANTS>
     <TEST_PROPERTIES>
-      <PROPERTY>Неверный вариант, отсутствующий StreamName, отсутствующий/нулевой Limit, строковый shard id, неподтверждённый ARN/NextToken, пагинация.</PROPERTY>
+      <PROPERTY>Неверный вариант, отсутствующий StreamName, отсутствующий/нулевой Limit, строковый shard id, неподтверждённый ARN/NextToken, отклонение DescribeStreamSummary, пагинация.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -83,8 +84,9 @@
   <CLASS_CONTRACT id="CC-HTTPS-REPLY" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>HTTPSReply</CLASS>
     <INTENT>Закрытое представление полного HTTP 200 ответа с проверенным JSON соответствующей операции</INTENT>
-    <RESPONSIBILITY>Закрытое представление полного HTTP 200 ответа с проверенным JSON соответствующей операции. DescribeStreamReply: StreamDescription object; документированная Yandex форма содержит StreamName, StreamARN, StreamStatus string, StreamCreationTimestamp number, RetentionPeriodHours number, HasMoreShards bool, Shards array (ShardId, ParentShardId, AdjacentParentShardId string, HashKeyRange с StartingHashKey/EndingHashKey string, SequenceNumberRange с StartingSequenceNumber/EndingSequenceNumber string), EncryptionType, KeyId string, EnhancedMonitoring array с ShardLevelMetrics []string. ListStreamsReply: HasMoreStreams bool, StreamNames []string согласно Yandex ListStreams. DescribeStreamSummaryReply — кандидат AWS: StreamDescriptionSummary object, StreamName/StreamARN/StreamStatus string, StreamCreationTimestamp number, RetentionPeriodHours/OpenShardCount/ConsumerCount number, EnhancedMonitoring array, EncryptionType/KeyId string, StreamModeDetails object со StreamMode string; дополнительные AWS поля не считать подтверждёнными для Yandex. Ссылки и граница подтверждения в httpsRoute. Не утверждать обязательность каждого перечисленного поля или доступность режима/финансовых параметров без официального подтверждения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Закрытое представление полного HTTP 200 ответа с проверенным JSON соответствующей операции. DescribeStreamReply: обязательная для транспортного успеха оболочка StreamDescription object. Формальное описание Yandex перечисляет StreamName, StreamStatus, EncryptionType, KeyId string, StreamCreationTimestamp number, RetentionPeriodHours number, HasMoreShards bool, Shards array (ShardId, ParentShardId, AdjacentParentShardId string, HashKeyRange с StartingHashKey/EndingHashKey string, SequenceNumberRange с StartingSequenceNumber/EndingSequenceNumber string), EnhancedMonitoring array с ShardLevelMetrics []string. StreamARN в формальном JSON-примере отсутствует. Официальный пример результата AWS CLI https://yandex.cloud/en/docs/data-streams/operations/aws-cli/describe показывает StreamARN=null, EnhancedMonitoring=null, StreamCreationTimestamp="", отсутствие HasMoreShards; пример не устанавливает обязательность остальных полей и не доказывает raw HTTP форму. ListStreamsReply: HasMoreStreams bool, StreamNames []string согласно Yandex ListStreams. Не утверждать доступность режима/финансовых параметров без официального подтверждения.</RESPONSIBILITY>
     <RESPONSIBILITY>Хранить точные исходные JSON байты локально после полного чтения и проверки структуры, типов и обязательных полей подтверждённой схемы; не преобразовывать числа в float64, сохранять присутствие/отсутствие и null по семантике схемы. Не выдавать сырой http.Response, Body, секретные headers или ошибки. Неизвестные дополнительные поля не интерпретировать; если обязательный смысл или совместимость не подтверждены, отказ. Предметное декодирование, пагинация и полнота финансовых показателей остаются в STREAMS. Ответ одной страницы не обещает полноту списка. Частичный ответ не публикуется.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для каждого поля DescribeStream сохранять различимость отсутствия ключа, явного JSON null, присутствующей пустой строки, пустой коллекции, false, числового нуля и иных фактических значений; хранить исходный JSON token/тип и точные байты. Документированные варианты StreamARN (отсутствует или null; строка только при подтверждённой семантике), EnhancedMonitoring (массив или null), StreamCreationTimestamp (число либо пустая строка как документированный вариант недоступного/неподтверждённого времени), HasMoreShards (bool либо отсутствие) не подменяются значениями по умолчанию. Пустая строка timestamp не является Unix epoch; null monitoring не является пустым массивом; отсутствие HasMoreShards не равно false и не доказывает последнюю страницу. Для принятия соответствующих wire-вариантов требуется подтверждение совместимости конкретного Yandex ответа, как и прежде. Неизвестная семантика необязательного поля сохраняется без интерпретации; если поле необходимо для запрошенного результата, адаптер возвращает ошибку недостаточности данных, не синтезирует значение. Некорректный JSON, неподдерживаемая форма обязательной структуры или отсутствие обязательного транспортного поля исключают Success. Полнота транспортного ответа не доказывает полноту данных или пагинации.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
     <STATE_CHANGES>Не изменяет входные значения.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -92,9 +94,10 @@
     </SIDE_EFFECTS>
     <INVARIANTS>
       <INVARIANT>Success только для полного корректного ответа; числа и признаки наличия не подменяются; нет смешивания попыток.</INVARIANT>
+      <INVARIANT>Отсутствие, null, пустая строка, пустая коллекция, false и 0 различимы; неизвестная семантика не порождает фактического значения. Отсутствующий HasMoreShards не подтверждает завершённость пагинации.</INVARIANT>
     </INVARIANTS>
     <TEST_PROPERTIES>
-      <PROPERTY>HTTP 200 с оборванным/некорректным JSON, дубли ключей обязательных полей, неверный тип, отсутствие обязательного поля, ноль против отсутствия, HasMoreStreams, неизвестная схема Summary.</PROPERTY>
+      <PROPERTY>HTTP 200 с оборванным/некорректным JSON, дубли ключей обязательных полей, неверная обязательная структура, ListStreams HasMoreStreams. Воспроизвести официальный пример DescribeStream: StreamARN=null, EnhancedMonitoring=null, StreamCreationTimestamp="", HasMoreShards отсутствует; проверить сохранение точных токенов без подстановок и отказ при необходимой, но недоступной семантике. Отдельно проверить отсутствующий ключ, null, пустую строку, пустой массив, false, число 0 и подтверждённые непустые значения; не считать вывод CLI доказательством wire-схемы.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -246,13 +249,14 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>nil только при подтверждённой схеме и точном соответствии операции; иначе никаких сетевых эффектов.</CONDITION>
+      <CONDITION>DescribeStreamSummary всегда отклоняется до credentials, Consume и сети; неподтверждённая семантика ExclusiveStartShardId сохраняет отказ при использовании поля.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
-      <INVARIANT>Ровно три операции; неизвестная схема не разрешается.</INVARIANT>
+      <INVARIANT>Ровно две операции; неизвестная схема не разрешается.</INVARIANT>
     </INVARIANTS>
     <FAILURE_BEHAVIOR>InvalidOperation/InvalidSchema/RecipientRejected без raw error.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
-      <PROPERTY>Все операции, неверный вариант, AWS-only Summary, неподтверждённое поле, неизвестный регион.</PROPERTY>
+      <PROPERTY>Все операции, неверный вариант, отклонение DescribeStreamSummary независимо от AWS схемы, неподтверждённое поле, неизвестный регион.</PROPERTY>
     </TEST_PROPERTIES>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -441,6 +445,7 @@
     <FUNCTION>readHTTPSResponse</FUNCTION>
     <INTENT>Внутренне принять ответ Do и полностью прочитать Body с учётом контекста до корректного EOF, проверить полноту framing/ContentLength при наличии, HTTP/1.1, статус и подтверждённую схему</INTENT>
     <RESPONSIBILITY>Внутренне принять ответ Do и полностью прочитать Body с учётом контекста до корректного EOF, проверить полноту framing/ContentLength при наличии, HTTP/1.1, статус и подтверждённую схему. Закрыть Body на всех путях, включая ненулевой ответ при ошибке Do, если ещё принадлежит транспорту. Не следовать Location; любой 3xx окончательный redirect отказ, не читать/публиковать его как успех. Для не-200 безопасно получить только доверенный типизированный признак причины при наличии, не переносить тело ошибки. Для 200 проверить ровно один полный JSON объект, типы/обязательные поля, дубли и отсутствие недопустимого хвоста; не терять точность чисел, сохранять presence. Ошибка чтения/закрытия или некорректный ответ исключает Success. При отмене прекратить чтение и дождаться прекращения использования; частичные bytes отбросить.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для DescribeStream проверять согласованную схему CC-HTTPS-REPLY, сохранять точные JSON токены и различать отсутствие, null, пустую строку, пустой массив, false и число 0. Не считать документированные варианты недоступности ошибкой лишь из-за несовпадения с формальным типом, если конкретная wire-совместимость варианта подтверждена и поле не обязательно для транспортного результата. Не принимать неподтверждённую обязательную структуру. Не преобразовывать пустой StreamCreationTimestamp в 0, null EnhancedMonitoring в пустой массив, null StreamARN в пустую строку, отсутствующий HasMoreShards в false. Не устанавливать полноту пагинации; предметная недостаточность обязательного для расчёта поля обрабатывается адаптером STREAMS.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выполняет предметные финансовые вычисления и не расширяет утверждённые API.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="ctx" type="context.Context">Контекст попытки.</INPUT>
@@ -461,15 +466,18 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>Успех только при полном корректном HTTP 200 и JSON, закрытом Body и прекращении использования; redirect и частичные данные не публикуются.</CONDITION>
+      <CONDITION>Успешный DescribeStream сохраняет исходные варианты наличия и типов, включая документированные null, пустую строку и отсутствие ключа, при подтверждённой wire-совместимости. Ни один недоступный показатель не становится фактическим значением; при неподтверждённой обязательной структуре — отказ без публикации.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Никакого живого Body наружу; ресурсы закрываются только после прекращения чтения.</INVARIANT>
+      <INVARIANT>Нет синтетических значений или вывода завершённости пагинации из отсутствия HasMoreShards; транспортный успех не гарантирует доступность всех предметных полей.</INVARIANT>
     </INVARIANTS>
     <FAILURE_BEHAVIOR>RedirectRejected/ResponseInvalid/Unknown/Canceled или подтверждённая безопасная причина.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>3xx, non-200, EOF, ContentLength mismatch, ошибка Close, отмена, некорректный JSON, точные числа.</PROPERTY>
+      <PROPERTY>Официальный CLI пример, подтверждённые raw HTTP варианты, StreamARN null, EnhancedMonitoring null, timestamp пустая строка, HasMoreShards отсутствует; противопоставить фактическим пустому массиву, false и 0. Неизвестная обязательная структура отклоняется; недоступное необязательное значение сохраняется.</PROPERTY>
     </TEST_PROPERTIES>
-    <TLA_OBLIGATION>Safety: частичный ответ никогда не публикуется; redirect не инициирует отправку; освобождение после прекращения использования.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: частичный ответ никогда не публикуется; redirect не инициирует отправку; освобождение после прекращения использования. Публикуемый полный транспортный ответ сохраняет фактические варианты наличия и типов; недоступность не превращается в 0/false/пустую коллекцию, отсутствие HasMoreShards не доказывает полноту пагинации. Неподтверждённая обязательная структура не даёт Success.</TLA_OBLIGATION>
     <TLA_OBLIGATION>Liveness: при завершении чтения или поддерживаемой отмене Body закрывается и возвращается исход.</TLA_OBLIGATION>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -548,6 +556,7 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>Максимум одна фактическая отправка; Success требует успешного однократного Consume, разрешённой фактической отправки, полного корректного чтения и закрытия ответа и прекращения использования ресурсов. Err не публикует частичный ответ; после возврата нет продолжающейся отправки/использования допуска. Каждый повтор — новый request, credentials, подпись, permit.</CONDITION>
+      <CONDITION>Success требует полного ответа по подтверждённой схеме одной из двух разрешённых операций; документированная недоступность необязательных полей сохраняется без синтеза значений и без утверждения полноты пагинации.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Отдельны внутренние переходы, фактическая отправка и успех; после наблюдаемой отмены не начинать отправку; подписанные данные не изменяются.</INVARIANT>
@@ -555,9 +564,10 @@
     <FAILURE_BEHAVIOR>Безопасная классификация, отсутствие автоматического повтора; отказ до/после Consume не Success.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>TLS, proxy, redirect 301/307/308, GET/POST исследовательские probes на уровне транспортной настройки без разрешения новых production операций, POST разрыв, GetBody, idempotency headers, отмена после Consume, поздний provider, полное/частичное чтение, фактические отправки и асинхронное закрытие body.</PROPERTY>
+      <PROPERTY>Неподдерживаемый DescribeStreamSummary не достигает фактической отправки; полный DescribeStream с подтверждёнными вариантами недоступности сохраняет их, не подменяя нулём или false.</PROPERTY>
     </TEST_PROPERTIES>
     <TLA_OBLIGATION>Safety: managed callback, внутренние transport transitions, Consume, wire send и завершение — отдельные события; каждый wire send требует свежего Consume и неизменной предназначенной подписи, максимум один на callback; redirect/replay запрещены; после наблюдаемой отмены новая отправка не начинается.</TLA_OBLIGATION>
-    <TLA_OBLIGATION>Safety: Success только при фактическом полном успешном завершении и однократном Consume; используемые ресурсы не освобождаются преждевременно; отказ до отправки допустим.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: Success только при фактическом полном успешном завершении одной из двух разрешённых операций и однократном Consume; используемые ресурсы не освобождаются преждевременно; отказ до отправки допустим. Полное транспортное завершение не означает доступности всех предметных данных; недоступные поля не синтезируются.</TLA_OBLIGATION>
     <TLA_OBLIGATION>Liveness: при конечном возврате provider/transport и поддерживаемой отмене попытка заканчивает использование ресурсов и сообщает исход; без возврата активного callback безусловная живость не гарантируется.</TLA_OBLIGATION>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
@@ -605,6 +615,7 @@
     </PRECONDITIONS>
     <POSTCONDITIONS>
       <CONDITION>Каждая фактическая отправка через координатор, новый допуск и предназначенную подпись; результат только после nil Run и полного транспортного успеха; отмена приоритетна; частичных результатов нет.</CONDITION>
+      <CONDITION>Неподдерживаемый DescribeStreamSummary не регистрирует сетевую попытку и не получает credentials или допуск; результат DescribeStream сохраняет подтверждённые варианты отсутствия и null без синтетических значений.</CONDITION>
     </POSTCONDITIONS>
     <INVARIANTS>
       <INVARIANT>Не обходить квоту, не повторять самостоятельно, не сбрасывать cooldown.</INVARIANT>
@@ -612,8 +623,9 @@
     <FAILURE_BEHAVIOR>Безопасный окончательный отказ; Closed при Closing/Closed.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Неизвестная схема, неизвестная квота, нулевые retries, подтверждённая временность, отмена, повтор с новым телом/подписью, закрытие.</PROPERTY>
+      <PROPERTY>DescribeStreamSummary окончательно отклоняется до Run координатора; отсутствие HasMoreShards не превращается в подтверждение полноты.</PROPERTY>
     </TEST_PROPERTIES>
-    <TLA_OBLIGATION>Safety: каждый повтор новый callback/permit/credentials/request/signature; фактическая отправка не повторяется без нового допуска; нет частичного ответа и сброса cooldown.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: каждый повтор новый callback/permit/credentials/request/signature; фактическая отправка только DescribeStream или ListStreams и не повторяется без нового допуска; нет частичного ответа и сброса cooldown; неподдерживаемая операция не получает допуск и не отправляется.</TLA_OBLIGATION>
     <TLA_OBLIGATION>Liveness: при конечном завершении транспорта/provider и условиях координатора операция завершается; отменённое ожидание завершается.</TLA_OBLIGATION>
     <LINKS>
       <REFINES ref="MC-SHELL-HTTPS"/>
