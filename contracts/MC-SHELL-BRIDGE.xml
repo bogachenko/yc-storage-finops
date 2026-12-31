@@ -45,6 +45,8 @@
       <DEPENDS_ON ref="CC-ESTIMATE-RESULT"/>
       <DEPENDS_ON ref="CC-FORECAST-INPUT"/>
       <DEPENDS_ON ref="CC-FORECAST-RESULT"/>
+          <DEPENDS_ON ref="CC-BRIDGE-CORE-ERROR"/>
+      <DEPENDS_ON ref="CC-BRIDGE-LOCAL-ERROR"/>
     </LINKS>
   </CLASS_CONTRACT>
 
@@ -185,6 +187,7 @@
       <DEPENDS_ON ref="CC-BRIDGE-QUANTITY"/>
       <DEPENDS_ON ref="CC-BRIDGE-ERROR"/>
       <DEPENDS_ON ref="CC-QUANTITY-RESULT"/>
+          <DEPENDS_ON ref="CC-BRIDGE-LOCAL-ERROR"/>
     </LINKS>
   </FUNCTION_CONTRACT>
 
@@ -233,6 +236,7 @@
       <DEPENDS_ON ref="CC-BRIDGE-QUANTITY"/>
       <DEPENDS_ON ref="CC-BRIDGE-ERROR"/>
       <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
+          <DEPENDS_ON ref="CC-BRIDGE-LOCAL-ERROR"/>
     </LINKS>
   </FUNCTION_CONTRACT>
 
@@ -240,7 +244,7 @@
     <FUNCTION>convertUnit</FUNCTION>
     <RECEIVER>*dafnyBridge</RECEIVER>
     <INTENT>Выполнить утверждённое точное преобразование единицы через Core и вернуть независимые Go-величины.</INTENT>
-    <RESPONSIBILITY>Создать исходную Dafny Quantity через makeQuantity, затем вызвать FC-QUANTITY-CONVERT с неизменёнными target и rule. После Core Ok преобразовать оба элемента пары через readQuantity. При любой ошибке вернуть оба нулевых bridgeQuantity и одну coreError.</RESPONSIBILITY>
+    <RESPONSIBILITY>Создать исходную Dafny Quantity через makeQuantity, затем вызвать FC-QUANTITY-CONVERT с неизменёнными target и rule. После Core Ok преобразовать оба элемента пары через readQuantity. При любой ошибке вернуть оба нулевых bridgeQuantity и одну error: bridgeError для локальной ошибки преобразования, coreError для Core Err.</RESPONSIBILITY>
     <NON_RESPONSIBILITY>Не выбирает правило, не проверяет официальный источник, не выводит коэффициент, не преобразует валюту и не реализует арифметику самостоятельно.</NON_RESPONSIBILITY>
     <INPUTS>
       <INPUT name="source" type="bridgeQuantity">Исходная точная Go-величина и её дескриптор.</INPUT>
@@ -266,7 +270,7 @@
     <INVARIANTS>
       <INVARIANT>Валюта, физическая размерность и наличие не меняются неявно; точность сохраняется; отсутствие обязательного правила не восполняется.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Ошибка makeQuantity или FC-QUANTITY-CONVERT возвращается как coreError без частичных значений; причина Core не изменяется.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>bridgeError от makeQuantity, coreError от FC-QUANTITY-CONVERT или bridgeError от readQuantity возвращаются без изменения и без частичных значений; причина Core не изменяется.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Прямое, обратное и тождественное преобразование; Missing, несовместимая валюта/размерность, отсутствующее и некорректное правило, нулевой знаменатель; исходный указатель не мутируется.</PROPERTY>
     </TEST_PROPERTIES>
@@ -291,6 +295,7 @@
       <DEPENDS_ON ref="CC-BRIDGE-QUANTITY"/>
       <DEPENDS_ON ref="CC-BRIDGE-ERROR"/>
       <DEPENDS_ON ref="CC-QUANTITY-CONVERSION-RULE"/>
+          <DEPENDS_ON ref="CC-BRIDGE-LOCAL-ERROR"/>
     </LINKS>
   </FUNCTION_CONTRACT>
 
