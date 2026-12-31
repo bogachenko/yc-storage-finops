@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-CLIENT" status="DRAFT" module_ref="MC-SHELL-CLIENT">
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-CLIENT" status="HUMAN_APPROVED" module_ref="MC-SHELL-CLIENT">
   <CLASS_CONTRACT id="CC-CLIENT-CONFIG" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>ClientConfig</CLASS>
     <INTENT>Явная конфигурация создания одного независимого экземпляра публичного Go Client.</INTENT>
