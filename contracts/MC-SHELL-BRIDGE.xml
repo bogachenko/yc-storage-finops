@@ -148,7 +148,7 @@
     </INPUTS>
     <OUTPUTS>
       <OUTPUT name="quantity" type="Quantity">Новое неизменяемое Dafny-значение либо нулевое значение при ошибке.</OUTPUT>
-      <OUTPUT name="err" type="error">coreError с исходной причиной либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">bridgeError при нарушении Present/Value; coreError с исходной причиной при Core Err; иначе nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Только локальные копии числителя и знаменателя; входной bridgeQuantity и *big.Rat не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -234,7 +234,6 @@
       <RECEIVES ref="FLOW-054"/>
       <EMITS ref="FLOW-052"/>
       <DEPENDS_ON ref="CC-BRIDGE-QUANTITY"/>
-      <DEPENDS_ON ref="CC-BRIDGE-CORE-ERROR"/>
       <DEPENDS_ON ref="CC-QUANTITY-VALUE"/>
           <DEPENDS_ON ref="CC-BRIDGE-LOCAL-ERROR"/>
     </LINKS>
@@ -254,7 +253,7 @@
     <OUTPUTS>
       <OUTPUT name="original" type="bridgeQuantity">Независимая копия неизменённой исходной величины.</OUTPUT>
       <OUTPUT name="converted" type="bridgeQuantity">Новая точная величина в целевом дескрипторе.</OUTPUT>
-      <OUTPUT name="err" type="error">coreError либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">bridgeError при локальной ошибке makeQuantity/readQuantity; coreError с исходной причиной при Err FC-QUANTITY-CONVERT; иначе nil.</OUTPUT>
     </OUTPUTS>
     <STATE_CHANGES>Только локальные значения и независимые копии рациональных чисел; входы и разделяемое состояние не изменяются.</STATE_CHANGES>
     <SIDE_EFFECTS>
@@ -327,7 +326,7 @@
     <INVARIANTS>
       <INVARIANT>Никаких выдуманных значений, нулей, сервисов, SKU, единиц или доказательств полноты.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>Core Err преобразуется в coreError без изменения причины; bridgeError возможен только при нарушении представления входного Go-значения. Успешный неполный снимок не превращается в полный итог.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>Core Err преобразуется в coreError без изменения причины; успешный неполный снимок не превращается в полный итог.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Неизвестная принадлежность, неизвестная семантика поля, отсутствие необязательного значения, повторные и пересекающиеся строки, сохранение исходного порядка и происхождения.</PROPERTY>
     </TEST_PROPERTIES>
