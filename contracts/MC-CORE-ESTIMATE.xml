@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-CORE-ESTIMATE" status="DRAFT" module_ref="MC-CORE-ESTIMATE">
+  <CLASS_CONTRACT id="CC-ESTIMATE-REQUEST" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>EstimateRequest</CLASS>
+    <INTENT>Явно заданный сценарий и применимый тарифный контекст.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с scenarioId:string и tariffRequest:TariffRequest; scenarioId — непустая локальная идентичность сценария, не облачный идентификатор, не источник тарифа и не ключ общего лимита. Использовать утверждённые TariffRequest, TariffConsumption, TariffContext, TariffPeriod, TariffInitialization, TariffVersion, TariffCounterRule и предусмотренные подтверждения; не создавать альтернативные финансовые типы или правила.</RESPONSIBILITY>
+    <RESPONSIBILITY>Запрошенная область и период определяют стоимость именно моделируемого потребления. Предшествующее потребление и потребление иных ресурсов, когда они необходимы для общего лимита/ступени, являются явно обозначенным контекстом расчёта в рамках семантики TariffRequest, а не автоматически частью оплачиваемого сценария. Если официальный механизм требует полную общую область и стоимость запрошенного сценария нельзя определить из неё без необоснованного распределения, соответствующая сценарная оценка отклоняется; не выдавать общую стоимость большей области за стоимость сценария. При запросе общей области как самого сценария не требовать необязательной ресурсной детализации.</RESPONSIBILITY>
+    <RESPONSIBILITY>Допускаются условные идентификаторы моделируемых ресурсов без обращения к облаку; реальные признаки применимости тарифа, договорной аккаунт, общая область и периоды должны быть явно подтверждены. Сценарий не обязан совпадать с фактическим потреблением и не требует проверки существования ресурса. Начальное состояние Explicit либо FullPeriod используется по утверждённой семантике; неизвестное предшествующее потребление не равно нулю. Полный, оплачиваемый и накопительный объёмы и их соответствие задаются только по правилам CORE-TARIFF; отсутствие обязательного значения не восполняется предположением.</RESPONSIBILITY>
+    <RESPONSIBILITY>Сценарий — конкретный запрос оценки, а не инструкция построить сценарий из политики ротации, смены режима, сравнения тарифов, наблюдаемого потребления или собственных запросов библиотеки. Допустимо оценивать независимо заданный сценарий любого из четырёх поддерживаемых сервисов, включая условный ресурс, при достаточности утверждённых входов.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует отдельную тарификацию, прогнозирование, расчёт фактических начислений, специализированные сравнения классов Object Storage, режимов Data Streams или YDB, моделирование ротации, переходов/удаления объектов и калькулятор стоимости собственных API-запросов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет только новые неизменяемые значения по явным входам; исходные данные, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, чтение облачного состояния, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, внешние эффекты, валютная конвертация и автономное получение тарифов или credentials.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Сценарная идентичность не изменяет официальную область накопления или цену; не требуется существование ресурса.</INVARIANT>
+      <INVARIANT>Никакого неизвестного нуля, смешивания контекста и запрошенной стоимости, произвольного распределения или расширения функциональности.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Условный ресурс, отсутствующий обязательный тариф, явное начальное состояние, полный период, неизвестное предшествующее потребление, общий сценарий без детализации, сценарий части общей области без подтверждённого распределения.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-ESTIMATE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-014"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-015"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-ESTIMATE-COST" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>EstimateCost</CLASS>
+    <INTENT>Оценочная стоимость точно запрошенного сценария.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype с request:EstimateRequest и cost:TariffCost. Успешный cost соответствует ровно запрошенной области, периоду и смыслу сценария, а не более широкой области или фактическим начислениям. TariffCost сохраняется без округления, валютной конвертации, пересчёта стоимости, подмены начального/конечного состояния, компонентов и балансов лимитов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Общий результат может быть получен без ресурсной детализации, если запрошен общий сценарий и общий итог определён. Не представлять сумму чужого потребления как цену сценария. Балансы общих лимитов сохраняют свою исходную область и период; они не объявляются персональными остатками отдельного условного ресурса. Никакого самостоятельного фактического списания; повторная оценка с тем же входом является независимым расчётом.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует отдельную тарификацию, прогнозирование, расчёт фактических начислений, специализированные сравнения классов Object Storage, режимов Data Streams или YDB, моделирование ротации, переходов/удаления объектов и калькулятор стоимости собственных API-запросов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет только новые неизменяемые значения по явным входам; исходные данные, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, чтение облачного состояния, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, внешние эффекты, валютная конвертация и автономное получение тарифов или credentials.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Оценка не является фактическим Billing API; исходная валюта и точность сохранены; результат относится к запросу.</INVARIANT>
+      <INVARIANT>Неизменяемые состояния лимитов и происхождение из CORE-TARIFF сохранены.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Историческая цена, точное денежное значение, общий лимит, отсутствие деталей, ошибочно расширенная область, повторный сценарий.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-ESTIMATE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-014"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-015"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-ESTIMATE-RESULT" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <CLASS>EstimateResult</CLASS>
+    <INTENT>Типизированный результат сценарной оценки.</INTENT>
+    <RESPONSIBILITY>Неизменяемый datatype EstimateResult = EstimateOk(value:EstimateCost) | EstimateErr(reason:EstimateError). EstimateError — закрытые варианты InvalidScenario, ScenarioScopeUnavailable, TariffFailure(reason:TariffError). Не дублировать тарифные причины; сохранять их типизированно без изменения. InvalidScenario означает структурно недопустимый сценарный запрос, ScenarioScopeUnavailable — невозможность подтвердить стоимость именно запрошенной области/периода без произвольного распределения. Тарифные ошибки сохраняются через TariffFailure.</RESPONSIBILITY>
+    <RESPONSIBILITY>При отказе отсутствуют стоимость, частичный успех и новое состояние лимитов как результат оценки; исходные данные остаются доступны вызывающему коду. Порядок проверок определён функциями, а не порядком обхода map/set.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует отдельную тарификацию, прогнозирование, расчёт фактических начислений, специализированные сравнения классов Object Storage, режимов Data Streams или YDB, моделирование ротации, переходов/удаления объектов и калькулятор стоимости собственных API-запросов.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Вычисляет только новые неизменяемые значения по явным входам; исходные данные, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, чтение облачного состояния, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, внешние эффекты, валютная конвертация и автономное получение тарифов или credentials.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Неизвестный результат не превращается в ноль; одинаковые входы дают одинаковый исход.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Структурный отказ, отсутствие тарифа/скидки/начального состояния, несовместимость валют, неопределённая область, успешный результат.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-CORE-ESTIMATE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-COST"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-ESTIMATE-PREPARE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>PrepareEstimateRequest</FUNCTION>
+    <INTENT>Согласовать сценарный запрос с утверждённой границей тарификации.</INTENT>
+    <RESPONSIBILITY>Проверить непустой scenarioId, явную запрошенную область и период, наличие типизированного тарифного запроса и сценарную семантику. Не проверять фактическое существование ресурсов, не запрашивать внешние сведения, не строить сценарий из иных бизнес-операций. Проверить, что заявленная стоимость относится к моделируемому потреблению, а явно предоставленные данные накопления и иные ресурсы не включаются в неё произвольно.</RESPONSIBILITY>
+    <RESPONSIBILITY>Передать TariffRequest без изменения исходных физических значений, мер, периода, контекста, версий, правил, начального состояния, подтверждений и соответствий фрагментов. Предметная полнота, выбор исторической версии, расчёт ступеней, скидок и лимитов остаются в EvaluateTariff. Не создавать синтетические значения, не перестраивать тарифный план, не подменять неизвестное начальное состояние нулём. Если уже на входе запрос неоднозначно обозначает оплачиваемую область или требует неподтверждённого распределения общей цены, отказ; отсутствие необязательной детализации общего сценария не ошибка.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует отдельную тарификацию, прогнозирование, расчёт фактических начислений, специализированные сравнения классов Object Storage, режимов Data Streams или YDB, моделирование ротации, переходов/удаления объектов и калькулятор стоимости собственных API-запросов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="EstimateRequest">Полностью явный сценарный запрос.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="TariffResult&lt;TariffRequest&gt;">Типизированный результат или ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет только новые неизменяемые значения по явным входам; исходные данные, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, чтение облачного состояния, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, внешние эффекты, валютная конвертация и автономное получение тарифов или credentials.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный запрос; недостаточные или неоднозначные данные подлежат проверке, а не исключаются предусловием.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Ok возвращает именно исходный tariffRequest, без финансовых изменений, при структурно допустимом сценарном запросе; Err(InvalidInput) при недопустимом scenarioId/структуре, Err(IncompatibleContext) при неустановленной запрошенной области. Ok не утверждает достаточность тарифных правил или будущий успех EvaluateTariff.</CONDITION>
+      <CONDITION>Вход неизменен; отсутствующие данные не заменяются; никакая сеть или проверка существования ресурса не выполняется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Сохраняется граница сценарий/контекст; не дублируются правила тарификации.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Проверки в порядке структурная идентичность, запрошенный контекст/период, однозначность области; первый отказ возвращается типизированно. Неизвестность финансового правила делегируется CORE-TARIFF.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой scenarioId, условный ресурс, полный сценарий без детализации, неоднозначная область, сохранение исходного TariffRequest, неизвестное состояние не исправляется.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать неизменность передаваемого TariffRequest, отсутствие зависимости от облачного состояния, детерминизм структурной проверки и сохранение области сценария.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-ESTIMATE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-014"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-015"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-REQUEST"/>
+      <DEPENDS_ON ref="CC-TARIFF-RESULT"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-ESTIMATE-EVALUATE" role="FUNCTIONAL_CORE" language_ref="TECH-DAFNY">
+    <FUNCTION>EvaluateEstimate</FUNCTION>
+    <INTENT>Вычислить стоимость конкретного сценария исключительно через общий механизм тарификации.</INTENT>
+    <RESPONSIBILITY>Вызвать PrepareEstimateRequest; при структурной ошибке вернуть InvalidScenario, при неустановленной области — ScenarioScopeUnavailable. Для допустимого запроса вызвать EvaluateTariff ровно один раз с неизменённым TariffRequest. Не выполнять собственную тарификацию, отдельные расчёты по ресурсам или повторное применение льгот. Все исторические версии, преобразования, скидки, округления, ступени, общие лимиты и раздельные объёмы делегированы утверждённому CORE-TARIFF.</RESPONSIBILITY>
+    <RESPONSIBILITY>При Err тарифа вернуть EstimateErr(TariffFailure(reason)) без изменения причины. При Ok проверить соответствие результата запрошенной области/периоду и семантике сценария по сохранённому запросу и происхождению TariffCost; если подтверждение отсутствует, вернуть ScenarioScopeUnavailable. Не выдавать общую стоимость более широкой области вместо цены запрошенного сценария и не вычислять произвольную долю, разность общих стоимостей или независимые стоимости ресурсов. Если сам запрошенный сценарий покрывает общую область, отсутствие необязательного распределения не препятствует успеху. Контекст предшествующего потребления влияет на накопление, но не добавляется в цену сценария без явно заданной семантики самого запроса.</RESPONSIBILITY>
+    <RESPONSIBILITY>Вернуть EstimateOk с исходным EstimateRequest и неизменённым TariffCost. Сохранить валюту, точность, исходные меры в происхождении, компоненты, состояния и балансы с их общей областью. Не читать облачные данные, не проверять существование ресурса, не выводить физические объёмы из денег. Отдельные оценки независимы: состояние предыдущего результата не переносится без явного входа.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не реализует отдельную тарификацию, прогнозирование, расчёт фактических начислений, специализированные сравнения классов Object Storage, режимов Data Streams или YDB, моделирование ротации, переходов/удаления объектов и калькулятор стоимости собственных API-запросов.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="EstimateRequest">Сценарий и полный явный тарифный вход.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="result" type="EstimateResult">Типизированный результат или ошибка соответствующего расчёта.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Вычисляет только новые неизменяемые значения по явным входам; исходные данные, внешнее и разделяемое состояние не изменяются.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены сеть, чтение облачного состояния, системные часы, файловый ввод-вывод, логирование, кеширование, разделяемая мутация, внешние эффекты, валютная конвертация и автономное получение тарифов или credentials.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный запрос; недостаточность данных проверяется, а не исключается предусловием.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>EstimateOk тогда и только тогда, когда структурно допустимый запрос успешно обработан EvaluateTariff и подтверждено соответствие TariffCost именно запрошенному сценарию; возвращённый cost равен полученному TariffCost, без финансовой модификации. Никаких внешних эффектов.</CONDITION>
+      <CONDITION>При отказе возвращается соответствующая типизированная причина без частичной стоимости или нового состояния как успешного результата; исходный сценарий неизменен. Необязательная детализация общей области не является условием успеха общего сценария.</CONDITION>
+      <CONDITION>Одинаковые входы дают одинаковый результат независимо от фактического существования ресурса и состояния облака.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Одна общая тарификация на допустимый запрос; никакой повторной льготы, неизвестного нуля, произвольной аллокации или подмены факта оценкой.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Сначала структурная проверка, затем ошибка EvaluateTariff, затем проверка соответствия результата области; детерминированный первый отказ. Не подавлять тарифную ошибку и не возвращать неполную сумму.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Сценарий без существующего ресурса; две исторические версии; неизвестная скидка/начальное состояние; совместные Free/TierPrice; общий лимит без детализации; чужое потребление как контекст; запрошенная часть с необоснованной аллокацией; несовместимая валюта; независимые повторные оценки; отсутствие сети.</PROPERTY>
+    </TEST_PROPERTIES>
+    <DAFNY_OBLIGATION>Доказать детерминизм, сохранение сценарного входа и точного TariffCost, эквивалентность успешного расчёта общему механизму EvaluateTariff в запрошенной области, корректное распространение ошибок, отсутствие подмены стоимости более широкой области, независимость от существования ресурса и внешнего состояния; не доказывать истинность предоставленных официальных подтверждений.</DAFNY_OBLIGATION>
+    <LINKS>
+      <REFINES ref="MC-CORE-ESTIMATE"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-011"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-012"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-013"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-014"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-015"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-024"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-026"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-027"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-037"/>
+      <IMPLEMENTS ref="UC-013"/>
+      <JUSTIFIED_BY ref="CRITERION-002"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-REQUEST"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-COST"/>
+      <DEPENDS_ON ref="CC-ESTIMATE-RESULT"/>
+      <DEPENDS_ON ref="CC-TARIFF-COST"/>
+      <CALLS ref="FC-ESTIMATE-PREPARE"/>
+      <CALLS ref="FC-TARIFF-EVALUATE"/>
+      <RECEIVES ref="FLOW-059"/>
+      <EMITS ref="FLOW-060"/>
+      <EMITS ref="FLOW-067"/>
+      <RECEIVES ref="FLOW-068"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
