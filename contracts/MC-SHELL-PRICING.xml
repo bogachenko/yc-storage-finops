@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-PRICING" status="DRAFT" module_ref="MC-SHELL-PRICING">
+  <CLASS_CONTRACT id="CC-PRICING-REQUEST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>PricingRequest</CLASS>
+    <INTENT>Закрытый типизированный запрос SKU.</INTENT>
+    <RESPONSIBILITY>Тип Go с operation PricingOperation (GetSKU либо ListSKU), scope PricingScope, currency PricingCurrency (RUB, USD, KZT), billingAccountID *string, pageSize int64. Для GetSKU scope содержит подтверждённый SKU ID и ожидаемый точный service ID поддерживаемого сервиса; для ListSKU scope содержит ровно один вариант BySKU или ByService с подтверждённым ID и ожидаемой принадлежностью поддерживаемому сервису. Вариант BySKU сохраняет ожидаемый service ID. Поддерживаемые сервисы: Object Storage, Cloud Postbox, Data Streams, Managed Service for YDB. Подтверждение принадлежности — явные сведения об идентичности из согласованного источника/входа, не совпадение названия. Не вводить самостоятельный discovery или новые источники.</RESPONSIBILITY>
+    <RESPONSIBILITY>Валюта обязательна и задаётся явно, без нормализации регистра, подстановки или конвертации. billingAccountID nil означает отсутствие параметра, непустое значение означает конкретный аккаунт, пустой явно заданный ID отклоняется; сохранять исходный контекст. Не запрашивать договорную цену без указанного аккаунта. Отсутствие аккаунта или CONTRACT_PRICE в ответе не подтверждает отсутствие договорной цены конкретного аккаунта.</RESPONSIBILITY>
+    <RESPONSIBILITY>GetSkuRequest: id (непустой, длина до 50), currency, billing_account_id. ListSkusRequest: currency, billing_account_id, filter, page_size, page_token. List filter создаётся только из проверенного варианта BySKU (id) или ByService (serviceId согласно документированному примеру); идентификатор 3–63 символа, полное соответствие [a-z][-a-z0-9]{1,61}[a-z0-9], оператор =, значение в двойных кавычках, длина выражения ≤1000. Не принимать произвольное выражение, пустой фильтр, wildcard, альтернативный оператор или пользовательский page_token. PageSize от 0 до 1000; 0 — документированное значение по умолчанию поля, не утверждать конкретный размер страницы. Для GetSKU параметры пагинации не применяются. Проверять конкретный descriptor и официальные ограничения до отправки; если синтаксис поля фильтра либо совместимость не подтверждены, отказ без отправки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Только два маршрута SKUGet/SKUList; точный ID, валюта и контекст аккаунта; List никогда не превращается в нефильтрованный запрос.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Пустой/длинный ID, кавычки и инъекция, неподдерживаемый сервис, currency lowercase/empty, отсутствующий и пустой аккаунт, pageSize -1/0/1000/1001, оба варианта фильтра, неподтверждённый синтаксис.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-OPERATION"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+      <DEPENDS_ON ref="EXT-BILLING-SKU"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-PRICING-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>PricingField</CLASS>
+    <INTENT>Исходное представление поля с точной семантикой presence.</INTENT>
+    <RESPONSIBILITY>Локальное типизированное значение с идентичностью поля, исходным protobuf типом, доступным исходным значением и признаком присутствия только в пределах дескриптора. Для message/optional/oneof сохранять различимость присутствия; для implicit-presence scalar не утверждать различимость отсутствия и default, repeated/map — отсутствие и пустая коллекция не различаются, если схема этого не предоставляет. Не использовать getter default, EmitUnpopulated или универсальный статус как доказательство фактического значения.</RESPONSIBILITY>
+    <RESPONSIBILITY>Десятичные строки start_pricing_quantity и unit_price сохранять дословно, включая знак и масштаб, и при допустимом подтверждённом формате представлять точным рациональным значением (числитель и положительный знаменатель, целые произвольной точности, глубокое копирование mutable Go значений). Не использовать float32/float64, не округлять и не изменять знак. Пустая строка не является числовым нулём; если обязательное значение невозможно декодировать, ошибка. Отсутствующее необязательное значение или неизвестная семантика остаётся исходным ограничением без синтетической цены.</RESPONSIBILITY>
+    <RESPONSIBILITY>effective_time: сохранять protobuf Timestamp seconds int64 и nanos int32 без округления, проверять допустимость диапазонов и присутствие message; не превращать отсутствующий timestamp в Unix epoch. Enum PricingVersionType сохранять с исходным numeric value и документированным именем при известном значении; UNSPECIFIED/неизвестный enum не интерпретировать как STREET_PRICE либо CONTRACT_PRICE.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Исходное представление и точность неизменны; неизвестное не ноль, не текущая дата и не публичная цена.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Большая decimal, дробь, trailing zeros, negative, malformed, implicit empty string, optional zero, absent timestamp, epoch с presence, nanos 1/999999999, invalid nanos, unknown enum.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-PRICING-CATALOG" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>PricingCatalog</CLASS>
+    <INTENT>Исходный каталог SKU API без предметного выбора.</INTENT>
+    <RESPONSIBILITY>Тип Go с request PricingRequest, entries []PricingSKU и retrieval PricingRetrieval. PricingSKU хранит id, name, description, service_id, pricing_unit и pricing_versions в исходном порядке; PricingVersion хранит type, effective_time, pricing_expressions в исходном порядке; PricingExpression хранит rates в исходном порядке; Rate хранит start_pricing_quantity, unit_price, currency. Поля представлены по CC-PRICING-FIELD с исходными значениями, точностью, доступным presence и происхождением. Не сортировать, объединять, дедуплицировать или исправлять последовательности. Сохранять позиции страницы, SKU, версии, выражения и ставки для трассируемости, включая повторные записи. Локальный идентификатор версии строится из идентичности запроса/позиции источника и однозначно обозначается как локальный, не официальный ID и не доказательство тождественности версий между ответами; схема официального version ID не содержит.</RESPONSIBILITY>
+    <RESPONSIBILITY>Документированная семантика effective_time — включительное начало действия, следующая применимая версия задаёт исключительную конечную границу. Не выводить конечную границу из следующей произвольной записи, не смешивать STREET_PRICE и CONTRACT_PRICE или разные последовательности, не объявлять последнюю версию бессрочной. Сохранять контекст billing_account_id и исходную currency каждой ставки, проверять точное соответствие запросу; неизвестная/отсутствующая обязательная идентичность SKU, service ID или валюта ставки исключает успешную выдачу соответствующего полного каталога. Пустой каталог или отсутствующие необязательные версии/выражения остаются отсутствием данных, не нулевой ценой или подтверждением отсутствия договорной цены.</RESPONSIBILITY>
+    <RESPONSIBILITY>SKU API документирует интервалы ставок, но не гарантирует сведения о Marginal/Volume, основаниях накопления, порядке PricingExpression, free tier, скидках, обязательном округлении, полноте исторических версий или договорных условий. Не выводить эти правила из порядка, названия, нулевой ставки или отсутствующего поля. Не заменять историческую цену текущей. Успешное получение исходного каталога не означает достаточность для расчёта (GL-03). PRICING только декодирует; BRIDGE только точные представительные преобразования, CORE-TARIFF — предметная интерпретация и применение подтверждённых правил. Эти границы не вводят зависимостей PRICING от BRIDGE или CORE.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Иерархия, порядок, точность и происхождение сохранены; никакой финансовой нормализации или синтетической версии.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>Две цены с одинаковым effective_time и разным type, несколько PricingExpression, повторные ставки, отсутствующая версия, неизвестный enum, нулевая ставка, отсутствие CONTRACT_PRICE, иной аккаунт/валюта, исторический разрыв.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+      <DEPENDS_ON ref="CC-PRICING-FIELD"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-PRICING-RETRIEVAL" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>PricingRetrieval</CLASS>
+    <INTENT>Локальные сведения о получении каталога и завершении страниц.</INTENT>
+    <RESPONSIBILITY>Тип Go с исходным неизменяемым запросом, подтверждением схемы, последовательностью локальных страниц и точными исходными токенами, признаком документированного терминального состояния и ограничениями источника. Get — один полный unary ответ; List — последовательность unary страниц, начиная с пустого page_token. Каждый следующий токен передаётся без преобразования; проверять документированные ограничения токена (до 100 символов), обнаруживать повтор/цикл до повторной отправки. Пустая страница с непустым токеном не завершает обход. Не принимать токен пользователя, не менять currency, account, filter, page_size между страницами.</RESPONSIBILITY>
+    <RESPONSIBILITY>Только получение всех предусмотренных страниц подтверждает завершение локального протокола; не доказывает полноту исторических цен, неизменность каталога между страницами, отсутствие договорных цен или достаточность правил. При ошибке, отмене или цикле не публиковать частичный каталог как полный; токены не логировать и не включать в ошибки.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Каждая страница отдельный управляемый вызов; нет самостоятельных retry или ложной гарантии полноты.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>A→B→A, повтор токена, пустая страница с продолжением, ошибка последней страницы, отмена, смена фильтра, отсутствующие исторические версии при успешном обходе.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <CLASS_CONTRACT id="CC-PRICING-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <CLASS>PricingAdapter</CLASS>
+    <INTENT>Адаптер официальных SKU RPC через утверждённый транспорт.</INTENT>
+    <RESPONSIBILITY>Тип Go с неизменяемой ссылкой на *GRPCTransport; не владеет соединениями, credentials, координатором или limiter и не закрывает их. Только SKUGet и SKUList с TargetAPI BillingSKU, QuotaAPI BillingSKU согласно CC-GRPC-ROUTE, без новых RPC или endpoints. Каждый сетевой вызов через RunGRPC и context.Context, локальные копии параметров и буферы; нет кеша или самостоятельных повторов.</RESPONSIBILITY>
+    <RESPONSIBILITY>Ошибки стандартного Go error с фиксированными локальными категориями InvalidRequest, UnsupportedScope, UnconfirmedSchema, ResponseMismatch, DecodeFailure, PaginationCycle, IncompleteResponse, Canceled, TransportFailure. Сохранять безопасные типизированные ошибки транспорта и context sentinels в утверждённых границах, не раскрывать исходные ошибки SDK, credentials, токены или произвольные тексты. Наблюдаемая отмена имеет приоритет; при отказе не выдавать частичные данные.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <INVARIANTS>
+      <INVARIANT>Нет управления транспортным жизненным циклом, квотой или тарифным выбором; нет разделяемой мутации.</INVARIANT>
+    </INVARIANTS>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil transport, параллельные вызовы, отмена, отказ транспорта, общий limiter, отсутствие кеша и самостоятельных повторов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-GRPC-TRANSPORT"/>
+      <DEPENDS_ON ref="CC-PRICING-CATALOG"/>
+      <DEPENDS_ON ref="CC-PRICING-RETRIEVAL"/>
+    </LINKS>
+  </CLASS_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-NEW" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>NewPricingAdapter</FUNCTION>
+    <INTENT>Создать адаптер без сетевых эффектов.</INTENT>
+    <RESPONSIBILITY>Проверить ненулевой корректно созданный GRPCTransport; сохранить неизменяемую ссылку без владения, не создавать соединения, не получать credentials, не менять квоты.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="transport" type="*GRPCTransport">Утверждённый транспорт.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="adapter" type="*PricingAdapter">Созданный адаптер либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный вход; nil отклоняется.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех создаёт независимый адаптер без сети и изменения транспорта.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет кеша, глобального состояния, собственных соединений.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>nil, создание двух адаптеров, отсутствие сетевых вызовов.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-VALIDATE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>validatePricingRequest</FUNCTION>
+    <INTENT>Проверить точную область, валюту и контекст аккаунта.</INTENT>
+    <RESPONSIBILITY>Проверить закрытый вариант операции/фильтра, подтверждённый ID и принадлежность поддерживаемому сервису, обязательную валюту, account presence и pageSize по CC-PRICING-REQUEST. Не считать совпадение названия подтверждением. Не принимать raw filter или пустой List filter. Скопировать входные значения, не допускать конкурентной мутации при копировании. Не изменять идентификаторы, валюту или аккаунт.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="PricingRequest">Кандидат типизированного запроса.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="validated" type="PricingRequest">Проверенная копия.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Типизированный кандидат; неизвестные значения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только для однозначного подтверждённого запроса одной из двух операций; List имеет один ограничивающий фильтр; account context сохранён.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет широкого запроса всех сервисов, неявной валюты или догадки о договорной цене.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnsupportedScope/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Unknown service, пустой ID, неподтверждённая принадлежность, неверная валюта, nil/empty account, неверный размер страницы.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-BUILD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>buildPricingRequest</FUNCTION>
+    <INTENT>Сформировать закрытое protobuf-сообщение и фильтр.</INTENT>
+    <RESPONSIBILITY>Использовать подтверждённые официальные объявления https://github.com/yandex-cloud/cloudapi/blob/master/yandex/cloud/billing/v1/sku_service.proto и sku.proto, https://yandex.cloud/en/docs/billing/api-ref/grpc/Sku/get и list. SkuService.Get(GetSkuRequest) returns (Sku); SkuService.List(ListSkusRequest) returns (ListSkusResponse), unary. Проверить совместимость фактического protobuf-дескриптора согласно CC-GRPC-ROUTE, не выдавать исходное объявление за проверку runtime descriptor.</RESPONSIBILITY>
+    <RESPONSIBILITY>Для Get заполнить id, currency, billing_account_id при наличии. Для List самостоятельно сформировать ровно id=&quot;...&quot; либо serviceId=&quot;...&quot; из проверенного идентификатора и закрытого варианта, проверить официальные ограничения и подтверждённость синтаксиса, заполнить currency, billing_account_id, filter, page_size, page_token. Не принимать произвольную строку фильтра или внешний токен. Первый токен пуст; последующий только из предыдущего ответа текущего обхода, проверяется длина, не преобразуется. Для Get токен запрещён. Все поля кроме page_token неизменны между страницами.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="PricingRequest">Проверенная копия.</INPUT>
+      <INPUT name="pageToken" type="string">Внутренний исходный токен.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="operation" type="GRPCOperation">SKUGet или SKUList.</OUTPUT>
+      <OUTPUT name="message" type="proto.Message">Доверенное сообщение либо nil.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Request проверен; неподтверждённая схема или фильтр отклоняются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при точном соответствии запросу, утверждённой схеме и маршруту; фильтр не пуст, токен не изменён. Сеть не выполняется.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет произвольного protobuf или расширения области.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>InvalidRequest/UnconfirmedSchema/UnsupportedScope.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Get, BySKU, ByService, точный синтаксис, filter injection, длинный токен, неизменность параметров, несовместимый descriptor.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <DEPENDS_ON ref="CC-PRICING-REQUEST"/>
+      <DEPENDS_ON ref="CC-GRPC-ROUTE"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-DECODE-FIELD" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodePricingField</FUNCTION>
+    <INTENT>Точно декодировать исходное поле без финансовой интерпретации.</INTENT>
+    <RESPONSIBILITY>По подтверждённому дескриптору и закрытому пути поля сохранить исходный protobuf тип, доступное значение и presence согласно CC-PRICING-FIELD. Decimal строки разобрать точно без float и сохранить оригинал; timestamp сохранить seconds/nanos и проверить диапазон, не округлять; enum сохранить численно, не подменять неизвестное значение. Не превращать default/empty в фактический ноль. При недоступном необязательном поле сохранить доступное представление и ограничение; при недекодируемом обязательном поле вернуть безопасный отказ.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="message" type="proto.Message">Проверенное сообщение.</INPUT>
+      <INPUT name="fieldPath" type="string">Внутренний путь конкретного поля.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="field" type="PricingField">Исходное поле либо нулевое.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Тип и путь подтверждены; обязательность определена контрактом конкретного поля.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет точность, исходную форму и только различимую presence; не порождает отсутствующего значения.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет округления, финансовых вычислений, валютной конвертации или выдуманного timestamp.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Длинная decimal, знак/масштаб, malformed, implicit default, absent message, timestamp nanos, неизвестный enum.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <DEPENDS_ON ref="CC-PRICING-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-DECODE-SKU" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodePricingSKU</FUNCTION>
+    <INTENT>Сохранить исходную иерархию одного SKU и проверить идентичность.</INTENT>
+    <RESPONSIBILITY>Проверить точные id и service_id, подтверждённую принадлежность поддерживаемому сервису и соответствие Get/BySKU/ByService. Для каждой предоставленной Rate проверить точное соответствие currency запросу; отсутствие обязательной идентичности или валюта вне запроса — ResponseMismatch/DecodeFailure. Проверить контекст договорной цены: CONTRACT_PRICE без подтверждённого account context не использовать как цену конкретного аккаунта, сохранить исходный type и ограничение, при противоречии обязательной идентичности отказ. Не выводить аккаунт из имени, не выбирать цену.</RESPONSIBILITY>
+    <RESPONSIBILITY>Декодировать Sku→PricingVersion→PricingExpression→Rate в исходном порядке через decodePricingField, сохранять исходные позиции и локальные идентификаторы. Сохранять каждую предоставленную запись, включая повторную, без сортировки и дедупликации. Не строить TariffPlan, не определять Marginal/Volume, скидки, область накопления, округление или конечные даты версий; отсутствие данных сохранить как ограничение. Не подставлять текущие цены. Не требовать полноту всех финансовых правил для успешного получения корректных исходных данных.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="PricingRequest">Проверенный запрос.</INPUT>
+      <INPUT name="message" type="proto.Message">Подтверждённое сообщение Sku.</INPUT>
+      <INPUT name="pageIndex" type="int">Локальная позиция страницы.</INPUT>
+      <INPUT name="skuIndex" type="int">Позиция SKU в странице.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="sku" type="PricingSKU">Декодированная исходная иерархия.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Сообщение относится к утверждённой схеме; позиции неотрицательны.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех сохраняет исходную структуру, порядок и доступные значения, точное соответствие SKU/сервису/валюте и account context; не утверждает достаточность тарифа.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет чужого SKU, иной валюты, синтетического правила или официального ID версии.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>ResponseMismatch/DecodeFailure/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Неверный ID/сервис/валюта, absent rate currency, несколько версий и выражений, повторные ставки, nanos, CONTRACT_PRICE с/без account, неизвестное правило.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <DEPENDS_ON ref="CC-PRICING-CATALOG"/>
+      <CALLS ref="FC-PRICING-DECODE-FIELD"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-DECODE-PAGE" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>decodePricingPage</FUNCTION>
+    <INTENT>Декодировать полный unary ответ Get либо одну страницу List.</INTENT>
+    <RESPONSIBILITY>Проверить соответствие GRPCReply ожидаемому response type и завершённому unary. Для Get декодировать ровно один Sku; для List сохранить последовательность skus и исходный next_page_token, проверить его тип и длину, передать без преобразования. Использовать decodePricingSKU для каждой записи; несоответствие обязательного поля любой записи исключает успех страницы, не отбрасывать молча чужой SKU. Пустая страница допустима; непустой токен требует продолжения. Терминальный пустой токен определяется семантикой конкретного поля; не заявлять различимость wire presence, которой нет.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="request" type="PricingRequest">Исходная проверенная область.</INPUT>
+      <INPUT name="reply" type="GRPCReply">Полный ответ транспорта.</INPUT>
+      <INPUT name="pageIndex" type="int">Позиция страницы.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="entries" type="[]PricingSKU">Записи страницы в исходном порядке.</OUTPUT>
+      <OUTPUT name="nextToken" type="string">Исходный токен либо документированное завершение.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Только локальные новые значения; исходные данные и разделяемое состояние неизменны.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Утверждённый ответ одной операции; схема подтверждена.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>nil только при полном корректном декодировании страницы; исходный токен и порядок сохранены; Get не имеет пагинации.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет частичной выдачи страницы, потери записей или догадок о полноте каталога.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>DecodeFailure/ResponseMismatch/IncompleteResponse/UnconfirmedSchema.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Get, List пустой с токеном, List пустой terminal, неверная запись в середине, неверный response type, длинный токен.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <DEPENDS_ON ref="CC-PRICING-CATALOG"/>
+      <DEPENDS_ON ref="CC-GRPC-REPLY"/>
+      <CALLS ref="FC-PRICING-DECODE-SKU"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-GET" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>GetPricingSKU</FUNCTION>
+    <INTENT>Получить точный исходный каталог одного SKU.</INTENT>
+    <RESPONSIBILITY>Проверить context и GetSKU, вызвать validatePricingRequest и buildPricingRequest, затем единственный логический RunGRPC для SKUGet; повторы принадлежат только транспорту. Декодировать полный ответ через decodePricingPage, сформировать PricingRetrieval с одной завершённой частью, проверить наблюдаемую отмену непосредственно перед публикацией. Не инициировать List или иной RPC в качестве fallback, не подставлять отсутствующую цену. Вернуть PricingCatalog с исходным запросом, одной записью и ограничениями источника.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*PricingAdapter">Корректно созданный адаптер.</INPUT>
+      <INPUT name="request" type="PricingRequest">Запрос GetSKU.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="catalog" type="PricingCatalog">Полный исходный каталог либо нулевой.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасный отказ.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение/декодирование страницы, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённый Sku.Get через управляемый gRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевой context/adapter, операция GetSKU; входные нарушения проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после полного управляемого ответа, точной идентичности и декодирования; исходная структура сохранена, полнота исторических/договорных правил не обещается. Отмена имеет приоритет.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет самостоятельного retry, fallback, кеша, выбора тарифа.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>Безопасная ошибка запроса, транспорта, декодирования или отмены; нет частичного результата.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>Корректный SKU, чужой SKU, неверный service_id/currency, unknown descriptor, отмена, отсутствующие исторические версии, отсутствующая договорная цена.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-010"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+      <CALLS ref="FC-PRICING-VALIDATE"/>
+      <CALLS ref="FC-PRICING-BUILD"/>
+      <CALLS ref="FC-PRICING-DECODE-PAGE"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-005"/>
+      <EMITS ref="FLOW-006"/>
+      <EMITS ref="FLOW-015"/>
+      <RECEIVES ref="FLOW-016"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+  <FUNCTION_CONTRACT id="FC-PRICING-LIST" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
+    <FUNCTION>ListPricingSKUs</FUNCTION>
+    <INTENT>Получить полный предусмотренный обход ограниченного каталога.</INTENT>
+    <RESPONSIBILITY>Проверить context и ListSKU, один раз сохранить проверенную копию запроса. Начать с пустого токена; для каждой страницы buildPricingRequest и отдельный RunGRPC SKUList. Все параметры кроме page_token неизменны; токен из предыдущего ответа передаётся дословно. Декодировать страницу полностью, сохранять исходный порядок страниц и записей; локальный набор уже использованных/полученных токенов обнаруживает повтор и цикл до повторной отправки. При пустой странице с непустым токеном продолжать; завершать только при документированном терминальном пустом токене. Не использовать искусственный предел страниц как успешное завершение. Не ослаблять фильтр и не выполнять самостоятельные повторы.</RESPONSIBILITY>
+    <RESPONSIBILITY>При ошибке любой страницы, цикле, отмене или несовместимой схеме отбросить частичный каталог. После полного обхода сформировать PricingRetrieval и проверить наблюдаемую отмену перед публикацией. Сохранить account, currency, фильтр, provenance, все версии и исходные значения. Успешная пагинация подтверждает завершение предусмотренного обхода, не полноту всех исторических цен, отсутствие договорных цен или достаточность тарифных правил.</RESPONSIBILITY>
+    <NON_RESPONSIBILITY>Не выполняет предметную интерпретацию тарифов, финансовые вычисления, представительное преобразование в типы Core, управление транспортом или получение данных из новых источников.</NON_RESPONSIBILITY>
+    <INPUTS>
+      <INPUT name="ctx" type="context.Context">Контекст вызывающего кода.</INPUT>
+      <INPUT name="adapter" type="*PricingAdapter">Корректно созданный адаптер.</INPUT>
+      <INPUT name="request" type="PricingRequest">Запрос ListSKU с закрытым фильтром.</INPUT>
+    </INPUTS>
+    <OUTPUTS>
+      <OUTPUT name="catalog" type="PricingCatalog">Полностью полученный каталог либо нулевой.</OUTPUT>
+      <OUTPUT name="err" type="error">Безопасная ошибка.</OUTPUT>
+    </OUTPUTS>
+    <STATE_CHANGES>Локальный запрос, получение/декодирование страницы, завершение либо отказ; нет разделяемой мутации.</STATE_CHANGES>
+    <SIDE_EFFECTS>
+      <ALLOWED>Разрешённые Sku.List через управляемый gRPC.</ALLOWED>
+      <FORBIDDEN>Запрещены изменения облачных ресурсов, Monium, произвольные RPC, самостоятельные повторы, управление credentials и квотами, сетевые запросы вне утверждённого GRPC, кеширование, логирование, глобальная разделяемая мутация, выбор применимой цены, финансовые вычисления, валютная конвертация и подстановка отсутствующих тарифных правил.</FORBIDDEN>
+    </SIDE_EFFECTS>
+    <PRECONDITIONS>
+      <CONDITION>Ненулевые context/adapter, операция ListSKU; обязательные фильтры и схема проверяются.</CONDITION>
+    </PRECONDITIONS>
+    <POSTCONDITIONS>
+      <CONDITION>Успех только после всех предусмотренных страниц, точной проверки каждого SKU и валюты, терминального токена; порядок и параметры сохранены. При отказе нет частичного каталога.</CONDITION>
+    </POSTCONDITIONS>
+    <INVARIANTS>
+      <INVARIANT>Нет широкого запроса, повторного токена, самостоятельного retry, кеша или финансового выбора.</INVARIANT>
+    </INVARIANTS>
+    <FAILURE_BEHAVIOR>PaginationCycle/IncompleteResponse/ResponseMismatch/DecodeFailure/UnsupportedScope/TransportFailure/Canceled либо иной безопасный отказ.</FAILURE_BEHAVIOR>
+    <TEST_PROPERTIES>
+      <PROPERTY>BySKU/ByService, две страницы, пустая страница с токеном, A→B→A, ошибка последней страницы, отмена, неверный SKU/валюта, неизменность account/filter, отсутствие исторической версии, общий управляемый limiter.</PROPERTY>
+    </TEST_PROPERTIES>
+    <LINKS>
+      <REFINES ref="MC-SHELL-PRICING"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-001"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-002"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-006"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-008"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-009"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-021"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-022"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-023"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-028"/>
+      <CONSTRAINED_BY ref="CONSTRAINT-033"/>
+      <IMPLEMENTS ref="UC-010"/>
+      <DEPENDS_ON ref="CC-PRICING-ADAPTER"/>
+      <DEPENDS_ON ref="CC-PRICING-RETRIEVAL"/>
+      <CALLS ref="FC-PRICING-VALIDATE"/>
+      <CALLS ref="FC-PRICING-BUILD"/>
+      <CALLS ref="FC-PRICING-DECODE-PAGE"/>
+      <CALLS ref="FC-GRPC-RUN"/>
+      <RECEIVES ref="FLOW-005"/>
+      <EMITS ref="FLOW-006"/>
+      <EMITS ref="FLOW-015"/>
+      <RECEIVES ref="FLOW-016"/>
+    </LINKS>
+  </FUNCTION_CONTRACT>
+</CLASS_FUNCTION_CONTRACTS>
