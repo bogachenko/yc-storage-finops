@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-BRIDGE" status="DRAFT" module_ref="MC-SHELL-BRIDGE">
+<CLASS_FUNCTION_CONTRACTS id="CFC-SHELL-BRIDGE" status="HUMAN_APPROVED" module_ref="MC-SHELL-BRIDGE">
   <CLASS_CONTRACT id="CC-BRIDGE-ADAPTER" role="IMPERATIVE_SHELL" language_ref="TECH-GO">
     <CLASS>dafnyBridge</CLASS>
     <INTENT>Безсостоянийный Go-фасад утверждённых входных операций Dafny Core и точных преобразований рациональных величин.</INTENT>
