@@ -192,7 +192,7 @@
     <FUNCTION>beginNetworkOperation</FUNCTION>
     <RECEIVER>*Client</RECEIVER>
     <INTENT>Атомарно зарегистрировать сетевую операцию и создать её отменяемый контекст до передачи адаптеру.</INTENT>
-    <RESPONSIBILITY>Проверить receiver, ненулевой context и отсутствие уже наблюдаемой отмены. Под mutex проверить состояние Client; регистрация допустима только в Open.</RESPONSIBILITY>
+    <RESPONSIBILITY>Проверить receiver и ненулевой context. Под mutex проверить состояние Client и повторно проверить ctx.Err() непосредственно перед регистрацией; регистрация допустима только в Open и при ctx.Err() == nil.</RESPONSIBILITY>
     <RESPONSIBILITY>Создать дочерний context через context.WithCancel от caller context, присвоить уникальный локальный operationID, сохранить cancel в active map и увеличить WaitGroup до снятия того же mutex.</RESPONSIBILITY>
     <RESPONSIBILITY>Переход Close в Closing и регистрация операции сериализованы одним mutex. После Closing никакой положительный Add и никакая передача адаптеру новой операции невозможны.</RESPONSIBILITY>
     <RESPONSIBILITY>Передать дочерний context и operationID вызывающему методу; context сохраняет deadline, cancellation и request-scoped values исходного контекста.</RESPONSIBILITY>
@@ -211,10 +211,10 @@
       <FORBIDDEN>Запрещены вызов адаптера до регистрации, изменение caller context, сеть, логирование и изменение shared limiter.</FORBIDDEN>
     </SIDE_EFFECTS>
     <PRECONDITIONS>
-      <CONDITION>Client не nil; ctx не nil; если ctx уже отменён, регистрация не производится.</CONDITION>
+      <CONDITION>Client не nil; ctx не nil. Если отмена caller context наблюдаема в точке линеаризации регистрации под mutex, регистрация не производится.</CONDITION>
     </PRECONDITIONS>
     <POSTCONDITIONS>
-      <CONDITION>Успех возможен только если состояние Open в критической секции; operationID присутствует в active map, WaitGroup увеличен ровно один раз.</CONDITION>
+      <CONDITION>Успех возможен только если состояние Open и ctx.Err() == nil в критической секции; operationID присутствует в active map, WaitGroup увеличен ровно один раз.</CONDITION>
       <CONDITION>Если Close уже линеаризовал Closing, возвращается ошибка без регистрации и без вызова адаптера.</CONDITION>
       <CONDITION>Положительный WaitGroup.Add завершён до того, как Close может начать Wait.</CONDITION>
     </POSTCONDITIONS>
@@ -222,14 +222,15 @@
       <INVARIANT>Одна регистрация соответствует одной записи active map и одному счётчику WaitGroup.</INVARIANT>
       <INVARIANT>Ни одна операция не регистрируется после перехода в Closing.</INVARIANT>
     </INVARIANTS>
-    <FAILURE_BEHAVIOR>При nil receiver/context, отменённом caller context или состоянии Closing/Closed возвращается безопасная ошибка, operationCtx nil и operationID 0; никаких частичных регистраций нет.</FAILURE_BEHAVIOR>
+    <FAILURE_BEHAVIOR>При nil receiver/context, отмене caller context, наблюдаемой в точке регистрации, или состоянии Closing/Closed возвращается безопасная ошибка, operationCtx nil и operationID 0; частичной регистрации нет. Отмена после регистрации распространяется на дочерний context; зависимые адаптеры и transport не начинают отправку после наблюдения отмены.</FAILURE_BEHAVIOR>
     <TEST_PROPERTIES>
       <PROPERTY>Соревнование beginNetworkOperation и Close не допускает Add после начала Wait.</PROPERTY>
       <PROPERTY>Отмена caller context распространяется на дочерний контекст.</PROPERTY>
+      <PROPERTY>Отмена caller context во время ожидания mutex повторно проверяется под mutex; операция не регистрируется и адаптер не вызывается.</PROPERTY>
       <PROPERTY>Вызов после Closing/Closed отклоняется до адаптера.</PROPERTY>
       <PROPERTY>Все успешные регистрации имеют уникальный активный идентификатор.</PROPERTY>
     </TEST_PROPERTIES>
-    <TLA_OBLIGATION>Safety: операция может линеаризоваться только при state = Open; переход в Closing исключает все последующие Begin. Регистрация active и увеличение счётчика атомарны относительно CloseBegin, поэтому Wait не пересекается с новым положительным Add при нулевом счётчике.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: Begin линеаризуется только при state = Open и ctx.Err() == nil в критической секции; переход в Closing исключает все последующие Begin. Регистрация active и увеличение счётчика атомарны относительно CloseBegin, поэтому Wait не пересекается с новым положительным Add при нулевом счётчике. Отмена caller context или Close после регистрации распространяется на дочерний context.</TLA_OBLIGATION>
     <LINKS>
       <REFINES ref="MC-SHELL-CLIENT"/>
       <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
@@ -1430,7 +1431,7 @@
       <PROPERTY>Невозвращающий provider оставляет Client в Closing без ложного успеха.</PROPERTY>
       <PROPERTY>Чистые Bridge operations не блокируются и не отменяются Close.</PROPERTY>
     </TEST_PROPERTIES>
-    <TLA_OBLIGATION>Safety: Open → Closing запрещает новые Begin; все зарегистрированные операции получают cancel; transport Close разрешён только после завершения active = {}; собственные transport закрываются ровно один раз; SharedLimiter и операции других Client неизменны; Closed означает освобождение обоих собственных transport. Liveness: при условии, что все активные операции и provider callbacks после отмены возвращают управление, а оба transport Close завершаются, Client в итоге достигает Closed. Если внешняя зависимость не возвращается, liveness не обещается и Closing может сохраняться неограниченно.</TLA_OBLIGATION>
+    <TLA_OBLIGATION>Safety: Open → Closing запрещает новые Begin; все зарегистрированные операции получают cancel; поздний возврат CredentialProvider после отмены не разрешает wire send согласно зависимым CREDENTIALS/GRPC/HTTPS контрактам; transport Close разрешён только после завершения active = {}; собственные transport закрываются ровно один раз; SharedLimiter и операции других Client неизменны; Closed означает освобождение обоих собственных transport. Liveness: при условии, что все активные операции и provider callbacks после отмены возвращают управление, а оба transport Close завершаются, Client в итоге достигает Closed. Если внешняя зависимость не возвращается, liveness не обещается и Closing может сохраняться неограниченно.</TLA_OBLIGATION>
     <LINKS>
       <REFINES ref="MC-SHELL-CLIENT"/>
       <METHOD_OF ref="CC-CLIENT-INSTANCE"/>
