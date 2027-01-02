@@ -3029,4 +3029,2604 @@
       <CHECKS ref="FC-FORECAST-MODEL"/>
     </LINKS>
   </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STORAGE-STATS">
+    <NAME>Object Storage: исходная статистика бакета</NAME>
+    <INTENT>Проверить object storage: исходная статистика бакета по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Точный name B; GetStats возвращает B, присутствующую числовую категорию 0, отсутствующее другое поле и отдельное исходное время.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить name, построить GetStats только с name.</ACTION>
+      <EXPECTED_RESULT>Нет чтения объектов или лишних полей.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-007"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Выполнить управляемый запрос.</ACTION>
+      <EXPECTED_RESULT>Полный ответ B.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-017"/>
+        <CHECKS ref="FLOW-018"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-045"/>
+        <CHECKS ref="FLOW-046"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Сохранить исходные категории, время, presence и меры.</ACTION>
+      <EXPECTED_RESULT>Ноль отличается от отсутствия; принадлежность не выдумана.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-DECODE-STATS"/>
+        <CHECKS ref="FC-STORAGE-DECODE-FIELD"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-008"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Результат точно соответствует статистике B и её ограничениям.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Результат точно соответствует статистике B и её ограничениям.</CLAIM>
+      <ACCEPTANCE_RULE>Assert единственный GetStats(B), отсутствие GetObject, равенство времени, категорий и 0/Missing.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STORAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
+      <CHECKS ref="MC-SHELL-STORAGE"/>
+      <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-007"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-017"/>
+      <CHECKS ref="FLOW-018"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-045"/>
+      <CHECKS ref="FLOW-046"/>
+      <CHECKS ref="FC-STORAGE-DECODE-STATS"/>
+      <CHECKS ref="FC-STORAGE-DECODE-FIELD"/>
+      <CHECKS ref="FLOW-008"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STORAGE-GET">
+    <NAME>Минимальная конфигурация бакета</NAME>
+    <INTENT>Проверить минимальная конфигурация бакета по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Get bucket name B, ответ B содержит дополнительные нефинансовые поля.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Построить Get с VIEW_BASIC.</ACTION>
+      <EXPECTED_RESULT>Минимальная проекция.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET"/>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-STORAGE-GET"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-007"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить полный ответ для B.</ACTION>
+      <EXPECTED_RESULT>ID B совпадает.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-017"/>
+        <CHECKS ref="FLOW-018"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-045"/>
+        <CHECKS ref="FLOW-046"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Спроецировать разрешённые поля.</ACTION>
+      <EXPECTED_RESULT>Избыточные поля не возвращены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-DECODE-CONFIG"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-008"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Конфигурация B без содержимого объектов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Конфигурация B без содержимого объектов.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить wire VIEW_BASIC и разрешённые поля, отсутствие иных операций.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STORAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET"/>
+      <CHECKS ref="MC-SHELL-STORAGE"/>
+      <CHECKS ref="FC-STORAGE-STORAGE-GET"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-007"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-017"/>
+      <CHECKS ref="FLOW-018"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-045"/>
+      <CHECKS ref="FLOW-046"/>
+      <CHECKS ref="FC-STORAGE-DECODE-CONFIG"/>
+      <CHECKS ref="FLOW-008"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STORAGE-LIST">
+    <NAME>Две страницы бакетов каталога</NAME>
+    <INTENT>Проверить две страницы бакетов каталога по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Folder F, page_size P; страница 1: B1 в F, token T; страница 2: B2 в F, terminal.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Начать ограниченный обход.</ACTION>
+      <EXPECTED_RESULT>Folder и page_size фиксированы.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-LIST-STORAGE-BUCKETS"/>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-STORAGE-LIST"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-007"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить две страницы отдельными допусками; передать T точно.</ACTION>
+      <EXPECTED_RESULT>Не запрашивать третью страницу.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-017"/>
+        <CHECKS ref="FLOW-018"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-045"/>
+        <CHECKS ref="FLOW-046"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить folder_id и завершённость.</ACTION>
+      <EXPECTED_RESULT>B1,B2 в исходном порядке.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-DECODE-LIST"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-008"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Полный предусмотренный список только F.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Полный предусмотренный список только F.</CLAIM>
+      <ACCEPTANCE_RULE>Два запроса, F/P неизменны, второй token=T; IDs и порядок совпадают.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STORAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-LIST-STORAGE-BUCKETS"/>
+      <CHECKS ref="MC-SHELL-STORAGE"/>
+      <CHECKS ref="FC-STORAGE-STORAGE-LIST"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-007"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-017"/>
+      <CHECKS ref="FLOW-018"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-045"/>
+      <CHECKS ref="FLOW-046"/>
+      <CHECKS ref="FC-STORAGE-DECODE-LIST"/>
+      <CHECKS ref="FLOW-008"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STORAGE-WRONG-ID">
+    <NAME>Ответ статистики другого бакета</NAME>
+    <INTENT>Проверить ответ статистики другого бакета по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>GetStats(B), полный ответ C, C≠B.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Запросить B.</ACTION>
+      <EXPECTED_RESULT>Ожидаемый ID B.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-007"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить C.</ACTION>
+      <EXPECTED_RESULT>Несовпадение.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-017"/>
+        <CHECKS ref="FLOW-018"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-045"/>
+        <CHECKS ref="FLOW-046"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Отклонить весь ответ.</ACTION>
+      <EXPECTED_RESULT>Нет частичного успеха.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-DECODE-STATS"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-008"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Безопасный error, не статистика B.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Безопасный error, не статистика B.</CLAIM>
+      <ACCEPTANCE_RULE>Ответ C для B: assert err и нулевой результат.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STORAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
+      <CHECKS ref="MC-SHELL-STORAGE"/>
+      <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-007"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-017"/>
+      <CHECKS ref="FLOW-018"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-045"/>
+      <CHECKS ref="FLOW-046"/>
+      <CHECKS ref="FC-STORAGE-DECODE-STATS"/>
+      <CHECKS ref="FLOW-008"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-PRICING-GET">
+    <NAME>Карточка SKU с исходной валютой</NAME>
+    <INTENT>Проверить карточка sku с исходной валютой по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>SKU S, RUB, billing_account_id A; ответ S согласованного сервиса с исходным точным числом.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Валидировать Get без пагинации.</ACTION>
+      <EXPECTED_RESULT>id/currency/account сохранены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-PRICING-SKU"/>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-PRICING-GET"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-005"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить официальный read-only ответ.</ACTION>
+      <EXPECTED_RESULT>Полный результат.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-015"/>
+        <CHECKS ref="FLOW-016"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-043"/>
+        <CHECKS ref="FLOW-044"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить ID и сохранить точное число.</ACTION>
+      <EXPECTED_RESULT>Карточка не доказывает достаточность всех исторических/договорных правил.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+        <CHECKS ref="FC-PRICING-DECODE-FIELD"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-006"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Исходная карточка без кеша и выдуманной применимости.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Исходная карточка без кеша и выдуманной применимости.</CLAIM>
+      <ACCEPTANCE_RULE>Assert id/currency/account, отсутствие token, равенство исходных полей.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-PRICING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-010"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-PRICING-SKU"/>
+      <CHECKS ref="MC-SHELL-PRICING"/>
+      <CHECKS ref="FC-PRICING-PRICING-GET"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-005"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-015"/>
+      <CHECKS ref="FLOW-016"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-043"/>
+      <CHECKS ref="FLOW-044"/>
+      <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+      <CHECKS ref="FC-PRICING-DECODE-FIELD"/>
+      <CHECKS ref="FLOW-006"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-PRICING-LIST">
+    <NAME>Каталог SKU с ограничивающим фильтром</NAME>
+    <INTENT>Проверить каталог sku с ограничивающим фильтром по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Однозначный подтверждённый типизированный фильтр, две страницы с token T и terminal.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить единственный фильтр.</ACTION>
+      <EXPECTED_RESULT>Нет широкого произвольного запроса.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-005"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить обе страницы отдельными допусками.</ACTION>
+      <EXPECTED_RESULT>Фильтр/account/currency неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-015"/>
+        <CHECKS ref="FLOW-016"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-043"/>
+        <CHECKS ref="FLOW-044"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить каждый SKU и terminal.</ACTION>
+      <EXPECTED_RESULT>Порядок и исходные поля сохранены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-DECODE-PAGE"/>
+        <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-006"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Полный предусмотренный каталог.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Полный предусмотренный каталог.</CLAIM>
+      <ACCEPTANCE_RULE>Ровно два запроса, исходный T, неизменный фильтр, нет третьего вызова.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-PRICING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-010"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
+      <CHECKS ref="MC-SHELL-PRICING"/>
+      <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-005"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-015"/>
+      <CHECKS ref="FLOW-016"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-043"/>
+      <CHECKS ref="FLOW-044"/>
+      <CHECKS ref="FC-PRICING-DECODE-PAGE"/>
+      <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+      <CHECKS ref="FLOW-006"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-PRICING-LIST-FAIL">
+    <NAME>Несовместимая валюта второй страницы</NAME>
+    <INTENT>Проверить несовместимая валюта второй страницы по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>List RUB: первая страница валидна, вторая содержит SKU USD.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Начать List с RUB.</ACTION>
+      <EXPECTED_RESULT>Первая страница не опубликована.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-005"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить вторую страницу.</ACTION>
+      <EXPECTED_RESULT>USD не соответствует запросу.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-015"/>
+        <CHECKS ref="FLOW-016"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-043"/>
+        <CHECKS ref="FLOW-044"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Отклонить набор целиком.</ACTION>
+      <EXPECTED_RESULT>Нет FX и частичного каталога.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-006"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка, каталог не опубликован.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ошибка, каталог не опубликован.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err, нулевой результат, две отправки, отсутствие конвертации.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-PRICING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-010"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
+      <CHECKS ref="MC-SHELL-PRICING"/>
+      <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-005"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-015"/>
+      <CHECKS ref="FLOW-016"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-043"/>
+      <CHECKS ref="FLOW-044"/>
+      <CHECKS ref="FC-PRICING-DECODE-SKU"/>
+      <CHECKS ref="FLOW-006"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STREAMS-DESCRIBE">
+    <NAME>Описание потока с различимой presence</NAME>
+    <INTENT>Проверить описание потока с различимой presence по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Точный StreamName S; wire-совместимый DescribeStream содержит документированное null, отсутствие поля и пустую строку; обязательные поля присутствуют.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Построить Describe без ExclusiveStartShardId.</ACTION>
+      <EXPECTED_RESULT>Нет чтения сообщений.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-DESCRIBE-DATA-STREAM"/>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-STREAMS-DESCRIBE"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-009"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить полный корректный JSON с предназначенной подписью.</ACTION>
+      <EXPECTED_RESULT>Body закрыт.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+        <CHECKS ref="FLOW-019"/>
+        <CHECKS ref="FLOW-020"/>
+        <CHECKS ref="FLOW-027"/>
+        <CHECKS ref="FLOW-028"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+        <CHECKS ref="FLOW-047"/>
+        <CHECKS ref="FLOW-048"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Сохранить исходные варианты и проверить требуемые поля.</ACTION>
+      <EXPECTED_RESULT>Missing/null/empty различены; нет выдуманного потребления.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-DECODE-DESCRIPTION"/>
+        <CHECKS ref="FC-STREAMS-DECODE-FIELD"/>
+        <CHECKS ref="FC-STREAMS-IDENTITY"/>
+        <CHECKS ref="FC-STREAMS-REQUIREMENTS"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-010"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Описание S с исходными ограничениями.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Описание S с исходными ограничениями.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить wire JSON и варианты presence; никаких GetRecords.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STREAMS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-DESCRIBE-DATA-STREAM"/>
+      <CHECKS ref="MC-SHELL-STREAMS"/>
+      <CHECKS ref="FC-STREAMS-STREAMS-DESCRIBE"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-009"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+      <CHECKS ref="FLOW-019"/>
+      <CHECKS ref="FLOW-020"/>
+      <CHECKS ref="FLOW-027"/>
+      <CHECKS ref="FLOW-028"/>
+      <CHECKS ref="FLOW-029"/>
+      <CHECKS ref="FLOW-030"/>
+      <CHECKS ref="FLOW-047"/>
+      <CHECKS ref="FLOW-048"/>
+      <CHECKS ref="FC-STREAMS-DECODE-DESCRIPTION"/>
+      <CHECKS ref="FC-STREAMS-DECODE-FIELD"/>
+      <CHECKS ref="FC-STREAMS-IDENTITY"/>
+      <CHECKS ref="FC-STREAMS-REQUIREMENTS"/>
+      <CHECKS ref="FLOW-010"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STREAMS-LIST">
+    <NAME>ListStreams с подтверждённым курсором</NAME>
+    <INTENT>Проверить liststreams с подтверждённым курсором по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Limit L; первая страница [A,B], HasMoreStreams=true; B подтверждённо допустимый cursor; вторая [C], false.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Построить первый List без курсора.</ACTION>
+      <EXPECTED_RESULT>Limit L.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-LIST-DATA-STREAMS"/>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-STREAMS-LIST"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-009"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить первую страницу.</ACTION>
+      <EXPECTED_RESULT>HasMoreStreams=true.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+        <CHECKS ref="FLOW-019"/>
+        <CHECKS ref="FLOW-020"/>
+        <CHECKS ref="FLOW-027"/>
+        <CHECKS ref="FLOW-028"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+        <CHECKS ref="FLOW-047"/>
+        <CHECKS ref="FLOW-048"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Выбрать исходное последнее имя B.</ACTION>
+      <EXPECTED_RESULT>ExclusiveStartStreamName=B, не NextToken.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-CURSOR"/>
+        <CHECKS ref="FC-STREAMS-DECODE-LIST"/>
+        <CHECKS ref="FC-STREAMS-BUILD"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="4">
+      <ACTION>Получить вторую страницу отдельным допуском.</ACTION>
+      <EXPECTED_RESULT>HasMoreStreams=false.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+        <CHECKS ref="FLOW-019"/>
+        <CHECKS ref="FLOW-020"/>
+        <CHECKS ref="FLOW-027"/>
+        <CHECKS ref="FLOW-028"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+        <CHECKS ref="FLOW-047"/>
+        <CHECKS ref="FLOW-048"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="5">
+      <ACTION>Опубликовать исходные имена.</ACTION>
+      <EXPECTED_RESULT>[A,B,C].</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-010"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Два запроса, точный cursor B, полный список авторизованной области.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Два запроса, точный cursor B, полный список авторизованной области.</CLAIM>
+      <ACCEPTANCE_RULE>Два payload с неизменным Limit, второй B, terminal=false; третьего запроса нет.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STREAMS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-LIST-DATA-STREAMS"/>
+      <CHECKS ref="MC-SHELL-STREAMS"/>
+      <CHECKS ref="FC-STREAMS-STREAMS-LIST"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-009"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+      <CHECKS ref="FLOW-019"/>
+      <CHECKS ref="FLOW-020"/>
+      <CHECKS ref="FLOW-027"/>
+      <CHECKS ref="FLOW-028"/>
+      <CHECKS ref="FLOW-029"/>
+      <CHECKS ref="FLOW-030"/>
+      <CHECKS ref="FLOW-047"/>
+      <CHECKS ref="FLOW-048"/>
+      <CHECKS ref="FC-STREAMS-CURSOR"/>
+      <CHECKS ref="FC-STREAMS-DECODE-LIST"/>
+      <CHECKS ref="FC-STREAMS-BUILD"/>
+      <CHECKS ref="FLOW-010"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STREAMS-CURSOR-LOOP">
+    <NAME>Повтор курсора ListStreams</NAME>
+    <INTENT>Проверить повтор курсора liststreams по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Первая страница заканчивается B,true; следующая также B,true.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сохранить B в наборе курсоров.</ACTION>
+      <EXPECTED_RESULT>Первый B допустим.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-LIST"/>
+        <CHECKS ref="FC-STREAMS-CURSOR"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить повторный B.</ACTION>
+      <EXPECTED_RESULT>Страница не terminal.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+        <CHECKS ref="FLOW-019"/>
+        <CHECKS ref="FLOW-020"/>
+        <CHECKS ref="FLOW-027"/>
+        <CHECKS ref="FLOW-028"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+        <CHECKS ref="FLOW-047"/>
+        <CHECKS ref="FLOW-048"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить локальный набор.</ACTION>
+      <EXPECTED_RESULT>Отказ до третьего запроса.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-CURSOR"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-010"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет цикла и частичного успешного списка.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Нет цикла и частичного успешного списка.</CLAIM>
+      <ACCEPTANCE_RULE>Assert две отправки, err, нулевой список.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STREAMS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-STREAMS"/>
+      <CHECKS ref="FC-STREAMS-LIST"/>
+      <CHECKS ref="FC-STREAMS-CURSOR"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+      <CHECKS ref="FLOW-019"/>
+      <CHECKS ref="FLOW-020"/>
+      <CHECKS ref="FLOW-027"/>
+      <CHECKS ref="FLOW-028"/>
+      <CHECKS ref="FLOW-029"/>
+      <CHECKS ref="FLOW-030"/>
+      <CHECKS ref="FLOW-047"/>
+      <CHECKS ref="FLOW-048"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FLOW-010"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-STREAMS-REQUIRED-MISSING">
+    <NAME>Нет явно обязательного параметра потока</NAME>
+    <INTENT>Проверить нет явно обязательного параметра потока по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Допустимый DescribeStream ответ S без одного явно требуемого параметра.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить обязательность поля.</ACTION>
+      <EXPECTED_RESULT>Missing, не синтезировать default.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-DECODE-DESCRIPTION"/>
+        <CHECKS ref="FC-STREAMS-REQUIREMENTS"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать отказ.</ACTION>
+      <EXPECTED_RESULT>Нет успешного результата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-DESCRIBE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-010"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Безопасная ошибка вместо фиктивного параметра.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Безопасная ошибка вместо фиктивного параметра.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err при Missing обязательного поля.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-STREAMS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-STREAMS"/>
+      <CHECKS ref="FC-STREAMS-DECODE-DESCRIPTION"/>
+      <CHECKS ref="FC-STREAMS-REQUIREMENTS"/>
+      <CHECKS ref="FC-STREAMS-DESCRIBE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FLOW-010"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-YDB-GET">
+    <NAME>Конфигурация YDB с oneof и исходным временем</NAME>
+    <INTENT>Проверить конфигурация ydb с oneof и исходным временем по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Database.Get(D); ответ D с выбранным oneof databaseType, repeated backup settings и временными полями; retrievalTime отдельно.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сформировать запрос ровно с database_id D.</ACTION>
+      <EXPECTED_RESULT>Нет YQL.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
+        <CHECKS ref="MC-SHELL-YDB"/>
+        <CHECKS ref="FC-YDB-YDB-GET"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-011"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить полный unary ответ.</ACTION>
+      <EXPECTED_RESULT>ID D совпадает.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-021"/>
+        <CHECKS ref="FLOW-022"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-049"/>
+        <CHECKS ref="FLOW-050"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Сохранить вложенность, oneof, presence, исходное время и порядок.</ACTION>
+      <EXPECTED_RESULT>Конфигурация не объявляется фактическим потреблением.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-YDB"/>
+        <CHECKS ref="FC-YDB-DECODE-DATABASE"/>
+        <CHECKS ref="FC-YDB-PRESERVE-DATABASE-TYPE"/>
+        <CHECKS ref="FC-YDB-DECODE-CONFIGURATION"/>
+        <CHECKS ref="FC-YDB-DECODE-BACKUP-CONFIGURATION"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-012"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Точный снимок D с отдельным retrievalTime.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Точный снимок D с отдельным retrievalTime.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить oneof, enum, duration/timestamps, repeated order; отсутствие YQL.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-YDB"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-004"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
+      <CHECKS ref="MC-SHELL-YDB"/>
+      <CHECKS ref="FC-YDB-YDB-GET"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-011"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-021"/>
+      <CHECKS ref="FLOW-022"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-049"/>
+      <CHECKS ref="FLOW-050"/>
+      <CHECKS ref="FC-YDB-DECODE-DATABASE"/>
+      <CHECKS ref="FC-YDB-PRESERVE-DATABASE-TYPE"/>
+      <CHECKS ref="FC-YDB-DECODE-CONFIGURATION"/>
+      <CHECKS ref="FC-YDB-DECODE-BACKUP-CONFIGURATION"/>
+      <CHECKS ref="FLOW-012"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-YDB-WRONG-ID">
+    <NAME>Ответ Database.Get для другой базы</NAME>
+    <INTENT>Проверить ответ database.get для другой базы по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Запрос D, ответ E≠D.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Запросить D.</ACTION>
+      <EXPECTED_RESULT>Ожидаемая идентичность D.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
+        <CHECKS ref="MC-SHELL-YDB"/>
+        <CHECKS ref="FC-YDB-YDB-GET"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-011"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить E.</ACTION>
+      <EXPECTED_RESULT>Несовпадение.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-021"/>
+        <CHECKS ref="FLOW-022"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-049"/>
+        <CHECKS ref="FLOW-050"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Отказать целиком.</ACTION>
+      <EXPECTED_RESULT>Не публиковать снимок E как D.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-YDB"/>
+        <CHECKS ref="FC-YDB-DECODE-DATABASE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-012"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка без снимка.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ошибка без снимка.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err и нулевой результат.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-YDB"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-004"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
+      <CHECKS ref="MC-SHELL-YDB"/>
+      <CHECKS ref="FC-YDB-YDB-GET"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-011"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-021"/>
+      <CHECKS ref="FLOW-022"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-049"/>
+      <CHECKS ref="FLOW-050"/>
+      <CHECKS ref="FC-YDB-DECODE-DATABASE"/>
+      <CHECKS ref="FLOW-012"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-NEW-ISOLATION">
+    <NAME>Независимые клиенты с явно общим limiter</NAME>
+    <INTENT>Проверить независимые клиенты с явно общим limiter по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A и B имеют разные явные аккаунты/credentials, один переданный SharedLimiter. Provider не вызывается при создании.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Создать два Client.</ACTION>
+      <EXPECTED_RESULT>Две credential boundary, maps скопированы.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-NEW"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-NEW"/>
+        <CHECKS ref="FLOW-031"/>
+        <CHECKS ref="FLOW-032"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Создать собственные наборы транспортов, сохранить identity общего limiter.</ACTION>
+      <EXPECTED_RESULT>Ни сеть, ни callback, ни чтение env/файлов.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-NEW"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-NEW"/>
+        <CHECKS ref="FLOW-035"/>
+        <CHECKS ref="FLOW-036"/>
+        <CHECKS ref="FLOW-037"/>
+        <CHECKS ref="FLOW-038"/>
+        <CHECKS ref="FLOW-039"/>
+        <CHECKS ref="FLOW-040"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>A и B Open, общее только явно переданное состояние limiter.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>A и B Open, общее только явно переданное состояние limiter.</CLAIM>
+      <ACCEPTANCE_RULE>Изменить исходные maps; проверить независимость клиентов, identity limiter, ноль вызовов сети/provider; go test -race. Проверить Go build/run на утверждённой Technology среде без специального оборудования или инфраструктуры.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-003"/>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-019"/>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-030"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="CONSTRAINT-034"/>
+      <CHECKS ref="CONSTRAINT-040"/>
+      <CHECKS ref="CONSTRAINT-041"/>
+      <CHECKS ref="CONSTRAINT-042"/>
+      <CHECKS ref="CONSTRAINT-043"/>
+      <CHECKS ref="CRITERION-002"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-NEW"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-NEW"/>
+      <CHECKS ref="FLOW-031"/>
+      <CHECKS ref="FLOW-032"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-NEW"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-NEW"/>
+      <CHECKS ref="FLOW-035"/>
+      <CHECKS ref="FLOW-036"/>
+      <CHECKS ref="FLOW-037"/>
+      <CHECKS ref="FLOW-038"/>
+      <CHECKS ref="FLOW-039"/>
+      <CHECKS ref="FLOW-040"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-CLOSE-ACTIVE">
+    <NAME>Close во время активной операции и конкурентный Close</NAME>
+    <INTENT>Проверить close во время активной операции и конкурентный close по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A Open, зависимость O блокируется до сигнала; B использует тот же limiter; C1,C2 вызывают Close.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>O регистрируется под mutex до adapter call.</ACTION>
+      <EXPECTED_RESULT>active map содержит O, WaitGroup=1.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-NEW"/>
+        <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+        <CHECKS ref="FC-CLIENT-FINISH-OPERATION"/>
+        <CHECKS ref="FC-CLIENT-CLOSE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>C1 линеаризует Closing и отменяет O; C2 вызывает Close; новый запрос A.</ACTION>
+      <EXPECTED_RESULT>C2 ждёт, новый запрос отвергнут, transport ещё не закрыт.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-CLOSE"/>
+        <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>O реально возвращается; finish; закрыть оба транспорта.</ACTION>
+      <EXPECTED_RESULT>WaitGroup=0 до освобождения, каждый Close один раз.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-FINISH-OPERATION"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLOSE"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-CLOSE"/>
+        <CHECKS ref="FLOW-037"/>
+        <CHECKS ref="FLOW-038"/>
+        <CHECKS ref="FLOW-039"/>
+        <CHECKS ref="FLOW-040"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="4">
+      <ACTION>Установить Closed и вернуть сохранённый результат.</ACTION>
+      <EXPECTED_RESULT>Limiter/B не закрыты, cooldown не сброшен.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-CLOSE"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет преждевременного Closed, use-after-close или повторного освобождения; оба Close завершаются при возвратах зависимостей.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Нет преждевременного Closed, use-after-close или повторного освобождения; оба Close завершаются при возвратах зависимостей.</CLAIM>
+      <ACCEPTANCE_RULE>Барьер O→Closing→return O; assert close=1 на транспорт, одинаковый error, отказ нового запроса, B работает, go test -race.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Safety lifecycle и условная liveness</CLAIM>
+      <ACCEPTANCE_RULE>В будущей конечной модели проверить Open→Closing→Closed, отсутствие новых регистраций, active count, отсутствие освобождения до возврата, shared limiter, завершение при возвратах и fairness.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Без возврата сторонних зависимостей завершение не гарантируется.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-030"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CRITERION-002"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-NEW"/>
+      <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CHECKS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <CHECKS ref="FC-CLIENT-CLOSE"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-CLOSE"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-CLOSE"/>
+      <CHECKS ref="FLOW-037"/>
+      <CHECKS ref="FLOW-038"/>
+      <CHECKS ref="FLOW-039"/>
+      <CHECKS ref="FLOW-040"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-CLOSE-RETURN-ERROR">
+    <NAME>Закрытие обоих транспортов при ошибке первого</NAME>
+    <INTENT>Проверить закрытие обоих транспортов при ошибке первого по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Нет активных операций; GRPC.Close возвращает безопасную E1, HTTPS.Close — nil.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выполнить Close.</ACTION>
+      <EXPECTED_RESULT>Несмотря на E1 второй транспорт закрывается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-CLOSE"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLOSE"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-CLOSE"/>
+        <CHECKS ref="FLOW-037"/>
+        <CHECKS ref="FLOW-038"/>
+        <CHECKS ref="FLOW-039"/>
+        <CHECKS ref="FLOW-040"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Вызвать Close повторно.</ACTION>
+      <EXPECTED_RESULT>Сохранённый E1, ресурсы не освобождаются повторно.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-CLOSE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Closed, счётчики Close обоих транспортов=1.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Closed, счётчики Close обоих транспортов=1.</CLAIM>
+      <ACCEPTANCE_RULE>Внедрить E1, проверить вызов обоих, стабильный error и счётчики.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-CLOSE"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-CLOSE"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-CLOSE"/>
+      <CHECKS ref="FLOW-037"/>
+      <CHECKS ref="FLOW-038"/>
+      <CHECKS ref="FLOW-039"/>
+      <CHECKS ref="FLOW-040"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-CLOSED-PURE">
+    <NAME>Чистый расчёт после закрытия клиента</NAME>
+    <INTENT>Проверить чистый расчёт после закрытия клиента по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Клиент Closed, полный допустимый сценарий MT-ESTIMATE-OFFLINE.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Вызвать чистую оценку без сетевой регистрации.</ACTION>
+      <EXPECTED_RESULT>3 RUB, не зависит от Closed.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-ESTIMATE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-059"/>
+        <CHECKS ref="FLOW-060"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Тот же точный результат, ноль сетевых вызовов, lifecycle не изменён.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Тот же точный результат, ноль сетевых вызовов, lifecycle не изменён.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить before/after Close, отсутствие network calls и регистраций.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-ESTIMATE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+      <CHECKS ref="MC-CORE-ESTIMATE"/>
+      <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-059"/>
+      <CHECKS ref="FLOW-060"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CREDENTIALS-LATE">
+    <NAME>Отмена активного поставщика и ожидающего</NAME>
+    <INTENT>Проверить отмена активного поставщика и ожидающего по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Одна CredentialBoundary: A вызывает блокирующий provider P, B ждёт; отменить B, затем A до возврата P.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>A получает допуск и синхронно вызывает P, B ожидает.</ACTION>
+      <EXPECTED_RESULT>Ровно один активный callback.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+        <CHECKS ref="FLOW-033"/>
+        <CHECKS ref="FLOW-034"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Отменить B, затем A при активном P.</ACTION>
+      <EXPECTED_RESULT>B возвращает Canceled без callback; A удерживает допуск до возврата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>P поздно возвращает допустимый токен.</ACTION>
+      <EXPECTED_RESULT>Токен не разрешает metadata/Consume/send; A получает отмену, release только после возврата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет второго активного callback и поздней отправки; после release возможен следующий допустимый вызов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Нет второго активного callback и поздней отправки; после release возможен следующий допустимый вызов.</CLAIM>
+      <ACCEPTANCE_RULE>Барьер P; B прекращён до release, callback B=0; A возвращает cancellation, sends=0.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CREDENTIALS"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Safety сериализации и условная liveness</CLAIM>
+      <ACCEPTANCE_RULE>В будущей модели active≤1, отменённый waiter не входит, active permit держится до возврата, поздний результат не даёт send; liveness waiter при отмене и release при возврате.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Без возврата активного стороннего кода его завершение не гарантируется.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-CREDENTIALS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+      <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+      <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+      <CHECKS ref="FLOW-033"/>
+      <CHECKS ref="FLOW-034"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CREDENTIALS-WRONG-TARGET">
+    <NAME>Учётные данные другого API</NAME>
+    <INTENT>Проверить учётные данные другого api по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Для Usage provider возвращает IAMCredentials с target Storage, непустой токен.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить точную цель.</ACTION>
+      <EXPECTED_RESULT>InvalidCredentials, нет fallback.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+        <CHECKS ref="FC-CREDENTIALS-VALIDATE-IAM"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Отклонить metadata/отправку.</ACTION>
+      <EXPECTED_RESULT>Секрет не передан.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Безопасный отказ, ноль отправок.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Безопасный отказ, ноль отправок.</CLAIM>
+      <ACCEPTANCE_RULE>Разные canary-токены: assert отсутствуют metadata, sends и canary в ошибке.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CREDENTIALS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+      <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+      <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+      <CHECKS ref="FC-CREDENTIALS-VALIDATE-IAM"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CREDENTIALS-ERROR-SECRET">
+    <NAME>Недоверенная ошибка поставщика с секретом</NAME>
+    <INTENT>Проверить недоверенная ошибка поставщика с секретом по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Provider возвращает ошибку с canary-secret; Error/Format/Unwrap имеют счётчики.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Обработать ошибку callback.</ACTION>
+      <EXPECTED_RESULT>ProviderFailed с фиксированным сообщением; объект не форматируется.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+        <CHECKS ref="FLOW-033"/>
+        <CHECKS ref="FLOW-034"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать отказ вызывающему коду.</ACTION>
+      <EXPECTED_RESULT>Нет исходной цепочки и логов.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Секрет не раскрыт; счётчики недоверенных методов и логов=0.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Секрет не раскрыт; счётчики недоверенных методов и логов=0.</CLAIM>
+      <ACCEPTANCE_RULE>Assert отсутствие canary, цепочки, Error/Format/Unwrap и записи stdout/stderr/файлов.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CREDENTIALS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-034"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+      <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+      <CHECKS ref="FC-CREDENTIALS-CALL-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FC-CREDENTIALS-SAFE-ERROR"/>
+      <CHECKS ref="FLOW-033"/>
+      <CHECKS ref="FLOW-034"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-SHARED-QUOTA">
+    <NAME>Общая область квоты Usage и Metadata двух клиентов</NAME>
+    <INTENT>Проверить общая область квоты usage и metadata двух клиентов по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A/B используют один limiter; оба Billing API имеют подтверждённые условные интервалы 2 и 3; A активен до t=10, B ждёт.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Разрешить квоты, объединить область, выбрать max=3; A начинает callback.</ACTION>
+      <EXPECTED_RESULT>Один активный владелец.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>A реально завершён в t=10; B ждёт cooldown.</ACTION>
+      <EXPECTED_RESULT>Отметка 10 сохранена до освобождения.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>В t=13, без отмены, B начинает callback.</ACTION>
+      <EXPECTED_RESULT>Новый permit, не permit A.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>max active=1, B не начинается до t=13; только общий limiter.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>max active=1, B не начинается до t=13; только общий limiter.</CLAIM>
+      <ACCEPTANCE_RULE>Управляемые часы/барьеры: start B≥13, max active=1; race detector.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Первый протокол: общие квоты</CLAIM>
+      <ACCEPTANCE_RULE>Будущая конечная модель двух клиентов/двух Billing API проверяет общий scope, active≤1, cooldown, закрытие клиента без сброса, условную liveness.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Сторонние процессы вне общего limiter не охватываются.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-030"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CONSTRAINT-036"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-RETRY-SUCCESS">
+    <NAME>Подтверждённый временный отказ и свежий повтор</NAME>
+    <INTENT>Проверить подтверждённый временный отказ и свежий повтор по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>MaxRetries=1, интервал Δ&gt;0; первая попытка TemporaryFailure, вторая полный Success с Consume.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Первая попытка p1 завершается TemporaryFailure.</ACTION>
+      <EXPECTED_RESULT>p1 аннулирован, cooldown сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить 0&lt;1, дождаться интервала, начать p2.</ACTION>
+      <EXPECTED_RESULT>p2≠p1, retriesStarted=1.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Единственный Consume p2, полный успех, finish.</ACTION>
+      <EXPECTED_RESULT>nil только при согласованном успехе.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ровно две попытки с отдельными допусками.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ровно две попытки с отдельными допусками.</CLAIM>
+      <ACCEPTANCE_RULE>Assert два callback, разные permits, интервал и nil.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Второй протокол: повторы, отмена и освобождение</CLAIM>
+      <ACCEPTANCE_RULE>Будущая модель проверяет count≤1+MaxRetries, новый permit, запрет после наблюдаемой отмены, cooldown после ошибки/отмены, условное завершение.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Живость при конечных callback и предпосылках fairness.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-RETRY-DISABLED">
+    <NAME>Отключённые повторы</NAME>
+    <INTENT>Проверить отключённые повторы по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>MaxRetries=0; первый callback завершается TemporaryFailure.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Получить первый допуск, завершить временным отказом.</ACTION>
+      <EXPECTED_RESULT>Cooldown сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить 0&lt;0.</ACTION>
+      <EXPECTED_RESULT>false, окончательная ошибка.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ровно одна попытка.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ровно одна попытка.</CLAIM>
+      <ACCEPTANCE_RULE>Assert callback count=1 и err.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-CANCEL-COOLDOWN">
+    <NAME>Отмена не освобождает активный callback до возврата</NAME>
+    <INTENT>Проверить отмена не освобождает активный callback до возврата по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A активен, B ждёт; A отменяется t=5, реально возвращается t=10; Δ=3.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Начать A и ожидание B.</ACTION>
+      <EXPECTED_RESULT>A один владелец.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Наблюдать отмену A при ещё активном callback.</ACTION>
+      <EXPECTED_RESULT>Не освобождать область; B не стартует.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>После возврата A в t=10 сохранить cooldown и аннулировать permit.</ACTION>
+      <EXPECTED_RESULT>B не раньше t=13.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>A получает отмену, нет преждевременного release.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>A получает отмену, нет преждевременного release.</CLAIM>
+      <ACCEPTANCE_RULE>Удержать callback после cancel, assert max active=1,startB≥13.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-030"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-CONSUME-RACE">
+    <NAME>Конкурентное использование одноразового допуска</NAME>
+    <INTENT>Проверить конкурентное использование одноразового допуска по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Fresh permit p; два конкурентных Consume(p), отмены нет.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Конкурировать за fresh→consumed.</ACTION>
+      <EXPECTED_RESULT>Ровно один nil, второй отказ.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Завершить callback, затем повторить Consume.</ACTION>
+      <EXPECTED_RESULT>Аннулированный p не восстанавливается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Не более одного успешного Consume; поздний отказ.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Не более одного успешного Consume; поздний отказ.</CLAIM>
+      <ACCEPTANCE_RULE>Барьер двух Consume, successes=1, поздний отказ; race detector.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-FALSE-SUCCESS">
+    <NAME>Success без Consume не является успехом</NAME>
+    <INTENT>Проверить success без consume не является успехом по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Callback возвращает Success,nil без Consume; MaxRetries=3, отмены нет.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Зафиксировать факт Consume до аннулирования.</ACTION>
+      <EXPECTED_RESULT>Consume отсутствует; cooldown всё равно сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить согласованность исхода.</ACTION>
+      <EXPECTED_RESULT>Окончательный безопасный отказ без повтора.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Один callback, нет ложного nil.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Один callback, нет ложного nil.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err, attempts=1, cooldown сохранён.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-UNKNOWN-QUOTA">
+    <NAME>Нет подтверждённого численного предела API</NAME>
+    <INTENT>Проверить нет подтверждённого численного предела api по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Для Usage предел подтверждён, для Metadata отсутствует.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Разрешить только подтверждённое.</ACTION>
+      <EXPECTED_RESULT>Metadata не допускается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Запросить Metadata.</ACTION>
+      <EXPECTED_RESULT>Отказ до callback.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет придуманной квоты или отправки.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет придуманной квоты или отправки.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Metadata callback=0, err.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CONSTRAINT-036"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-GRPC-REPLAY">
+    <NAME>Прозрачный повтор gRPC блокируется guard</NAME>
+    <INTENT>Проверить прозрачный повтор grpc блокируется guard по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Разрешённый read-only RPC с доверенным TLS/адресатом и p; первая выдача metadata успешна; transport пытается повторную выдачу для p.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить TLS/Method/назначение, получить IAM, Consume p.</ACTION>
+      <EXPECTED_RESULT>Первая разрешённая выдача.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RESOLVE"/>
+        <CHECKS ref="FC-GRPC-CONTEXT"/>
+        <CHECKS ref="FC-GRPC-CONNECTION"/>
+        <CHECKS ref="FC-GRPC-REQUIRE-TLS"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Повторно запросить metadata в той же попытке.</ACTION>
+      <EXPECTED_RESULT>ReplayBlocked, второй выдачи и отправки нет.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Вернуть безопасный отказ и сохранить cooldown.</ACTION>
+      <EXPECTED_RESULT>Локальный отказ не превращается в временный UNAVAILABLE.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Не более одной управляемой отправки на p.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Не более одной управляемой отправки на p.</CLAIM>
+      <ACCEPTANCE_RULE>Инструментированный transport/server: реальные отправки на permit≤1, второй metadata отказ, секрет не переотправлен.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Одноразовый guard, TLS, адресат и отмена</CLAIM>
+      <ACCEPTANCE_RULE>Будущая модель проверяет fresh/consumed/invalid, запрет повторной выдачи, recipient/TLS, поздние credentials, отсутствие раннего освобождения, liveness при возврате.</ACCEPTANCE_RULE>
+      <LIMITATIONS>TLC не подтверждает реальные внутренние пути gRPC; требуется интеграционная проверка.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RESOLVE"/>
+      <CHECKS ref="FC-GRPC-CONTEXT"/>
+      <CHECKS ref="FC-GRPC-CONNECTION"/>
+      <CHECKS ref="FC-GRPC-REQUIRE-TLS"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="FC-GRPC-CLASSIFY"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-GRPC-TLS-FAIL">
+    <NAME>TLS-отказ не становится временным UNAVAILABLE</NAME>
+    <INTENT>Проверить tls-отказ не становится временным unavailable по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>TLS отклоняет peer; итоговый статус UNAVAILABLE.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить TLS до выдачи metadata.</ACTION>
+      <EXPECTED_RESULT>TLSRejected, секрет не передан.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RESOLVE"/>
+        <CHECKS ref="FC-GRPC-CONTEXT"/>
+        <CHECKS ref="FC-GRPC-CONNECTION"/>
+        <CHECKS ref="FC-GRPC-REQUIRE-TLS"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Классифицировать сохранённую локальную причину.</ACTION>
+      <EXPECTED_RESULT>Окончательный отказ, не retry.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет metadata и повторной отправки.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Нет metadata и повторной отправки.</CLAIM>
+      <ACCEPTANCE_RULE>Недоверенный peer/UNAVAILABLE: assert no metadata, attempts=1, безопасный error.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RESOLVE"/>
+      <CHECKS ref="FC-GRPC-CONTEXT"/>
+      <CHECKS ref="FC-GRPC-CONNECTION"/>
+      <CHECKS ref="FC-GRPC-REQUIRE-TLS"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="FC-GRPC-CLASSIFY"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-GRPC-STREAM-TRUNCATED">
+    <NAME>Неполный разрешённый server-streaming RPC</NAME>
+    <INTENT>Проверить неполный разрешённый server-streaming rpc по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый официальным дескриптором разрешённый server-streaming RPC; получена одна часть, затем обрыв без подтверждённой временности.</INPUT>
+    <ASSUMPTION>Если ни один разрешённый маршрут не имеет подтверждённого server-streaming дескриптора, FC-GRPC-STREAM должен отвергать неподходящий маршрут до сети; не вводится новая публичная операция.</ASSUMPTION>
+    <SCENARIO_STEP order="1">
+      <ACTION>Получить первую часть после Consume.</ACTION>
+      <EXPECTED_RESULT>Локальный буфер, не опубликован.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-STREAM"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Прекратить поток при обрыве и дождаться прекращения использования.</ACTION>
+      <EXPECTED_RESULT>Буфер отброшен; нет повторов без подтверждения.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-STREAM"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка без частичного результата.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ошибка без частичного результата.</CLAIM>
+      <ACCEPTANCE_RULE>Для подтверждённого разрешённого server-streaming маршрута: одна часть и обрыв; assert нет результата или повтора.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-STREAM"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-GRPC-CLASSIFY"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-HTTPS-REDIRECT">
+    <NAME>HTTPS redirect не пересылает секреты</NAME>
+    <INTENT>Проверить https redirect не пересылает секреты по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Допустимый Streams HTTPS, проверенный TLS, p; сервер отвечает 302 на другой адресат.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Построить новый POST, GetBody=nil, без idempotency headers, подписать, Consume.</ACTION>
+      <EXPECTED_RESULT>Одна разрешённая отправка.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+        <CHECKS ref="FC-HTTPS-CONTEXT"/>
+        <CHECKS ref="FC-HTTPS-BUILD"/>
+        <CHECKS ref="FC-HTTPS-SIGN"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FLOW-027"/>
+        <CHECKS ref="FLOW-028"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+        <CHECKS ref="FLOW-047"/>
+        <CHECKS ref="FLOW-048"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить 302 и чужой Location.</ACTION>
+      <EXPECTED_RESULT>Не следовать redirect, закрыть Body, окончательная ошибка.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Завершить попытку.</ACTION>
+      <EXPECTED_RESULT>p аннулирован, cooldown сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Второй адресат не получил запрос или секрет.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Второй адресат не получил запрос или секрет.</CLAIM>
+      <ACCEPTANCE_RULE>Два контролируемых адресата: sends=1, redirected sends=0, Body закрыт, секрет отсутствует в ошибке.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-HTTPS"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="TLC">
+      <CLAIM>Safety отправки, redirect и отмены; условная liveness</CLAIM>
+      <ACCEPTANCE_RULE>Будущая модель проверяет свежий permit на send, запрет redirect/replay, назначение секретов, отмену и release после завершения.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Реальные net/http replay paths проверяются отдельно интеграционно.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-HTTPS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      <CHECKS ref="FC-HTTPS-CONTEXT"/>
+      <CHECKS ref="FC-HTTPS-BUILD"/>
+      <CHECKS ref="FC-HTTPS-SIGN"/>
+      <CHECKS ref="FC-HTTPS-READ"/>
+      <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FLOW-027"/>
+      <CHECKS ref="FLOW-028"/>
+      <CHECKS ref="FLOW-029"/>
+      <CHECKS ref="FLOW-030"/>
+      <CHECKS ref="FLOW-047"/>
+      <CHECKS ref="FLOW-048"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-HTTPS-RETRY">
+    <NAME>Повтор HTTPS с новым request и подписью</NAME>
+    <INTENT>Проверить повтор https с новым request и подписью по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>MaxRetries=1; первая попытка имеет подтверждённую временную причину, вторая — полный корректный 200.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Создать request1, credentials/signature1, permit1; выполнить попытку.</ACTION>
+      <EXPECTED_RESULT>Временный отказ, ресурсы прекращены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+        <CHECKS ref="FC-HTTPS-CONTEXT"/>
+        <CHECKS ref="FC-HTTPS-BUILD"/>
+        <CHECKS ref="FC-HTTPS-SIGN"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Сохранить cooldown, получить свежий permit2.</ACTION>
+      <EXPECTED_RESULT>Повтор только через coordinator.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Создать request2, получить предназначенные credentials, подписать, Consume, полностью прочитать 200.</ACTION>
+      <EXPECTED_RESULT>Новые request/body/signature; результат после закрытия Body.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+        <CHECKS ref="FC-HTTPS-CONTEXT"/>
+        <CHECKS ref="FC-HTTPS-BUILD"/>
+        <CHECKS ref="FC-HTTPS-SIGN"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Две управляемые попытки; никакого повторного использования request1/permit1.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Две управляемые попытки; никакого повторного использования request1/permit1.</CLAIM>
+      <ACCEPTANCE_RULE>Assert две отправки, разные request/permit, два получения credentials и подписи, cooldown, полный результат.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-HTTPS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      <CHECKS ref="FC-HTTPS-CONTEXT"/>
+      <CHECKS ref="FC-HTTPS-BUILD"/>
+      <CHECKS ref="FC-HTTPS-SIGN"/>
+      <CHECKS ref="FC-HTTPS-READ"/>
+      <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-HTTPS-TRUNCATED">
+    <NAME>Неполный HTTP 200 не является успехом</NAME>
+    <INTENT>Проверить неполный http 200 не является успехом по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>HTTP 200 с обрезанным JSON; временность не подтверждена, Consume успешен.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Читать полный ответ.</ACTION>
+      <EXPECTED_RESULT>JSON неполон, даже при 200.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+        <CHECKS ref="FC-HTTPS-CONTEXT"/>
+        <CHECKS ref="FC-HTTPS-BUILD"/>
+        <CHECKS ref="FC-HTTPS-SIGN"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+        <CHECKS ref="FC-RC-NEW-LIMITER"/>
+        <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Закрыть Body и передать отказ.</ACTION>
+      <EXPECTED_RESULT>Нет частичного результата и повтора.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-READ"/>
+        <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Consume не заменяет полный корректный ответ.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Consume не заменяет полный корректный ответ.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err, no result, Body close, attempts=1.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-HTTPS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      <CHECKS ref="FC-HTTPS-CONTEXT"/>
+      <CHECKS ref="FC-HTTPS-BUILD"/>
+      <CHECKS ref="FC-HTTPS-SIGN"/>
+      <CHECKS ref="FC-HTTPS-READ"/>
+      <CHECKS ref="FC-HTTPS-CLASSIFY"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RESOLVE-QUOTAS"/>
+      <CHECKS ref="FC-RC-NEW-LIMITER"/>
+      <CHECKS ref="FC-RC-NEW-COORDINATOR"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FC-RC-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-HTTPS-UNSUPPORTED">
+    <NAME>Запрет DescribeStreamSummary</NAME>
+    <INTENT>Проверить запрет describestreamsummary по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>В закрытый транспорт передана операция DescribeStreamSummary.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить разрешённую операцию.</ACTION>
+      <EXPECTED_RESULT>Отказ до credentials, permit и сети.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+        <CHECKS ref="FC-HTTPS-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет неподтверждённой операции.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Нет неподтверждённой операции.</CLAIM>
+      <ACCEPTANCE_RULE>Provider/acquire/Consume/network counters=0, err.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-HTTPS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      <CHECKS ref="FC-HTTPS-RUN"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-NO-CACHE-REPEAT">
+    <NAME>Два независимых чтения актуальных начислений</NAME>
+    <INTENT>Проверить два независимых чтения актуальных начислений по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Два одинаковых допустимых Billing запроса; API возвращает 10 RUB, затем 11 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выполнить первое чтение.</ACTION>
+      <EXPECTED_RESULT>10 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-REPORT"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Выполнить второе чтение после cooldown.</ACTION>
+      <EXPECTED_RESULT>11 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-014"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-041"/>
+        <CHECKS ref="FLOW-042"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Вернуть второе исходное значение.</ACTION>
+      <EXPECTED_RESULT>11 RUB, первый результат вызывающего кода неизменён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Два wire-запроса, без кеша, истории и логов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Два wire-запроса, без кеша, истории и логов.</CLAIM>
+      <ACCEPTANCE_RULE>Assert network=2, values 10/11, нет filesystem/database/logging effects.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="CONSTRAINT-004"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="CONSTRAINT-034"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-REPORT"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-CONVERT-EXACT">
+    <NAME>Преобразование объёма по тарифному правилу</NAME>
+    <INTENT>Проверить преобразование объёма по тарифному правилу по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условное подтверждённое правило: 1536 байт→KiB, коэффициент 1/1024; цена 2 RUB/KiB; соответствие оснований после преобразования подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Передать исходный объём и правило.</ACTION>
+      <EXPECTED_RESULT>Original=1536 байт, converted=3/2 KiB, другие основания не заменены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-CONVERT"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-CONVERT"/>
+        <CHECKS ref="FLOW-065"/>
+        <CHECKS ref="FLOW-066"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Применить подтверждённую цену.</ACTION>
+      <EXPECTED_RESULT>3/2×2=3 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>3 RUB, исходная величина сохранена.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>3 RUB, исходная величина сохранена.</CLAIM>
+      <ACCEPTANCE_RULE>Assert original=1536,converted=3/2,cost=3; точные меры.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-CONVERT"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-CONVERT"/>
+      <CHECKS ref="FLOW-065"/>
+      <CHECKS ref="FLOW-066"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-SCOPE-EXCLUSIONS">
+    <NAME>Ограниченный публичный интерфейс финансового пакета</NAME>
+    <INTENT>Проверить ограниченный публичный интерфейс финансового пакета по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Утверждённый публичный API и закрытые перечни read-only операций; проверка поверхности пакета при будущей приёмке.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сопоставить экспортируемые операции и закрытые маршруты с утверждённой областью.</ACTION>
+      <EXPECTED_RESULT>Нет Monium, изменения ресурсов, IAM role mutation, чтения объектов/сообщений/YQL, доступа к произвольному transport.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RESOLVE"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить отсутствие исключённых специализированных калькуляторов и инфраструктурных зависимостей.</ACTION>
+      <EXPECTED_RESULT>Нет калькулятора собственных запросов, сравнения классов/режимов или моделирования ротации.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Публичная поверхность не расширяет область; общая сценарная оценка не запрещена.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="ASSERTION">
+      <CLAIM>Публичная поверхность не расширяет область; общая сценарная оценка не запрещена.</CLAIM>
+      <ACCEPTANCE_RULE>Проверка экспортируемых символов и закрытого набора маршрутов по утверждённому перечню; assert отсутствие запрещённых зависимостей, эффектов и отдельных калькуляторов.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-003"/>
+      <CHECKS ref="CONSTRAINT-004"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-011"/>
+      <CHECKS ref="CONSTRAINT-012"/>
+      <CHECKS ref="CONSTRAINT-013"/>
+      <CHECKS ref="CONSTRAINT-014"/>
+      <CHECKS ref="CONSTRAINT-015"/>
+      <CHECKS ref="CONSTRAINT-017"/>
+      <CHECKS ref="CONSTRAINT-018"/>
+      <CHECKS ref="CONSTRAINT-019"/>
+      <CHECKS ref="CONSTRAINT-034"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RESOLVE"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-RESOLVE"/>
+      <CHECKS ref="MC-CORE-ESTIMATE"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+    </LINKS>
+  </MENTAL_TEST>
 </DEVELOPMENT_PLAN>
