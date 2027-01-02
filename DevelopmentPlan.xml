@@ -933,4 +933,2100 @@
   <RISK>Все предметные вычисления Core специфицируются и верифицируются в Dafny; Go Core генерируется из проверенного исходника. TLA+/TLC моделирует применимые протоколы, не доказывает произвольную реальную сеть или всю систему.</RISK>
   <RISK>Требуется последующая проверка соответствия финансовых результатов официальным API, точного моста, транспортных попыток, гонок и уязвимостей; результаты проверок не являются узлами нормативной цепочки.</RISK>
   <RISK>Неизвестные обязательные данные не заменяются нулём или выдуманными значениями. Cloud Postbox обслуживается Billing Usage без отдельного адаптера до доказанной необходимости.</RISK>
+  <MENTAL_TEST id="MT-BILLING-ACTUAL">
+    <NAME>Фактические начисления четырёх сервисов</NAME>
+    <INTENT>Проверить фактические начисления четырёх сервисов по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённые service_ids четырёх поддерживаемых сервисов; период [2026-01-01T00:00Z, 2026-01-02T00:00Z). Синтетический ответ Billing: Object Storage до скидки 10.125 RUB, скидка 0.125 RUB, итог 10 RUB; для других трёх сервисов отдельные подтверждённые строки.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить период и ограниченную область, сформировать ConsumptionCore.</ACTION>
+      <EXPECTED_RESULT>start_date=end_date=2026-01-01, service_ids непусты; границы не расширены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-PERIOD"/>
+        <CHECKS ref="FC-BILLING-SCOPE"/>
+        <CHECKS ref="FC-BILLING-BUILD"/>
+        <CHECKS ref="FC-BILLING-REPORT"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Выполнить read-only RPC с предназначенным IAM и свежим допуском.</ACTION>
+      <EXPECTED_RESULT>Один полный ответ, никаких изменений ресурсов.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-014"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-041"/>
+        <CHECKS ref="FLOW-042"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Декодировать и интерпретировать снимок с исходными идентичностями.</ACTION>
+      <EXPECTED_RESULT>81/8, 1/8 и 10 RUB — раздельные категории; порядок, строки и меры сохранены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+        <CHECKS ref="FC-BILLING-EVIDENCE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+        <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+        <CHECKS ref="FC-USAGE-CLASSIFY"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Возвращены исходные факты всех четырёх сервисов без коррекции, округления, кеша или обещания полноты.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Возвращены исходные факты всех четырёх сервисов без коррекции, округления, кеша или обещания полноты.</CLAIM>
+      <ACCEPTANCE_RULE>Контролируемый API: точный запрос, сравнить все исходные поля и сервисные ID, проверить отсутствие иных вызовов. При будущей приёмке отдельно сопоставить результат с официальным API.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="UC-002"/>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-004"/>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-004"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-017"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="CONSTRAINT-034"/>
+      <CHECKS ref="CRITERION-001"/>
+      <CHECKS ref="CRITERION-002"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-PERIOD"/>
+      <CHECKS ref="FC-BILLING-SCOPE"/>
+      <CHECKS ref="FC-BILLING-BUILD"/>
+      <CHECKS ref="FC-BILLING-REPORT"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+      <CHECKS ref="FC-BILLING-EVIDENCE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+      <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-CLASSIFY"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-PERIOD-REJECT">
+    <NAME>Непредставимая внутрисуточная граница</NAME>
+    <INTENT>Проверить непредставимая внутрисуточная граница по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>ConsumptionCore, S=2026-01-01T12:00Z, E=2026-01-02T00:00Z, остальные поля допустимы.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить представимость границ.</ACTION>
+      <EXPECTED_RESULT>Отказ до транспорта; не округлять S до полуночи.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-PERIOD"/>
+        <CHECKS ref="FC-BILLING-SCOPE"/>
+        <CHECKS ref="FC-BILLING-BUILD"/>
+        <CHECKS ref="FC-BILLING-REPORT"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Возвратить отказ.</ACTION>
+      <EXPECTED_RESULT>Нет результата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ноль сетевых отправок, безопасный error.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ноль сетевых отправок, безопасный error.</CLAIM>
+      <ACCEPTANCE_RULE>Счётчик транспорта=0, err != nil, исходные границы неизменны.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-PERIOD"/>
+      <CHECKS ref="FC-BILLING-SCOPE"/>
+      <CHECKS ref="FC-BILLING-BUILD"/>
+      <CHECKS ref="FC-BILLING-REPORT"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-SCOPE-REJECT">
+    <NAME>Неизвестная принадлежность сервиса</NAME>
+    <INTENT>Проверить неизвестная принадлежность сервиса по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>ConsumptionCore без подтверждённых service_ids; похожая подстрока в имени.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить точную принадлежность.</ACTION>
+      <EXPECTED_RESULT>Substring не является подтверждением; UnsupportedScope.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-PERIOD"/>
+        <CHECKS ref="FC-BILLING-SCOPE"/>
+        <CHECKS ref="FC-BILLING-BUILD"/>
+        <CHECKS ref="FC-BILLING-REPORT"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Отказать без fallback.</ACTION>
+      <EXPECTED_RESULT>Не отправлять широкий отчёт.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Отказ без финансовых данных и сети.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Отказ без финансовых данных и сети.</CLAIM>
+      <ACCEPTANCE_RULE>Проверить err, network calls=0 и отсутствие ослабления фильтра.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-017"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-PERIOD"/>
+      <CHECKS ref="FC-BILLING-SCOPE"/>
+      <CHECKS ref="FC-BILLING-BUILD"/>
+      <CHECKS ref="FC-BILLING-REPORT"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-METADATA-PAGES">
+    <NAME>Справочная идентификация по двум страницам</NAME>
+    <INTENT>Проверить справочная идентификация по двум страницам по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Явно обоснованная Metadata операция с подтверждённым фильтром; страница 1: ID A, token T; страница 2: ID B, terminal.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Начать ограниченный справочный запрос.</ACTION>
+      <EXPECTED_RESULT>Фильтры точны, не широкая финансовая операция.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-METADATA"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-METADATA"/>
+        <CHECKS ref="FC-BILLING-DECODE-METADATA"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить первую страницу и второй отдельной попыткой страницу с исходным T.</ACTION>
+      <EXPECTED_RESULT>Обе попытки управляемые, фильтры неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-014"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-041"/>
+        <CHECKS ref="FLOW-042"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить терминальный токен и опубликовать.</ACTION>
+      <EXPECTED_RESULT>A,B в исходном порядке; внешняя финансовая полнота не утверждается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-METADATA"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Полный предусмотренный справочный набор A,B.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Полный предусмотренный справочный набор A,B.</CLAIM>
+      <ACCEPTANCE_RULE>Ровно две отправки, на второй T, неизменные фильтры; нет третьей страницы.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-010"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-033"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-METADATA"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-METADATA"/>
+      <CHECKS ref="FC-BILLING-DECODE-METADATA"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-METADATA-FAIL">
+    <NAME>Отказ второй справочной страницы</NAME>
+    <INTENT>Проверить отказ второй справочной страницы по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Первая страница A,T; вторая — подтверждённый постоянный отказ, MaxRetries=0.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Получить первую страницу.</ACTION>
+      <EXPECTED_RESULT>A ещё не опубликован.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-METADATA"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-METADATA"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить отказ второй страницы.</ACTION>
+      <EXPECTED_RESULT>Нет повтора.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-014"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-041"/>
+        <CHECKS ref="FLOW-042"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Отбросить незавершённый набор.</ACTION>
+      <EXPECTED_RESULT>Ошибка, не частичный результат.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ни A, ни неполный набор не публикуются как успех.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Ни A, ни неполный набор не публикуются как успех.</CLAIM>
+      <ACCEPTANCE_RULE>Две отправки, err != nil, нулевой результат, третьего вызова нет.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-METADATA"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-METADATA"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-PRESENCE">
+    <NAME>Ноль, отсутствие и неизвестная физическая семантика</NAME>
+    <INTENT>Проверить ноль, отсутствие и неизвестная физическая семантика по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённая мера RUB; итог Present(0), скидка Missing, неизвестная физическая семантика SKU. Неизвестное поле не обязательно для сохранения денежного факта.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить правила поля независимо для денежных и физических категорий.</ACTION>
+      <EXPECTED_RESULT>Итог Present(0), скидка Missing; неизвестный физический raw остаётся кандидатом.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CLASSIFY"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-MAKE"/>
+        <CHECKS ref="FLOW-063"/>
+        <CHECKS ref="FLOW-064"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать представление без синтеза.</ACTION>
+      <EXPECTED_RESULT>Неизвестность не стала метрикой запросов.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Исходная запись сохранена; ноль только в присутствующем поле.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Исходная запись сохранена; ноль только в присутствующем поле.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить presence, меры, точные числа, raw и локальную причину неизвестности.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Сохранение исходной величины</CLAIM>
+      <ACCEPTANCE_RULE>Доказать равенство меры, presence и точного числа при применимом правиле.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-CLASSIFY"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-MAKE"/>
+      <CHECKS ref="FLOW-063"/>
+      <CHECKS ref="FLOW-064"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-POSTBOX-PAID">
+    <NAME>Postbox: оплаченный объём не равен полному</NAME>
+    <INTENT>Проверить postbox: оплаченный объём не равен полному по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый paid Postbox=20 писем; полный объём требуется для лимита, но не предоставлен.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сохранить paid.</ACTION>
+      <EXPECTED_RESULT>Не строить full из paid.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить данные для полного показателя.</ACTION>
+      <EXPECTED_RESULT>GL-01: недостаточность, отказ.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+        <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Исходный paid=20 сохранён, полный объём и расчёт на его основе недоступны.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Исходный paid=20 сохранён, полный объём и расчёт на его основе недоступны.</CLAIM>
+      <ACCEPTANCE_RULE>Проверить paid=20 и отсутствие успешного полного итога.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>GL-01</CLAIM>
+      <ACCEPTANCE_RULE>Доказать отказ при отсутствии обязательной полной семантики.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-002"/>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-AGGREGATE">
+    <NAME>Точная агрегация непересекающихся частей</NAME>
+    <INTENT>Проверить точная агрегация непересекающихся частей по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Две подтверждённые непересекающиеся аддитивные части одного периода/категории в RUB: 1/3 и 2/3; область целиком покрыта.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить получение, меры, области и непересечение.</ACTION>
+      <EXPECTED_RESULT>Ровно две допустимые величины.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+        <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Сложить точные отношения.</ACTION>
+      <EXPECTED_RESULT>1/3+2/3=1 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-AGGREGATE"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-ADD"/>
+        <CHECKS ref="FLOW-063"/>
+        <CHECKS ref="FLOW-064"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Вернуть итог с provenance.</ACTION>
+      <EXPECTED_RESULT>Origin Aggregated; исходный ответ неизменён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-AGGREGATE-USAGE-TOTAL"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-AGGREGATE-USAGE"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>1 RUB без округления и без доказательства внешней полноты.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="PROPERTY_BASED_TEST">
+      <CLAIM>1 RUB без округления и без доказательства внешней полноты.</CLAIM>
+      <ACCEPTANCE_RULE>Для подтверждённых разбиений сравнить с независимой рациональной суммой; перестановка не меняет число.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Сумма всех и только подтверждённых частей</CLAIM>
+      <ACCEPTANCE_RULE>Доказать сохранение меры, числа и неизменность исходных элементов.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      <CHECKS ref="FC-USAGE-AGGREGATE"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-ADD"/>
+      <CHECKS ref="FLOW-063"/>
+      <CHECKS ref="FLOW-064"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-AGGREGATE-USAGE-TOTAL"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-AGGREGATE-USAGE"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-OVERLAP">
+    <NAME>Запрет двойного учёта аккаунта и ресурса</NAME>
+    <INTENT>Проверить запрет двойного учёта аккаунта и ресурса по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Итог аккаунта 100 RUB и включённая в него строка ресурса 30 RUB выбраны как части одного агрегата.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить пересечение.</ACTION>
+      <EXPECTED_RESULT>Отклонить пересекающиеся области.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+        <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать отказ.</ACTION>
+      <EXPECTED_RESULT>Нет частичной суммы.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-AGGREGATE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-AGGREGATE-USAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ни 130, ни 100 как подтверждённый агрегат; исходные факты сохранены.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ни 130, ни 100 как подтверждённый агрегат; исходные факты сохранены.</CLAIM>
+      <ACCEPTANCE_RULE>Assert err, отсутствие агрегированного числа и сохранность исходных фактов.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      <CHECKS ref="FC-USAGE-AGGREGATE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-AGGREGATE-USAGE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-DIRECT-DIFF">
+    <NAME>Расхождение прямого и вычисленного итога</NAME>
+    <INTENT>Проверить расхождение прямого и вычисленного итога по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Совместимые запросы и подтверждённые происхождения: direct=100 RUB, aggregated=99 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Прочитать исходный факт.</ACTION>
+      <EXPECTED_RESULT>Direct=100.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-DIRECT-TOTAL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Сравнить числа.</ACTION>
+      <EXPECTED_RESULT>equal=false; оба исходных значения сохранены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-RECONCILE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-RECONCILE-USAGE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-COMPARE-USAGE-TOTALS"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>100,99,false; расхождение не исправляет Billing.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>100,99,false; расхождение не исправляет Billing.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 100,99,false и равенство исходных ссылок.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-DIRECT-TOTAL"/>
+      <CHECKS ref="FC-USAGE-RECONCILE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-RECONCILE-USAGE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-COMPARE-USAGE-TOTALS"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-OBS-INCOMPLETE">
+    <NAME>Неполная заявленная область наблюдения</NAME>
+    <INTENT>Проверить неполная заявленная область наблюдения по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Две ожидаемые части периода, получена только первая.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сопоставить ожидаемые и фактические части.</ACTION>
+      <EXPECTED_RESULT>OBS не выполнены; неизвестность не ноль.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+        <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Прекратить вычисление итога.</ACTION>
+      <EXPECTED_RESULT>Не публиковать частичную сумму.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-AGGREGATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка недостаточности при сохранении исходного факта.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ошибка недостаточности при сохранении исходного факта.</CLAIM>
+      <ACCEPTANCE_RULE>Отказ при пропуске второй части; итог отсутствует.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      <CHECKS ref="FC-USAGE-AGGREGATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-QUANTITY-EXACT">
+    <NAME>Точная рациональная величина на границе Go/Dafny</NAME>
+    <INTENT>Проверить точная рациональная величина на границе go/dafny по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Present(1/3) RUB и Present(1/6) RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Передать рациональные величины без float.</ACTION>
+      <EXPECTED_RESULT>Точность сохранена.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-MAKE-QUANTITY"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-MAKE"/>
+        <CHECKS ref="FLOW-053"/>
+        <CHECKS ref="FLOW-054"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить меры и сложить.</ACTION>
+      <EXPECTED_RESULT>1/3+1/6=1/2 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-COMPATIBLE"/>
+        <CHECKS ref="FC-QUANTITY-ADD"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Прочитать рациональный результат; изменить отдельную возвращённую копию в будущей проверке.</ACTION>
+      <EXPECTED_RESULT>Исходное значение и повторный результат неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-READ-QUANTITY"/>
+        <CHECKS ref="FLOW-053"/>
+        <CHECKS ref="FLOW-054"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Точное 1/2 RUB, независимый big.Rat.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="PROPERTY_BASED_TEST">
+      <CLAIM>Точное 1/2 RUB, независимый big.Rat.</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить round trip с big.Rat на дробных, больших и знаковых значениях; мутация результата не меняет исходный/повторный.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BRIDGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Точное сложение</CLAIM>
+      <ACCEPTANCE_RULE>Доказать сумму, меру и нейтральность присутствующего нуля.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CRITERION-002"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-MAKE-QUANTITY"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-MAKE"/>
+      <CHECKS ref="FLOW-053"/>
+      <CHECKS ref="FLOW-054"/>
+      <CHECKS ref="FC-QUANTITY-COMPATIBLE"/>
+      <CHECKS ref="FC-QUANTITY-ADD"/>
+      <CHECKS ref="FC-BRIDGE-READ-QUANTITY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-QUANTITY-CURRENCY">
+    <NAME>Несовместимые валюты</NAME>
+    <INTENT>Проверить несовместимые валюты по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>1 RUB и 1 USD.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить меры.</ACTION>
+      <EXPECTED_RESULT>Err(IncompatibleMeasure).</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-COMPATIBLE"/>
+        <CHECKS ref="FC-QUANTITY-ADD"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет числа 2 или конвертации.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет числа 2 или конвертации.</CLAIM>
+      <ACCEPTANCE_RULE>Проверить точную причину, исходные значения неизменны.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-COMPATIBLE"/>
+      <CHECKS ref="FC-QUANTITY-ADD"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-QUANTITY-DENOM">
+    <NAME>Нулевой знаменатель</NAME>
+    <INTENT>Проверить нулевой знаменатель по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Present(1,0), мера RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить знаменатель.</ACTION>
+      <EXPECTED_RESULT>Err(ZeroDenominator).</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-MAKE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать отказ.</ACTION>
+      <EXPECTED_RESULT>Не публиковать ноль как успех.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-MAKE-QUANTITY"/>
+        <CHECKS ref="FLOW-053"/>
+        <CHECKS ref="FLOW-054"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет вычисления 1/0.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет вычисления 1/0.</CLAIM>
+      <ACCEPTANCE_RULE>Assert исходная причина, успешная величина отсутствует.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BRIDGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Ненулевой знаменатель</CLAIM>
+      <ACCEPTANCE_RULE>Доказать, что ZeroDenominator исключает Ok.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-MAKE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-MAKE-QUANTITY"/>
+      <CHECKS ref="FLOW-053"/>
+      <CHECKS ref="FLOW-054"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-QUANTITY-CONVERT">
+    <NAME>Явное точное преобразование единиц</NAME>
+    <INTENT>Проверить явное точное преобразование единиц по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённое условное правило байт→KiB 1/1024; source=1536 байт.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить исходную/целевую меру и коэффициент.</ACTION>
+      <EXPECTED_RESULT>converted=3/2 KiB, original=1536 байт.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-CONVERT-UNIT"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-CONVERT"/>
+        <CHECKS ref="FLOW-053"/>
+        <CHECKS ref="FLOW-054"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Исходная величина сохранена, преобразование точное.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Исходная величина сохранена, преобразование точное.</CLAIM>
+      <ACCEPTANCE_RULE>Assert original=1536, converted=3/2 и точные дескрипторы.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Точное преобразование</CLAIM>
+      <ACCEPTANCE_RULE>Доказать умножение на подтверждённый коэффициент и сохранение исходной меры.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-CONVERT-UNIT"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-CONVERT"/>
+      <CHECKS ref="FLOW-053"/>
+      <CHECKS ref="FLOW-054"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-QUANTITY-NO-RULE">
+    <NAME>Нет подтверждённого преобразования</NAME>
+    <INTENT>Проверить нет подтверждённого преобразования по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>1536 байт→KiB, rule=Missing.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить наличие правила.</ACTION>
+      <EXPECTED_RESULT>Err(MissingRule).</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-CONVERT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Не угадывать коэффициент.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Не угадывать коэффициент.</CLAIM>
+      <ACCEPTANCE_RULE>Assert MissingRule, converted отсутствует.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-QUANTITY"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-CONVERT"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-FREE-EXACT">
+    <NAME>Достижение границы бесплатного лимита</NAME>
+    <INTENT>Проверить достижение границы бесплатного лимита по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условное подтверждённое правило L=15; before=10; новый фрагмент 5, единая мера и период.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выбрать применимую версию, проверить состояние и план.</ACTION>
+      <EXPECTED_RESULT>L=15, before=10.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+        <CHECKS ref="FC-TARIFF-INITIAL"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Применить free.</ACTION>
+      <EXPECTED_RESULT>covered=5, payable=0, used=15, remaining=0, after=15.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-REMAINING"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Передать итог.</ACTION>
+      <EXPECTED_RESULT>Исходное состояние=10.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-057"/>
+        <CHECKS ref="FLOW-058"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>used+remaining=15; один вклад, без сети.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>used+remaining=15; один вклад, без сети.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 5,0,15,0,15 и исходный before=10.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Баланс лимита</CLAIM>
+      <ACCEPTANCE_RULE>Доказать used+remaining=L, покрытие+оплачиваемое=полная порция.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-INITIAL"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-REMAINING"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-057"/>
+      <CHECKS ref="FLOW-058"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-FREE-SEQUENCE">
+    <NAME>Два фрагмента общего лимита и согласованный повтор</NAME>
+    <INTENT>Проверить два фрагмента общего лимита и согласованный повтор по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Общий ключ k, L=16, before=10; f1=5 и f2=2 у двух ресурсов.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Применить f1.</ACTION>
+      <EXPECTED_RESULT>after=15, covered=5, payable=0.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Применить f2 от before=15.</ACTION>
+      <EXPECTED_RESULT>after=17, covered=1, payable=1, used=16, remaining=0.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-REMAINING"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Повторить f1 с тем же ID.</ACTION>
+      <EXPECTED_RESULT>Восстановлены исходные covered/payable f1; after=17, запись не дублируется.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Две записи (k,f1),(k,f2), общий лимит не умножен на ресурсы.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Две записи (k,f1),(k,f2), общий лимит не умножен на ресурсы.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 10→15→17, повтор оставляет 17, две записи, payable f2=1.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Однократность вклада</CLAIM>
+      <ACCEPTANCE_RULE>Доказать before+increment=after и неизменность при согласованном повторе.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-REMAINING"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-MARGINAL-FIRST">
+    <NAME>Marginal: бесплатны первые 50 из 150</NAME>
+    <INTENT>Проверить marginal: бесплатны первые 50 из 150 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условный план a=0, f=t=150, y=100; бесплатны первые 50, граница 100, цены 2 и 1 RUB, соответствие подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сохранить размещение бесплатных частей.</ACTION>
+      <EXPECTED_RESULT>Платные [50,100),[100,150); tier increment=150.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Оценить marginal.</ACTION>
+      <EXPECTED_RESULT>50×2+50×1=150 RUB; общий ключ не удваивается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Передать итог.</ACTION>
+      <EXPECTED_RESULT>150 RUB, накопление 150.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-057"/>
+        <CHECKS ref="FLOW-058"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>150 RUB; полный, платный и ступенчатый объёмы различены.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>150 RUB; полный, платный и ступенчатый объёмы различены.</CLAIM>
+      <ACCEPTANCE_RULE>Assert cost=150, full=150, payable=100, tier=150; одна запись общего ключа.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Соответствие порций и цены</CLAIM>
+      <ACCEPTANCE_RULE>Доказать сумму цен пересечений платных частей со ступенями и однократность счётчика.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-057"/>
+      <CHECKS ref="FLOW-058"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-MARGINAL-LAST">
+    <NAME>Marginal: бесплатны последние 50 из 150</NAME>
+    <INTENT>Проверить marginal: бесплатны последние 50 из 150 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условный план a=0, f=t=150,y=100, бесплатны последние 50; граница 100, ставки 2 и 1 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сохранить и применить подтверждённое размещение.</ACTION>
+      <EXPECTED_RESULT>Платные [0,100): 100×2=200 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>200 RUB, не 150; накопление 150.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>200 RUB, не 150; накопление 150.</CLAIM>
+      <ACCEPTANCE_RULE>Assert cost=200, tier=150,payable=100.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-MARGINAL-UNKNOWN">
+    <NAME>Нет подтверждённого размещения платных частей</NAME>
+    <INTENT>Проверить нет подтверждённого размещения платных частей по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>f=t=150,y=100, marginal ставки 2 и 1, граница 100; размещение бесплатных 50 неизвестно.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить соответствие.</ACTION>
+      <EXPECTED_RESULT>Err, нельзя выбрать 150 или 200.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать отказ.</ACTION>
+      <EXPECTED_RESULT>Нет частичного cost/state.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-057"/>
+        <CHECKS ref="FLOW-058"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Не выводить произвольную цену.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Не выводить произвольную цену.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err, отсутствие cost, исходный state неизменён.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-TARIFF"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-TARIFF"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-057"/>
+      <CHECKS ref="FLOW-058"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-VOLUME">
+    <NAME>Volume: база выбора ступени отличается от базы оплаты</NAME>
+    <INTENT>Проверить volume: база выбора ступени отличается от базы оплаты по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённое Volume правило v=150,yV=100, граница 100, ставки 2 и 1 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выбрать вторую ступень по v и применить к yV.</ACTION>
+      <EXPECTED_RESULT>100×1=100 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>100 RUB, не 150.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>100 RUB, не 150.</CLAIM>
+      <ACCEPTANCE_RULE>Assert selectedRate=1,cost=100.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Раздельная база Volume</CLAIM>
+      <ACCEPTANCE_RULE>Доказать цену только по подтверждённому оплачиваемому объёму.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-NEGATIVE-KEY">
+    <NAME>Отрицательный вклад не компенсируется другим ключом</NAME>
+    <INTENT>Проверить отрицательный вклад не компенсируется другим ключом по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>tierIncrement[k1]=-5,k2=10; сумма +5.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить каждый применимый ключ.</ACTION>
+      <EXPECTED_RESULT>k1 отрицателен, InvalidInput.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет компенсации, частичной стоимости и изменения state.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет компенсации, частичной стоимости и изменения state.</CLAIM>
+      <ACCEPTANCE_RULE>Assert InvalidInput, counters и журнал неизменны.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Знак каждого ключа</CLAIM>
+      <ACCEPTANCE_RULE>Доказать, что Ok исключает отрицательный вклад любого ключа.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-REPLAY-CONFLICT">
+    <NAME>Несогласованный повтор ключа и фрагмента</NAME>
+    <INTENT>Проверить несогласованный повтор ключа и фрагмента по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Запись (k,f1): before=10,increment=5,after=15; новый frame increment=6.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить совпадение записи.</ACTION>
+      <EXPECTED_RESULT>InvalidSequence.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Одна запись и after=15, без второго вклада.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Одна запись и after=15, без второго вклада.</CLAIM>
+      <ACCEPTANCE_RULE>Assert InvalidSequence и неизменность журнала/state.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-VERSION">
+    <NAME>Смена цены без сброса накопления</NAME>
+    <INTENT>Проверить смена цены без сброса накопления по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Два сегмента одного официального периода: q1=8 по 2 RUB,q2=4 по 3 RUB; ключ продолжается, начальное накопление 0.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Разбить период на границе версии.</ACTION>
+      <EXPECTED_RESULT>Непересекающиеся сегменты; применимость однозначна.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+        <CHECKS ref="FC-TARIFF-INITIAL"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Оценить первый сегмент и перейти.</ACTION>
+      <EXPECTED_RESULT>16 RUB, after=8; не сбрасывать накопление.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-ADVANCE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Оценить второй.</ACTION>
+      <EXPECTED_RESULT>12 RUB, after=12; сумма 28 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>28 RUB и накопление 12.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>28 RUB и накопление 12.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 16+12=28, before второго=8, final=12.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Продолжающийся ключ</CLAIM>
+      <ACCEPTANCE_RULE>Доказать сохранение накопления при подтверждённом переходе без сброса.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-INITIAL"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-ADVANCE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-VERSION-GAP">
+    <NAME>Пробел применимости тарифа</NAME>
+    <INTENT>Проверить пробел применимости тарифа по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Сегмент не покрыт подтверждённой версией.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить весь сегмент.</ACTION>
+      <EXPECTED_RESULT>Err, не брать ближайшую цену.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет стоимости и нового state.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет стоимости и нового state.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err, cost отсутствует.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-DISCOUNT">
+    <NAME>Подтверждённая скидка</NAME>
+    <INTENT>Проверить подтверждённая скидка по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условное официальное правило: скидка 1/4 от 10 RUB; округление не предусмотрено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Применить льготу один раз.</ACTION>
+      <EXPECTED_RESULT>10−10/4=15/2 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-DISCOUNT"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>7.5 RUB без повторной скидки или округления.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>7.5 RUB без повторной скидки или округления.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 15/2 и единственное применение.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Формула скидки</CLAIM>
+      <ACCEPTANCE_RULE>Доказать точную композицию подтверждённых шагов.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-DISCOUNT"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-DISCOUNT-UNKNOWN">
+    <NAME>Неизвестная договорная скидка</NAME>
+    <INTENT>Проверить неизвестная договорная скидка по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Требуется подтверждение договорной скидки; известна лишь публичная цена 10 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить договорную применимость.</ACTION>
+      <EXPECTED_RESULT>Неизвестность не равна NoDiscount; Err.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет достоверной числовой стоимости.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет достоверной числовой стоимости.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err, 10 RUB не опубликовано как результат.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-OFFICIAL-ROUND">
+    <NAME>Округление по подтверждённому правилу</NAME>
+    <INTENT>Проверить округление по подтверждённому правилу по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Официальное условное правило вверх до кратного 1; исходный объём 3/2; обновлённое соответствие подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Применить только к указанному объёму.</ACTION>
+      <EXPECTED_RESULT>2; исходное 3/2 сохранено, прочие объёмы неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-ROUND"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ровно предписанное округление, не округление отображения.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ровно предписанное округление, не округление отображения.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 2, исходное 3/2 и остальные объёмы неизменны.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-ROUND"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-ALLOCATE-UNAVAILABLE">
+    <NAME>Общий итог без необоснованной детализации</NAME>
+    <INTENT>Проверить общий итог без необоснованной детализации по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый общий TariffCost=10 RUB для двух ресурсов; нет обоснованного правила распределения общей льготы.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Получить корректный общий итог.</ACTION>
+      <EXPECTED_RESULT>10 RUB и общий баланс.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Запросить распределение.</ACTION>
+      <EXPECTED_RESULT>AllocationUnavailable; общий итог остаётся действителен.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-ALLOCATE-TARIFF-COST"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-ALLOCATE-TARIFF"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-ALLOCATE"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-057"/>
+        <CHECKS ref="FLOW-058"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет произвольного деления 5+5.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет произвольного деления 5+5.</CLAIM>
+      <ACCEPTANCE_RULE>Assert AllocationUnavailable, исходный cost/state сохранены.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-ALLOCATE-TARIFF-COST"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-ALLOCATE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-ALLOCATE"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-057"/>
+      <CHECKS ref="FLOW-058"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-ESTIMATE-OFFLINE">
+    <NAME>Оценка несуществующего ресурса</NAME>
+    <INTENT>Проверить оценка несуществующего ресурса по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условный ресурс не существует; полный допустимый сценарий q=3/2, цена 2 RUB, NoDiscount, полный период и состояние.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить сценарий без проверки существования.</ACTION>
+      <EXPECTED_RESULT>TariffRequest сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-ESTIMATE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="FC-ESTIMATE-PREPARE"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-059"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Вычислить.</ACTION>
+      <EXPECTED_RESULT>3/2×2=3 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+        <CHECKS ref="FC-TARIFF-INITIAL"/>
+        <CHECKS ref="FC-TARIFF-VALIDATE"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="FLOW-067"/>
+        <CHECKS ref="FLOW-068"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Вернуть исходный сценарий и стоимость.</ACTION>
+      <EXPECTED_RESULT>Оценка отдельно от факта.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FLOW-060"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>3 RUB; детерминированно, без сети.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>3 RUB; детерминированно, без сети.</CLAIM>
+      <ACCEPTANCE_RULE>Транспорт со счётчиком: два независимых вычисления дают 3 RUB, network calls=0.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Соответствие тарифному результату</CLAIM>
+      <ACCEPTANCE_RULE>Доказать EstimateOk только при соответствующем TariffOk и неизменном cost.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-ESTIMATE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-003"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CRITERION-002"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-ESTIMATE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+      <CHECKS ref="MC-CORE-ESTIMATE"/>
+      <CHECKS ref="FC-ESTIMATE-PREPARE"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-059"/>
+      <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-INITIAL"/>
+      <CHECKS ref="FC-TARIFF-VALIDATE"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FLOW-067"/>
+      <CHECKS ref="FLOW-068"/>
+      <CHECKS ref="FLOW-060"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-ESTIMATE-MISSING">
+    <NAME>Недостаточный начальный контекст сценария</NAME>
+    <INTENT>Проверить недостаточный начальный контекст сценария по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Нужно накопление общего лимита; вызывающий код не предоставил его и не подтвердил FullPeriod.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить начальное состояние.</ACTION>
+      <EXPECTED_RESULT>Не подставлять 0, отказ.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-ESTIMATE"/>
+        <CHECKS ref="FC-ESTIMATE-PREPARE"/>
+        <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-INITIAL"/>
+        <CHECKS ref="FLOW-067"/>
+        <CHECKS ref="FLOW-068"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать причину.</ACTION>
+      <EXPECTED_RESULT>Нет частичной стоимости.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+        <CHECKS ref="FLOW-059"/>
+        <CHECKS ref="FLOW-060"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка без сетевого дополнения входов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ошибка без сетевого дополнения входов.</CLAIM>
+      <ACCEPTANCE_RULE>Assert типизированная причина тарифа и отсутствие cost.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-ESTIMATE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-ESTIMATE"/>
+      <CHECKS ref="FC-ESTIMATE-PREPARE"/>
+      <CHECKS ref="FC-ESTIMATE-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-INITIAL"/>
+      <CHECKS ref="FLOW-067"/>
+      <CHECKS ref="FLOW-068"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-ESTIMATE"/>
+      <CHECKS ref="FLOW-059"/>
+      <CHECKS ref="FLOW-060"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A1">
+    <NAME>A1 с подтверждённым отсутствием ресурса</NAME>
+    <INTENT>Проверить a1 с подтверждённым отсутствием ресурса по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Месяц 30 суток: подтверждённое отсутствие 25 суток, 3 полных достоверных суток существования с 30 единицами полного потребления, 2 суток существования ненаблюдаемы; цена 2 RUB/ед.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить OBS-01–09; раздельно observed/unobserved/absent.</ACTION>
+      <EXPECTED_RESULT>D=3, отсутствие исключено.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-EVALUATE-FORECAST"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-FORECAST"/>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-VALIDATE"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-061"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Экстраполировать на J=2.</ACTION>
+      <EXPECTED_RESULT>30/3×2=20; наблюдаемые 30 неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Оценить весь месяц.</ACTION>
+      <EXPECTED_RESULT>(30+20)×2=100 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="FLOW-069"/>
+        <CHECKS ref="FLOW-070"/>
+        <CHECKS ref="FLOW-062"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>100 RUB, 20 синтетических единиц, происхождение отдельно.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>100 RUB, 20 синтетических единиц, происхождение отдельно.</CLAIM>
+      <ACCEPTANCE_RULE>Assert D=3,predicted=20,observed=30,cost=100.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Точное разбиение и A1</CLAIM>
+      <ACCEPTANCE_RULE>Доказать непересечение, сохранение observed и r×duration(J).</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-EVALUATE-FORECAST"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-FORECAST"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-VALIDATE"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-061"/>
+      <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FLOW-069"/>
+      <CHECKS ref="FLOW-070"/>
+      <CHECKS ref="FLOW-062"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A1-INCOMPLETE">
+    <NAME>Неполный первый календарный день A1</NAME>
+    <INTENT>Проверить неполный первый календарный день a1 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Ресурс создан в полдень, принята только половина календарного дня; остаётся ненаблюдаемая BillingUsage область.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить полный достоверный календарный день.</ACTION>
+      <EXPECTED_RESULT>Ни одного, отказ.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-VALIDATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Не начинать тарификацию.</ACTION>
+      <EXPECTED_RESULT>Нет частичного результата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет произвольной экстраполяции полудня.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет произвольной экстраполяции полудня.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err при 0 полных днях и наличии J.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-VALIDATE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A2-INTEGRAL">
+    <NAME>A2 по полному интегралу</NAME>
+    <INTENT>Проверить a2 по полному интегралу по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Нет применимого последнего состояния; интеграл 90 за D=3, J=2, соответствие подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Использовать интеграл и его длительность.</ACTION>
+      <EXPECTED_RESULT>s=90/3=30; predicted=60.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Наблюдаемые 90 сохранены, 60 прогнозны.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Наблюдаемые 90 сохранены, 60 прогнозны.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 30,60 независимо от количества замеров.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="DAFNY">
+      <CLAIM>Формула A2</CLAIM>
+      <ACCEPTANCE_RULE>Доказать I/D×duration(J) при D&gt;0.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Доказательство относительно подтверждённых входных предпосылок; не устанавливает истинность внешнего источника.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A2-LAST">
+    <NAME>Приоритет последнего состояния A2</NAME>
+    <INTENT>Проверить приоритет последнего состояния a2 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Последнее подтверждённое применимое s=40 до asOf, предыдущий интеграл 90/D=3,J=2.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выбрать последнее состояние, не среднее.</ACTION>
+      <EXPECTED_RESULT>40×2=80.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>80, не 60; исходный интеграл неизменен.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>80, не 60; исходный интеграл неизменен.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 80 и исходный интеграл=90.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A3">
+    <NAME>A3: постоянная выделенная конфигурация</NAME>
+    <INTENT>Проверить a3: постоянная выделенная конфигурация по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Последняя подтверждённая конфигурация 2 единицы, J=5 часов; официальное соответствие подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Применить конфигурацию к J.</ACTION>
+      <EXPECTED_RESULT>2×5=10 единиц-часов; не предполагать autoscaling.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>10 прогнозных единиц-часов, не факт.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>10 прогнозных единиц-часов, не факт.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 10, ForecastOrigin, отсутствие синтетических изменений конфигурации.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-004"/>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-A4">
+    <NAME>A4: разовые события не экстраполируются</NAME>
+    <INTENT>Проверить a4: разовые события не экстраполируются по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Полный принятый реестр двух событий до asOf, имеется ненаблюдаемая область.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Сохранить оба события, отметить предположение.</ACTION>
+      <EXPECTED_RESULT>Нет новых событий и фиктивной нулевой записи.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ровно два исходных события, отдельное предположение.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Ровно два исходных события, отдельное предположение.</CLAIM>
+      <ACCEPTANCE_RULE>Assert исходные ID/timestamps, новых событий=0.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-FULL-MONTH">
+    <NAME>Полностью наблюдаемый месяц</NAME>
+    <INTENT>Проверить полностью наблюдаемый месяц по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Полный принятый месяц с OBS, J отсутствует, q=7, цена 2 RUB.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить месяц без вычисления интенсивности.</ACTION>
+      <EXPECTED_RESULT>predicted пуст, observed=7.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Оценить.</ACTION>
+      <EXPECTED_RESULT>7×2=14 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="FLOW-069"/>
+        <CHECKS ref="FLOW-070"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>14 RUB, без синтетических сегментов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>14 RUB, без синтетических сегментов.</CLAIM>
+      <ACCEPTANCE_RULE>Assert predicted пуст,cost=14.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FLOW-069"/>
+      <CHECKS ref="FLOW-070"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-OBS-GAP">
+    <NAME>Разрыв в заявленном достоверном наблюдении</NAME>
+    <INTENT>Проверить разрыв в заявленном достоверном наблюдении по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Полнота периода заявлена, но между наблюдениями необработанный пропуск.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить OBS и принятую предпосылку полноты.</ACTION>
+      <EXPECTED_RESULT>Отказ, а не скрытое заполнение пропуска.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет плана полного месяца.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет плана полного месяца.</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err и отсутствие cost/plan.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-DISCRETE">
+    <NAME>Непредставимый дробный прогноз</NAME>
+    <INTENT>Проверить непредставимый дробный прогноз по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A1 даёт 1/2 события, официальная семантика допускает только целые.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить представимость.</ACTION>
+      <EXPECTED_RESULT>UnsupportedDiscreteForecast, не округлять.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет синтетического фрагмента или стоимости.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет синтетического фрагмента или стоимости.</CLAIM>
+      <ACCEPTANCE_RULE>Assert типизированный отказ, наблюдения неизменны.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+    </LINKS>
+  </MENTAL_TEST>
 </DEVELOPMENT_PLAN>
