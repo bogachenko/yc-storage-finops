@@ -5,6 +5,7 @@ on:
     paths:
       - '**/*.xml'
       - '.grace/revision'
+      - '.grace/validation-mode'
       - '.github/actions/setup-grace/**'
       - '.github/workflows/grace.yml'
       - '.github/workflows/reqweaver.yml'
@@ -38,17 +39,13 @@ jobs:
       - name: Validate project XML against pinned GRACE
         shell: bash
         env:
+          GRACE_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           GRACE_HOME: ${{ steps.grace.outputs.home }}
           GRACE_PYTHON: ${{ steps.grace.outputs.python }}
         run: |
-          mapfile -d '' -t xml_files < <(git ls-files -z -- '*.xml')
-          project_files=()
-          for file in "${xml_files[@]}"; do
-            project_files+=("$GITHUB_WORKSPACE/$file")
-          done
-          if [ "${#project_files[@]}" -eq 0 ]; then
-            echo "::notice::No tracked XML files yet; artifact validation not performed."
-          else
-            cd "$GRACE_HOME"
-            "$GRACE_PYTHON" -B -m ra_validator --project "${project_files[@]}" --discover-requirements
-          fi
+          cd "$GRACE_HOME"
+          "$GRACE_PYTHON" -B -m ra_validator.project_ci \
+            --project-root "$GITHUB_WORKSPACE" \
+            --event "$GITHUB_EVENT_NAME" \
+            --ref "$GITHUB_REF" \
+            --default-branch "$GRACE_DEFAULT_BRANCH"
