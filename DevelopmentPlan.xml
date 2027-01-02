@@ -1185,7 +1185,7 @@
   <MENTAL_TEST id="MT-BILLING-METADATA-PAGES">
     <NAME>Справочная идентификация по двум страницам</NAME>
     <INTENT>Проверить справочная идентификация по двум страницам по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Явно обоснованная Metadata операция с подтверждённым фильтром; страница 1: ID A, token T; страница 2: ID B, terminal.</INPUT>
+    <INPUT>Явно обоснованная CloudMetadata (GetCloud) для идентификации согласованной области; задан точный billing_account_id, подтверждённые cloud_ids, период и page_size=1; подтверждены родительские связи. Страница 1: ID A, token T; страница 2: ID B, пустой terminal token. A и B входят в запрошенную область.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Начать ограниченный справочный запрос.</ACTION>
       <EXPECTED_RESULT>Фильтры точны, не широкая финансовая операция.</EXPECTED_RESULT>
@@ -1274,7 +1274,7 @@
   <MENTAL_TEST id="MT-BILLING-METADATA-FAIL">
     <NAME>Отказ второй справочной страницы</NAME>
     <INTENT>Проверить отказ второй справочной страницы по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Первая страница A,T; вторая — подтверждённый постоянный отказ, MaxRetries=0.</INPUT>
+    <INPUT>Тот же допустимый CloudMetadata (GetCloud), что в MT-BILLING-METADATA-PAGES. Первая страница A,T; вторая — подтверждённый постоянный отказ, MaxRetries=0.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Получить первую страницу.</ACTION>
       <EXPECTED_RESULT>A ещё не опубликован.</EXPECTED_RESULT>
@@ -2690,7 +2690,7 @@
   <MENTAL_TEST id="MT-FORECAST-A1">
     <NAME>A1 с подтверждённым отсутствием ресурса</NAME>
     <INTENT>Проверить a1 с подтверждённым отсутствием ресурса по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Месяц 30 суток: подтверждённое отсутствие 25 суток, 3 полных достоверных суток существования с 30 единицами полного потребления, 2 суток существования ненаблюдаемы; цена 2 RUB/ед.</INPUT>
+    <INPUT>Условный UTC-календарь апреля 2026 [01.04,01.05), asOf=29.04 00:00. Подтверждённое отсутствие [01.04,26.04); 3 полных принятых суток [26.04,29.04) с 30 единицами полного потребления, OBS-01–09 выполнены; 2 суток существования [29.04,01.05) ненаблюдаемы. Подтверждённый плоский тариф 2 RUB/ед., без льгот, округления и скидок; начальное состояние месяца подтверждено.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Проверить OBS-01–09; раздельно observed/unobserved/absent.</ACTION>
       <EXPECTED_RESULT>D=3, отсутствие исключено.</EXPECTED_RESULT>
@@ -2936,7 +2936,7 @@
   <MENTAL_TEST id="MT-FORECAST-FULL-MONTH">
     <NAME>Полностью наблюдаемый месяц</NAME>
     <INTENT>Проверить полностью наблюдаемый месяц по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Полный принятый месяц с OBS, J отсутствует, q=7, цена 2 RUB.</INPUT>
+    <INPUT>Явно подтверждённый UTC-календарь [01.02.2028,01.03.2028), asOf=01.03.2028 00:00 как момент завершения прогнозируемого месяца; все 29 суток приняты по OBS-01–09, J отсутствует, q=7; подтверждённая плоская цена 2 RUB/ед., без льгот и округления, начальное состояние месяца подтверждено.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Проверить месяц без вычисления интенсивности.</ACTION>
       <EXPECTED_RESULT>predicted пуст, observed=7.</EXPECTED_RESULT>
@@ -5807,7 +5807,7 @@
     <INPUT>L=10, предыдущая официальная область периода полностью использовала 10; следующий непересекающийся период подтверждённо начинает новый ключ с 0; новый фрагмент 4.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Перейти по подтверждённой границе.</ACTION>
-      <EXPECTED_RESULT>Старый ключ сохранён; новый before=0.</EXPECTED_RESULT>
+      <EXPECTED_RESULT>История старого ключа и использованных 10 сохранена в следе; новый ключ before=0.</EXPECTED_RESULT>
       <LINKS>
         <CHECKS ref="MC-CORE-TARIFF"/>
         <CHECKS ref="FC-TARIFF-ADVANCE"/>
@@ -5826,7 +5826,7 @@
     <EXPECTED_RESULT>Старое накопление не переносится в новую подтверждённую область; 4+6=10.</EXPECTED_RESULT>
     <EVIDENCE_EXPECTATION kind="UNIT_TEST">
       <CLAIM>Старое накопление не переносится в новую подтверждённую область; 4+6=10.</CLAIM>
-      <ACCEPTANCE_RULE>Assert old=10,new=4,remaining=6, новая пара ключ/фрагмент.</ACCEPTANCE_RULE>
+      <ACCEPTANCE_RULE>Assert история предыдущего ключа содержит 10; новый ключ before=0, after=4, remaining=6, новая пара ключ/фрагмент.</ACCEPTANCE_RULE>
       <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
     </EVIDENCE_EXPECTATION>
     <LINKS>
@@ -5874,10 +5874,10 @@
   <MENTAL_TEST id="MT-FORECAST-BOUNDARY-VERSIONS">
     <NAME>Прогноз с отдельными границами версии и лимита</NAME>
     <INTENT>Проверить прогноз с отдельными границами версии и лимита по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Подтверждённый ненаблюдаемый интервал 4 суток, интенсивность 2 единицы/сутки, граница цены через 1 сутки, независимая официальная граница лимита ещё через 2 суток; правила и состояния подтверждены.</INPUT>
+    <INPUT>Условный подтверждённый UTC-календарь апреля 2026: month=[01.04,01.05), asOf=27.04 00:00, ресурс существует весь месяц. A1: принятое полное потребление 52 единицы за 26 полных суток; OBS-01–09 выполнены. Полный тарифный вход: подтверждённый лимит 5 единиц на первый официальный период [01.04,30.04), затем новый лимит 5 с 30.04; накопление в начале месяца 0. Плоская цена 2 RUB/ед. до 28.04 00:00, далее 3 RUB/ед.; NoDiscount, иных льгот и округления нет. Подтверждены разбиение и соответствие полного, оплачиваемого и ценового объёмов.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Разбить по обеим границам и экстраполировать.</ACTION>
-      <EXPECTED_RESULT>Длительности 1,2,1; количества 2,4,2; сумма 8.</EXPECTED_RESULT>
+      <EXPECTED_RESULT>Наблюдаемые 52 неизменны. Ненаблюдаемые интервалы 27.04, 28–29.04, 30.04: длительности 1,2,1 суток и количества 2,4,2; сумма 8.</EXPECTED_RESULT>
       <LINKS>
         <CHECKS ref="MC-CORE-FORECAST"/>
         <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
@@ -5887,7 +5887,7 @@
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
       <ACTION>Передать все фрагменты единому расчёту месяца.</ACTION>
-      <EXPECTED_RESULT>Версия меняется только на своей границе, ключ лимита — только по подтверждённому правилу, каждый фрагмент учтён один раз.</EXPECTED_RESULT>
+      <EXPECTED_RESULT>Наблюдаемые 52: (52−5)×2=94 RUB. 27.04: 2×2=4 RUB. 28–29.04: 4×3=12 RUB без сброса старого лимита. 30.04: 2 полностью покрыты новым лимитом, 0 RUB, новый остаток 3.</EXPECTED_RESULT>
       <LINKS>
         <CHECKS ref="MC-CORE-FORECAST"/>
         <CHECKS ref="FC-FORECAST-EVALUATE"/>
@@ -5900,10 +5900,10 @@
         <CHECKS ref="FLOW-070"/>
       </LINKS>
     </SCENARIO_STEP>
-    <EXPECTED_RESULT>Разбиение 1+2+1=4 и 2+4+2=8; нет сброса лимита при одной лишь смене цены.</EXPECTED_RESULT>
+    <EXPECTED_RESULT>Общий прогноз 110 RUB; полный объём 60, старый баланс used=5/remaining=0, новый used=2/remaining=3; старый накопленный объём 58 отражён в следе. Три синтетических фрагмента, двойного учёта нет.</EXPECTED_RESULT>
     <EVIDENCE_EXPECTATION kind="UNIT_TEST">
-      <CLAIM>Разбиение 1+2+1=4 и 2+4+2=8; нет сброса лимита при одной лишь смене цены.</CLAIM>
-      <ACCEPTANCE_RULE>Assert точные интервалы, количества, provenance, история ключей и версий; сравнить общий cost с независимым ручным расчётом по переданным ценам.</ACCEPTANCE_RULE>
+      <CLAIM>Точное разбиение двух независимых границ и прогноз 110 RUB с сохранением истории лимита.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 52+2+4+2=60, длительности 1/2/1 суток, cost=94+4+12+0=110 RUB, оба баланса, история старого и нового ключей и точное provenance; входное состояние и наблюдения неизменны.</ACCEPTANCE_RULE>
       <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
     </EVIDENCE_EXPECTATION>
     <LINKS>
@@ -6245,6 +6245,535 @@
       <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
       <CHECKS ref="FLOW-025"/>
       <CHECKS ref="FLOW-026"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-API-REQUESTS-CONFIRMED">
+    <NAME>Подтверждённое количество API-запросов</NAME>
+    <INTENT>Проверить подтверждённое количество api-запросов по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Условная строка официального Billing для поддерживаемого сервиса S и периода [a,b), содержит raw=Present(17,1), меру count и явное подтверждённое однозначное правило конкретного поля: именно количество API-запросов в этой области, а не деньги, RU, сообщения или тарифицируемая группа. Область, период, источник и исходная ссылка подтверждены.</INPUT>
+    <ASSUMPTION>Число и правило синтетические: существование метрики в каком-либо конкретном сервисе здесь не утверждается.</ASSUMPTION>
+    <SCENARIO_STEP order="1">
+      <ACTION>Классифицировать S и применить точное правило физического поля.</ACTION>
+      <CONDITION>Правило источника однозначно устанавливает смысл именно количества запросов.</CONDITION>
+      <EXPECTED_RESULT>Physical с подтверждённым metricId количества API-запросов; Present(17), исходная count и provenance сохранены.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="CC-USAGE-SEMANTICS"/>
+        <CHECKS ref="CC-USAGE-SOURCE"/>
+        <CHECKS ref="FC-USAGE-CLASSIFY"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FC-QUANTITY-MAKE"/>
+        <CHECKS ref="FLOW-063"/>
+        <CHECKS ref="FLOW-064"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать неизменённую интерпретированную величину.</ACTION>
+      <EXPECTED_RESULT>17 запросов для исходной области, не универсальный счётчик всех API.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Возвращены точно 17 запросов только при подтверждённой семантике; неподтверждённая внешняя полнота не утверждается.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Подтверждённая физическая метрика не теряется</CLAIM>
+      <ACCEPTANCE_RULE>Assert metricId, Present(17), measure=count, исходная ссылка, область и период; деньги не участвуют в расчёте.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="HUMAN_REVIEW">
+      <CLAIM>Применимость правила реального источника</CLAIM>
+      <ACCEPTANCE_RULE>При будущей приёмке для конкретного поля проверить подтверждение официальной схемой и семантикой, не принимать RU/письма/тарифицируемые группы за запросы.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Синтетический вход не утверждает наличие такого поля в действующем API; если подтверждение отсутствует, положительный путь неприменим.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="CONSTRAINT-005"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="CC-USAGE-SEMANTICS"/>
+      <CHECKS ref="CC-USAGE-SOURCE"/>
+      <CHECKS ref="FC-USAGE-CLASSIFY"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FC-QUANTITY-MAKE"/>
+      <CHECKS ref="FLOW-063"/>
+      <CHECKS ref="FLOW-064"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-INTERPRET-USAGE-SNAPSHOT"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-IMPLICIT-DEFAULT">
+    <NAME>Неопределимое присутствие scalar default</NAME>
+    <INTENT>Проверить неопределимое присутствие scalar default по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый protobuf implicit scalar без presence; getter=0, из wire/семантики нельзя установить явно переданный фактический ноль.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Декодировать только различимую по схеме информацию.</ACTION>
+      <EXPECTED_RESULT>Сохранить исходное доступное представление 0, не объявлять его доказанным Present(0).</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="CC-BILLING-FIELD"/>
+        <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить обязательное наличие для запрошенного физического показателя.</ACTION>
+      <EXPECTED_RESULT>Недоказанное присутствие не становится числовым фактом; подтверждённый итог отклоняется.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет выдуманного фактического нуля или универсального статуса.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Корректная интерпретация implicit presence</CLAIM>
+      <ACCEPTANCE_RULE>Сравнить декодирование сообщения implicit scalar с отсутствующим и явно нулевым полем; не объявлять различимость, если схема её не предоставляет.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Неизвестное присутствие не удовлетворяет обязательному числу</CLAIM>
+      <ACCEPTANCE_RULE>Assert отказ при запросе обязательного подтверждённого показателя.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-005"/>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="CC-BILLING-FIELD"/>
+      <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="FC-USAGE-CHECK-OBSERVATION"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-CLASSIFICATION-CONFLICT">
+    <NAME>Конфликт подтверждений принадлежности строки</NAME>
+    <INTENT>Проверить конфликт подтверждений принадлежности строки по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Строка Billing содержит денежный факт 9 RUB и противоречащие друг другу подтверждения: serviceId указывает Object Storage, SKU evidence — Cloud Postbox.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить все применимые подтверждения классификации.</ACTION>
+      <EXPECTED_RESULT>Однозначной принадлежности нет; Missing, raw денежного факта 9 RUB сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="CC-USAGE-SEMANTICS"/>
+        <CHECKS ref="FC-USAGE-CLASSIFY"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="FC-USAGE-FIELD"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Запросить подтверждённый полный итог Object Storage в области, где конфликтующая строка может менять сумму.</ACTION>
+      <EXPECTED_RESULT>Отказ в подтверждении покрытия; не присвоить 9 RUB ни одному сервису произвольно.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+        <CHECKS ref="FC-USAGE-AGGREGATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Исходная неклассифицированная строка сохранена; достоверного сервисного итога нет.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Конфликт не разрешается угадыванием</CLAIM>
+      <ACCEPTANCE_RULE>Assert service=Missing, raw=9 RUB, исходная ссылка сохранена, агрегирование выбранного сервиса даёт Err.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-USAGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="UC-002"/>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="CC-USAGE-SEMANTICS"/>
+      <CHECKS ref="FC-USAGE-CLASSIFY"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="FC-USAGE-FIELD"/>
+      <CHECKS ref="FC-USAGE-CHECK-COVERAGE"/>
+      <CHECKS ref="FC-USAGE-AGGREGATE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-OBS-NOT-ACCEPTED">
+    <NAME>Отсутствует принятие предпосылки полноты OBS-09</NAME>
+    <INTENT>Проверить отсутствует принятие предпосылки полноты obs-09 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Данные за один полный день и retrieval evidence успешны; календарный контекст и тарифы подтверждены; completenessAssumption=false; вызывающий код не принял внешнюю полноту наблюдений.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить явное принятие OBS-09.</ACTION>
+      <EXPECTED_RESULT>Успешная загрузка и календарная граница не заменяют принятие; отказ до экстраполяции.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="CC-FORECAST-TIME"/>
+        <CHECKS ref="FC-FORECAST-VALIDATE"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать ошибку без планирования полного месяца.</ACTION>
+      <EXPECTED_RESULT>Нет числового прогноза и автоматического сетевого дополнения.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-EVALUATE-FORECAST"/>
+        <CHECKS ref="FLOW-061"/>
+        <CHECKS ref="FLOW-062"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Ошибка недостаточной предпосылки полноты; наблюдения не изменены.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>OBS-09 не выводится из retrieval evidence</CLAIM>
+      <ACCEPTANCE_RULE>Assert Err при false и отсутствии acceptance, отсутствие cost и сохранение входа.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="CC-FORECAST-TIME"/>
+      <CHECKS ref="FC-FORECAST-VALIDATE"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-EVALUATE-FORECAST"/>
+      <CHECKS ref="FLOW-061"/>
+      <CHECKS ref="FLOW-062"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-LEAP-A1">
+    <NAME>Високосный февраль и точный знаменатель A1</NAME>
+    <INTENT>Проверить високосный февраль и точный знаменатель a1 по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый UTC-календарь [01.02.2028,01.03.2028), asOf=29.02.2028 00:00; ресурс существует весь месяц, приняты все первые 28 календарных суток, полный аддитивный объём 56. Одна ненаблюдаемая календарная дата 29.02, плоская цена 3 RUB/ед., NoDiscount, льгот/округления нет, начальное состояние подтверждено.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить границы месяца и принятых наблюдений.</ACTION>
+      <EXPECTED_RESULT>D=28 календарных суток; J=[29.02,01.03), длительность 1 сутки.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="CC-FORECAST-TIME"/>
+        <CHECKS ref="FC-FORECAST-VALIDATE"/>
+        <CHECKS ref="FC-FORECAST-COVERAGE"/>
+        <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Экстраполировать интенсивность 56/28.</ACTION>
+      <EXPECTED_RESULT>Ровно 2 прогнозные единицы, 56 фактических неизменны.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Оценить весь календарный месяц.</ACTION>
+      <EXPECTED_RESULT>(56+2)×3=174 RUB.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="FLOW-069"/>
+        <CHECKS ref="FLOW-070"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>29 суток, один синтетический сегмент, общий прогноз 174 RUB.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Високосная календарная граница</CLAIM>
+      <ACCEPTANCE_RULE>Assert D=28,J=1,predicted=2,observed=56,cost=174; календарь получен из входа, не системных часов.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-026"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="CC-FORECAST-TIME"/>
+      <CHECKS ref="FC-FORECAST-VALIDATE"/>
+      <CHECKS ref="FC-FORECAST-COVERAGE"/>
+      <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FLOW-069"/>
+      <CHECKS ref="FLOW-070"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-DEADLINE-LATE-SUCCESS">
+    <NAME>Deadline истекает при активной попытке</NAME>
+    <INTENT>Проверить deadline истекает при активной попытке по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Client Open, корректный Billing запрос и caller deadline t=5; RPC попытка с разрешённой авторизацией начата t=1, deadline истекает при активной операции, transport возвращает поздний полный ответ t=7; MaxRetries=2, интервал области Δ=3.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Зарегистрировать запрос и передать дочерний контекст.</ACTION>
+      <STATE_CHANGE>active map содержит операцию; WaitGroup увеличен один раз.</STATE_CHANGE>
+      <DATA_TRANSFER>Период, область, дочерний context с исходным deadline.</DATA_TRANSFER>
+      <EXPECTED_RESULT>Deadline t=5 сохранён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-REPORT"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Начать одну управляемую попытку и наблюдать истечение deadline в t=5.</ACTION>
+      <CONDITION>Исходный и внутренний контекст наблюдают deadline exceeded.</CONDITION>
+      <EXPECTED_RESULT>Новая попытка запрещена; область остаётся занятой до фактического прекращения.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CONTEXT"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-041"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Transport поздно возвращает полный ответ t=7; обработать отмену с приоритетом.</ACTION>
+      <STATE_CHANGE>permit аннулирован, отметка фактического завершения 7 сохранена.</STATE_CHANGE>
+      <EXPECTED_RESULT>Ответ не публикуется; cooldown до t=10; retry запрещён.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FLOW-042"/>
+        <CHECKS ref="FLOW-014"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="4">
+      <ACTION>Снять регистрацию после возврата адаптера и вернуть ошибку.</ACTION>
+      <EXPECTED_RESULT>Нулевой результат, безопасная DeadlineExceeded; WaitGroup=0.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-FINISH-OPERATION"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Поздний успех не выдаётся, ровно одна начатая попытка, нет преждевременного освобождения.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Deadline и поздний полный ответ</CLAIM>
+      <ACCEPTANCE_RULE>Управляемые часы/барьеры: assert errors.Is(err,context.DeadlineExceeded), no result, attempts=1, отметка завершения≥7, следующий callback не ранее 10, active=0; go test -race.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Если внешний transport не возвращается, завершение активной операции не гарантируется.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-REPORT"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-CONTEXT"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FC-RC-CONSUME-PERMIT"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FC-GRPC-CLASSIFY"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FC-CLIENT-FINISH-OPERATION"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-BILLING-ACCEPTANCE-READONLY">
+    <NAME>Приёмка фактических начислений с правами чтения</NAME>
+    <INTENT>Проверить приёмка фактических начислений с правами чтения по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>При будущей приёмке вызывающий код предоставляет read-only credentials, подтверждённые service_ids и доступный календарный период для четырёх поддерживаемых сервисов. Конкретные официальные исходные ответы R фиксируются в момент каждого разрешённого чтения; их денежные поля являются независимым эталоном для этого же вызова.</INPUT>
+    <ASSUMPTION>Сценарий задаёт будущий способ приёмки; реальные обращения к API и получение свидетельств на этапе 6 не выполняются.</ASSUMPTION>
+    <SCENARIO_STEP order="1">
+      <ACTION>Выполнить ограниченные финансовые чтения без административных прав.</ACTION>
+      <EXPECTED_RESULT>Только подтверждённые read-only операции и точные области.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-SCOPE"/>
+        <CHECKS ref="FC-BILLING-BUILD"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-003"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Получить официальный ответ R и сравнить с результатом именно этого запроса.</ACTION>
+      <EXPECTED_RESULT>Исходные значения R и доступные категории являются эталоном, не повторный запрос изменяемых начислений.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RUN"/>
+        <CHECKS ref="FC-GRPC-UNARY"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-013"/>
+        <CHECKS ref="FLOW-023"/>
+        <CHECKS ref="FLOW-024"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+        <CHECKS ref="FLOW-041"/>
+        <CHECKS ref="FLOW-042"/>
+        <CHECKS ref="FLOW-014"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Проверить точность проекции и сохранение исходных уровней.</ACTION>
+      <EXPECTED_RESULT>Все доступные денежные поля, исходная валюта, различимая presence и принадлежность сохраняются; недоступность не скрывается.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+        <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+        <CHECKS ref="FC-BILLING-EVIDENCE"/>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-INTERPRET"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+        <CHECKS ref="FLOW-004"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Для успешных официальных ответов публичные факты совпадают с R без пересчёта и административных операций.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Соответствие официальному источнику при приёмке</CLAIM>
+      <ACCEPTANCE_RULE>Для каждого согласованного сервиса сопоставить точные исходные значения, меру/валюту, presence, период, ID и иерархию одного ответа R с результатом. Проверить отсутствие запросов изменения ресурсов и административных прав.</ACCEPTANCE_RULE>
+      <LIMITATIONS>Проверка требует доступного официального read-only аккаунта и подтверждённой схемы; не утверждает глобальную внешнюю полноту, не подменяет недоступный источник синтетическими данными.</LIMITATIONS>
+      <EVIDENCE_OWNER ref="MC-SHELL-BILLING"/>
+    </EVIDENCE_EXPECTATION>
+    <EVIDENCE_EXPECTATION kind="HUMAN_REVIEW">
+      <CLAIM>Соблюдение ограничения прав и области</CLAIM>
+      <ACCEPTANCE_RULE>При приёмке сверить перечень прав чтения и разрешённых операций с утверждёнными источниками; подтвердить отсутствие самостоятельного назначения ролей.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-001"/>
+      <CHECKS ref="UC-002"/>
+      <CHECKS ref="UC-003"/>
+      <CHECKS ref="UC-004"/>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="UC-009"/>
+      <CHECKS ref="CONSTRAINT-001"/>
+      <CHECKS ref="CONSTRAINT-002"/>
+      <CHECKS ref="CONSTRAINT-006"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="CONSTRAINT-017"/>
+      <CHECKS ref="CONSTRAINT-018"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="CRITERION-001"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-SCOPE"/>
+      <CHECKS ref="FC-BILLING-BUILD"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-003"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RUN"/>
+      <CHECKS ref="FC-GRPC-UNARY"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-013"/>
+      <CHECKS ref="FLOW-023"/>
+      <CHECKS ref="FLOW-024"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
+      <CHECKS ref="FLOW-041"/>
+      <CHECKS ref="FLOW-042"/>
+      <CHECKS ref="FLOW-014"/>
+      <CHECKS ref="FC-BILLING-DECODE-REPORT"/>
+      <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+      <CHECKS ref="FC-BILLING-EVIDENCE"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-INTERPRET"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-INTERPRET-USAGE"/>
+      <CHECKS ref="FLOW-004"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
     </LINKS>
   </MENTAL_TEST>
 </DEVELOPMENT_PLAN>
