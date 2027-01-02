@@ -936,7 +936,7 @@
   <MENTAL_TEST id="MT-BILLING-ACTUAL">
     <NAME>Фактические начисления четырёх сервисов</NAME>
     <INTENT>Проверить фактические начисления четырёх сервисов по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Подтверждённые service_ids четырёх поддерживаемых сервисов; период [2026-01-01T00:00Z, 2026-01-02T00:00Z). Синтетический ответ Billing: Object Storage до скидки 10.125 RUB, скидка 0.125 RUB, итог 10 RUB; для других трёх сервисов отдельные подтверждённые строки.</INPUT>
+    <INPUT>Явно запрошенный набор четырёх поддерживаемых сервисов с подтверждёнными service_ids; BillingAccountUsage с раздельными областями результата; период [2026-01-01T00:00Z, 2026-01-02T00:00Z). Синтетический ответ Billing: Object Storage до скидки 10.125 RUB, скидка 0.125 RUB, итог 10 RUB; для других трёх сервисов отдельные подтверждённые строки.</INPUT>
     <SCENARIO_STEP order="1">
       <ACTION>Проверить период и ограниченную область, сформировать ConsumptionCore.</ACTION>
       <EXPECTED_RESULT>start_date=end_date=2026-01-01, service_ids непусты; границы не расширены.</EXPECTED_RESULT>
@@ -994,6 +994,11 @@
         <CHECKS ref="FLOW-056"/>
         <CHECKS ref="FLOW-052"/>
         <CHECKS ref="FLOW-002"/>
+        <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+        <CHECKS ref="FC-QUANTITY-MAKE"/>
+        <CHECKS ref="MC-CORE-QUANTITY"/>
+        <CHECKS ref="FLOW-063"/>
+        <CHECKS ref="FLOW-064"/>
       </LINKS>
     </SCENARIO_STEP>
     <EXPECTED_RESULT>Возвращены исходные факты всех четырёх сервисов без коррекции, округления, кеша или обещания полноты.</EXPECTED_RESULT>
@@ -1064,6 +1069,11 @@
       <CHECKS ref="FLOW-056"/>
       <CHECKS ref="FLOW-052"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-BILLING-DECODE-FIELD"/>
+      <CHECKS ref="FC-QUANTITY-MAKE"/>
+      <CHECKS ref="MC-CORE-QUANTITY"/>
+      <CHECKS ref="FLOW-063"/>
+      <CHECKS ref="FLOW-064"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-BILLING-PERIOD-REJECT">
@@ -3040,9 +3050,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
         <CHECKS ref="MC-SHELL-STORAGE"/>
-        <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+        <CHECKS ref="FC-STORAGE-STATS"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-007"/>
+        <CHECKS ref="FC-STORAGE-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3098,7 +3109,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
       <CHECKS ref="MC-SHELL-STORAGE"/>
-      <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+      <CHECKS ref="FC-STORAGE-STATS"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-007"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3120,6 +3131,7 @@
       <CHECKS ref="FC-STORAGE-DECODE-FIELD"/>
       <CHECKS ref="FLOW-008"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-STORAGE-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-STORAGE-GET">
@@ -3133,9 +3145,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET"/>
         <CHECKS ref="MC-SHELL-STORAGE"/>
-        <CHECKS ref="FC-STORAGE-STORAGE-GET"/>
+        <CHECKS ref="FC-STORAGE-GET"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-007"/>
+        <CHECKS ref="FC-STORAGE-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3184,7 +3197,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET"/>
       <CHECKS ref="MC-SHELL-STORAGE"/>
-      <CHECKS ref="FC-STORAGE-STORAGE-GET"/>
+      <CHECKS ref="FC-STORAGE-GET"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-007"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3205,6 +3218,7 @@
       <CHECKS ref="FC-STORAGE-DECODE-CONFIG"/>
       <CHECKS ref="FLOW-008"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-STORAGE-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-STORAGE-LIST">
@@ -3218,9 +3232,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-LIST-STORAGE-BUCKETS"/>
         <CHECKS ref="MC-SHELL-STORAGE"/>
-        <CHECKS ref="FC-STORAGE-STORAGE-LIST"/>
+        <CHECKS ref="FC-STORAGE-LIST"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-007"/>
+        <CHECKS ref="FC-STORAGE-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3271,7 +3286,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-LIST-STORAGE-BUCKETS"/>
       <CHECKS ref="MC-SHELL-STORAGE"/>
-      <CHECKS ref="FC-STORAGE-STORAGE-LIST"/>
+      <CHECKS ref="FC-STORAGE-LIST"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-007"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3292,6 +3307,7 @@
       <CHECKS ref="FC-STORAGE-DECODE-LIST"/>
       <CHECKS ref="FLOW-008"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-STORAGE-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-STORAGE-WRONG-ID">
@@ -3305,9 +3321,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
         <CHECKS ref="MC-SHELL-STORAGE"/>
-        <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+        <CHECKS ref="FC-STORAGE-STATS"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-007"/>
+        <CHECKS ref="FC-STORAGE-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3356,7 +3373,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-STORAGE-BUCKET-STATS"/>
       <CHECKS ref="MC-SHELL-STORAGE"/>
-      <CHECKS ref="FC-STORAGE-STORAGE-STATS"/>
+      <CHECKS ref="FC-STORAGE-STATS"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-007"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3377,6 +3394,7 @@
       <CHECKS ref="FC-STORAGE-DECODE-STATS"/>
       <CHECKS ref="FLOW-008"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-STORAGE-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-PRICING-GET">
@@ -3390,9 +3408,11 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-PRICING-SKU"/>
         <CHECKS ref="MC-SHELL-PRICING"/>
-        <CHECKS ref="FC-PRICING-PRICING-GET"/>
+        <CHECKS ref="FC-PRICING-GET"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-005"/>
+        <CHECKS ref="FC-PRICING-VALIDATE"/>
+        <CHECKS ref="FC-PRICING-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3444,7 +3464,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-PRICING-SKU"/>
       <CHECKS ref="MC-SHELL-PRICING"/>
-      <CHECKS ref="FC-PRICING-PRICING-GET"/>
+      <CHECKS ref="FC-PRICING-GET"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-005"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3466,6 +3486,8 @@
       <CHECKS ref="FC-PRICING-DECODE-FIELD"/>
       <CHECKS ref="FLOW-006"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-PRICING-VALIDATE"/>
+      <CHECKS ref="FC-PRICING-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-PRICING-LIST">
@@ -3479,9 +3501,11 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
         <CHECKS ref="MC-SHELL-PRICING"/>
-        <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+        <CHECKS ref="FC-PRICING-LIST"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-005"/>
+        <CHECKS ref="FC-PRICING-VALIDATE"/>
+        <CHECKS ref="FC-PRICING-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3532,7 +3556,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
       <CHECKS ref="MC-SHELL-PRICING"/>
-      <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+      <CHECKS ref="FC-PRICING-LIST"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-005"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3554,6 +3578,8 @@
       <CHECKS ref="FC-PRICING-DECODE-SKU"/>
       <CHECKS ref="FLOW-006"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-PRICING-VALIDATE"/>
+      <CHECKS ref="FC-PRICING-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-PRICING-LIST-FAIL">
@@ -3567,9 +3593,11 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
         <CHECKS ref="MC-SHELL-PRICING"/>
-        <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+        <CHECKS ref="FC-PRICING-LIST"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-005"/>
+        <CHECKS ref="FC-PRICING-VALIDATE"/>
+        <CHECKS ref="FC-PRICING-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3618,7 +3646,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-LIST-PRICING-SKUS"/>
       <CHECKS ref="MC-SHELL-PRICING"/>
-      <CHECKS ref="FC-PRICING-PRICING-LIST"/>
+      <CHECKS ref="FC-PRICING-LIST"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-005"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -3639,6 +3667,8 @@
       <CHECKS ref="FC-PRICING-DECODE-SKU"/>
       <CHECKS ref="FLOW-006"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-PRICING-VALIDATE"/>
+      <CHECKS ref="FC-PRICING-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-STREAMS-DESCRIBE">
@@ -3652,9 +3682,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-DESCRIBE-DATA-STREAM"/>
         <CHECKS ref="MC-SHELL-STREAMS"/>
-        <CHECKS ref="FC-STREAMS-STREAMS-DESCRIBE"/>
+        <CHECKS ref="FC-STREAMS-DESCRIBE"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-009"/>
+        <CHECKS ref="FC-STREAMS-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3711,7 +3742,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-DESCRIBE-DATA-STREAM"/>
       <CHECKS ref="MC-SHELL-STREAMS"/>
-      <CHECKS ref="FC-STREAMS-STREAMS-DESCRIBE"/>
+      <CHECKS ref="FC-STREAMS-DESCRIBE"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-009"/>
       <CHECKS ref="MC-SHELL-HTTPS"/>
@@ -3735,6 +3766,7 @@
       <CHECKS ref="FC-STREAMS-REQUIREMENTS"/>
       <CHECKS ref="FLOW-010"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-STREAMS-BUILD"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-STREAMS-LIST">
@@ -3748,9 +3780,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-LIST-DATA-STREAMS"/>
         <CHECKS ref="MC-SHELL-STREAMS"/>
-        <CHECKS ref="FC-STREAMS-STREAMS-LIST"/>
+        <CHECKS ref="FC-STREAMS-LIST"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-009"/>
+        <CHECKS ref="FC-STREAMS-BUILD"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -3830,7 +3863,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-LIST-DATA-STREAMS"/>
       <CHECKS ref="MC-SHELL-STREAMS"/>
-      <CHECKS ref="FC-STREAMS-STREAMS-LIST"/>
+      <CHECKS ref="FC-STREAMS-LIST"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-009"/>
       <CHECKS ref="MC-SHELL-HTTPS"/>
@@ -3990,9 +4023,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
         <CHECKS ref="MC-SHELL-YDB"/>
-        <CHECKS ref="FC-YDB-YDB-GET"/>
+        <CHECKS ref="FC-YDB-GET"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-011"/>
+        <CHECKS ref="FC-YDB-BUILD-GET-REQUEST"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -4048,7 +4082,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
       <CHECKS ref="MC-SHELL-YDB"/>
-      <CHECKS ref="FC-YDB-YDB-GET"/>
+      <CHECKS ref="FC-YDB-GET"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-011"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -4072,6 +4106,7 @@
       <CHECKS ref="FC-YDB-DECODE-BACKUP-CONFIGURATION"/>
       <CHECKS ref="FLOW-012"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-YDB-BUILD-GET-REQUEST"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-YDB-WRONG-ID">
@@ -4085,9 +4120,10 @@
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
         <CHECKS ref="MC-SHELL-YDB"/>
-        <CHECKS ref="FC-YDB-YDB-GET"/>
+        <CHECKS ref="FC-YDB-GET"/>
         <CHECKS ref="FLOW-001"/>
         <CHECKS ref="FLOW-011"/>
+        <CHECKS ref="FC-YDB-BUILD-GET-REQUEST"/>
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
@@ -4135,7 +4171,7 @@
       <CHECKS ref="MC-SHELL-CLIENT"/>
       <CHECKS ref="FC-CLIENT-GET-YDB-DATABASE"/>
       <CHECKS ref="MC-SHELL-YDB"/>
-      <CHECKS ref="FC-YDB-YDB-GET"/>
+      <CHECKS ref="FC-YDB-GET"/>
       <CHECKS ref="FLOW-001"/>
       <CHECKS ref="FLOW-011"/>
       <CHECKS ref="MC-SHELL-GRPC"/>
@@ -4156,6 +4192,7 @@
       <CHECKS ref="FC-YDB-DECODE-DATABASE"/>
       <CHECKS ref="FLOW-012"/>
       <CHECKS ref="FLOW-002"/>
+      <CHECKS ref="FC-YDB-BUILD-GET-REQUEST"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-CLIENT-NEW-ISOLATION">
@@ -4191,6 +4228,14 @@
         <CHECKS ref="FLOW-038"/>
         <CHECKS ref="FLOW-039"/>
         <CHECKS ref="FLOW-040"/>
+        <CHECKS ref="MC-SHELL-BILLING"/>
+        <CHECKS ref="FC-BILLING-NEW"/>
+        <CHECKS ref="MC-SHELL-PRICING"/>
+        <CHECKS ref="FC-PRICING-NEW"/>
+        <CHECKS ref="MC-SHELL-STORAGE"/>
+        <CHECKS ref="FC-STORAGE-NEW"/>
+        <CHECKS ref="MC-SHELL-STREAMS"/>
+        <CHECKS ref="FC-STREAMS-NEW"/>
       </LINKS>
     </SCENARIO_STEP>
     <EXPECTED_RESULT>A и B Open, общее только явно переданное состояние limiter.</EXPECTED_RESULT>
@@ -4231,6 +4276,14 @@
       <CHECKS ref="FLOW-038"/>
       <CHECKS ref="FLOW-039"/>
       <CHECKS ref="FLOW-040"/>
+      <CHECKS ref="MC-SHELL-BILLING"/>
+      <CHECKS ref="FC-BILLING-NEW"/>
+      <CHECKS ref="MC-SHELL-PRICING"/>
+      <CHECKS ref="FC-PRICING-NEW"/>
+      <CHECKS ref="MC-SHELL-STORAGE"/>
+      <CHECKS ref="FC-STORAGE-NEW"/>
+      <CHECKS ref="MC-SHELL-STREAMS"/>
+      <CHECKS ref="FC-STREAMS-NEW"/>
     </LINKS>
   </MENTAL_TEST>
   <MENTAL_TEST id="MT-CLIENT-CLOSE-ACTIVE">
@@ -5104,7 +5157,7 @@
     <NAME>Неполный разрешённый server-streaming RPC</NAME>
     <INTENT>Проверить неполный разрешённый server-streaming rpc по утверждённым требованиям, без фактического исполнения.</INTENT>
     <INPUT>Подтверждённый официальным дескриптором разрешённый server-streaming RPC; получена одна часть, затем обрыв без подтверждённой временности.</INPUT>
-    <ASSUMPTION>Если ни один разрешённый маршрут не имеет подтверждённого server-streaming дескриптора, FC-GRPC-STREAM должен отвергать неподходящий маршрут до сети; не вводится новая публичная операция.</ASSUMPTION>
+    <ASSUMPTION>Для этой условной траектории подтверждённый разрешённый server-streaming дескриптор является входной предпосылкой; наличие такого маршрута в реальном API не утверждается.</ASSUMPTION>
     <SCENARIO_STEP order="1">
       <ACTION>Получить первую часть после Consume.</ACTION>
       <EXPECTED_RESULT>Локальный буфер, не опубликован.</EXPECTED_RESULT>
@@ -5573,10 +5626,10 @@
   <MENTAL_TEST id="MT-SCOPE-EXCLUSIONS">
     <NAME>Ограниченный публичный интерфейс финансового пакета</NAME>
     <INTENT>Проверить ограниченный публичный интерфейс финансового пакета по утверждённым требованиям, без фактического исполнения.</INTENT>
-    <INPUT>Утверждённый публичный API и закрытые перечни read-only операций; проверка поверхности пакета при будущей приёмке.</INPUT>
+    <INPUT>Внутреннему резолверу GRPCOperation передано значение вне утверждённого закрытого перечня, соответствующее попытке вызвать изменение роли доступа.</INPUT>
     <SCENARIO_STEP order="1">
-      <ACTION>Сопоставить экспортируемые операции и закрытые маршруты с утверждённой областью.</ACTION>
-      <EXPECTED_RESULT>Нет Monium, изменения ресурсов, IAM role mutation, чтения объектов/сообщений/YQL, доступа к произвольному transport.</EXPECTED_RESULT>
+      <ACTION>Проверить значение закрытой операции до создания запроса.</ACTION>
+      <EXPECTED_RESULT>Неизвестное значение отклонено до credentials, допуска и сети.</EXPECTED_RESULT>
       <LINKS>
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="MC-SHELL-GRPC"/>
@@ -5586,8 +5639,8 @@
       </LINKS>
     </SCENARIO_STEP>
     <SCENARIO_STEP order="2">
-      <ACTION>Проверить отсутствие исключённых специализированных калькуляторов и инфраструктурных зависимостей.</ACTION>
-      <EXPECTED_RESULT>Нет калькулятора собственных запросов, сравнения классов/режимов или моделирования ротации.</EXPECTED_RESULT>
+      <ACTION>Вернуть безопасный отказ, не передавая операцию в финансовые модули.</ACTION>
+      <EXPECTED_RESULT>Предметное состояние и облачные ресурсы неизменны.</EXPECTED_RESULT>
       <LINKS>
         <CHECKS ref="MC-SHELL-CLIENT"/>
         <CHECKS ref="MC-CORE-ESTIMATE"/>
@@ -5598,7 +5651,7 @@
     <EXPECTED_RESULT>Публичная поверхность не расширяет область; общая сценарная оценка не запрещена.</EXPECTED_RESULT>
     <EVIDENCE_EXPECTATION kind="ASSERTION">
       <CLAIM>Публичная поверхность не расширяет область; общая сценарная оценка не запрещена.</CLAIM>
-      <ACCEPTANCE_RULE>Проверка экспортируемых символов и закрытого набора маршрутов по утверждённому перечню; assert отсутствие запрещённых зависимостей, эффектов и отдельных калькуляторов.</ACCEPTANCE_RULE>
+      <ACCEPTANCE_RULE>Assert неизвестная операция отвергнута, сеть/provider/acquire=0. Дополнительная проверка экспортируемых символов и закрытых маршрутов по утверждённому перечню: нет Monium, чтения объектов/сообщений/YQL, изменения ресурсов, произвольного транспорта, отдельных исключённых калькуляторов, БД, истории и неразрешённых зависимостей.</ACCEPTANCE_RULE>
       <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
     </EVIDENCE_EXPECTATION>
     <LINKS>
@@ -5627,6 +5680,571 @@
       <CHECKS ref="MC-CORE-ESTIMATE"/>
       <CHECKS ref="MC-CORE-FORECAST"/>
       <CHECKS ref="MC-CORE-TARIFF"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-USAGE-DIRECT-PUBLIC">
+    <NAME>Прямой итог через публичный интерфейс</NAME>
+    <INTENT>Проверить прямой итог через публичный интерфейс по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённая прямая запись с Present(7/3) RUB, однозначной областью и периодом; отдельные дочерние строки не выбраны.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Передать исходный запрос прямого итога.</ACTION>
+      <EXPECTED_RESULT>Не синтезировать его из дочерних строк.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-READ-DIRECT-USAGE-TOTAL"/>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-DIRECT-USAGE"/>
+        <CHECKS ref="FLOW-001"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-055"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить точную исходную запись и её подтверждение.</ACTION>
+      <EXPECTED_RESULT>Direct=7/3 RUB, исходная ссылка сохранена.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-USAGE"/>
+        <CHECKS ref="FC-USAGE-DIRECT-TOTAL"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Вернуть точное значение без коррекции.</ACTION>
+      <EXPECTED_RESULT>7/3 RUB, Direct, нет сети.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-DIRECT-USAGE"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-READ-DIRECT-USAGE-TOTAL"/>
+        <CHECKS ref="FLOW-056"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Direct=7/3 RUB с исходной ссылкой, не агрегат.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Direct=7/3 RUB с исходной ссылкой, не агрегат.</CLAIM>
+      <ACCEPTANCE_RULE>Assert exact big.Rat=7/3, Direct, provenance; network=0.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-BRIDGE"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-006"/>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-008"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-022"/>
+      <CHECKS ref="CONSTRAINT-025"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-READ-DIRECT-USAGE-TOTAL"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-DIRECT-USAGE"/>
+      <CHECKS ref="FLOW-001"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-055"/>
+      <CHECKS ref="MC-CORE-USAGE"/>
+      <CHECKS ref="FC-USAGE-DIRECT-TOTAL"/>
+      <CHECKS ref="FLOW-056"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-ALLOCATE-SUCCESS">
+    <NAME>Подтверждённое распределение общего итога</NAME>
+    <INTENT>Проверить подтверждённое распределение общего итога по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Готовый общий TariffCost=10 RUB и подтверждённое аддитивное правило долей 3/10 и 7/10 для двух ресурсов.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить правило, область, меры и соответствие исходному cost.</ACTION>
+      <EXPECTED_RESULT>Доли 3 RUB и 7 RUB; сумма=10.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-ALLOCATE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать распределение.</ACTION>
+      <EXPECTED_RESULT>Общий cost и initial/final state не меняются.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-BRIDGE"/>
+        <CHECKS ref="FC-BRIDGE-ALLOCATE-TARIFF"/>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-ALLOCATE-TARIFF-COST"/>
+        <CHECKS ref="FLOW-051"/>
+        <CHECKS ref="FLOW-057"/>
+        <CHECKS ref="FLOW-058"/>
+        <CHECKS ref="FLOW-052"/>
+        <CHECKS ref="FLOW-002"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>3+7=10 RUB, нового списания/льготы нет.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>3+7=10 RUB, нового списания/льготы нет.</CLAIM>
+      <ACCEPTANCE_RULE>Assert детали 3,7, точная сумма 10 и неизменность общего cost.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-007"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-ALLOCATE"/>
+      <CHECKS ref="MC-SHELL-BRIDGE"/>
+      <CHECKS ref="FC-BRIDGE-ALLOCATE-TARIFF"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-ALLOCATE-TARIFF-COST"/>
+      <CHECKS ref="FLOW-051"/>
+      <CHECKS ref="FLOW-057"/>
+      <CHECKS ref="FLOW-058"/>
+      <CHECKS ref="FLOW-052"/>
+      <CHECKS ref="FLOW-002"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-FREE-NEW-PERIOD">
+    <NAME>Новый официальный период бесплатного лимита</NAME>
+    <INTENT>Проверить новый официальный период бесплатного лимита по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>L=10, предыдущая официальная область периода полностью использовала 10; следующий непересекающийся период подтверждённо начинает новый ключ с 0; новый фрагмент 4.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Перейти по подтверждённой границе.</ACTION>
+      <EXPECTED_RESULT>Старый ключ сохранён; новый before=0.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-ADVANCE"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Применить free в новой области.</ACTION>
+      <EXPECTED_RESULT>covered=4,payable=0,used=4,remaining=6.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-FREE"/>
+        <CHECKS ref="FC-TARIFF-REMAINING"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Старое накопление не переносится в новую подтверждённую область; 4+6=10.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Старое накопление не переносится в новую подтверждённую область; 4+6=10.</CLAIM>
+      <ACCEPTANCE_RULE>Assert old=10,new=4,remaining=6, новая пара ключ/фрагмент.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-ADVANCE"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-FREE"/>
+      <CHECKS ref="FC-TARIFF-REMAINING"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-TARIFF-MISSING-KEY">
+    <NAME>Отсутствующий обязательный вклад ступени</NAME>
+    <INTENT>Проверить отсутствующий обязательный вклад ступени по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Два применимых ключа k1,k2; k1=Present(0), k2=Missing.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить presence каждого применимого ключа.</ACTION>
+      <EXPECTED_RESULT>k1 допустимый ноль, k2 MissingRequired.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-TIER"/>
+        <CHECKS ref="FC-TARIFF-APPLY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Нет частичной цены и подмены k2 нулём.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Нет частичной цены и подмены k2 нулём.</CLAIM>
+      <ACCEPTANCE_RULE>Assert MissingRequired, cost/state не публикуются, исходный frame неизменён.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-TARIFF"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-013"/>
+      <CHECKS ref="CONSTRAINT-008"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-037"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-TIER"/>
+      <CHECKS ref="FC-TARIFF-APPLY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-FORECAST-BOUNDARY-VERSIONS">
+    <NAME>Прогноз с отдельными границами версии и лимита</NAME>
+    <INTENT>Проверить прогноз с отдельными границами версии и лимита по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый ненаблюдаемый интервал 4 суток, интенсивность 2 единицы/сутки, граница цены через 1 сутки, независимая официальная граница лимита ещё через 2 суток; правила и состояния подтверждены.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Разбить по обеим границам и экстраполировать.</ACTION>
+      <EXPECTED_RESULT>Длительности 1,2,1; количества 2,4,2; сумма 8.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+        <CHECKS ref="FC-FORECAST-MODEL"/>
+        <CHECKS ref="FC-FORECAST-PREPARE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Передать все фрагменты единому расчёту месяца.</ACTION>
+      <EXPECTED_RESULT>Версия меняется только на своей границе, ключ лимита — только по подтверждённому правилу, каждый фрагмент учтён один раз.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-CORE-FORECAST"/>
+        <CHECKS ref="FC-FORECAST-EVALUATE"/>
+        <CHECKS ref="MC-CORE-TARIFF"/>
+        <CHECKS ref="FC-TARIFF-SELECT"/>
+        <CHECKS ref="FC-TARIFF-SPLIT"/>
+        <CHECKS ref="FC-TARIFF-ADVANCE"/>
+        <CHECKS ref="FC-TARIFF-EVALUATE"/>
+        <CHECKS ref="FLOW-069"/>
+        <CHECKS ref="FLOW-070"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Разбиение 1+2+1=4 и 2+4+2=8; нет сброса лимита при одной лишь смене цены.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Разбиение 1+2+1=4 и 2+4+2=8; нет сброса лимита при одной лишь смене цены.</CLAIM>
+      <ACCEPTANCE_RULE>Assert точные интервалы, количества, provenance, история ключей и версий; сравнить общий cost с независимым ручным расчётом по переданным ценам.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-CORE-FORECAST"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="UC-011"/>
+      <CHECKS ref="UC-012"/>
+      <CHECKS ref="CONSTRAINT-021"/>
+      <CHECKS ref="CONSTRAINT-023"/>
+      <CHECKS ref="CONSTRAINT-024"/>
+      <CHECKS ref="CONSTRAINT-027"/>
+      <CHECKS ref="MC-CORE-FORECAST"/>
+      <CHECKS ref="FC-FORECAST-BOUNDARIES"/>
+      <CHECKS ref="FC-FORECAST-MODEL"/>
+      <CHECKS ref="FC-FORECAST-PREPARE"/>
+      <CHECKS ref="FC-FORECAST-EVALUATE"/>
+      <CHECKS ref="MC-CORE-TARIFF"/>
+      <CHECKS ref="FC-TARIFF-SELECT"/>
+      <CHECKS ref="FC-TARIFF-SPLIT"/>
+      <CHECKS ref="FC-TARIFF-ADVANCE"/>
+      <CHECKS ref="FC-TARIFF-EVALUATE"/>
+      <CHECKS ref="FLOW-069"/>
+      <CHECKS ref="FLOW-070"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-NEW-FAIL">
+    <NAME>Ошибка частичной инициализации клиента</NAME>
+    <INTENT>Проверить ошибка частичной инициализации клиента по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Явная конфигурация; первый собственный транспорт успешно создан, второй конструктор возвращает безопасную ошибку.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Создать транспорты; получить отказ второго.</ACTION>
+      <EXPECTED_RESULT>Частичный Client недоступен.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-NEW"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-NEW"/>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-NEW"/>
+        <CHECKS ref="FLOW-037"/>
+        <CHECKS ref="FLOW-038"/>
+        <CHECKS ref="FLOW-039"/>
+        <CHECKS ref="FLOW-040"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Освободить ранее созданный собственный транспорт.</ACTION>
+      <EXPECTED_RESULT>Close один раз, внешний limiter не закрыт.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-NEW"/>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLOSE"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>nil Client и безопасная ошибка, без утечки частичных ресурсов.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>nil Client и безопасная ошибка, без утечки частичных ресурсов.</CLAIM>
+      <ACCEPTANCE_RULE>Внедрить отказ второго конструктора; assert nil client, close первого=1, отсутствие сети/provider.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-019"/>
+      <CHECKS ref="CONSTRAINT-020"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-NEW"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-NEW"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-NEW"/>
+      <CHECKS ref="FLOW-037"/>
+      <CHECKS ref="FLOW-038"/>
+      <CHECKS ref="FLOW-039"/>
+      <CHECKS ref="FLOW-040"/>
+      <CHECKS ref="FC-GRPC-CLOSE"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CLIENT-PRE-CANCELED">
+    <NAME>Отменённый контекст до регистрации</NAME>
+    <INTENT>Проверить отменённый контекст до регистрации по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Client Open, caller context уже отменён; активных операций нет.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить ctx.Err под mutex.</ACTION>
+      <EXPECTED_RESULT>Регистрация отклонена.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Вернуть cancellation.</ACTION>
+      <EXPECTED_RESULT>Адаптер не вызван, WaitGroup=0.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CLIENT"/>
+        <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Стандартная отмена, provider/network=0.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Стандартная отмена, provider/network=0.</CLAIM>
+      <ACCEPTANCE_RULE>Assert errors.Is(err,context.Canceled), active=0, no adapter/provider/network calls.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CLIENT"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="MC-SHELL-CLIENT"/>
+      <CHECKS ref="FC-CLIENT-BEGIN-OPERATION"/>
+      <CHECKS ref="FC-CLIENT-GET-BILLING-REPORT"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-CREDENTIALS-AWS-LATE">
+    <NAME>Поздний AWS callback после отмены HTTPS</NAME>
+    <INTENT>Проверить поздний aws callback после отмены https по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Streams запрос A; Provider.AWS удерживается до сигнала; ctx отменён до возврата; callback затем возвращает корректные предназначенные AWS credentials.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Синхронно начать provider и удерживать общий допуск.</ACTION>
+      <EXPECTED_RESULT>Один активный callback.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-AWS"/>
+        <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+        <CHECKS ref="FLOW-033"/>
+        <CHECKS ref="FLOW-034"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Отменить контекст, затем разрешить поздний возврат.</ACTION>
+      <EXPECTED_RESULT>Отмена приоритетна; поздние ключи отброшены, release после возврата.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-CALL-AWS"/>
+        <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+        <CHECKS ref="FC-CREDENTIALS-VALIDATE-AWS"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="3">
+      <ACTION>Завершить попытку без подписи и отправки.</ACTION>
+      <EXPECTED_RESULT>Cooldown сохранён после фактического окончания callback.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-HTTPS"/>
+        <CHECKS ref="FC-HTTPS-SIGN"/>
+        <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FLOW-029"/>
+        <CHECKS ref="FLOW-030"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Cancellation, ноль фактических отправок и утечки ключей.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>Cancellation, ноль фактических отправок и утечки ключей.</CLAIM>
+      <ACCEPTANCE_RULE>Барьер AWS callback; assert отсутствие подписи/Consume/send после отмены, безопасная причина, release после возврата.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-CREDENTIALS"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-AWS"/>
+      <CHECKS ref="FC-CREDENTIALS-CALL-AWS"/>
+      <CHECKS ref="FC-CREDENTIALS-ACQUIRE"/>
+      <CHECKS ref="FLOW-033"/>
+      <CHECKS ref="FLOW-034"/>
+      <CHECKS ref="FC-CREDENTIALS-RELEASE"/>
+      <CHECKS ref="FC-CREDENTIALS-VALIDATE-AWS"/>
+      <CHECKS ref="MC-SHELL-HTTPS"/>
+      <CHECKS ref="FC-HTTPS-SIGN"/>
+      <CHECKS ref="FC-HTTPS-ATTEMPT"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FLOW-029"/>
+      <CHECKS ref="FLOW-030"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-CANCEL-WAIT">
+    <NAME>Отмена во время ожидания общего допуска</NAME>
+    <INTENT>Проверить отмена во время ожидания общего допуска по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>A владеет областью; B ожидает, ctx B отменён до acquire; A ещё не завершился.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Отменить ожидающего B.</ACTION>
+      <EXPECTED_RESULT>B возвращает отмену без callback/permit.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Проверить состояние области A.</ACTION>
+      <EXPECTED_RESULT>Владение и cooldown A не изменены B.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>B не отправляет запрос, A продолжает до собственного завершения.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>B не отправляет запрос, A продолжает до собственного завершения.</CLAIM>
+      <ACCEPTANCE_RULE>Assert callback B=0, errors.Is cancellation, A остаётся владельцем, отметка окончания не изменена B.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-030"/>
+      <CHECKS ref="CONSTRAINT-032"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-RC-RETRY-EXHAUSTED">
+    <NAME>Исчерпание конечного бюджета повторов</NAME>
+    <INTENT>Проверить исчерпание конечного бюджета повторов по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>MaxRetries=2; все три начатые попытки дают подтверждённый TemporaryFailure, отмены нет.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Начать initial и два дополнительных callback, каждый со свежим permit и cooldown.</ACTION>
+      <EXPECTED_RESULT>retriesStarted=2.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RUN"/>
+        <CHECKS ref="FC-RC-ACQUIRE"/>
+        <CHECKS ref="FC-RC-FINISH"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>После третьего отказа проверить 2&lt;2.</ACTION>
+      <EXPECTED_RESULT>false, окончательная ошибка.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+        <CHECKS ref="FC-RC-RETRY-DECISION"/>
+        <CHECKS ref="FC-RC-RUN"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Всего три попытки, четвёртая не начата.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Всего три попытки, четвёртая не начата.</CLAIM>
+      <ACCEPTANCE_RULE>Assert 3 callback, retriesStarted=2, разные permits, cooldown каждой начатой попытки, err.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-REQUEST-CONTROL"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-029"/>
+      <CHECKS ref="CONSTRAINT-031"/>
+      <CHECKS ref="CONSTRAINT-035"/>
+      <CHECKS ref="MC-SHELL-REQUEST-CONTROL"/>
+      <CHECKS ref="FC-RC-RUN"/>
+      <CHECKS ref="FC-RC-ACQUIRE"/>
+      <CHECKS ref="FC-RC-FINISH"/>
+      <CHECKS ref="FC-RC-RETRY-DECISION"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-GRPC-STREAM-WRONG-KIND">
+    <NAME>Нельзя использовать stream для подтверждённого unary маршрута</NAME>
+    <INTENT>Проверить нельзя использовать stream для подтверждённого unary маршрута по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Подтверждённый BillingAccountUsage unary descriptor передан внутреннему server-streaming пути.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Проверить kind.</ACTION>
+      <EXPECTED_RESULT>Unary не соответствует ServerStreaming; отказ до NewStream.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-RESOLVE"/>
+        <CHECKS ref="FC-GRPC-STREAM"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Вернуть окончательный безопасный отказ.</ACTION>
+      <EXPECTED_RESULT>Нет metadata, permit consumption или send.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CLASSIFY"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>Сеть не выполняется; не вводится произвольная схема.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="UNIT_TEST">
+      <CLAIM>Сеть не выполняется; не вводится произвольная схема.</CLAIM>
+      <ACCEPTANCE_RULE>Assert InvalidOperation либо соответствующий фиксированный отказ, NewStream/SendMsg=0.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-007"/>
+      <CHECKS ref="CONSTRAINT-009"/>
+      <CHECKS ref="CONSTRAINT-010"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-RESOLVE"/>
+      <CHECKS ref="FC-GRPC-STREAM"/>
+      <CHECKS ref="FC-GRPC-CLASSIFY"/>
+    </LINKS>
+  </MENTAL_TEST>
+  <MENTAL_TEST id="MT-GRPC-CONTEXT-VALUES">
+    <NAME>Контекст вызывающего кода не определяет авторизацию</NAME>
+    <INTENT>Проверить контекст вызывающего кода не определяет авторизацию по утверждённым требованиям, без фактического исполнения.</INTENT>
+    <INPUT>Caller context содержит посторонние outgoing metadata/Value с секретом X, предназначенные IAM credentials содержат токен Y.</INPUT>
+    <SCENARIO_STEP order="1">
+      <ACTION>Создать внутренний контекст с тем же deadline и отменой.</ACTION>
+      <EXPECTED_RESULT>Value/metadata вызывающего кода не наследуются.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-CONTEXT"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <SCENARIO_STEP order="2">
+      <ACTION>Выдать metadata только после доверенных проверок и Consume.</ACTION>
+      <EXPECTED_RESULT>Предназначенный Y, не X.</EXPECTED_RESULT>
+      <LINKS>
+        <CHECKS ref="MC-SHELL-GRPC"/>
+        <CHECKS ref="FC-GRPC-METADATA"/>
+        <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+        <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+        <CHECKS ref="FLOW-025"/>
+        <CHECKS ref="FLOW-026"/>
+      </LINKS>
+    </SCENARIO_STEP>
+    <EXPECTED_RESULT>В сеть разрешены только предусмотренные данные авторизации; caller deadline/cancel сохранены.</EXPECTED_RESULT>
+    <EVIDENCE_EXPECTATION kind="INTEGRATION_TEST">
+      <CLAIM>В сеть разрешены только предусмотренные данные авторизации; caller deadline/cancel сохранены.</CLAIM>
+      <ACCEPTANCE_RULE>Canary X отсутствует в wire/ошибках, Y предназначен выбранному API; deadline равен caller и cancel распространяется.</ACCEPTANCE_RULE>
+      <EVIDENCE_OWNER ref="MC-SHELL-GRPC"/>
+    </EVIDENCE_EXPECTATION>
+    <LINKS>
+      <CHECKS ref="CONSTRAINT-016"/>
+      <CHECKS ref="CONSTRAINT-028"/>
+      <CHECKS ref="CONSTRAINT-038"/>
+      <CHECKS ref="CONSTRAINT-039"/>
+      <CHECKS ref="MC-SHELL-GRPC"/>
+      <CHECKS ref="FC-GRPC-CONTEXT"/>
+      <CHECKS ref="FC-GRPC-METADATA"/>
+      <CHECKS ref="MC-SHELL-CREDENTIALS"/>
+      <CHECKS ref="FC-CREDENTIALS-GET-IAM"/>
+      <CHECKS ref="FLOW-025"/>
+      <CHECKS ref="FLOW-026"/>
     </LINKS>
   </MENTAL_TEST>
 </DEVELOPMENT_PLAN>
